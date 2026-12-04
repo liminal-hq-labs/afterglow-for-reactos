@@ -8,11 +8,13 @@
  *
  */
 
+/* Modified 2026-12-04 for Afterglow for ReactOS (Liminal HQ): the bug report link opens this fork's issue tracker. */
+
 #include "precomp.h"
 #define NTOS_MODE_USER
 #include <ndk/pstypes.h> /* For SharedUserData */
 
-static TCHAR BugLink[] = _T("http://jira.reactos.org/");
+static TCHAR BugLink[] = _T("https://github.com/liminal-hq-labs/afterglow-for-reactos/issues");
 static TCHAR ReportAsWorkstationKey[] = _T("SYSTEM\\CurrentControlSet\\Control\\ReactOS\\Settings\\Version");
 
 
