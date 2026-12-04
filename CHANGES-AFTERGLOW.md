@@ -185,3 +185,7 @@ Add a row in the same commit as any change to a ReactOS file.
 | `dll/win32/shell32/CDefView.cpp` | `LVN_GETINFOTIPW` is answered with the item's info tip (`GetItemInfoTip`: `IQueryInfo`, else the comment column, else type, date modified and size), unless `ShowInfoTip` is off; a dated notice is added (SHELL-73) | 2026-12-04 |
 | `boot/bootdata/hivesft.inf` | The "Afterglow Outline" and "Afterglow Large" pointer schemes are added; "ReactOS Default" is renamed "Afterglow Default" (SHELL-70, SHELL-74) | 2026-12-04 |
 | `boot/bootdata/hivedef.inf` | The selected pointer scheme is "Afterglow Default" (SHELL-74) | 2026-12-04 |
+| `boot/bootdata/hivesft.inf` | The "Afterglow Outline" and "Afterglow Large" pointer schemes are added; "ReactOS Default" is not changed (SHELL-70) | 2026-12-04 |
+| `media/themes/Afterglow/CMakeLists.txt` | The ten Afterglow `.theme` files are installed beside the style (SETUP-30) | 2026-12-04 |
+| `.gitattributes` | `media/themes/Afterglow/*.theme` are checked out with CRLF line ends (SETUP-30) | 2026-12-04 |
+| `dll/win32/syssetup/syssetup.rc`, `dll/win32/syssetup/resource.h` | The ten palette previews are bitmap resources `IDB_DUSK` to `IDB_INDIGOLIGHT`, 109 to 118 (SETUP-31) | 2026-12-04 |
