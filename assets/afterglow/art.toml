@@ -161,3 +161,17 @@ to = "dll/cpl/sysdm/resources/rosbitmap_mask.bmp"  # IDB_ROSMASK 56, sysdm.rc:24
 upstream_sha256 = "b2962940ab2863cd63656a93e53192e855575ef800737b8d48d85e7c627023b1"
 licence = "Apache-2.0 OR MIT"
 module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/start/start-orb.bmp"
+to = "base/shell/explorer/res/bmp/143.bmp"  # IDB_START 143, explorer.rc:42
+upstream_sha256 = "4ac259086906a9b17c8642addc8df50a572e750cc715f9a83aa6325b7a9583c8"
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/start/start-banner.bmp"
+to = "base/shell/explorer/res/bmp/158.bmp"  # IDB_STARTMENU 158, explorer.rc:54
+upstream_sha256 = "889f02f60bc648d0b7b6b92de7c9ca9a9e48b294c955c2dadd5544666e86a4df"
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"

@@ -49,3 +49,5 @@ Add a row in the same commit as any change to a ReactOS file.
 | `dll/win32/syssetup/wizard.c` | `GenerateComputerName` names a new computer `AFTERGLOW-` plus five random characters instead of `REACTOS-` plus seven (SHELL-29) | 2026-12-04 |
 | `dll/cpl/sysdm/advanced.c` | `BugLink` is this repository's issue tracker instead of `jira.reactos.org` (SHELL-30) | 2026-12-04 |
 | `media/inf/shortcuts.inf` | The installed desktop's Read Me shortcut opens `README-AFTERGLOW.txt` and is titled "Afterglow Read Me" (SHELL-31) | 2026-12-04 |
+| `base/shell/explorer/res/bmp/143.bmp` | Replaced with Afterglow's 25 x 20 32-bit Start button orb, which carries the ReactOS flag in stock (SHELL-36) | 2026-12-04 |
+| `base/shell/explorer/res/bmp/158.bmp` | Replaced with Afterglow's 21 x 233 24-bit Start menu side banner, which reads "ReactOS" in stock (SHELL-36) | 2026-12-04 |

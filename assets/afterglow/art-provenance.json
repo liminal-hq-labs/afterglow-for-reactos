@@ -25,6 +25,22 @@
       "module_licence": "GPL-2.0-or-later"
     },
     {
+      "path": "base/shell/explorer/res/bmp/143.bmp",
+      "from": "desktop/start/start-orb.bmp",
+      "sha256": "ccbb344299cc4724ec3aa69be149a92ce2f3ff25763710df8a7d33fc3596fd7a",
+      "upstream_sha256": "4ac259086906a9b17c8642addc8df50a572e750cc715f9a83aa6325b7a9583c8",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "LGPL-2.1-or-later"
+    },
+    {
+      "path": "base/shell/explorer/res/bmp/158.bmp",
+      "from": "desktop/start/start-banner.bmp",
+      "sha256": "4f99989d9b4e62a018af16de00048135babbb729520fc2a74862b5cd674edd4b",
+      "upstream_sha256": "889f02f60bc648d0b7b6b92de7c9ca9a9e48b294c955c2dadd5544666e86a4df",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "LGPL-2.1-or-later"
+    },
+    {
       "path": "base/system/userinit/res/rosbitmap.bmp",
       "from": "desktop/setup/live-logo.bmp",
       "sha256": "b7bb79664611efa99054a8898170f83cfc9b380add68468f7d723a56e39fad0b",

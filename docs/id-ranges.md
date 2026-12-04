@@ -59,6 +59,7 @@ Status: **reserved** (no rows in `decisions.md` yet), **in use** (some rows are 
 | SHELL-19 to SHELL-27 | logon-saver | in use | [id-ranges.toml](id-ranges.toml) |
 | SHELL-28 to SHELL-31 | desktop-defaults-2 | in use | [id-ranges.toml](id-ranges.toml) |
 | SHELL-32 to SHELL-35 | identity-bitmaps | in use | [id-ranges.toml](id-ranges.toml) |
+| SHELL-36 to SHELL-40 | start-and-pointers | in use | [id-ranges.toml](id-ranges.toml) |
 
 ## REL
 

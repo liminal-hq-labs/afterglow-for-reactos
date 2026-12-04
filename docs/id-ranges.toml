@@ -213,3 +213,11 @@ last = 35
 owner = "identity-bitmaps"
 status = "in use"
 source = "docs/id-ranges.toml"
+
+[[block]]
+prefix = "SHELL"
+first = 36
+last = 40
+owner = "start-and-pointers"
+status = "in use"
+source = "docs/id-ranges.toml"
