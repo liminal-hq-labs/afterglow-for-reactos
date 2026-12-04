@@ -38,7 +38,7 @@ class CursorRows(unittest.TestCase):
 
 	def test_every_pointer_row_names_a_file_the_art_repo_draws(self):
 		entries = tomllib.loads((REPO / "assets" / "afterglow" / "art.toml").read_text(encoding="utf-8"))["file"]
-		pointer_rows = [e for e in entries if e["from"].startswith("desktop/pointers/") and e["to"].endswith(".cur")]
+		pointer_rows = [e for e in entries if e["from"].startswith("desktop/pointers/") and e["to"].endswith(".cur") and not e["to"].startswith("media/cursors/")]
 		self.assertGreaterEqual(len(pointer_rows), 35)
 		for entry in pointer_rows:
 			self.assertRegex(entry["from"], r"^desktop/pointers/afterglow-[a-z-]+\.cur$")

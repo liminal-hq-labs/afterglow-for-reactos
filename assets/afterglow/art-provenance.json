@@ -1001,6 +1001,230 @@
       "module_licence": "GPL-2.0-or-later"
     },
     {
+      "path": "media/cursors/afterglow-large-arrow.cur",
+      "from": "desktop/pointers/large/afterglow-large-arrow.cur",
+      "sha256": "5165e375a2890d53cecccf486731f58245f88a2d800a0019287a8e07aa732c61",
+      "new": true,
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "Apache-2.0 OR MIT"
+    },
+    {
+      "path": "media/cursors/afterglow-large-busy.ani",
+      "from": "desktop/pointers/large/afterglow-large-busy.ani",
+      "sha256": "1228dff721c691c8664a19410619fa4071c54c9b9a724c07bc760559a749f0e6",
+      "new": true,
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "Apache-2.0 OR MIT"
+    },
+    {
+      "path": "media/cursors/afterglow-large-cross.cur",
+      "from": "desktop/pointers/large/afterglow-large-cross.cur",
+      "sha256": "57f3d9fc5813c30ad676cbcb3a81da63d0463ddcdba450ee02c7e8d4a115ccab",
+      "new": true,
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "Apache-2.0 OR MIT"
+    },
+    {
+      "path": "media/cursors/afterglow-large-hand.cur",
+      "from": "desktop/pointers/large/afterglow-large-hand.cur",
+      "sha256": "dadd66c11ff3529fa300453a4d08df1173e8e6b052792e93f17b7922db882b00",
+      "new": true,
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "Apache-2.0 OR MIT"
+    },
+    {
+      "path": "media/cursors/afterglow-large-help.cur",
+      "from": "desktop/pointers/large/afterglow-large-help.cur",
+      "sha256": "1f6206ae7a4aa04ebef79a10fd48c353e7fe5078b5d3b319ba4ba52837e87482",
+      "new": true,
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "Apache-2.0 OR MIT"
+    },
+    {
+      "path": "media/cursors/afterglow-large-ibeam.cur",
+      "from": "desktop/pointers/large/afterglow-large-ibeam.cur",
+      "sha256": "34ebb0a701b9ea60692cd1f3ca29b08808b74e2dbf96fb5c25d16d73011c2753",
+      "new": true,
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "Apache-2.0 OR MIT"
+    },
+    {
+      "path": "media/cursors/afterglow-large-move.cur",
+      "from": "desktop/pointers/large/afterglow-large-move.cur",
+      "sha256": "1bb33a6760613b666a121c3064335430c27394b47fe77169e3ff89829be8ba70",
+      "new": true,
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "Apache-2.0 OR MIT"
+    },
+    {
+      "path": "media/cursors/afterglow-large-no.cur",
+      "from": "desktop/pointers/large/afterglow-large-no.cur",
+      "sha256": "857579dcd8af55d02ed34ff50bbd313cdd2ad0820bb27bfe9a5f28f674898055",
+      "new": true,
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "Apache-2.0 OR MIT"
+    },
+    {
+      "path": "media/cursors/afterglow-large-size-nesw.cur",
+      "from": "desktop/pointers/large/afterglow-large-size-nesw.cur",
+      "sha256": "e6c7a729430e7c29e8aa2a05f80b44a252b783927b265817ce3c14d80a869442",
+      "new": true,
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "Apache-2.0 OR MIT"
+    },
+    {
+      "path": "media/cursors/afterglow-large-size-ns.cur",
+      "from": "desktop/pointers/large/afterglow-large-size-ns.cur",
+      "sha256": "a918d09e24911d3f77b98bdd7bc3d21441277478bdefc1a27641bce327ff776d",
+      "new": true,
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "Apache-2.0 OR MIT"
+    },
+    {
+      "path": "media/cursors/afterglow-large-size-nwse.cur",
+      "from": "desktop/pointers/large/afterglow-large-size-nwse.cur",
+      "sha256": "a45d2a4d50bda020fcffa384e5216ff44878cd7b76c1cc9f572acbfde89301f0",
+      "new": true,
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "Apache-2.0 OR MIT"
+    },
+    {
+      "path": "media/cursors/afterglow-large-size-we.cur",
+      "from": "desktop/pointers/large/afterglow-large-size-we.cur",
+      "sha256": "1d86b4686009dc9551ad5161035672b2f73662c7817de7796d7184819296accb",
+      "new": true,
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "Apache-2.0 OR MIT"
+    },
+    {
+      "path": "media/cursors/afterglow-large-up.cur",
+      "from": "desktop/pointers/large/afterglow-large-up.cur",
+      "sha256": "f53cf184faa9ae1388109f52abaf29e701b49f717f1d7e5f7c4f5f8c7c0bb38b",
+      "new": true,
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "Apache-2.0 OR MIT"
+    },
+    {
+      "path": "media/cursors/afterglow-large-working.ani",
+      "from": "desktop/pointers/large/afterglow-large-working.ani",
+      "sha256": "0c9a7b43fafe5bde0f6995b8a7a431844d8ca1836ebe7ac38bdc4b652f0badb6",
+      "new": true,
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "Apache-2.0 OR MIT"
+    },
+    {
+      "path": "media/cursors/afterglow-outline-arrow.cur",
+      "from": "desktop/pointers/outline/afterglow-outline-arrow.cur",
+      "sha256": "2426db2faafeeeb56299f1da694dcf4393e5257170123277f08a1b1b99d7fa73",
+      "new": true,
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "Apache-2.0 OR MIT"
+    },
+    {
+      "path": "media/cursors/afterglow-outline-busy.ani",
+      "from": "desktop/pointers/outline/afterglow-outline-busy.ani",
+      "sha256": "c9f92153f33c0d19ec53cf7dac4e1836c41c871a16e922554e57c22e9e7216d1",
+      "new": true,
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "Apache-2.0 OR MIT"
+    },
+    {
+      "path": "media/cursors/afterglow-outline-cross.cur",
+      "from": "desktop/pointers/outline/afterglow-outline-cross.cur",
+      "sha256": "03b6aa7f3e2d70b0bcb1f9ccd986c8d2db80ea3111949e004d35f73a6a5790b5",
+      "new": true,
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "Apache-2.0 OR MIT"
+    },
+    {
+      "path": "media/cursors/afterglow-outline-hand.cur",
+      "from": "desktop/pointers/outline/afterglow-outline-hand.cur",
+      "sha256": "5f418983bcf8a47d83dd57e6f36726b99c8bd2742708f3fbffcc84db6620a7de",
+      "new": true,
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "Apache-2.0 OR MIT"
+    },
+    {
+      "path": "media/cursors/afterglow-outline-help.cur",
+      "from": "desktop/pointers/outline/afterglow-outline-help.cur",
+      "sha256": "c6adbad7555376ca87963bdcfbbdfa2f013d8d963b814df392e0644d3d5e8d0a",
+      "new": true,
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "Apache-2.0 OR MIT"
+    },
+    {
+      "path": "media/cursors/afterglow-outline-ibeam.cur",
+      "from": "desktop/pointers/outline/afterglow-outline-ibeam.cur",
+      "sha256": "36a6812150adf4daaafc319d15145d18ab9b6cc795c4f104f7bd895810a63b6f",
+      "new": true,
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "Apache-2.0 OR MIT"
+    },
+    {
+      "path": "media/cursors/afterglow-outline-move.cur",
+      "from": "desktop/pointers/outline/afterglow-outline-move.cur",
+      "sha256": "b36e3699ae8b4181a3f7cca407efcbab31e923b49ea37567511564fbf33caa69",
+      "new": true,
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "Apache-2.0 OR MIT"
+    },
+    {
+      "path": "media/cursors/afterglow-outline-no.cur",
+      "from": "desktop/pointers/outline/afterglow-outline-no.cur",
+      "sha256": "4d26e268b05ecd6e7dae8d666246c85d205fa12da7cacc2758d9f0fa91098597",
+      "new": true,
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "Apache-2.0 OR MIT"
+    },
+    {
+      "path": "media/cursors/afterglow-outline-size-nesw.cur",
+      "from": "desktop/pointers/outline/afterglow-outline-size-nesw.cur",
+      "sha256": "86e1ed6644009834132c2a6f8220ae9a2dd997f9bb2f7ab73db0ab8d756f6a32",
+      "new": true,
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "Apache-2.0 OR MIT"
+    },
+    {
+      "path": "media/cursors/afterglow-outline-size-ns.cur",
+      "from": "desktop/pointers/outline/afterglow-outline-size-ns.cur",
+      "sha256": "1ee57615357aa1f313efb6971daf75ff8c179404a2ae7a9a8c9a1c886d91fc57",
+      "new": true,
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "Apache-2.0 OR MIT"
+    },
+    {
+      "path": "media/cursors/afterglow-outline-size-nwse.cur",
+      "from": "desktop/pointers/outline/afterglow-outline-size-nwse.cur",
+      "sha256": "6f14db704d836e71b1960f09d56126f618d29363ca56398ca15cad057c1458c9",
+      "new": true,
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "Apache-2.0 OR MIT"
+    },
+    {
+      "path": "media/cursors/afterglow-outline-size-we.cur",
+      "from": "desktop/pointers/outline/afterglow-outline-size-we.cur",
+      "sha256": "c599964772f2aeecd90b9c542066dce849fb02f3f0a4729142779c2400cec4e3",
+      "new": true,
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "Apache-2.0 OR MIT"
+    },
+    {
+      "path": "media/cursors/afterglow-outline-up.cur",
+      "from": "desktop/pointers/outline/afterglow-outline-up.cur",
+      "sha256": "600a97321695095a3156f4720e6952d920b99c326556e6d8f51100574ea08521",
+      "new": true,
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "Apache-2.0 OR MIT"
+    },
+    {
+      "path": "media/cursors/afterglow-outline-working.ani",
+      "from": "desktop/pointers/outline/afterglow-outline-working.ani",
+      "sha256": "08e0ccb361142c672ff4cdc877b20f2ff84a97d7657a0349ffa42778fc3ab43b",
+      "new": true,
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "Apache-2.0 OR MIT"
+    },
+    {
       "path": "media/sounds/Afterglow_Asterisk.wav",
       "from": "desktop/sounds/Afterglow_Asterisk.wav",
       "sha256": "ef622dc49ad952f4a2b7fba411268470cf062549b56c15948869ef0289f2e06b",
