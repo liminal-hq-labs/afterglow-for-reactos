@@ -3,9 +3,9 @@
   "note": "Generated; do not edit. Each file below is Afterglow art rendered from the masters at this commit and committed over the ReactOS file at path.",
   "source": {
     "repo": "liminal-hq/afterglow-themes",
-    "commit": "d2ad3503ab6109c80d55e79ef7274ab09c84bc3d",
-    "tar_sha256": "3d767afe901e3750f1ca038537c6ca95fdeaea296867affea70b55f10ef36da8",
-    "url": "https://codeload.github.com/liminal-hq/afterglow-themes/tar.gz/d2ad3503ab6109c80d55e79ef7274ab09c84bc3d"
+    "commit": "acbd30c5f0d50e13d885cc140c7e72e689a78d81",
+    "tar_sha256": "68a1d8c520242c0983fd3824c175a5a328575700f6010853eb5bba31385ab59b",
+    "url": "https://codeload.github.com/liminal-hq/afterglow-themes/tar.gz/acbd30c5f0d50e13d885cc140c7e72e689a78d81"
   },
   "files": [
     {
@@ -283,7 +283,7 @@
     {
       "path": "dll/win32/msgina/resources/reactos.bmp",
       "from": "desktop/dialogs/about-banner.bmp",
-      "sha256": "ba8c1357b28ff5d92c6b5f7b3f5f8335faa31a845e3fc47cb68417cf9a8092ed",
+      "sha256": "819ee2e7b40433b2b0d9e0525e9af44a4b9700d995071613ec2679d55b3ee76b",
       "upstream_sha256": "1cacd3e29792a63ddc61f0d6a70ad874b195e07933cb338bbda1758bacc58cfe",
       "licence": "Apache-2.0 OR MIT",
       "module_licence": "GPL-2.0-or-later"
@@ -323,7 +323,7 @@
     {
       "path": "dll/win32/shell32/res/bitmaps/reactos.bmp",
       "from": "desktop/dialogs/about-banner.bmp",
-      "sha256": "ba8c1357b28ff5d92c6b5f7b3f5f8335faa31a845e3fc47cb68417cf9a8092ed",
+      "sha256": "819ee2e7b40433b2b0d9e0525e9af44a4b9700d995071613ec2679d55b3ee76b",
       "upstream_sha256": "1cacd3e29792a63ddc61f0d6a70ad874b195e07933cb338bbda1758bacc58cfe",
       "licence": "Apache-2.0 OR MIT",
       "module_licence": "LGPL-2.1-or-later"
@@ -355,7 +355,7 @@
     {
       "path": "dll/win32/syssetup/resources/reactos.bmp",
       "from": "desktop/dialogs/about-banner.bmp",
-      "sha256": "ba8c1357b28ff5d92c6b5f7b3f5f8335faa31a845e3fc47cb68417cf9a8092ed",
+      "sha256": "819ee2e7b40433b2b0d9e0525e9af44a4b9700d995071613ec2679d55b3ee76b",
       "upstream_sha256": "1cacd3e29792a63ddc61f0d6a70ad874b195e07933cb338bbda1758bacc58cfe",
       "licence": "Apache-2.0 OR MIT",
       "module_licence": "GPL-2.0-or-later"
@@ -365,6 +365,14 @@
       "from": "desktop/setup/setup-watermark.bmp",
       "sha256": "bcab4966a914bf152483ca3ac28cb674c7a9cccdffea733617138f9f84d9077d",
       "upstream_sha256": "2d34792e1c8fc873694697db38284238c6330fbeb5f832c885b88368cf38cbcb",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
+      "path": "ntoskrnl/inbv/resources/afterglow_copyright.bmp",
+      "from": "desktop/boot/afterglow-copyright-rle4.bmp",
+      "sha256": "4578b27445edf3e3114aa2b012dd5feec80cfe3dc69d236c0cf1a189105e3969",
+      "new": true,
       "licence": "Apache-2.0 OR MIT",
       "module_licence": "GPL-2.0-or-later"
     },

@@ -14,6 +14,8 @@
  * as well as the "Boot Editor for WinXP" program for more details.
  */
 
+/* Modified 2026-12-04 for Afterglow for ReactOS (Liminal HQ): IDB_AFTERGLOW_COPYRIGHT is a new resource for Afterglow's own copyright bitmap, and IDB_MAX_RESOURCES counts it. */
+
 #pragma once
 
 #define IDB_BOOT_SCREEN     1
@@ -52,4 +54,7 @@
 #define IDB_PROGRESS_BAR    21
 #define IDB_COPYRIGHT       22
 
-#define IDB_MAX_RESOURCES   IDB_COPYRIGHT
+/* Afterglow additions */
+#define IDB_AFTERGLOW_COPYRIGHT 23
+
+#define IDB_MAX_RESOURCES   IDB_AFTERGLOW_COPYRIGHT

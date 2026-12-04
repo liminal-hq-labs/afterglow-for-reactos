@@ -7,6 +7,8 @@
  *              Copyright 2019 Yaroslav Kibysh
  */
 
+/* Modified 2026-12-04 for Afterglow for ReactOS (Liminal HQ): IDB_AFTERGLOW_COPYRIGHT names Afterglow's own copyright bitmap. */
+
 #include "include/resource.h"
 
 /* Bitmaps */
@@ -27,3 +29,4 @@ IDB_SERVER_FOOTER   BITMAP "inbv/resources/fserver.bmp"
 IDB_ROTATING_LINE   BITMAP "inbv/resources/line.bmp"
 IDB_PROGRESS_BAR    BITMAP "inbv/resources/progress.bmp"
 IDB_COPYRIGHT       BITMAP "inbv/resources/copyright.bmp"
+IDB_AFTERGLOW_COPYRIGHT BITMAP "inbv/resources/afterglow_copyright.bmp"
