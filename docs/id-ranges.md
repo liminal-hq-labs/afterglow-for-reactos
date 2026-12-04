@@ -14,6 +14,9 @@ Status: **reserved** (no rows in `decisions.md` yet), **in use** (some rows are 
 |---|---|---|---|
 | ART-1 to ART-9 | Art sync stack | in use | [decisions.md](decisions.md#numbering) |
 | ART-10 to ART-12 | art-tooling | in use | [decisions.md](decisions.md#numbering) |
+| ART-13 to ART-15 | art-subdir | reserved | [id-ranges.toml](id-ranges.toml) |
+| ART-16 to ART-17 | copyright-art | reserved | [id-ranges.toml](id-ranges.toml) |
+| ART-18 to ART-19 | afterglow-style | reserved | [id-ranges.toml](id-ranges.toml) |
 
 ## BOOT
 
@@ -21,6 +24,7 @@ Status: **reserved** (no rows in `decisions.md` yet), **in use** (some rows are 
 |---|---|---|---|
 | BOOT-1 to BOOT-9 | Boot menu and logo stack | in use | [decisions.md](decisions.md#numbering) |
 | BOOT-10 to BOOT-18 | boot-menu-stack | in use | [id-ranges.toml](id-ranges.toml) |
+| BOOT-19 to BOOT-21 | copyright-art | reserved | [id-ranges.toml](id-ranges.toml) |
 
 ## SETUP
 
@@ -28,6 +32,7 @@ Status: **reserved** (no rows in `decisions.md` yet), **in use** (some rows are 
 |---|---|---|---|
 | SETUP-1 to SETUP-9 | Setup stack | reserved | [decisions.md](decisions.md#numbering) |
 | SETUP-10 to SETUP-19 | setup-dress | in use | [id-ranges.toml](id-ranges.toml) |
+| SETUP-20 to SETUP-24 | appearance-page | reserved | [id-ranges.toml](id-ranges.toml) |
 
 ## IMG
 
