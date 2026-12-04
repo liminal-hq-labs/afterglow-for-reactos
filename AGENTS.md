@@ -109,7 +109,8 @@ ReactOS's own files keep their own headers. A C or resource file we add inside a
 - `docker run --rm -v "$PWD:/workdir" davidanson/markdownlint-cli2:v0.17.2 README.md AGENTS.md CLAUDE.md SPEC.md "docs/*.md" docs/licences/README.md "#docs/README.reactos.md" "#docs/CONTRIBUTING.reactos.md"` — our markdown
 - `docker run --rm -v "$PWD:/mnt" -w /mnt koalaman/shellcheck:stable scripts/*.sh` — shell scripts
 - `docker run --rm -v "$PWD:/repo" -w /repo rhysd/actionlint` — workflows
-- CI's `Build i386 (gcc, Release)` job builds `bootcd.iso`; a change to the source tree is not done until that job passes.
+- `python3 -m unittest discover -s scripts/tests -p 'test_ci_*.py'` — the scripts that decide what CI runs; `python3 scripts/ci-changes.py --files LIST --cmake-list LIST --explain` shows how a change is classified
+- CI's `Build i386 (gcc, Release)` job builds `bootcd.iso` when a change touches the build (see `docs/ci.md`); a change to the source tree is not done until `CI result` passes with that build run, which the `full-build` label or the push build forces.
 
 State exactly what was and was not run when reporting results.
 

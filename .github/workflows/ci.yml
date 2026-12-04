@@ -37,6 +37,68 @@ defaults:
     shell: bash
 
 jobs:
+  # Decides whether the build job runs. Every other job starts at once and does not wait for it.
+  changes:
+    name: Changes
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      build: ${{ steps.classify.outputs.build }}
+      targets: ${{ steps.classify.outputs.targets }}
+      reason: ${{ steps.classify.outputs.reason }}
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+
+      # The checkout is whole because the classifier reads every CMakeLists.txt (`git grep` on a sparse, blob-filtered clone
+      # would fetch them one at a time). Only a pull request has a changed-file list. A push, a dispatch, an unreadable list or one that may be truncated
+      # builds everything. The pull request's labels are read now, not from the event, so a re-run sees the current ones.
+      - name: Collect the changed files
+        id: files
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          EVENT: ${{ github.event_name }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          CHANGED: ${{ github.event.pull_request.changed_files }}
+        run: |
+          : > "${RUNNER_TEMP}/files.txt"
+          : > "${RUNNER_TEMP}/names.txt"
+          : > "${RUNNER_TEMP}/labels.txt"
+          if [ "${EVENT}" != "pull_request" ]; then
+            echo "force=${EVENT} builds everything" >> "${GITHUB_OUTPUT}"
+            exit 0
+          fi
+          gh api --paginate "repos/${REPO}/pulls/${PR_NUMBER}/files" \
+            --jq '.[] | .filename, (.previous_filename // empty)' > "${RUNNER_TEMP}/files.txt"
+          gh api --paginate "repos/${REPO}/pulls/${PR_NUMBER}/files" --jq '.[].filename' > "${RUNNER_TEMP}/names.txt"
+          gh pr view "${PR_NUMBER}" --repo "${REPO}" --json labels --jq '.labels[].name' > "${RUNNER_TEMP}/labels.txt"
+          listed="$(wc -l < "${RUNNER_TEMP}/names.txt")"
+          if [ "${listed}" -lt "${CHANGED}" ]; then
+            echo "force=the API listed ${listed} of ${CHANGED} changed files" >> "${GITHUB_OUTPUT}"
+          fi
+
+      - name: Classify
+        id: classify
+        env:
+          FORCE: ${{ steps.files.outputs.force }}
+        run: |
+          git ls-files -- '*CMakeLists.txt' > "${RUNNER_TEMP}/cmake.txt"
+          git grep -l add_subdirectory HEAD -- '*CMakeLists.txt' | sed 's/^HEAD://' > "${RUNNER_TEMP}/parents.txt"
+          args=(--files "${RUNNER_TEMP}/files.txt" --cmake-list "${RUNNER_TEMP}/cmake.txt" --parent-cmake-list "${RUNNER_TEMP}/parents.txt" --github-output)
+          if [ -n "${FORCE}" ]; then
+            args+=(--force-full "${FORCE}")
+          fi
+          while IFS= read -r label; do
+            args+=(--label "${label}")
+          done < "${RUNNER_TEMP}/labels.txt"
+          python3 scripts/ci-changes.py "${args[@]}"
+
   markdown:
     name: Markdown lint
     runs-on: ubuntu-24.04
@@ -125,6 +187,8 @@ jobs:
     name: Build i386 (gcc, Release)
     runs-on: ubuntu-22.04
     timeout-minutes: 300
+    needs: changes
+    if: needs.changes.outputs.build != 'none'
     env:
       ARCH: i386
       DLL_VERSION: '0x502'
@@ -240,3 +304,45 @@ jobs:
           if-no-files-found: error
           retention-days: 7
           compression-level: 0
+
+  # The scripts that decide what CI runs are tested here, so a mistake in them is caught before it skips a build.
+  ci-scripts:
+    name: CI scripts
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+
+      - name: Unit tests
+        run: python3 -I -m unittest discover -s scripts/tests -p 'test_ci_*.py' -v
+
+  # The one check a ruleset requires. A job skipped by its own `if:` counts as passing, so this fails on anything that is
+  # not a success, except a build `changes` rightly skipped. Every job above must be listed in `needs`; a test enforces it.
+  ci-result:
+    name: CI result
+    if: always()
+    needs:
+      - changes
+      - markdown
+      - headers
+      - banner
+      - shellcheck
+      - actionlint
+      - ci-scripts
+      - build-i386
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+          sparse-checkout: scripts
+
+      - name: Check the needed jobs
+        env:
+          NEEDS_JSON: ${{ toJSON(needs) }}
+        run: python3 -I scripts/ci-gate.py

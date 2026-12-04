@@ -2,6 +2,24 @@
 
 A phase log, newest first. Each entry says what is done and what is next, so a fresh agent can resume from this file.
 
+## 2026-12-04 — CI changes gate
+
+### Done
+
+- A `Changes` job classifies a pull request's files with `scripts/ci-changes.py` (a rules table, none, targets or full) and gates `Build i386 (gcc, Release)`; documentation, scripts, art sources, Docker files and workflows skip the build (CI-1, CI-3, CI-4).
+- `CI scripts` runs the classifier's and the gate's unit tests. `CI result` (`scripts/ci-gate.py`) is the one check to require: it fails on any failed, cancelled or wrongly skipped job (CI-7).
+- Classified the real diffs: the art-sync, id-ranges and image branches all come out as no build.
+
+### Not verified
+
+- The gate and the `Changes` job on GitHub: they have not run yet. Whether a `labeled` re-run reads the new label is untested.
+- Targeted builds: every build that runs is still a full build.
+
+### Next
+
+- Create the `full-build` label and, once `CI result` has run green, a ruleset requiring it (the owner).
+- Per-module builds, then a boot smoke.
+
 ## 2026-12-04 — CI triggers
 
 ### Done

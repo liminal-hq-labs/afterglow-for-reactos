@@ -41,12 +41,12 @@ Afterglow for ReactOS is an unofficial remaster of ReactOS. This repository hold
 2. Configure with `cmake -G Ninja -DCMAKE_TOOLCHAIN_FILE=toolchain-gcc.cmake -DARCH=i386 -DCMAKE_BUILD_TYPE=Release -DDLL_EXPORT_VERSION=0x502 -DENABLE_CCACHE=1`, build with `-k0`, then build the `bootcd` target.
 3. Upload `bootcd.iso`, `SHA256SUMS` and `BUILD-INFO.txt` as one artefact, kept seven days.
 
-CI runs on pull requests to `afterglow/**`, on pushes to `afterglow/**` (which warm the default branch's caches) and by manual dispatch. There is no schedule.
+CI runs on pull requests to `afterglow/**`, on pushes to `afterglow/**` and by manual dispatch. There is no schedule. The checks always run; the build job runs only when the `Changes` job (`scripts/ci-changes.py`) says the change touches the build, or on a push, a dispatch or the `full-build` label. See [docs/ci.md](docs/ci.md).
 
 ## Interfaces
 
 - **Artefact:** `afterglow-bootcd-<commit>`, containing `bootcd.iso`, `SHA256SUMS` and `BUILD-INFO.txt`.
-- **Checks:** `Markdown lint`, `Licence headers`, `Hero banner`, `Shell scripts`, `Workflows` and `Build i386 (gcc, Release)`.
+- **Checks:** `Markdown lint`, `Licence headers`, `Hero banner`, `Shell scripts`, `Workflows`, `Changes`, `CI scripts`, `Build i386 (gcc, Release)` and `CI result`, the one check a ruleset requires.
 
 ## Settings and defaults
 

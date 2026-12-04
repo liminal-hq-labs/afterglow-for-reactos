@@ -14,7 +14,7 @@ Afterglow for ReactOS is a Liminal HQ Labs experiment: an unofficial remaster of
 - **Smallest patch.** Change ReactOS files minimally and in ReactOS's style (`CODING_STYLE.md`, `.clang-format`). No drive-by cleanups or reformatting.
 - **Names and art.** No ReactOS logo, "unofficial" wherever a user could be misled, no Microsoft files. Art is built from the Afterglow masters and overlaid at build time, not committed.
 - **Headers.** SPDX header on every source, script, YAML, TOML and SVG file under `assets/`, `scripts/`, `docs/` and `.github/` (`Apache-2.0 OR MIT`, `(c) Copyright 2026 Liminal HQ, Scott Morris`). A file inside a ReactOS module takes that module's licence.
-- **CI.** One job per check; the build job (`Build i386 (gcc, Release)`) makes `bootcd.iso`. Runs on pull requests to `afterglow/**`, pushes to `afterglow/**` and manual dispatch; no schedule. Dependabot is off.
+- **CI.** One job per check; the build job (`Build i386 (gcc, Release)`) makes `bootcd.iso` and runs only when `Changes` says the change touches the build (label `full-build` forces it); `CI result` is the one required check. Runs on pull requests to `afterglow/**`, pushes to `afterglow/**` and manual dispatch; no schedule. Dependabot is off.
 - **Disk.** The build needs room: keep the clone, build directories and caches on a big disk, and worktrees under `~/source/worktrees/afterglow-for-reactos/`.
 - **Docs.** Update `SPEC.md` and `docs/decisions.md` in the same change as the behaviour.
 
