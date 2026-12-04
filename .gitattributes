@@ -84,3 +84,6 @@
 # All other extensions not explicitly mentioned here are left for Git to
 # handle automatically.
 # You must not rely on them having a particular line ending style!
+
+# Liminal HQ house scripts stay LF, whatever the ReactOS rule above says for JavaScript.
+scripts/*.js text eol=lf
