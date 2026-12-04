@@ -2,6 +2,20 @@
 
 A phase log, newest first. Each entry says what is done and what is next, so a fresh agent can resume from this file.
 
+## 2026-12-04 — installed boot menu
+
+### Done
+
+- `base/setup/lib/bootsup.c` and `base/setup/lib/utils/bldrsup.c`: Setup renames the default `ReactOS` entry to `ReactOS (Afterglow)` (same key and slot), with a 10 s countdown and the brown selection bar (BOOT-10 to BOOT-12). Reserved `BOOT-10` to `BOOT-18`; `BOOT-15` to `BOOT-18` are spare.
+
+### Not verified
+
+- The change has not been compiled or booted; CI builds it. The `freeldr.ini` Setup writes, the countdown text and the colours are unchecked until an install is run.
+
+### Next
+
+- The disc menu (`boot/bootdata/bootcd.ini`, BOOT-13), then a check of the menus in the built ISO.
+
 ## 2026-12-04 — desktop defaults, config only
 
 ### Done

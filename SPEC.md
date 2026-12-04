@@ -57,6 +57,10 @@ Afterglow art is rendered from the masters in [liminal-hq/afterglow-themes](http
 
 With no saved choice for a mixer, `sndvol32` shows the destination (master) line, and the Properties dialog ticks the same line. A saved choice always wins (SHELL-1). The change sits in `base/applications/sndvol32` and carries no Afterglow names, so it can be offered upstream.
 
+### Boot menu
+
+Setup writes the installed `freeldr.ini` with the default entry (key `ReactOS`) renamed `ReactOS (Afterglow)` and the debug entries as upstream names them (BOOT-10), the minimal menu in a brown selection bar with black text, and a countdown of 10 s reading "Starting ReactOS (Afterglow) in N s" (BOOT-11, BOOT-12). A DBG build keeps upstream's 0 s and `ReactOS_KdSerial` for unattended installs. Text-mode and graphical Setup share the code. `UpdateFreeLoaderIni` is unchanged, so an install onto a disk that already has a `freeldr.ini` adds a plain `ReactOS` entry and keeps the old look (BOOT-14).
+
 ### Decision ids
 
 Decisions in `docs/decisions.md` are numbered by area prefix (`ART`, `BOOT`, `SETUP`, `IMG`, `CI`, `SHELL`, `REL`), with sub-decisions under a dot. The flat `AF-` series is closed: `AF-1` to `AF-10` are grandfathered and a new `AF-` id fails the check. `docs/id-ranges.toml` records each reserved block and its owner, and `docs/id-ranges.md` is generated from it. `scripts/next-id.sh PREFIX COUNT OWNER` reserves the next free block, and `scripts/check-ids.py` fails on an overlap, a duplicate, an id outside every block, a new `AF-` id or a stale `id-ranges.md`.
@@ -74,6 +78,7 @@ Decisions in `docs/decisions.md` are numbered by area prefix (`ART`, `BOOT`, `SE
 | Compiler and architecture | gcc, i386 | Matches the 0.4.16 release's primary build. |
 | DLL export version | `0x502` | Windows Server 2003 exports, as the release uses. |
 | Build type | Release | |
+| Boot menu timeout | 10 s | The installed menu: `TimeOut` in the `freeldr.ini` Setup writes (BOOT-11). |
 | Afterglow commit | `fcf4a2e6e399e9b38b1c1547ec4607113d7bfb14` | The afterglow-themes commit the art is rendered from, set in `assets/afterglow/art.toml`. |
 | Desktop version text | Off | `DisplayVersion` is `0` in `hivesft.inf` (SHELL-10). Safe mode still shows it. |
 | Product name | `ReactOS (Afterglow)` | `ProductName` in `hivesft.inf` (SHELL-11); `winver` and `ver` read it. |

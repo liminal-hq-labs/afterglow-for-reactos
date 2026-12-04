@@ -19,6 +19,7 @@ Status: **reserved** (no rows in `decisions.md` yet), **in use** (some rows are 
 | Range | Owner | Status | Source |
 |---|---|---|---|
 | BOOT-1 to BOOT-9 | Boot menu and logo stack | reserved | [decisions.md](decisions.md#numbering) |
+| BOOT-10 to BOOT-18 | boot-menu-stack | in use | [id-ranges.toml](id-ranges.toml) |
 
 ## SETUP
 

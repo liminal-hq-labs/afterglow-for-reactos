@@ -75,7 +75,7 @@ CreateFreeLoaderReactOSEntries(
 
     /* ReactOS */
     // BootEntry->BootEntryKey = MAKESTRKEY(L"ReactOS");
-    BootEntry->FriendlyName = L"\"ReactOS\"";
+    BootEntry->FriendlyName = L"\"ReactOS (Afterglow)\"";
     Options->OsLoadOptions  = L"/FASTDETECT";
     AddBootStoreEntry(BootStoreHandle, BootEntry, MAKESTRKEY(L"ReactOS"));
 
@@ -138,27 +138,21 @@ CreateFreeLoaderReactOSEntries(
     else
 #endif
     {
-#if DBG
-        BootOptions.NextBootEntryKey = MAKESTRKEY(L"ReactOS"); // HACK: 0.4.16 release
-#else
         BootOptions.NextBootEntryKey = MAKESTRKEY(L"ReactOS");
-#endif
     }
 
 #if DBG
     if (IsUnattendedSetup)
-#endif
     {
-        /* Timeout=0 for unattended or non debug */
+        /* Timeout=0 for unattended debug builds */
         BootOptions.Timeout = 0;
     }
-#if DBG
     else
+#endif
     {
         /* Timeout=10 */
-        BootOptions.Timeout = 3; // HACK: 0.4.16 release
+        BootOptions.Timeout = 10;
     }
-#endif
 
     SetBootStoreOptions(BootStoreHandle, &BootOptions,
                         BOOT_OPTIONS_TIMEOUT | BOOT_OPTIONS_NEXT_BOOTENTRY_KEY);
