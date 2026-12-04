@@ -62,7 +62,7 @@ def _shared_header(path, parents):
 
 
 def _not_built(path, parents):
-	return path.startswith(("modules/rosapps/", "modules/rostests/", "modules/wallpapers/"))
+	return path.startswith(("modules/rostests/", "modules/wallpapers/"))
 
 
 def _house(path, parents):
@@ -81,7 +81,7 @@ RULES = [
 	("build system", "root CMake files, configure scripts, the SDK, boot data, media, host tools and the toolchain scripts shape every module", FULL, _build_system),
 	("exports", "an export list change relinks every importer", FULL, _exports),
 	("shared header", "a header under an include/ folder, or in a directory with sub-modules, is used by more than one module", FULL, _shared_header),
-	("not built", "ENABLE_ROSAPPS and ENABLE_ROSTESTS are off (AF-6) and wallpapers are data", NONE, _not_built),
+	("not built", "ENABLE_ROSTESTS is off (AF-6) and wallpapers are data; rosapps is built (REL-26)", NONE, _not_built),
 	("house", "documentation, art sources, Docker files, workflows and scripts we own do not change the ReactOS binaries", NONE, _house),
 ]
 

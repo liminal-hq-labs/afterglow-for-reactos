@@ -61,10 +61,12 @@ class Classify(unittest.TestCase):
 			"CODEOWNERS",
 			"COPYING.LIB",
 			"modules/rostests/apitests/x.c",
-			"modules/rosapps/applications/x.c",
 		):
 			with self.subTest(path):
 				self.assertEqual(decide([path]).build, "none")
+
+	def test_rosapps_source_is_built(self):
+		self.assertNotEqual(decide(["modules/rosapps/applications/x.c"]).build, "none")
 
 	def test_module_source_builds_its_directory(self):
 		for path, directory in (

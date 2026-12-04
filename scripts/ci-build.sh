@@ -47,7 +47,7 @@ pull)
 	;;
 configure)
 	mkdir -p "${workspace}/build" "${workspace}/ccache"
-	in_rosbe "cmake -S /work/src -B /work/build -G Ninja -DCMAKE_TOOLCHAIN_FILE:FILEPATH=toolchain-gcc.cmake -DARCH:STRING=${arch} -DCMAKE_BUILD_TYPE=Release -DDLL_EXPORT_VERSION=${dll_version} -DENABLE_CCACHE=1"
+	in_rosbe "cmake -S /work/src -B /work/build -G Ninja -DCMAKE_TOOLCHAIN_FILE:FILEPATH=toolchain-gcc.cmake -DARCH:STRING=${arch} -DCMAKE_BUILD_TYPE=Release -DDLL_EXPORT_VERSION=${dll_version} -DENABLE_CCACHE=1 -DENABLE_ROSAPPS=1"
 	;;
 build)
 	in_rosbe "cmake --build /work/build -- -k0"

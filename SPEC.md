@@ -176,6 +176,7 @@ Decisions in `docs/decisions.md` are numbered by area prefix (`ART`, `BOOT`, `SE
 | Compiler and architecture | gcc, i386 | Matches the 0.4.16 release's primary build. |
 | DLL export version | `0x502` | Windows Server 2003 exports, as the release uses. |
 | Build type | Release | |
+| rosapps | On | `-DENABLE_ROSAPPS=1` in `scripts/ci-build.sh` (REL-26), as on the official disc, without its eight screen savers (REL-27). `ENABLE_ROSTESTS` and `ENABLE_ROSAPPS_TEMPLATES` stay off. |
 | Boot menu timeout | 10 s | The installed menu: `TimeOut` in the `freeldr.ini` Setup writes (BOOT-11). |
 | Afterglow commit | `09de123aefacfbc386892c415df2dec4f56a5929` | The afterglow-themes commit the art is rendered from, set in `assets/afterglow/art.toml`. |
 | Afterglow savers commit | `c4d8a1fe0b6c0a82b0a80e385cab996c0e248fe0` | The afterglow-savers commit `AGLOGON.SCR` is built from, set in `assets/afterglow/savers.toml` (SHELL-21). An unmerged pull request's head until the owner merges it. |
