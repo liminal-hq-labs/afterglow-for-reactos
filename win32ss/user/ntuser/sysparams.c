@@ -1670,6 +1670,8 @@ SpiGetSet(UINT uiAction, UINT uiParam, PVOID pvParam, FLONG fl)
 
         case SPI_SETCURSORSHADOW:
             gspv.bMouseCursorShadow = PtrToUlong(pvParam);
+            /* Modified 2026-12-04 for Afterglow for ReactOS (Liminal HQ): send the pointer shape again so the shadow changes at once (SHELL-49). */
+            IntGetSysCursorInfo()->CurrentCursorObject = NULL;
             return SpiSetUserPref(UPM_CURSORSHADOW, pvParam, fl);
 
         case SPI_GETUIEFFECTS:

@@ -120,3 +120,6 @@ Add a row in the same commit as any change to a ReactOS file.
 | `win32ss/user/user32/resources/oic_ques.ico` | Replaced with Afterglow's 16, 32 and 48 px 32-bit the question message-box icon (`IDI_QUESTION`, group 102) (SHELL-40) | 2026-12-04 |
 | `win32ss/user/user32/resources/oic_hand.ico` | Replaced with Afterglow's 16, 32 and 48 px 32-bit the error message-box icon (`IDI_ERROR`, group 103) (SHELL-40) | 2026-12-04 |
 | `win32ss/user/user32/resources/oic_note.ico` | Replaced with Afterglow's 16, 32 and 48 px 32-bit the information message-box icon (`IDI_INFORMATION`, group 104) (SHELL-40) | 2026-12-04 |
+| `win32ss/gdi/eng/mouse.c` | `GreSetPointerShape` lays a soft shadow under 32-bit pointers when the pointer shadow setting is on, through `IntCreateShadowedPointer` (SHELL-49, SHELL-50) | 2026-12-04 |
+| `win32ss/user/ntuser/sysparams.c` | `SPI_SETCURSORSHADOW` makes the next mouse move send the pointer shape again, so the shadow changes at once (SHELL-49) | 2026-12-04 |
+| `boot/bootdata/hivedef.inf` | `UserPreferencesMask` is `10,20,00,80`, so the pointer shadow is on (SHELL-51) | 2026-12-04 |

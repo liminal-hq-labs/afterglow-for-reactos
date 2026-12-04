@@ -1,7 +1,7 @@
 [Version]
 Signature = "$Windows NT$"
 
-; Modified 2026-12-04 for Afterglow for ReactOS (Liminal HQ): 3D Text screen saver text, and Dusk desktop, selection and console colours, and the caption sizes and title colours of the Afterglow style (SHELL-12, SHELL-28, SHELL-43).
+; Modified 2026-12-04 for Afterglow for ReactOS (Liminal HQ): 3D Text screen saver text, and Dusk desktop, selection and console colours, and the caption sizes and title colours of the Afterglow style, and the pointer shadow on by default (SHELL-12, SHELL-28, SHELL-43, SHELL-51).
 
 [AddReg]
 
@@ -77,7 +77,8 @@ HKCU,"Control Panel\Desktop","ForegroundFlashCount",0x00010003,0x00000003
 HKCU,"Control Panel\Desktop","ForegroundLockTimeout",0x00010003,0x00030d40
 HKCU,"Control Panel\Desktop","GridGranularity",2,"0"
 HKCU,"Control Panel\Desktop","SmoothScroll",3,00,00,00,00
-HKCU,"Control Panel\Desktop","UserPreferencesMask",3,10,00,00,80
+; Modified 2026-12-04 for Afterglow for ReactOS (Liminal HQ) (SHELL-51): the second byte adds UPM_CURSORSHADOW (0x2000) to the default 0x80000010, so the pointer shadow is on.
+HKCU,"Control Panel\Desktop","UserPreferencesMask",3,10,20,00,80
 HKCU,"Control Panel\Desktop","LowPowerActive",2,"0"
 HKCU,"Control Panel\Desktop","LowPowerTimeOut",2,"0"
 HKCU,"Control Panel\Desktop","PowerOffActive",2,"0"

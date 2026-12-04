@@ -6,6 +6,9 @@
  * PROGRAMER:        Casper S. Hornstrup (chorns@users.sourceforge.net)
  *                   Timo Kreuzer (timo.kreuzer@reactos.org)
  */
+
+/* Modified 2026-12-04 for Afterglow for ReactOS (Liminal HQ): bake a soft shadow into 32-bit pointers when SPI_SETCURSORSHADOW is on (SHELL-49, SHELL-50). */
+
 /* INCLUDES ******************************************************************/
 
 #include <win32k.h>
@@ -14,6 +17,136 @@
 #include <debug.h>
 
 /* FUNCTIONS *****************************************************************/
+
+/*
+ * Pointer shadow (SHELL-49, SHELL-50).
+ *
+ * The shadow is the pointer's own alpha, shifted right and down, blurred and
+ * laid under the pointer. The new bitmap is POINTER_SHADOW_EXTRA pixels wider
+ * and taller than the pointer and the pointer stays at its origin, so the hot
+ * spot does not move.
+ */
+#define POINTER_SHADOW_OFFSET   3   /* Pixels right and down */
+#define POINTER_SHADOW_BLUR     2   /* Two 3-tap box passes, so a radius of 2 */
+#define POINTER_SHADOW_OPACITY  45  /* Percent */
+#define POINTER_SHADOW_EXTRA    (POINTER_SHADOW_OFFSET + POINTER_SHADOW_BLUR)
+#define POINTER_SHADOW_MAXSIZE  128
+
+/* One 3-tap box blur pass, horizontal when fHorizontal, else vertical */
+static
+VOID
+IntBlurShadowPass(
+    _Out_writes_(cx * cy) PUCHAR pDst,
+    _In_reads_(cx * cy) const UCHAR *pSrc,
+    _In_ LONG cx,
+    _In_ LONG cy,
+    _In_ BOOL fHorizontal)
+{
+    LONG x, y, step, pos, last;
+    UINT sum;
+
+    step = fHorizontal ? 1 : cx;
+    for (y = 0; y < cy; y++)
+    {
+        for (x = 0; x < cx; x++)
+        {
+            pos = y * cx + x;
+            last = fHorizontal ? x : y;
+            sum = pSrc[pos];
+            if (last > 0)
+                sum += pSrc[pos - step];
+            if (last < (fHorizontal ? cx : cy) - 1)
+                sum += pSrc[pos + step];
+            pDst[pos] = (UCHAR)((sum + 1) / 3);
+        }
+    }
+}
+
+/*
+ * Returns a locked 32 bpp surface holding the pointer over its shadow, or
+ * NULL when the pointer is left as it is. The caller deletes it with
+ * EngDeleteSurface and unlocks it.
+ */
+static
+PSURFACE
+IntCreateShadowedPointer(
+    _In_ SURFOBJ *psoColor)
+{
+    HBITMAP hbm;
+    PSURFACE psurf;
+    SIZEL sizel;
+    LONG cx, cy, x, y;
+    PUCHAR pbBuf, pbA, pbB;
+    PULONG pulSrc, pulDst;
+    ULONG ulSrc, alpha, shadow;
+
+    if (psoColor->iBitmapFormat != BMF_32BPP || !psoColor->pvScan0 ||
+        psoColor->sizlBitmap.cx <= 0 || psoColor->sizlBitmap.cx > POINTER_SHADOW_MAXSIZE ||
+        psoColor->sizlBitmap.cy <= 0 || psoColor->sizlBitmap.cy > POINTER_SHADOW_MAXSIZE)
+    {
+        return NULL;
+    }
+
+    cx = psoColor->sizlBitmap.cx + POINTER_SHADOW_EXTRA;
+    cy = psoColor->sizlBitmap.cy + POINTER_SHADOW_EXTRA;
+
+    pbBuf = ExAllocatePoolZero(PagedPool, 2 * cx * cy, GDITAG_TEMP);
+    if (!pbBuf)
+        return NULL;
+    pbA = pbBuf;
+    pbB = pbBuf + cx * cy;
+
+    /* The pointer's alpha, shifted */
+    for (y = 0; y < psoColor->sizlBitmap.cy; y++)
+    {
+        pulSrc = (PULONG)((PUCHAR)psoColor->pvScan0 + y * psoColor->lDelta);
+        for (x = 0; x < psoColor->sizlBitmap.cx; x++)
+        {
+            pbA[(y + POINTER_SHADOW_OFFSET) * cx + x + POINTER_SHADOW_OFFSET] = (UCHAR)(pulSrc[x] >> 24);
+        }
+    }
+
+    /* Two passes of a 3x3 box blur */
+    IntBlurShadowPass(pbB, pbA, cx, cy, TRUE);
+    IntBlurShadowPass(pbA, pbB, cx, cy, FALSE);
+    IntBlurShadowPass(pbB, pbA, cx, cy, TRUE);
+    IntBlurShadowPass(pbA, pbB, cx, cy, FALSE);
+
+    sizel.cx = cx;
+    sizel.cy = cy;
+    hbm = EngCreateBitmap(sizel,
+                          WIDTH_BYTES_ALIGN32(cx, 32),
+                          BMF_32BPP,
+                          BMF_TOPDOWN | BMF_NOZEROINIT,
+                          NULL);
+    psurf = hbm ? SURFACE_ShareLockSurface(hbm) : NULL;
+    if (!psurf)
+    {
+        if (hbm)
+            EngDeleteSurface((HSURF)hbm);
+        ExFreePoolWithTag(pbBuf, GDITAG_TEMP);
+        return NULL;
+    }
+
+    /* The pointer over a black shadow. The pixels are premultiplied, so black
+       adds only to the alpha channel: out = pointer + shadow * (1 - alpha). */
+    for (y = 0; y < cy; y++)
+    {
+        pulSrc = (PULONG)((PUCHAR)psoColor->pvScan0 + y * psoColor->lDelta);
+        pulDst = (PULONG)((PUCHAR)psurf->SurfObj.pvScan0 + y * psurf->SurfObj.lDelta);
+        for (x = 0; x < cx; x++)
+        {
+            ulSrc = (y < psoColor->sizlBitmap.cy && x < psoColor->sizlBitmap.cx) ? pulSrc[x] : 0;
+            alpha = ulSrc >> 24;
+            shadow = (pbA[y * cx + x] * POINTER_SHADOW_OPACITY + 50) / 100;
+            shadow = (shadow * (255 - alpha) + 127) / 255;
+            pulDst[x] = (ulSrc & 0x00FFFFFF) | ((alpha + shadow) << 24);
+        }
+    }
+
+    ExFreePoolWithTag(pbBuf, GDITAG_TEMP);
+    return psurf;
+}
 
 __drv_preferredFunction("(see documentation)", "Obsolete, always returns false. ")
 BOOL
@@ -711,7 +844,7 @@ GreSetPointerShape(
     _In_ FLONG fl)
 {
     PDC pdc;
-    PSURFACE psurf, psurfMask, psurfColor;
+    PSURFACE psurf, psurfMask, psurfColor, psurfShadow = NULL;
     EXLATEOBJ exlo;
     ULONG ulResult = 0;
 
@@ -763,10 +896,19 @@ GreSetPointerShape(
     /* We must have a valid surface in case of alpha bitmap */
     ASSERT(((fl & SPS_ALPHA) && psurfColor) || !(fl & SPS_ALPHA));
 
+    /* Lay a shadow under 32-bit pointers. The XLATEOBJ stays valid, because
+       the pixels keep the order of the original. */
+    if (psurfColor && (fl & SPS_ALPHA) && gspv.bMouseCursorShadow &&
+        psurf->SurfObj.iBitmapFormat > BMF_8BPP)
+    {
+        psurfShadow = IntCreateShadowedPointer(&psurfColor->SurfObj);
+    }
+
     /* Call the driver or eng function */
     ulResult = IntEngSetPointerShape(&psurf->SurfObj,
                                      psurfMask ? &psurfMask->SurfObj : NULL,
-                                     psurfColor ? &psurfColor->SurfObj : NULL,
+                                     psurfShadow ? &psurfShadow->SurfObj :
+                                         psurfColor ? &psurfColor->SurfObj : NULL,
                                      psurfColor ? &exlo.xlo : NULL,
                                      xHot,
                                      yHot,
@@ -776,6 +918,12 @@ GreSetPointerShape(
                                      fl | SPS_CHANGE);
 
     /* Cleanup */
+    if (psurfShadow)
+    {
+        EngDeleteSurface(psurfShadow->BaseObject.hHmgr);
+        SURFACE_ShareUnlockSurface(psurfShadow);
+    }
+
     if (psurfColor)
     {
         EXLATEOBJ_vCleanup(&exlo);

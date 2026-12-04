@@ -269,3 +269,11 @@ last = 26
 owner = "appearance-fix"
 status = "in use"
 source = "docs/id-ranges.toml"
+
+[[block]]
+prefix = "SHELL"
+first = 49
+last = 54
+owner = "cursor-and-fonts"
+status = "in use"
+source = "docs/id-ranges.toml"

@@ -66,6 +66,7 @@ Status: **reserved** (no rows in `decisions.md` yet), **in use** (some rows are 
 | SHELL-36 to SHELL-40 | start-and-pointers | in use | [id-ranges.toml](id-ranges.toml) |
 | SHELL-41 to SHELL-44 | afterglow-style | in use | [id-ranges.toml](id-ranges.toml) |
 | SHELL-45 to SHELL-48 | desktop-media | in use | [id-ranges.toml](id-ranges.toml) |
+| SHELL-49 to SHELL-54 | cursor-and-fonts | in use | [id-ranges.toml](id-ranges.toml) |
 
 ## REL
 
