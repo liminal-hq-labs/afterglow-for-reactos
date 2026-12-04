@@ -50,7 +50,8 @@ RappsDownload = no
 
 ; Set this option to automatically specify language in 2nd mode setup.
 ; See hivesys.inf for available languages.
-LocaleID = 409
+; Modified 2026-12-04 for Afterglow for ReactOS (Liminal HQ) (SETUP-27): English (Canada)
+LocaleID = 1009
 
 ; Set installation type.
 ; 0 - ReactOS Server

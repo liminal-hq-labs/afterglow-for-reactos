@@ -1,7 +1,7 @@
 [Version]
 Signature = "$Windows NT$"
 
-; Modified 2026-12-04 for Afterglow for ReactOS (Liminal HQ): 3D Text screen saver text, and Dusk desktop, selection and console colours, and the caption sizes and title colours of the Afterglow style, the pointer shadow and font smoothing on by default (SHELL-12, SHELL-28, SHELL-43, SHELL-51, SHELL-53, SHELL-62).
+; Modified 2026-12-04 for Afterglow for ReactOS (Liminal HQ): 3D Text screen saver text, and Dusk desktop, selection and console colours, and the caption sizes and title colours of the Afterglow style, the pointer shadow and font smoothing on by default (SHELL-12, SHELL-28, SHELL-43, SHELL-51, SHELL-53, SHELL-62, SETUP-29).
 
 [AddReg]
 
@@ -191,6 +191,8 @@ HKCU,"Control Panel\Input Method\Hot Keys\00000202","Virtual Key",0x00030003,4c,
 
 ; International keys
 HKCU,"Control Panel\International",,0x00000012
+; Modified 2026-12-04 for Afterglow for ReactOS (Liminal HQ) (SETUP-29): the live session starts in English (Canada)
+HKCU,"Control Panel\International","Locale",0x00000000,"00001009"
 HKCU,"Control Panel\International\Geo",,0x00000012
 
 ; Cursors Schemes

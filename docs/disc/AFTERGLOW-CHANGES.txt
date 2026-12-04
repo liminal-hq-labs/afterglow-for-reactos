@@ -1,0 +1,101 @@
+AFTERGLOW FOR REACTOS: WHAT THIS DISC CHANGES
+=============================================
+
+Afterglow for ReactOS is UNOFFICIAL. It is a remaster by Liminal HQ Labs,
+built from the ReactOS 0.4.16 source. It is not made, endorsed or supported
+by the ReactOS project. Do not report problems with this disc to ReactOS
+unless they also happen on the official ReactOS.
+
+This is the plain-language list of what is different from the official
+ReactOS 0.4.16 disc. Everything not listed here is ReactOS as released.
+README-AFTERGLOW.txt, next to this file, says who built the disc, where to
+report problems and how the licences work.
+
+
+What looks different
+--------------------
+
+ * The boot screen has the Afterglow logo, and its copyright line sits
+   beside ReactOS's own. The boot menu is dusk-coloured, and its entries
+   are named "ReactOS (Afterglow)".
+ * Setup, the live disc's first page and the logon and status screens use
+   Afterglow's pictures. Text-mode Setup uses the Afterglow colours.
+ * The Appearance page of Setup has Afterglow as a fifth choice, and
+   Afterglow is the style chosen by default.
+ * The Afterglow visual style has five palettes, each in a dark and a
+   light mode: Dusk (the default), Ember, Aurora, Graphite and Indigo.
+   Title bars are 30 pixels tall. Pick a palette in Display Properties.
+ * The Start button and the Start menu banner are Afterglow's.
+ * The About and Shut Down boxes use Afterglow's pictures.
+ * The mouse pointers and the message box icons are Afterglow's.
+ * The desktop has the Afterglow dusk wallpaper, and the desktop,
+   selection and command prompt colours match it.
+ * The 3D Text screen saver says "Afterglow". On an installed system the
+   logon screen has Afterglow's own screen saver after 10 minutes idle.
+ * The sounds are Afterglow's own sound scheme, 16 short sounds written
+   for it.
+
+
+What behaves differently
+------------------------
+
+ * Pointers have a soft shadow, and Mouse Properties switches the
+   pointer set at once when you pick a scheme.
+ * Font smoothing is on and set to Standard. ClearType is drawn as
+   Standard smoothing.
+ * Screen savers do not ask for a password when you come back.
+ * The desktop shows no ReactOS version text.
+ * The product name is "ReactOS (Afterglow)", and a new computer is
+   named AFTERGLOW- and five letters or digits.
+ * The volume control shows only the main volume line until you choose
+   the lines you want in its Properties.
+ * Setup and the live disc start in English (Canada) with the US keyboard.
+   In English (Canada), times use 24 hours (15:53) and dates read
+   year-month-day (2026-12-04). Other languages keep their own formats.
+ * The screen starts at 1024 x 768 on the emulated and VBE video
+   adapters, not 800 x 600.
+ * The disc's name is "Afterglow".
+ * The bug-report link in System Properties goes to this project's issue
+   tracker, not to ReactOS's.
+
+
+What is included
+----------------
+
+ * The extra ReactOS programs (the rosapps set, such as Fraginator,
+   SnapShot and FontSub) are built into this disc, as on the official
+   disc, with ReactOS's names and credits. The eight screen savers that
+   come with them are left out.
+
+
+What stays the same
+-------------------
+
+ * The system itself: the kernel, the drivers, the programs and their
+   behaviour, and the user interface language. Programs and files that
+   are not listed above are the ReactOS 0.4.16 ones.
+ * ReactOS's own copyright text, credits and licences are kept and are
+   never removed. Afterglow's line is added after them.
+
+
+Credits and licences
+--------------------
+
+ReactOS is the work of the ReactOS Team and many contributors, who are
+named in the CREDITS file in the LICENSES folder on this disc. The ReactOS
+name is used here only to say what this system is built from.
+
+Afterglow additions (C) 2026 Liminal HQ
+
+Changes to ReactOS files keep the licence of the file they change. The
+licence texts are in the LICENSES folder.
+
+
+The full list
+-------------
+
+Every ReactOS file that was changed is listed in CHANGES-AFTERGLOW.md in
+the project's repository, and each changed file carries a dated notice in
+its own comment:
+
+    https://github.com/liminal-hq-labs/afterglow-for-reactos

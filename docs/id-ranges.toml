@@ -317,3 +317,27 @@ last = 28
 owner = "rosapps"
 status = "in use"
 source = "docs/id-ranges.toml"
+
+[[block]]
+prefix = "SETUP"
+first = 27
+last = 29
+owner = "locale"
+status = "in use"
+source = "docs/id-ranges.toml"
+
+[[block]]
+prefix = "SHELL"
+first = 65
+last = 65
+owner = "display-default"
+status = "in use"
+source = "docs/id-ranges.toml"
+
+[[block]]
+prefix = "REL"
+first = 29
+last = 29
+owner = "disc-document"
+status = "in use"
+source = "docs/id-ranges.toml"

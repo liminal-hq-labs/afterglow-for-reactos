@@ -85,7 +85,7 @@ The saver for it is `AGLOGON.SCR`, "Afterglow Logon": a separate Liminal HQ prog
 
 ### Licences on the disc
 
-The boot CD carries the licence and credit texts and an Afterglow readme (REL-10 to REL-13). `LICENSES\` at the disc root holds ReactOS's `COPYING`, `COPYING.LIB`, `COPYING3`, `COPYING3.LIB`, `COPYING.ARM` and `CREDITS`, the third-party list as `THIRD-PARTY.txt`, and Liminal HQ's `LICENSE-APACHE` and `LICENSE-MIT`. `README-AFTERGLOW.txt` sits at the disc root next to ReactOS's `readme.txt` and carries the line "Afterglow additions (C) 2026 Liminal HQ" after a credit to the ReactOS Team (REL-25). The same files are installed in the Windows folder. The live disc's desktop has an "Afterglow Read Me" shortcut. The readme states that the build is unofficial, where to report bugs and where the corresponding source is, with a written offer.
+The boot CD carries the licence and credit texts and an Afterglow readme (REL-10 to REL-13). `LICENSES\` at the disc root holds ReactOS's `COPYING`, `COPYING.LIB`, `COPYING3`, `COPYING3.LIB`, `COPYING.ARM` and `CREDITS`, the third-party list as `THIRD-PARTY.txt`, and Liminal HQ's `LICENSE-APACHE` and `LICENSE-MIT`. `README-AFTERGLOW.txt` and `AFTERGLOW-CHANGES.txt`, a plain-language list of what Afterglow changes (REL-29), sit at the disc root next to ReactOS's `readme.txt` and carries the line "Afterglow additions (C) 2026 Liminal HQ" after a credit to the ReactOS Team (REL-25). The same files are installed in the Windows folder. The live disc's desktop has an "Afterglow Read Me" shortcut. The readme states that the build is unofficial, where to report bugs and where the corresponding source is, with a written offer.
 
 ### Setup art
 
@@ -177,6 +177,8 @@ Decisions in `docs/decisions.md` are numbered by area prefix (`ART`, `BOOT`, `SE
 | DLL export version | `0x502` | Windows Server 2003 exports, as the release uses. |
 | Build type | Release | |
 | rosapps | On | `-DENABLE_ROSAPPS=1` in `scripts/ci-build.sh` (REL-26), as on the official disc, without its eight screen savers (REL-27). `ENABLE_ROSTESTS` and `ENABLE_ROSAPPS_TEMPLATES` stay off. |
+| Language and keyboard | English (Canada), US | Setup and the live session start there (SETUP-27, SETUP-29); the user interface stays English. 24-hour time and `yyyy-MM-dd` dates follow English (Canada) (SETUP-28). |
+| Display mode | 1024 x 768 | 32 bits on the Bochs adapter, `-vga std` in QEMU; the generic VBE adapter takes 1024 x 768 too (SHELL-65). |
 | Boot menu timeout | 10 s | The installed menu: `TimeOut` in the `freeldr.ini` Setup writes (BOOT-11). |
 | Afterglow commit | `09de123aefacfbc386892c415df2dec4f56a5929` | The afterglow-themes commit the art is rendered from, set in `assets/afterglow/art.toml`. |
 | Afterglow savers commit | `c4d8a1fe0b6c0a82b0a80e385cab996c0e248fe0` | The afterglow-savers commit `AGLOGON.SCR` is built from, set in `assets/afterglow/savers.toml` (SHELL-21). An unmerged pull request's head until the owner merges it. |

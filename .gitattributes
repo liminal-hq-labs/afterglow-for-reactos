@@ -89,3 +89,5 @@
 scripts/*.js text eol=lf
 scripts/**/*.py text eol=lf
 assets/afterglow/** text eol=lf
+# The disc document is read in Notepad, so it is checked out with CRLF line ends (REL-29).
+docs/disc/AFTERGLOW-CHANGES.txt text eol=crlf
