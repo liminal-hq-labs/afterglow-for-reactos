@@ -205,3 +205,4 @@ Add a row in the same commit as any change to a ReactOS file.
 | `scripts/qemu-shots.py` | A second lock slot, so two QEMU runs can go at once (CI-30) | 2026-12-05 |
 | `win32ss/user/ntuser/sysparams.c` | `SpiLoadSysColors` reads `Control Panel\Colors` with the per-user settings, so the first paint, the "Please wait" box and the logon screen use the hive's colours, not the built-in table (SHELL-97, SHELL-99) | 2026-12-04 |
 | `win32ss/gdi/ntgdi/stockobj.c` | The built-in `COLOR_BACKGROUND` is Dusk, a fallback for a hive with no `Background` value (SHELL-98) | 2026-12-04 |
+| `dll/win32/uxtheme/nonclient.c` | `DrawClassicFrame` draws the bottom and right sides of a `WS_BORDER` frame as positive rectangles instead of `PatBlt` calls with a negative size, so a tooltip has a full frame; a dated notice is added (SHELL-85) | 2026-12-04 |
