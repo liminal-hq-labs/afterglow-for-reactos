@@ -2,6 +2,24 @@
 
 A phase log, newest first. Each entry says what is done and what is next, so a fresh agent can resume from this file.
 
+## 2026-12-04 — the build runs in the RosBE image
+
+### Done
+
+- `docker/rosbe/IMAGE` pins the republished image (m4 added, host-tools check passed; tags `sha-8f3e903` and `latest`): `ghcr.io/liminal-hq-labs/afterglow-for-reactos/rosbe@sha256:fd8aa3a2e9b8abf3b3d802bd02ac36c5ee8884d96957cc1211c81d22dc88148d`.
+- The first build in the image (run 47279035927) failed because `m4` was missing, which bison and flex need. The pin moved to the republished image, which adds `m4` and a host-tools check (IMG-10, IMG-11).
+- `scripts/ci-build.sh` runs pull, configure, build, bootcd, ccache statistics and tool versions in the image with `docker run`. `ci.yml`'s build job no longer builds RosBE: the restore, build and save steps and the CPU-family key are gone, the ccache key holds the digest, and `scripts/ci-rosbe.sh` is deleted (AF-10 superseded). The job has `packages: read`.
+- The disc is uploaded as `bootcd.iso.xz` alone (`archive: false`), the sums and build info as a second artefact (CI-14 to CI-16). `ci-changes.py` treats `docker/rosbe/IMAGE` as a build input, with tests.
+
+### Not verified
+
+- The job has not run in the image yet. Unproven until CI runs: that the runner's uid can write the mounted workspace, that RosBE.sh needs nothing in `HOME`, that ccache finds its directory and hits across runs, that `RosBE.sh` takes the piped command as before, and the pull time.
+- The login to ghcr.io stays warning-only: the package is public, so the pull works without it.
+
+### Next
+
+- Read the first run: pull time, build time, ccache statistics, the `.xz` size and `BUILD-INFO.txt`. Run it twice for a warm figure.
+
 ## 2026-12-04 — CI empty-job guard
 
 ### Done

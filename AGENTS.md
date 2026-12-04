@@ -72,7 +72,7 @@ Afterglow for ReactOS is a [Liminal HQ Labs](https://github.com/liminal-hq-labs)
 
 ## Local tooling
 
-- **Build:** ReactOS builds with RosBE (gcc 8.4, cmake and ninja). CI builds the boot CD with `scripts/ci-rosbe.sh` and the steps in `.github/workflows/ci.yml`; follow the same steps by hand with `-DENABLE_CCACHE=1` for a warm rebuild.
+- **Build:** ReactOS builds with RosBE (gcc 8.4, cmake and ninja). CI builds the boot CD in the toolchain image pinned in `docker/rosbe/IMAGE`, with `scripts/ci-build.sh` and the steps in `.github/workflows/ci.yml`; follow the same steps by hand with `-DENABLE_CCACHE=1` for a warm rebuild.
 - **Editor settings:** `.editorconfig` is ReactOS's and stays as it is. Files we author in house folders follow the house style: tabs everywhere except YAML, which uses spaces.
 - **C:** ReactOS's `CODING_STYLE.md` and `.clang-format` govern every C change. Do not reformat code we are not changing.
 - **Shared CI images** come from [`liminal-hq/.github`](https://github.com/liminal-hq/.github). The RosBE image for this project is built here, in `docker/rosbe/`, and published to `ghcr.io/liminal-hq-labs/afterglow-for-reactos/rosbe` (IMG-1); CI still builds RosBE from pinned inputs until it switches to the image.

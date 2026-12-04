@@ -109,3 +109,11 @@ last = 18
 owner = "disc-documents"
 status = "in use"
 source = "docs/decisions.md#numbering"
+
+[[block]]
+prefix = "CI"
+first = 14
+last = 16
+owner = "use-rosbe-image"
+status = "in use"
+source = "docs/id-ranges.toml"

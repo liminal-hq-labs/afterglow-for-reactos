@@ -44,8 +44,8 @@ def _build_system(path, parents):
 	if _root_file(path) and path.endswith(".cmake"):
 		return True
 	return path.startswith(("sdk/", "boot/bootdata/", "media/", "dll/win32/dbghelp/")) or path in (
-		"scripts/ci-rosbe.sh",
 		"scripts/ci-build.sh",
+		"docker/rosbe/IMAGE",
 	)
 
 

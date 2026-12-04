@@ -39,6 +39,8 @@ The aim is a toolchain that can be rebuilt to the same specification from the sa
 
 Tags are for people: `rosbe-2.2.1-gcc8.4.0-<date>-<short sha>`, `sha-<short sha>`, `latest` (from the default branch only) and `candidate` (from a manual run on another branch). Machines use the digest.
 
+CI uses the image through `docker/rosbe/IMAGE`, one `name@sha256:digest` line (CI-16). After a publish, put the line from the job summary there in a pull request; that change builds the boot CD in the new image.
+
 A manual run is only possible once the workflow file is on the default branch. Until then the Dockerfile is checked by hadolint in CI and the cheap local checks below.
 
 After the first publish, set the package to **public** once: on GitHub, the organization's Packages, `afterglow-for-reactos/rosbe`, Package settings, Change visibility. A new package starts private, and a private package cannot be pulled by fork pull requests or without a login.
