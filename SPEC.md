@@ -178,7 +178,7 @@ Decisions in `docs/decisions.md` are numbered by area prefix (`ART`, `BOOT`, `SE
 ## Interfaces
 
 - **Artefacts:** `bootcd.iso.xz` (the disc, xz-compressed, not zipped) and `afterglow-bootcd-info-<commit>`, containing `SHA256SUMS` and `BUILD-INFO.txt`.
-- **Checks:** `Markdown lint`, `Licence headers`, `Hero banner`, `Decision ids`, `Art` (unit tests, the art re-render and the boot screen layout), `Savers` (the committed built programs against `savers.toml`), `Shell scripts`, `Workflows`, `Changes`, `CI scripts`, `Build i386 (gcc, Release)` and `CI result`, the one check a ruleset requires.
+- **Checks:** `Markdown lint`, `Licence headers`, `Hero banner`, `Decision ids`, `Art` (unit tests, the art re-render and the boot screen layout), `Savers` (the committed built programs against `savers.toml`), `Shell scripts`, `Workflows`, `Changes`, `CI scripts`, `Build i386 (gcc, Release)`, `Boot frames` (the built disc booted headless under KVM and checked against `assets/afterglow/boot-frames.toml`) and `CI result`, the one check a ruleset requires.
 
 ## Settings and defaults
 

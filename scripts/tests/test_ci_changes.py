@@ -96,6 +96,8 @@ class Classify(unittest.TestCase):
 			"scripts/ci-build.sh",
 			"scripts/fetch-optional.py",
 			"assets/afterglow/optional.toml",
+			"assets/afterglow/boot-frames.toml",
+			"scripts/check-boot-frames.py",
 			"docker/rosbe/IMAGE",
 			"ntoskrnl/include/internal/ke.h",
 			"drivers/setup/shared.h",

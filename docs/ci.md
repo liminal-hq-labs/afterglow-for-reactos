@@ -18,9 +18,20 @@ The group is `ci-<ref>`. A pull request's ref is its own merge ref, so a new pus
 - **Always:** Markdown lint, Licence headers, Hero banner, Shell scripts, Workflows, Savers and CI scripts. They start at once and do not wait for anything.
 - **`Changes`:** reads the pull request's changed files (the API listing, with the old path of a rename) and its labels, and sets `build` to `none`, `targets` or `full`. A push or a dispatch is always `full`; so is a file list the API may have truncated.
 - **`Build i386 (gcc, Release)`:** runs when `build` is not `none`. Every build is a full build for now; the `targets` list is kept for a later partial build. It pulls the image named in `docker/rosbe/IMAGE` and fetches the optional files (Wine Gecko, WineVDM and the Droid font: `scripts/fetch-optional.py`, cached on the hash of `assets/afterglow/optional.toml`, CI-21), runs configure, build and `bootcd` in the image through `scripts/ci-build.sh` (CI-14), and checks the four files are in the disc's cabinet (`scripts/check-optional-disc.py`). The ccache is keyed on the image's digest (CI-16). It uploads `bootcd.iso.xz` as an artefact of its own and `SHA256SUMS` with `BUILD-INFO.txt` as another (CI-15). To change the toolchain, merge a change under `docker/rosbe/`, wait for `RosBE image` to publish, and put the new `name@digest` line from its summary in `docker/rosbe/IMAGE`.
+- **`Boot frames`:** runs when the build runs, after it (`needs` the build, the same `if:`), on a runner with KVM. It downloads `bootcd.iso.xz`, boots it headless with `scripts/qemu-shots.py` and checks the boot menu, the kernel logo, the LiveCD welcome page and the live desktop against `assets/afterglow/boot-frames.toml` (CI-26, CI-27). See below.
 - **`CI result`:** the one check a ruleset should require. It needs every other job and fails on any that is not a success, except a build that `Changes` rightly skipped (CI-7). A job skipped by its own `if:` counts as passing to GitHub, so without it a failed `Changes` would look green.
 
 A new job must be added to `ci-result.needs`, and every job needs a step beyond checkout (CI-8); `scripts/tests/test_ci_gate.py` fails until both hold.
+
+## Boot frames
+
+`scripts/check-boot-frames.py run --iso bootcd.iso --out frames` boots the disc for about a minute, pressing Enter on the two LiveCD pages, and takes a frame whenever the screen changes. It then asks four questions of the frames, by content and not by time: a 720 x 400 frame with Afterglow's menu (the brown bar as wide as `(Afterglow)` makes the selected line, and the lines around it), a 640 x 480 frame with the logo and both copyright lines (ReactOS's on the left, Afterglow's right-aligned 22 px in), a 1024 x 768 frame with the LiveCD page (a dusk title bar 30 px high over the dialog grey, the banner's sun) and a 1024 x 768 frame of the desktop (the Dusk wallpaper's sun, the dark taskbar, the amber Start button, no dialog). No frame after the logo may be more than 1% stock ReactOS blue. A stage passes when any frame of its size passes all its checks, so a slow runner only needs more time, not different numbers.
+
+The expectations are regions with colour ranges, counts and edges in `assets/afterglow/boot-frames.toml`, not whole-frame hashes. After a change that moves them on purpose, take the frames from the failed run's `boot-frames-<commit>` artefact (it is uploaded on a pass and on a failure), run `python3 scripts/check-boot-frames.py update --frames DIR` to see each old and new number, add `--write` to save them, and read the diff and the frames before committing. Changing the data file or the script makes the pull request a `full` build, so the check runs on its own change.
+
+**KVM.** The job opens `/dev/kvm` to the runner user with a udev rule, prints `ls -l /dev/kvm; nproc; free -m`, and fails when the device is not writable, and `run` fails when QEMU did not use KVM: a TCG boot takes about ten minutes and flakes, and a check that did not run must not look like one that passed (CI-27). It does not fall back.
+
+**What it cannot see.** Anything that is not a pixel in a sampled region: text is judged by the width of its line, not by its letters, so a typo does not show; animation, sound and the pointer shape; the second stage and the wizard (the disc is booted as a live system); a different resolution or locale; and a theme or wallpaper that changes the sampled regions by design (refresh them as above).
 
 ## What counts as touching the build
 
@@ -28,7 +39,7 @@ A new job must be added to `ci-result.needs`, and every job needs a step beyond 
 
 | Class | Paths |
 |---|---|
-| `full` | Root `CMakeLists.txt`, root `*.cmake`, `configure.sh`, `configure.cmd`, `sdk/**`, `boot/bootdata/**`, `media/**`, `modules/CMakeLists.txt`, `dll/win32/dbghelp/**`, `scripts/ci-build.sh`, `scripts/fetch-optional.py`, `assets/afterglow/optional.toml`, `docker/rosbe/IMAGE` |
+| `full` | Root `CMakeLists.txt`, root `*.cmake`, `configure.sh`, `configure.cmd`, `sdk/**`, `boot/bootdata/**`, `media/**`, `modules/CMakeLists.txt`, `dll/win32/dbghelp/**`, `scripts/ci-build.sh`, `scripts/fetch-optional.py`, `assets/afterglow/optional.toml`, `assets/afterglow/boot-frames.toml`, `scripts/check-boot-frames.py`, `docker/rosbe/IMAGE` |
 | `full` | `*.spec` and `*.def` anywhere (importers relink) |
 | `full` | `*.h`, `*.hpp`, `*.inc`, `*.idl`, `*.mc` and `*.rh` under an `include/` folder, or in a directory whose nearest `CMakeLists.txt` calls `add_subdirectory` |
 | `none` | `modules/rostests/**`, `modules/wallpapers/**` (not built, AF-6; rosapps is built since REL-26, so its files fall to `targets`) |
