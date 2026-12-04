@@ -171,7 +171,7 @@ prefix = "ART"
 first = 18
 last = 19
 owner = "afterglow-style"
-status = "reserved"
+status = "in use"
 source = "docs/id-ranges.toml"
 
 [[block]]
@@ -227,5 +227,13 @@ prefix = "CI"
 first = 17
 last = 17
 owner = "apt-retry"
+status = "in use"
+source = "docs/id-ranges.toml"
+
+[[block]]
+prefix = "SHELL"
+first = 41
+last = 44
+owner = "afterglow-style"
 status = "in use"
 source = "docs/id-ranges.toml"

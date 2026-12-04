@@ -224,12 +224,15 @@ jobs:
         with:
           persist-credentials: false
 
+      # llvm, lld and clang build the style: render.py runs llvm-rc (which uses clang as its preprocessor) and lld-link.
       - name: Install the renderer
         run: |
-          sudo bash scripts/apt-retry.sh librsvg2-bin
+          sudo bash scripts/apt-retry.sh librsvg2-bin llvm lld clang
           python3 -m venv "${RUNNER_TEMP}/art"
           "${RUNNER_TEMP}/art/bin/pip" install --require-hashes -r scripts/requirements-art.txt
           rsvg-convert --version
+          llvm-rc --version || true
+          lld-link --version
 
       - name: Unit tests
         run: '"${RUNNER_TEMP}/art/bin/python" -m unittest discover -s scripts/tests -v'
