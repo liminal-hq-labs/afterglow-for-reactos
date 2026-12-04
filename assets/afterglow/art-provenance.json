@@ -369,6 +369,14 @@
       "module_licence": "GPL-2.0-or-later"
     },
     {
+      "path": "media/themes/Afterglow/afterglow.msstyles",
+      "from": "desktop/style/afterglow.msstyles",
+      "sha256": "a6b5467cfb91c0d91e2482afe2aeb567ec5ae36dedcc49b2270ffd382f15cc1a",
+      "new": true,
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "Apache-2.0 OR MIT"
+    },
+    {
       "path": "ntoskrnl/inbv/resources/afterglow_copyright.bmp",
       "from": "desktop/boot/afterglow-copyright-rle4.bmp",
       "sha256": "4578b27445edf3e3114aa2b012dd5feec80cfe3dc69d236c0cf1a189105e3969",

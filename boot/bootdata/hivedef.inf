@@ -1,7 +1,7 @@
 [Version]
 Signature = "$Windows NT$"
 
-; Modified 2026-12-04 for Afterglow for ReactOS (Liminal HQ): 3D Text screen saver text, and Dusk desktop, selection and console colours (SHELL-12, SHELL-28).
+; Modified 2026-12-04 for Afterglow for ReactOS (Liminal HQ): 3D Text screen saver text, and Dusk desktop, selection and console colours, and the caption sizes and title colours of the Afterglow style (SHELL-12, SHELL-28, SHELL-43).
 
 [AddReg]
 
@@ -85,10 +85,17 @@ HKCU,"Control Panel\Desktop","MenuShowDelay",2,"400"
 HKCU,"Control Panel\Desktop","WheelScrollLines",2,"3"
 HKCU,"Control Panel\Desktop","WheelScrollChars",2,"3"
 
-; Afterglow for ReactOS (SHELL-28): Dusk desktop, selection and console colours from afterglow-themes desktop/install/afterglow-original.reg at d2ad3503
+; Afterglow for ReactOS (SHELL-28): Dusk desktop, selection and console colours from afterglow-themes desktop/install/afterglow-original.reg at acbd30c5
 HKCU,"Control Panel\Colors","Background",2,"9 14 42"
 HKCU,"Control Panel\Colors","Hilight",2,"66 57 108"
 HKCU,"Control Panel\Colors","HilightText",2,"255 255 255"
+; Afterglow for ReactOS (SHELL-43): the Afterglow style's title colours, from the same file (the colour block that tunes only the title colours)
+HKCU,"Control Panel\Colors","ActiveTitle",2,"31 37 84"
+HKCU,"Control Panel\Colors","GradientActiveTitle",2,"122 69 98"
+HKCU,"Control Panel\Colors","InactiveTitle",2,"20 22 29"
+HKCU,"Control Panel\Colors","GradientInactiveTitle",2,"27 30 40"
+HKCU,"Control Panel\Colors","TitleText",2,"255 255 255"
+HKCU,"Control Panel\Colors","InactiveTitleText",2,"124 135 150"
 HKCU,"Console","ColorTable00",0x00010001,0x0030120a
 HKCU,"Console","ColorTable01",0x00010001,0x00f2957f
 HKCU,"Console","ColorTable02",0x00010001,0x009acf86
@@ -111,10 +118,11 @@ HKCU,"Console","PopupColors",0x00010001,0x000000e0
 HKCU,"Control Panel\Desktop\WindowMetrics","AppliedDPI",0x00010003,0x00000060
 HKCU,"Control Panel\Desktop\WindowMetrics","ScrollWidth",2,"16"
 HKCU,"Control Panel\Desktop\WindowMetrics","ScrollHeight",2,"16"
-HKCU,"Control Panel\Desktop\WindowMetrics","CaptionWidth",2,"18"
-HKCU,"Control Panel\Desktop\WindowMetrics","CaptionHeight",2,"18"
-HKCU,"Control Panel\Desktop\WindowMetrics","SmCaptionWidth",2,"12"
-HKCU,"Control Panel\Desktop\WindowMetrics","SmCaptionHeight",2,"15"
+; Afterglow for ReactOS (SHELL-43): caption metrics in negative twips (-15 per pixel at 96 dpi) so the Afterglow style's 14 px title box does not clip an 8 pt bold title: 24 px captions (stock 18 and 12/15), 23 px small captions
+HKCU,"Control Panel\Desktop\WindowMetrics","CaptionWidth",2,"-360"
+HKCU,"Control Panel\Desktop\WindowMetrics","CaptionHeight",2,"-360"
+HKCU,"Control Panel\Desktop\WindowMetrics","SmCaptionWidth",2,"-345"
+HKCU,"Control Panel\Desktop\WindowMetrics","SmCaptionHeight",2,"-345"
 HKCU,"Control Panel\Desktop\WindowMetrics","MenuWidth",2,"18"
 HKCU,"Control Panel\Desktop\WindowMetrics","MenuHeight",2,"18"
 HKCU,"Control Panel\Desktop\WindowMetrics","BorderWidth",2,"1"

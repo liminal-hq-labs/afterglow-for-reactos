@@ -476,3 +476,10 @@ to = "ntoskrnl/inbv/resources/afterglow_copyright.bmp"  # ntoskrnl.exe IDB_AFTER
 new = true
 licence = "Apache-2.0 OR MIT"
 module_licence = "GPL-2.0-or-later"  # bootanim.c header
+
+[[file]]
+from = "desktop/style/afterglow.msstyles"
+to = "media/themes/Afterglow/afterglow.msstyles"  # the built style, a resource-only x86 DLL (llvm-rc and lld-link /Brepro in the art folder's render.py)
+new = true
+licence = "Apache-2.0 OR MIT"
+module_licence = "Apache-2.0 OR MIT"  # no ReactOS module: media/themes/Afterglow is Liminal HQ's own, and the other styles' resources are not in it

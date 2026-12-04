@@ -53,7 +53,7 @@ Afterglow art is rendered from the masters in [liminal-hq/afterglow-themes](http
 - `scripts/requirements-art.txt` pins Pillow and numpy by hash (ART-14). numpy is used by the pointer and style renders.
 - `python3 scripts/sync-art.py --check` writes nothing and exits 1 if any target or the provenance file differs from a fresh render. It exits 2 when the pin, the tarball or the renderer fails.
 - `art-provenance.json` is generated and never edited: the source pin, and for each file its path, hashes and licences. It has no dates or paths, so a re-run is byte-identical.
-- The manifest has sixty-six `[[file]]` entries: the boot logo over `ntoskrnl/inbv/resources/logo.bmp`, the eight Setup and live first-page bitmaps of [Setup art](#setup-art), the twelve logon, About, Shut Down and System Properties bitmaps of [Logon and dialog art](#logon-and-dialog-art), the Start orb, menu banner and Properties previews, fourteen pointers and five message-box icons of [Start menu and pointers](#start-menu-and-pointers).
+- The manifest has sixty-seven `[[file]]` entries: the boot logo over `ntoskrnl/inbv/resources/logo.bmp`, the eight Setup and live first-page bitmaps of [Setup art](#setup-art), the twelve logon, About, Shut Down and System Properties bitmaps of [Logon and dialog art](#logon-and-dialog-art), the Start orb, menu banner and Properties previews, fourteen pointers and five message-box icons of [Start menu and pointers](#start-menu-and-pointers).
 
 ### Boot screen
 
@@ -117,6 +117,10 @@ The Start button, the Start menu's side banner and the Taskbar and Start Menu Pr
 - `base/shell/explorer/res/bmp/145.bmp` to `155.bmp`, `170.bmp`, `171.bmp` and `180.bmp` to `189.bmp`: the 23 previews on the pages of Taskbar and Start Menu Properties. They are 24-bit, where stock has 4-bit and 8-bit files; the dialog loads them at the screen's depth.
 - `win32ss/user/user32/resources/ocr_*.cur`: the arrow, text cursor, busy, crosshair, up arrow, four resize pointers, move, unavailable, working, help and link hand (14 files). Each is one 32 x 32 32-bit frame; the busy and working pointers are the static images, not animated. The `pen`, `icon`, `size`, `cdautostart` and `dragobject` pointers and the pointer scheme names stay stock (SHELL-39).
 - `win32ss/user/user32/resources/oic_{sample,bang,ques,hand,note}.ico`: the default program icon and the warning, question, error and information icons of message boxes. Each has 16, 32 and 48 px 32-bit frames. The title-bar logo icon `oic_reactos.ico` stays ReactOS's (SHELL-40).
+
+### Visual style
+
+The Afterglow visual style is installed with the stock styles as `Resources\Themes\Afterglow\afterglow.msstyles` (SHELL-41). It is built by afterglow-themes (`desktop/style/render.py`: its generator, then `llvm-rc` and `lld-link /Brepro`) and committed as the built file `media/themes/Afterglow/afterglow.msstyles`, 654,848 bytes, SHA-256 `a6b5467cfb91c0d91e2482afe2aeb567ec5ae36dedcc49b2270ffd382f15cc1a` (ART-18). The `Art` job installs `llvm lld clang` to rebuild it and requires that sum. Afterglow is the default style (SHELL-42), with the caption sizes and title colours it needs in the user hive (SHELL-43); the four stock styles stay installed.
 
 ### Text-mode palette
 

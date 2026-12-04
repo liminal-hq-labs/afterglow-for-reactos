@@ -8,6 +8,14 @@ Add a row in the same commit as any change to a ReactOS file.
 |---|---|---|
 | `ntoskrnl/inbv/resources/logo.bmp` | Replaced with Afterglow's 414 x 366 boot logo, rendered from the pinned afterglow-themes commit (BOOT-1) | 2026-12-04 |
 | `ntoskrnl/inbv/resources/afterglow_copyright.bmp` | New: Afterglow's 153 x 26 copyright bitmap for the bottom right of the boot screen, beside ReactOS's own `copyright.bmp`, which is not changed (BOOT-19, ART-17) | 2026-12-04 |
+| `media/themes/Afterglow/afterglow.msstyles` | New: the Afterglow visual style, the built resource-only DLL rendered from the pinned afterglow-themes commit (ART-18, SHELL-41) | 2026-12-04 |
+| `media/themes/Afterglow/CMakeLists.txt` | New: installs the style into `reactos/Resources/Themes/Afterglow` (SHELL-41) | 2026-12-04 |
+| `media/themes/CMakeLists.txt` | `add_subdirectory(Afterglow)` (SHELL-41) | 2026-12-04 |
+| `sdk/cmake/CMakeMacros.cmake` | `dir_to_num` knows `reactos/Resources/Themes/Afterglow` as directory 82, so `add_cd_file` accepts the Afterglow style's destination (SHELL-41) | 2026-12-04 |
+| `boot/bootdata/packages/reactos.dff.in` | `[Directories]` gets `82 = Resources\Themes\Afterglow`, the number `dir_to_num` gives it (SHELL-41) | 2026-12-04 |
+| `boot/bootdata/bootcd/unattend.inf` | `CustomDefaultThemeFile` names the Afterglow style, not Lautus (SHELL-42) | 2026-12-04 |
+| `boot/bootdata/livecd/unattend.inf` | `CustomDefaultThemeFile` names the Afterglow style, not Lautus (SHELL-42) | 2026-12-04 |
+| `boot/bootdata/hivedef.inf` | The caption width and height are `-360` and the small caption's `-345` (negative twips: 24 and 23 px), and the six title colours of the Dusk scheme are set, for the Afterglow style (SHELL-43); the SHELL-28 comment names the new pin | 2026-12-04 |
 | `ntoskrnl/inbv/bootanim.c` | `DisplayBootBitmap` draws the new copyright bitmap at the bottom right, right after ReactOS's own (BOOT-19) | 2026-12-04 |
 | `ntoskrnl/inbv/bootanim.rc` | `IDB_AFTERGLOW_COPYRIGHT` names the new bitmap (BOOT-19) | 2026-12-04 |
 | `ntoskrnl/include/resource.h` | `IDB_AFTERGLOW_COPYRIGHT` (23) is added and `IDB_MAX_RESOURCES` counts it (BOOT-19) | 2026-12-04 |
