@@ -345,6 +345,14 @@
       "module_licence": "LGPL-2.1-or-later"
     },
     {
+      "path": "dll/win32/shell32/res/icons/512.ico",
+      "from": "desktop/icons/ico/browser.ico",
+      "sha256": "3789d75245b047711764f65717f1b52e9393327d72759a4fb2f20478614e7c64",
+      "upstream_sha256": "6ed41de156838be7de4e63d057ac12e545bd035621d72a8b82c63e1f5629129a",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
       "path": "dll/win32/syssetup/resources/header.bmp",
       "from": "desktop/setup/setup-header.bmp",
       "sha256": "26f274fd4138563f09818a27e7085072ad5791ed3bb43d441f80291df6ec9000",

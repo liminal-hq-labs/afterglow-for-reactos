@@ -132,3 +132,4 @@ Add a row in the same commit as any change to a ReactOS file.
 | `boot/bootdata/hivedef.inf` | `ScreenSaverIsSecure` is `0`, so "On resume, password protect" is off by default (SHELL-62) | 2026-12-04 |
 | `dll/win32/imageres/` | New resource-only module: `CMakeLists.txt`, `imageres.rc` and `res/showdesktop.ico`, Afterglow's Show Desktop icon as `imageres.dll` icon group 110, installed in `reactos/system32` (SHELL-55, SHELL-56) | 2026-12-04 |
 | `dll/win32/CMakeLists.txt` | `add_subdirectory(imageres)` (SHELL-55) | 2026-12-04 |
+| `dll/win32/shell32/res/icons/512.ico` | Replaced with Afterglow's browser icon (16, 32 and 48 px), used by `IDI_SHELL_WEB_BROWSER` 512 and `IDI_SHELL_WEB_BROWSER2` 239, the "Internet Browser" desktop item (SHELL-57) | 2026-12-04 |
