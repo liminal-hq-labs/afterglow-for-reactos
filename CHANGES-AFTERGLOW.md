@@ -181,3 +181,4 @@ Add a row in the same commit as any change to a ReactOS file.
 | `media/cursors/` (28 files) and `media/cursors/CMakeLists.txt` | New: the Outline and Large pointer files the two schemes name, rendered from the pinned afterglow-themes commit (ART-26, SHELL-69) | 2026-12-04 |
 | `media/CMakeLists.txt` | `add_subdirectory(cursors)` (SHELL-69) | 2026-12-04 |
 | `boot/bootdata/hivesft.inf` | The "Afterglow Outline" and "Afterglow Large" pointer schemes are added; "ReactOS Default" is not changed (SHELL-70) | 2026-12-04 |
+| `base/shell/explorer/syspager.cpp` | `CBalloonQueue::UpdateInfo` ignores a balloon when `EnableBalloonTips` is 0 or the `TaskbarNoNotification` policy is set; a missing value is on, and a dated notice is added (SHELL-71) | 2026-12-04 |
