@@ -13,14 +13,19 @@ Default mode reads ntoskrnl/inbv (logo.h, bootanim.c and the bitmaps in resource
 computes where the boot screen puts each element (the formula of BitBltAligned in bootanim.c) and where the shutdown
 screen puts the logo and its message, and fails when something runs off the 640 x 480 screen, the shutdown message
 meets the logo, the copyright and the rotating line meet the logo, the progress frame or bar leaves the logo's
-index 0 box, or the logo is not the 4 bpp RLE4 bitmap with a 16-colour palette that bootvid expects. It also fails when
+index 0 box, or the logo is not the 4 bpp RLE4 bitmap with a 16-colour palette that bootvid expects. Afterglow's own
+copyright bitmap (BOOT-19) is checked the same way: it is placed with the right-aligned formula, 22 px in from the
+right and 20 px up, and must be on screen, must not meet the logo, the progress frame or bar, the rotating line or
+ReactOS's copyright, and must be the same kind of bitmap as the logo with the logo's palette. It also fails when
 the bootanim.c lines the layout was derived from are not present, so an upstream change is re-derived on purpose.
 
 --shots DIR writes boot.png and shutdown.png, composited through the logo palette as the VGA DAC shows it (needs
 Pillow; the checks do not).
 
 --kernel PATH reads the PE resources of a built ntoskrnl.exe and requires the RT_BITMAP resources 5 (IDB_LOGO_DEFAULT)
-and 13 (IDB_SERVER_LOGO) to equal logo.bmp without its 14-byte file header. This also catches a stale incremental build.
+and 13 (IDB_SERVER_LOGO) to equal logo.bmp, resource 22 (IDB_COPYRIGHT, ReactOS's own) to equal copyright.bmp and
+resource 23 (IDB_AFTERGLOW_COPYRIGHT) to equal afterglow_copyright.bmp, each without its 14-byte file header. This also
+catches a stale incremental build, and a kernel that lost or changed ReactOS's copyright.
 
 Standard library only for the checks. Exit codes: 0 ok, 1 a check failed, 2 a usage or read failure.
 """
@@ -39,16 +44,26 @@ RESOURCES = INBV + "/resources"
 
 # Resource ids from ntoskrnl/inbv/include/resource.h that both logo entries in bootanim.rc use.
 LOGO_RESOURCE_IDS = (5, 13)
+# The kernel resources checked against a file in resources/: id -> (file, what it is).
+KERNEL_RESOURCES = (
+	(5, "logo.bmp", "IDB_LOGO_DEFAULT"),
+	(13, "logo.bmp", "IDB_SERVER_LOGO"),
+	(22, "copyright.bmp", "IDB_COPYRIGHT, ReactOS's own"),
+	(23, "afterglow_copyright.bmp", "IDB_AFTERGLOW_COPYRIGHT"),
+)
 
 # Lines of bootanim.c the layout was derived from. If one goes missing upstream changed it: re-derive the layout.
 BOOTANIM_ANCHORS = (
 	("the logo is centred, 34 up", re.compile(r"BitBltAligned\(BootLogo,\s*TRUE,\s*AL_HORIZONTAL_CENTER,\s*AL_VERTICAL_CENTER,\s*0, 0, 0, 34\);")),
 	("the progress frame is centred, 118 down", re.compile(r"BitBltAligned\(BootProgress,\s*TRUE,\s*AL_HORIZONTAL_CENTER,\s*AL_VERTICAL_CENTER,\s*0, 118, 0, 0\);")),
 	("the copyright is at the bottom left", re.compile(r"BitBltAligned\(BootCopy,\s*TRUE,\s*AL_HORIZONTAL_LEFT,\s*AL_VERTICAL_BOTTOM,\s*22, 0, 0, 20\);")),
+	("Afterglow's copyright is at the bottom right", re.compile(r"BitBltAligned\(BootAfterglowCopy,\s*TRUE,\s*AL_HORIZONTAL_RIGHT,\s*AL_VERTICAL_BOTTOM,\s*0, 0, 22, 20\);")),
 	("REACTOS_SKUS is off", re.compile(r"^// #define REACTOS_SKUS$", re.M)),
 	("REACTOS_FANCY_BOOT is off", re.compile(r"^// #define REACTOS_FANCY_BOOT$", re.M)),
 	("the default bar is the progress bar", re.compile(r"^#define ROT_BAR_DEFAULT_MODE    RB_PROGRESS_BAR$", re.M)),
 	("the horizontal centre formula", re.compile(re.escape("(SCREEN_WIDTH - BitmapInfoHeader->biWidth + 1) / 2"))),
+	("the right-aligned formula", re.compile(re.escape("MarginLeft - MarginRight + SCREEN_WIDTH - BitmapInfoHeader->biWidth"))),
+	("the bottom-aligned formula", re.compile(re.escape("MarginTop - MarginBottom + SCREEN_HEIGHT - BitmapInfoHeader->biHeight"))),
 	("the vertical centre formula", re.compile(re.escape("(SCREEN_HEIGHT - BitmapInfoHeader->biHeight + 1) / 2"))),
 	("the rotating line is 6 high at the bottom", re.compile(r"VidBufferToScreenBlt\(RotLineBuffer, Index, SCREEN_HEIGHT-6,")),
 )
@@ -152,7 +167,7 @@ def read_logo_h(root):
 
 def read_bitmaps(root):
 	bitmaps = {}
-	for name in ("logo", "progress", "copyright", "line", "shutdown"):
+	for name in ("logo", "progress", "copyright", "afterglow_copyright", "line", "shutdown"):
 		path = root / RESOURCES / f"{name}.bmp"
 		try:
 			bitmaps[name] = Bitmap(f"{name}.bmp", path.read_bytes())
@@ -169,12 +184,15 @@ def centre(extent, size, margin_a=0, margin_b=0):
 def layout(logo_h, bmp):
 	"""Rectangles (x, y, w, h) of every element on both screens."""
 	logo, progress, copyright_, line, message = (bmp[n] for n in ("logo", "progress", "copyright", "line", "shutdown"))
+	ours = bmp["afterglow_copyright"]
 	boot_logo = (centre(SCREEN_WIDTH, logo.width), centre(SCREEN_HEIGHT, logo.height, 0, 34), logo.width, logo.height)
 	return {
 		"boot logo": boot_logo,
 		"progress frame": (centre(SCREEN_WIDTH, progress.width), centre(SCREEN_HEIGHT, progress.height, 118, 0), progress.width, progress.height),
 		"progress bar": (logo_h["VID_PROGRESS_BAR_LEFT"], logo_h["VID_PROGRESS_BAR_TOP"], logo_h["VID_PROGRESS_BAR_WIDTH"], logo_h["VID_PROGRESS_BAR_HEIGHT"]),
 		"copyright": (22, SCREEN_HEIGHT - copyright_.height - 20, copyright_.width, copyright_.height),
+		# BitBltAligned(AL_HORIZONTAL_RIGHT, AL_VERTICAL_BOTTOM, 0, 0, 22, 20) in 32-bit unsigned arithmetic
+		"afterglow copyright": ((0 - 22 + SCREEN_WIDTH - ours.width) & 0xFFFFFFFF, (0 - 20 + SCREEN_HEIGHT - ours.height) & 0xFFFFFFFF, ours.width, ours.height),
 		"rotating line": (0, SCREEN_HEIGHT - 6, SCREEN_WIDTH, line.height),
 		"shutdown logo": (logo_h["VID_SHUTDOWN_LOGO_LEFT"], logo_h["VID_SHUTDOWN_LOGO_TOP"], logo.width, logo.height),
 		"shutdown message": (logo_h["VID_SHUTDOWN_MSG_LEFT"], logo_h["VID_SHUTDOWN_MSG_TOP"], message.width, message.height),
@@ -207,6 +225,12 @@ def check_tree(root):
 	need((logo.bits, logo.compression, logo.size, logo.clr_used) == (4, 2, 40, 16),
 		"logo.bmp: 4 bpp, BI_RLE4, biSize 40, biClrUsed 16",
 		f"logo.bmp: bpp {logo.bits}, compression {logo.compression}, biSize {logo.size}, biClrUsed {logo.clr_used}; expected 4, 2, 40, 16")
+	ours = bmp["afterglow_copyright"]
+	need((ours.bits, ours.compression, ours.size, ours.clr_used) == (4, 2, 40, 16),
+		"afterglow_copyright.bmp: 4 bpp, BI_RLE4, biSize 40, biClrUsed 16",
+		f"afterglow_copyright.bmp: bpp {ours.bits}, compression {ours.compression}, biSize {ours.size}, biClrUsed {ours.clr_used}; expected 4, 2, 40, 16")
+	need(ours.palette() == logo.palette(), "afterglow_copyright.bmp has the logo's palette (the screen shows every bitmap through it)",
+		"afterglow_copyright.bmp's palette differs from the logo's, and the boot screen shows it through the logo's palette")
 	rects = layout(logo_h, bmp)
 	screen = (0, 0, SCREEN_WIDTH, SCREEN_HEIGHT)
 	for name, rect in rects.items():
@@ -216,6 +240,9 @@ def check_tree(root):
 	for name in ("copyright", "rotating line"):
 		need(not intersects(rects[name], boot_logo), f"{name} does not meet the boot logo",
 			f"{name} {rects[name]} overlaps the boot logo {boot_logo}")
+	for other in ("boot logo", "progress frame", "progress bar", "rotating line", "copyright"):
+		need(not intersects(rects["afterglow copyright"], rects[other]), f"afterglow copyright does not meet the {other}",
+			f"afterglow copyright {rects['afterglow copyright']} overlaps the {other} {rects[other]}")
 	need(not intersects(rects["shutdown message"], rects["shutdown logo"]), "the shutdown message does not meet the shutdown logo",
 		f"shutdown message {rects['shutdown message']} intersects logo {rects['shutdown logo']}")
 	need(rects["shutdown logo"][:2] == boot_logo[:2], "the shutdown logo sits where the boot logo does",
@@ -268,7 +295,7 @@ def write_shots(root, directory):
 						image.putpixel((x0 + x, y0 + y), palette[index])
 		return image
 
-	draw([("boot logo", "logo"), ("progress frame", "progress"), ("copyright", "copyright"), ("rotating line", "line")]).save(directory / "boot.png")
+	draw([("boot logo", "logo"), ("progress frame", "progress"), ("copyright", "copyright"), ("afterglow copyright", "afterglow_copyright"), ("rotating line", "line")]).save(directory / "boot.png")
 	# The message is drawn first and the logo second, as bootanim.c does.
 	draw([("shutdown message", "shutdown"), ("shutdown logo", "logo")]).save(directory / "shutdown.png")
 
@@ -327,19 +354,19 @@ def read_pe_bitmap(data, resource_id):
 
 
 def check_kernel(root, kernel):
-	expected = (root / RESOURCES / "logo.bmp").read_bytes()[14:]
 	data = Path(kernel).read_bytes()
 	notes, failures = [], []
-	for resource_id in LOGO_RESOURCE_IDS:
+	for resource_id, file_name, what in KERNEL_RESOURCES:
+		expected = (root / RESOURCES / file_name).read_bytes()[14:]
 		try:
 			found = read_pe_bitmap(data, resource_id)
 		except Failure as error:
-			failures.append(f"{kernel}: RT_BITMAP {resource_id}: {error}")
+			failures.append(f"{kernel}: RT_BITMAP {resource_id} ({what}): {error}")
 			continue
 		if found == expected:
-			notes.append(f"RT_BITMAP {resource_id} equals logo.bmp ({len(found)} bytes)")
+			notes.append(f"RT_BITMAP {resource_id} ({what}) equals {file_name} ({len(found)} bytes)")
 		else:
-			failures.append(f"{kernel}: RT_BITMAP {resource_id} is {len(found)} bytes and differs from logo.bmp ({len(expected)} bytes); stale build?")
+			failures.append(f"{kernel}: RT_BITMAP {resource_id} ({what}) is {len(found)} bytes and differs from {file_name} ({len(expected)} bytes); stale build?")
 	return notes, failures
 
 

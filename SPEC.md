@@ -59,7 +59,7 @@ Afterglow art is rendered from the masters in [liminal-hq/afterglow-themes](http
 
 The kernel's boot screen shows Afterglow's 414 x 366 logo (BOOT-1). The boot code is unchanged: it centres the logo by its size, at 113, 23, and the progress frame and bar fall on the logo's index 0 box. The shutdown screen draws the logo at the same place with the "safe to turn off" message 16 px below, at 213, 405 (three constants in `ntoskrnl/inbv/logo.h`). The copyright text, progress frame, rotating line and shutdown message are still the stock bitmaps, shown through the logo's palette. `scripts/check-boot-screen.py` checks this layout from the source tree, and with `--kernel` the logo resources in a built `ntoskrnl.exe` (BOOT-2).
 
-Afterglow's own copyright line is a second bitmap at the bottom right, "Afterglow additions © 2026" over "Liminal HQ" (BOOT-19, ART-17). It is `ntoskrnl/inbv/resources/afterglow_copyright.bmp`, 153 x 26, resource 23, drawn with the same baseline and margin as ReactOS's copyright at the bottom left, at (465, 434). ReactOS's `copyright.bmp` is not changed.
+Afterglow's own copyright line is a second bitmap at the bottom right, "Afterglow additions © 2026" over "Liminal HQ" (BOOT-19, ART-17). It is `ntoskrnl/inbv/resources/afterglow_copyright.bmp`, 153 x 26, resource 23, drawn with the same baseline and margin as ReactOS's copyright at the bottom left, at (465, 434). ReactOS's `copyright.bmp` is not changed. `scripts/check-boot-screen.py` checks the layout of both copyright bitmaps (BOOT-20) and, with `--kernel`, the four resources of a built kernel (BOOT-21).
 
 ### Volume Control
 

@@ -23,7 +23,7 @@ cbs = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(cbs)
 
 INBV_FILES = ("bootanim.c", "logo.h")
-BITMAPS = ("logo", "progress", "copyright", "line", "shutdown")
+BITMAPS = ("logo", "progress", "copyright", "afterglow_copyright", "line", "shutdown")
 
 
 def copy_tree(destination):
@@ -123,6 +123,8 @@ class LayoutTests(unittest.TestCase):
 		code, out, err = run("--root", str(REPO))
 		self.assertEqual(code, 0, err)
 		self.assertIn("the shutdown message is 16 px below the logo", out)
+		self.assertIn("afterglow copyright (465, 434, 153, 26) is on screen", out)
+		self.assertIn("afterglow copyright does not meet the copyright", out)
 
 	def test_stock_shutdown_constants_fail(self):
 		path = self.root / cbs.INBV / "logo.h"
@@ -148,6 +150,51 @@ class LayoutTests(unittest.TestCase):
 		self.assertEqual(code, 1)
 		self.assertIn("changed upstream", err)
 
+	def test_moved_afterglow_call_fails(self):
+		path = self.root / cbs.INBV / "bootanim.c"
+		text = path.read_text(encoding="utf-8", errors="replace")
+		self.assertIn("0, 0, 22, 20);", text)
+		path.write_text(text.replace("0, 0, 22, 20);", "0, 0, 22, 120);"), encoding="utf-8")
+		code, _out, err = run("--root", str(self.root))
+		self.assertEqual(code, 1)
+		self.assertIn("Afterglow's copyright is at the bottom right", err)
+
+	def test_a_wide_afterglow_bitmap_meets_reactos_copyright(self):
+		path = self.root / cbs.RESOURCES / "afterglow_copyright.bmp"
+		data = bytearray(path.read_bytes())
+		struct.pack_into("<i", data, 18, 460)  # header only: the layout reads sizes from the headers
+		path.write_bytes(bytes(data))
+		code, _out, err = run("--root", str(self.root))
+		self.assertEqual(code, 1)
+		self.assertIn("afterglow copyright (158, 434, 460, 26) overlaps the copyright", err)
+
+	def test_a_tall_afterglow_bitmap_meets_the_logo(self):
+		path = self.root / cbs.RESOURCES / "afterglow_copyright.bmp"
+		data = bytearray(path.read_bytes())
+		struct.pack_into("<i", data, 22, 100)  # 100 rows high: its top is at y 360, inside the logo's rows
+		path.write_bytes(bytes(data))
+		code, _out, err = run("--root", str(self.root))
+		self.assertEqual(code, 1)
+		self.assertIn("afterglow copyright (465, 360, 153, 100) overlaps the boot logo", err)
+
+	def test_afterglow_bitmap_with_another_palette_fails(self):
+		path = self.root / cbs.RESOURCES / "afterglow_copyright.bmp"
+		data = bytearray(path.read_bytes())
+		data[14 + 40 + 4 * 15] ^= 0x40  # one channel of palette entry 15
+		path.write_bytes(bytes(data))
+		code, _out, err = run("--root", str(self.root))
+		self.assertEqual(code, 1)
+		self.assertIn("palette differs from the logo's", err)
+
+	def test_afterglow_bitmap_must_be_rle4(self):
+		path = self.root / cbs.RESOURCES / "afterglow_copyright.bmp"
+		data = bytearray(path.read_bytes())
+		struct.pack_into("<H", data, 28, 8)  # 8 bpp
+		path.write_bytes(bytes(data))
+		code, _out, err = run("--root", str(self.root))
+		self.assertEqual(code, 1)
+		self.assertIn("afterglow_copyright.bmp: bpp 8", err)
+
 	def test_wrong_logo_format_fails(self):
 		path = self.root / cbs.RESOURCES / "logo.bmp"
 		shutil.copy(REPO / cbs.RESOURCES / "copyright.bmp", path)
@@ -163,27 +210,57 @@ class KernelTests(unittest.TestCase):
 		self.root = Path(self.tmp.name)
 		copy_tree(self.root)
 		self.logo = (self.root / cbs.RESOURCES / "logo.bmp").read_bytes()[14:]
+		self.reactos_copyright = (self.root / cbs.RESOURCES / "copyright.bmp").read_bytes()[14:]
+		self.ours = (self.root / cbs.RESOURCES / "afterglow_copyright.bmp").read_bytes()[14:]
+
+	def resources(self, **changes):
+		resources = {5: self.logo, 13: self.logo, 22: self.reactos_copyright, 23: self.ours}
+		resources.update({int(key[1:]): value for key, value in changes.items()})
+		return resources
 
 	def kernel(self, resources):
 		path = self.root / "ntoskrnl.exe"
 		path.write_bytes(make_pe(resources))
 		return str(path)
 
-	def test_both_resources_match(self):
-		code, out, err = run("--root", str(self.root), "--kernel", self.kernel({5: self.logo, 13: self.logo}))
+	def test_all_four_resources_match(self):
+		code, out, err = run("--root", str(self.root), "--kernel", self.kernel(self.resources()))
 		self.assertEqual(code, 0, err)
-		self.assertIn("RT_BITMAP 13 equals", out)
+		self.assertIn("RT_BITMAP 13 (IDB_SERVER_LOGO) equals logo.bmp", out)
+		self.assertIn("RT_BITMAP 22 (IDB_COPYRIGHT, ReactOS's own) equals copyright.bmp", out)
+		self.assertIn("RT_BITMAP 23 (IDB_AFTERGLOW_COPYRIGHT) equals afterglow_copyright.bmp", out)
 
 	def test_stale_resource_fails(self):
-		code, _out, err = run("--root", str(self.root), "--kernel", self.kernel({5: self.logo, 13: self.logo[:-1] + b"\xff"}))
+		code, _out, err = run("--root", str(self.root), "--kernel", self.kernel(self.resources(r13=self.logo[:-1] + b"\xff")))
 		self.assertEqual(code, 1)
 		self.assertIn("RT_BITMAP 13", err)
 		self.assertIn("stale build", err)
 
 	def test_missing_resource_fails(self):
-		code, _out, err = run("--root", str(self.root), "--kernel", self.kernel({5: self.logo}))
+		resources = self.resources()
+		del resources[13]
+		code, _out, err = run("--root", str(self.root), "--kernel", self.kernel(resources))
 		self.assertEqual(code, 1)
 		self.assertIn("resource id 13 not found", err)
+
+	def test_kernel_without_afterglow_copyright_fails(self):
+		resources = self.resources()
+		del resources[23]
+		code, _out, err = run("--root", str(self.root), "--kernel", self.kernel(resources))
+		self.assertEqual(code, 1)
+		self.assertIn("RT_BITMAP 23 (IDB_AFTERGLOW_COPYRIGHT)", err)
+		self.assertIn("resource id 23 not found", err)
+
+	def test_stale_afterglow_copyright_fails(self):
+		code, _out, err = run("--root", str(self.root), "--kernel", self.kernel(self.resources(r23=self.ours[:-1] + b"\xff")))
+		self.assertEqual(code, 1)
+		self.assertIn("RT_BITMAP 23", err)
+		self.assertIn("afterglow_copyright.bmp", err)
+
+	def test_a_changed_reactos_copyright_fails(self):
+		code, _out, err = run("--root", str(self.root), "--kernel", self.kernel(self.resources(r22=self.reactos_copyright[:-1] + b"\xff")))
+		self.assertEqual(code, 1)
+		self.assertIn("RT_BITMAP 22 (IDB_COPYRIGHT, ReactOS's own)", err)
 
 	def test_not_a_pe_file_is_a_usage_failure(self):
 		path = self.root / "junk.exe"
