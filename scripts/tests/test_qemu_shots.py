@@ -46,6 +46,12 @@ FAKE_QEMU = textwrap.dedent('''\
 			reply = {"return": {"enabled": False, "present": True}}
 		elif name == "send-key":
 			shade = 255
+		elif name == "input-send-event":
+			if os.environ.get("FAKE_EVENTS"):
+				with open(os.environ["FAKE_EVENTS"], "a") as log:
+					log.write(json.dumps(cmd["arguments"]["events"]) + "\\n")
+			if any(event["type"] == "btn" for event in cmd["arguments"]["events"]):
+				shade = 200
 		elif name == "screendump":
 			with open(cmd["arguments"]["filename"], "wb") as out:
 				out.write(b"P6\\n8 4\\n255\\n" + bytes([shade]) * (8 * 4 * 3))
@@ -71,6 +77,29 @@ class ParseTests(unittest.TestCase):
 
 	def test_keys(self):
 		self.assertEqual(shots.parse_keys("40:ret,10:ctrl+alt+delete"), [(10.0, ["ctrl", "alt", "delete"]), (40.0, ["ret"])])
+
+	def test_mouse(self):
+		self.assertEqual(shots.parse_mouse("30:click@400,300; 5:move@10,20"), [(5.0, "move", 10, 20), (30.0, "click", 400, 300)])
+		self.assertEqual(shots.parse_mouse(""), [])
+
+	def test_mouse_bad(self):
+		for text in ("30:click", "30:click@4", "x:click@1,2", "30:poke@1,2", "30:click@a,2", "30:click@-1,2", "click@1,2"):
+			with self.assertRaises(shots.ShotsError, msg=text):
+				shots.parse_mouse(text)
+
+	def test_rel_path_reaches_the_pixel_from_any_start(self):
+		for target in ((0, 0), (7, 3), (614, 415), (799, 599), (5000, 5000)):
+			for start in ((0, 0), (799, 599), (300, 20)):
+				x, y = start
+				for dx, dy in shots.rel_path(*target, (800, 600)):
+					x, y = min(max(x + dx, 0), 799), min(max(y + dy, 0), 599)
+				self.assertEqual((x, y), (min(target[0], 799), min(target[1], 599)), (target, start))
+
+	def test_abs_value(self):
+		self.assertEqual(shots.abs_value(0, 800), 0)
+		self.assertEqual(shots.abs_value(799, 800), 0x7FFF)
+		self.assertEqual(shots.abs_value(5000, 800), 0x7FFF)  # past the edge pins to the edge
+		self.assertEqual(shots.abs_value(0, 1), 0)
 
 	def test_keys_bad(self):
 		for bad in ("ret", "x:ret", "5:"):
@@ -180,6 +209,39 @@ class RunTests(unittest.TestCase):
 			self.assertTrue((self.out / frame["file"]).is_file())
 			self.assertEqual(len(frame["sha256"]), 64)
 		self.assertNotEqual(manifest["frames"][0]["pixels_sha256"], manifest["frames"][-1]["pixels_sha256"])
+
+	def sent_events(self, *extra):
+		events = Path(self.tmp.name) / "events.log"
+		os.environ["FAKE_EVENTS"] = str(events)
+		self.addCleanup(os.environ.pop, "FAKE_EVENTS", None)
+		code, _ = self.run_tool("--at", "0.3", "--change", "10", "--until", "1.6", *extra)
+		self.assertEqual(code, 0)
+		return [json.loads(line) for line in events.read_text().splitlines()]
+
+	def test_mouse_absolute_click(self):
+		sent = self.sent_events("--pointer", "abs", "--mouse", "0.8:click@7,3")
+		# The fake screen is 8x4, so (7, 3) is the bottom-right corner of the absolute range.
+		self.assertEqual(sent[0], [{"type": "abs", "data": {"axis": "x", "value": 0x7FFF}},
+			{"type": "abs", "data": {"axis": "y", "value": 0x7FFF}}])
+		self.assertEqual([event[0]["data"]["down"] for event in sent[1:]], [True, False])
+		self.assertEqual([event[0]["data"]["button"] for event in sent[1:]], ["left", "left"])
+		self.assertEqual([frame["reason"] for frame in self.manifest()["frames"]], ["at", "change"])
+
+	def test_mouse_relative_click_walks_from_the_corner(self):
+		sent = self.sent_events("--mouse", "0.8:rightclick@7,3")
+		moves = [(event[0]["data"]["value"], event[1]["data"]["value"]) for event in sent if event[0]["type"] == "rel"]
+		x = y = 5  # wherever the pointer was
+		for dx, dy in moves:
+			x, y = max(x + dx, 0), max(y + dy, 0)
+		self.assertEqual((x, y), (7, 3))
+		self.assertTrue(all(abs(v) <= shots.REL_STEP for move in moves for v in move))
+		buttons = [event[0]["data"] for event in sent if event[0]["type"] == "btn"]
+		self.assertEqual([(b["down"], b["button"]) for b in buttons], [(True, "right"), (False, "right")])
+
+	def test_mouse_double_click(self):
+		sent = self.sent_events("--pointer", "abs", "--mouse", "0.5:move@0,0;0.7:dblclick@0,0")
+		self.assertEqual(len(sent), 1 + 1 + 4)  # a move is one event batch; a double click is a move and two presses and releases
+		self.assertEqual([event[0]["data"]["down"] for event in sent[2:]], [True, False, True, False])
 
 	def test_crashed_qemu_fails(self):
 		os.environ["FAKE_CRASH"] = "1"

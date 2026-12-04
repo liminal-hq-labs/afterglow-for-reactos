@@ -28,6 +28,7 @@ python3 scripts/qemu-shots.py --iso /tmp/iso/bootcd.iso --out frames \
 
 - `--at` takes a frame at each time (seconds after launch). `--change PIXELS` also takes one whenever the screen differs from the last saved frame by more than that many pixels, which catches the boot menu, the splash animation, Setup and the desktop.
 - `--keys '10:ret,40:ret'` sends keys at those times (`ctrl+alt+delete` chords with `+`). Names are QEMU qcodes.
+- `--mouse '30:click@400,300;35:move@10,10'` sends pointer actions (`move`, `click`, `rightclick`, `dblclick`) at those times, with X and Y in pixels of the screen as the last frame shows it. The default PS/2 mouse is walked from the top left corner in small relative steps, and `--pointer abs` uses a USB tablet instead. It is for the pages a keyboard cannot reach, such as the Appearance page's theme list in the second-stage wizard.
 - `--until` is how long to run (default: the last time given, plus a second). `--timeout` caps wall time and fails past it (default 300 s), `--vmem-mb` caps QEMU's address space (default 6144), `--disk PATH` attaches a raw disk.
 - The run takes the shared lock `~/.cache/reactos-liminal/qemu.lock` without waiting, and says so if another QEMU run holds it. It stops only its own QEMU, on errors and Ctrl-C too.
 - `frames/` gets PNGs and `manifest.json` (times, sizes, SHA-256 of each frame and of its pixels, whether KVM was used). Exit codes: 0 done, 1 timeout or a crashed QEMU, 2 bad arguments or lock held.
