@@ -6,6 +6,9 @@
  *
  * PROGRAMMERS:     Katayama Hirofumi MZ <katayama.hirofumi.mz@gmail.com>
  *                  Ismael Ferreras Morezuelas (swyterzone+reactos@gmail.com)
+ *
+ * Afterglow for ReactOS: changed by Liminal HQ, 2026-12-04, so that
+ * ActivateThemeFile takes the colour scheme and size (see CHANGES-AFTERGLOW.md)
  */
 
 #include "desk.h"
@@ -1025,7 +1028,7 @@ DrawThemePreview(IN HDC hdcMem, IN PCOLOR_SCHEME scheme, IN PTHEME_SELECTION pSe
     return SUCCEEDED(hres);
 }
 
-BOOL ActivateThemeFile(LPCWSTR pwszFile)
+BOOL ActivateThemeFile(LPCWSTR pwszFile, LPCWSTR pwszColor, LPCWSTR pwszSize)
 {
     PTHEME pThemes;
     THEME_SELECTION selection;
@@ -1040,7 +1043,7 @@ BOOL ActivateThemeFile(LPCWSTR pwszFile)
 
     if (pwszFile)
     {
-        ret = FindOrAppendTheme(pThemes, pwszFile, NULL, NULL, &selection);
+        ret = FindOrAppendTheme(pThemes, pwszFile, pwszColor, pwszSize, &selection);
         if (!ret)
             goto cleanup;
 
