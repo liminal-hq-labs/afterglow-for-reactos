@@ -1,6 +1,8 @@
 [Version]
 Signature = "$Windows NT$"
 
+; Modified 2026-12-04 for Afterglow for ReactOS (Liminal HQ): no desktop version text, and the product name is ReactOS (Afterglow) (SHELL-10, SHELL-11).
+
 [AddReg]
 
 ; Applications

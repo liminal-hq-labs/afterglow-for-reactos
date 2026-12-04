@@ -1,3 +1,4 @@
+# Modified 2026-12-04 for Afterglow for ReactOS (Liminal HQ): licence texts and the Afterglow readme go on the disc, and the live desktop shortcut is Afterglow Read Me (REL-10, REL-11, REL-13).
 
 add_subdirectory(packages)
 
