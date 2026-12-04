@@ -8,3 +8,11 @@ Add a row in the same commit as any change to a ReactOS file.
 |---|---|---|
 | `ntoskrnl/inbv/resources/logo.bmp` | Replaced with Afterglow's 414 x 366 boot logo, rendered from the pinned afterglow-themes commit (BOOT-1) | 2026-12-04 |
 | `ntoskrnl/inbv/logo.h` | The shutdown-screen constants `VID_SHUTDOWN_LOGO_LEFT`, `VID_SHUTDOWN_LOGO_TOP` and `VID_SHUTDOWN_MSG_TOP` now place the new logo where the boot screen does, with the message below it (BOOT-1) | 2026-12-04 |
+| `base/applications/sndvol32/dialog.c` | `EnumConnectionsCallback` shows only the destination (master) line in the window when no choice is saved, deciding by `Line->dwLineID == LineID` (SHELL-1, CORE-18285) | 2026-12-04 |
+| `base/applications/sndvol32/sndvol32.c` | `PrefDlgAddConnection` ticks the same line in Properties when no choice is saved, so the window and Properties agree (SHELL-1) | 2026-12-04 |
+| `boot/bootdata/hivesft.inf` | `DisplayVersion` is `0`, so the desktop paints no version text, and `ProductName` is "ReactOS (Afterglow)" (SHELL-10, SHELL-11) | 2026-12-04 |
+| `boot/bootdata/hivedef.inf` | The 3D Text screen saver's `DisplayString` is "Afterglow" (SHELL-12) | 2026-12-04 |
+| `base/setup/lib/bootsup.c` | The default boot entry's friendly name is `ReactOS (Afterglow)`, and the default entry and timeout rules are replaced: 10 s in a non-debug build, unattended or not (BOOT-10, BOOT-11) | 2026-12-04 |
+| `base/setup/lib/utils/bldrsup.c` | The `[Display]` section Setup writes gets the `ReactOS (Afterglow)` `TitleText` and `TimeText` and the `SelectedColor` and `SelectedTextColor` keys (BOOT-12) | 2026-12-04 |
+| `boot/bootdata/bootcd.ini` | The disc's boot menu gets the Afterglow colours, countdown and title, and the three main entries are named `ReactOS (Afterglow)` (BOOT-13) | 2026-12-04 |
+| `boot/bootdata/CMakeLists.txt` | The licence texts go on the disc in `LICENSES` and in the Windows folder, with `README-AFTERGLOW.txt`, and the live disc's desktop shortcut is "Afterglow Read Me" (REL-10, REL-11, REL-13) | 2026-12-04 |

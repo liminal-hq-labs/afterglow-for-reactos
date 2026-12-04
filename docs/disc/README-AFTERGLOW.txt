@@ -1,0 +1,88 @@
+﻿Afterglow for ReactOS™
+======================
+
+UNOFFICIAL. Afterglow for ReactOS is a remaster by Liminal HQ Labs, built
+from the ReactOS source. It is not made, endorsed or supported by the
+ReactOS project. ReactOS is a trademark of the ReactOS Project. Do not report
+problems with this disc to the ReactOS project unless they also happen on
+the official ReactOS.
+
+
+1. What this is
+---------------
+
+This disc is the ReactOS 0.4.16 release with a series of patches that make
+the boot menu, Setup and the desktop look and start the way Liminal HQ's
+Afterglow theme does, from the first screen. It is experimental: anything
+may change between one build and the next.
+
+ReactOS is an open source operating system that aims to be compatible with
+applications and drivers written for Windows NT. The name "ReactOS" is used
+here only to say what this system is built from. ReactOS's own readme for
+this release is in readme.txt on this disc.
+
+
+2. Who built it
+---------------
+
+Liminal HQ Labs (Scott Morris). The project is at
+https://github.com/liminal-hq-labs/afterglow-for-reactos
+
+
+3. Where to report bugs
+-----------------------
+
+Report problems with Afterglow for ReactOS in this repository's issue
+tracker, not in ReactOS's JIRA:
+
+    https://github.com/liminal-hq-labs/afterglow-for-reactos/issues
+
+Check whether a problem also happens on the official ReactOS first. If it
+does, it is a ReactOS problem and belongs with the ReactOS project.
+
+
+4. Licences
+-----------
+
+ReactOS is licensed under the GNU General Public License and other
+licences, module by module. Nothing in Afterglow for ReactOS changes that.
+The licence texts are in the LICENSES folder at the top of this disc, and
+are installed with the system in the Windows folder:
+
+    COPYING           GNU General Public License, version 2
+    COPYING.LIB       GNU Lesser General Public License, version 2.1
+    COPYING3          GNU General Public License, version 3
+    COPYING3.LIB      GNU Lesser General Public License, version 3
+    COPYING.ARM       licence for the ARM files (BSD-style)
+    CREDITS           the people who wrote ReactOS
+    THIRD-PARTY.txt   third-party projects used by ReactOS (the file
+                      "3rd Party Files.txt" in the ReactOS source)
+    LICENSE-APACHE    Apache License, version 2.0
+    LICENSE-MIT       MIT licence
+
+The files Liminal HQ added that are not part of ReactOS (documentation,
+scripts, build configuration and art) are licensed under either the Apache
+License, version 2.0 or the MIT licence, at your option. Art that is part of
+a ReactOS module is also under that module's licence. A change to a ReactOS
+file takes that file's licence. Each file's own header says which applies.
+
+
+5. Corresponding source and written offer
+-----------------------------------------
+
+The complete source for this disc is the repository above: the ReactOS
+0.4.16 release (tag 0.4.16-release) plus Liminal HQ's patches, on the
+branch afterglow/0.4.16. The BUILD-INFO.txt that is published with each ISO
+names the exact commit the ISO was built from. The repository also holds
+the build scripts and the pinned toolchain image used to build it.
+
+If you received this disc and cannot get the source from the repository,
+Liminal HQ Labs will give you a copy of the corresponding source for the
+programs on this disc that are under the GNU General Public License or the
+GNU Lesser General Public License. Ask in the repository's issue tracker
+(link in section 3), and name the disc or ISO you have. This offer is valid
+for at least three years from the date you received the disc, and any
+charge will be no more than the cost of physically providing the copy.
+
+To build it yourself, follow the INSTALL file and the building section of
+README.reactos.md in the repository.

@@ -14,3 +14,7 @@ The licence texts for ReactOS stay where ReactOS keeps them; none are moved or e
 ## Unofficial and the ReactOS name
 
 Afterglow for ReactOS is an unofficial remaster. It is not made, endorsed or supported by the ReactOS project, and ReactOS is a trademark of the ReactOS Project. The name "ReactOS" is used descriptively, and no ReactOS logo appears in anything Liminal HQ adds. See [AF-5 in the decisions](../decisions.md).
+
+## On the disc
+
+The boot CD carries these texts in `LICENSES\` at its root and in the Windows folder of an installed system, with `README-AFTERGLOW.txt` (its source is [docs/disc/README-AFTERGLOW.txt](../disc/README-AFTERGLOW.txt)), which names the corresponding source and makes the written offer. See REL-10 to REL-13 in the [decisions](../decisions.md).

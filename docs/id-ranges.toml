@@ -101,3 +101,11 @@ last = 11
 owner = "image-host-tools"
 status = "in use"
 source = "docs/id-ranges.toml"
+
+[[block]]
+prefix = "REL"
+first = 10
+last = 18
+owner = "disc-documents"
+status = "in use"
+source = "docs/decisions.md#numbering"
