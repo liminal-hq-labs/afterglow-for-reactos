@@ -41,6 +41,22 @@
       "module_licence": "GPL-2.0-or-later"
     },
     {
+      "path": "dll/win32/msgina/resources/dlg_bg.bmp",
+      "from": "desktop/dialogs/shutdown-bg.bmp",
+      "sha256": "49179401b16ebe9309482b398fa4be5494d16664c81445707b12628649b09cde",
+      "upstream_sha256": "1158f606c33a40435d5c3066666dd28c4b876cbf6eac6ab4dfb7980c35ad1de8",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
+      "path": "dll/win32/msgina/resources/image_strip.bmp",
+      "from": "desktop/dialogs/shutdown-strip.bmp",
+      "sha256": "3ceeca24f86e4ac92c7e20418355d6eb5b717c516bab2329607e82786b28cc3d",
+      "upstream_sha256": "540a098315033e2cf00f5cb9c78aeca83212066e27490ec610aebe78a7c2e983",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
       "path": "dll/win32/msgina/resources/line.bmp",
       "from": "desktop/logon/afterglow-bar.bmp",
       "sha256": "d539cdb5829126f518abbafa6622e8c0be699a29f203e91e21d52840e75c2545",
@@ -57,6 +73,30 @@
       "module_licence": "GPL-2.0-or-later"
     },
     {
+      "path": "dll/win32/msgina/resources/reactos_flag.bmp",
+      "from": "desktop/dialogs/shutdown-mark.bmp",
+      "sha256": "c778512026825a80a0aa4860b429479ef68a6b47185402bd6917c89cdc9f7262",
+      "upstream_sha256": "8446d7bd86d4b9e79096db75d35fa34313f685365b03d3756f163c7c3f341bb5",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
+      "path": "dll/win32/shell32/res/bitmaps/dlg_bg.bmp",
+      "from": "desktop/dialogs/shutdown-bg.bmp",
+      "sha256": "49179401b16ebe9309482b398fa4be5494d16664c81445707b12628649b09cde",
+      "upstream_sha256": "1158f606c33a40435d5c3066666dd28c4b876cbf6eac6ab4dfb7980c35ad1de8",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "LGPL-2.1-or-later"
+    },
+    {
+      "path": "dll/win32/shell32/res/bitmaps/image_strip.bmp",
+      "from": "desktop/dialogs/logoff-strip.bmp",
+      "sha256": "55ebf98685846ff496d3c27399c0c7a63dfca73149ca6723dee42895ee73eb18",
+      "upstream_sha256": "28174854c28f6040bd8496b05297dd5aa2917d769c88f6ba9c3ce1a386d98a92",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "LGPL-2.1-or-later"
+    },
+    {
       "path": "dll/win32/shell32/res/bitmaps/line.bmp",
       "from": "desktop/logon/afterglow-bar.bmp",
       "sha256": "d539cdb5829126f518abbafa6622e8c0be699a29f203e91e21d52840e75c2545",
@@ -69,6 +109,14 @@
       "from": "desktop/dialogs/about-banner.bmp",
       "sha256": "ba8c1357b28ff5d92c6b5f7b3f5f8335faa31a845e3fc47cb68417cf9a8092ed",
       "upstream_sha256": "1cacd3e29792a63ddc61f0d6a70ad874b195e07933cb338bbda1758bacc58cfe",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "LGPL-2.1-or-later"
+    },
+    {
+      "path": "dll/win32/shell32/res/bitmaps/reactos_flag.bmp",
+      "from": "desktop/dialogs/shutdown-mark.bmp",
+      "sha256": "c778512026825a80a0aa4860b429479ef68a6b47185402bd6917c89cdc9f7262",
+      "upstream_sha256": "8446d7bd86d4b9e79096db75d35fa34313f685365b03d3756f163c7c3f341bb5",
       "licence": "Apache-2.0 OR MIT",
       "module_licence": "LGPL-2.1-or-later"
     },

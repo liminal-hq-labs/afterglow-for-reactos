@@ -105,3 +105,45 @@ to = "dll/win32/shell32/res/bitmaps/line.bmp"  # IDB_LINEBAR 138, bitmap_res.rc:
 upstream_sha256 = "5f67b3f8626ec16c7de22a2c30757192cadc789d90cdd28c938167aceda22b3e"
 licence = "Apache-2.0 OR MIT"
 module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/dialogs/shutdown-bg.bmp"
+to = "dll/win32/msgina/resources/dlg_bg.bmp"  # IDI_DLG_BG 20003, msgina.rc:24
+upstream_sha256 = "1158f606c33a40435d5c3066666dd28c4b876cbf6eac6ab4dfb7980c35ad1de8"
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/dialogs/shutdown-mark.bmp"
+to = "dll/win32/msgina/resources/reactos_flag.bmp"  # IDI_ROSLOGO_FLAG 20002, msgina.rc:22
+upstream_sha256 = "8446d7bd86d4b9e79096db75d35fa34313f685365b03d3756f163c7c3f341bb5"
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/dialogs/shutdown-strip.bmp"
+to = "dll/win32/msgina/resources/image_strip.bmp"  # IDB_IMAGE_STRIP 20004, msgina.rc:25
+upstream_sha256 = "540a098315033e2cf00f5cb9c78aeca83212066e27490ec610aebe78a7c2e983"
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/dialogs/shutdown-bg.bmp"
+to = "dll/win32/shell32/res/bitmaps/dlg_bg.bmp"  # IDB_DLG_BG 500, bitmap_res.rc:4
+upstream_sha256 = "1158f606c33a40435d5c3066666dd28c4b876cbf6eac6ab4dfb7980c35ad1de8"
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/dialogs/shutdown-mark.bmp"
+to = "dll/win32/shell32/res/bitmaps/reactos_flag.bmp"  # IDB_REACTOS_FLAG 501, bitmap_res.rc:5
+upstream_sha256 = "8446d7bd86d4b9e79096db75d35fa34313f685365b03d3756f163c7c3f341bb5"
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/dialogs/logoff-strip.bmp"
+to = "dll/win32/shell32/res/bitmaps/image_strip.bmp"  # IDB_IMAGE_STRIP 502, bitmap_res.rc:6
+upstream_sha256 = "28174854c28f6040bd8496b05297dd5aa2917d769c88f6ba9c3ce1a386d98a92"
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"

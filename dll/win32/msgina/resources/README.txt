@@ -13,3 +13,5 @@ svg/sleep_hibernate.svg
 svg/reboot.svg
 
 These files are in the public domain.
+
+Afterglow for ReactOS replaces dlg_bg.bmp, image_strip.bmp, reactos_flag.bmp, reactos.bmp and line.bmp with Afterglow renders recorded in assets/afterglow/art-provenance.json.
