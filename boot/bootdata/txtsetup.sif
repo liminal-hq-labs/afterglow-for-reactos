@@ -232,7 +232,8 @@ AnsiCodepage     = c_1252.nls
 OemCodepage      = c_437.nls
 UnicodeCasetable = l_intl.nls
 DefaultLayout    = 00000409
-DefaultLanguage  = 00000409
+; Modified 2026-12-04 for Afterglow for ReactOS (Liminal HQ) (SETUP-27): English (Canada)
+DefaultLanguage  = 00001009
 
 [Computer.NTx86]
 pci_up = "Standard PC Uniprocessor"

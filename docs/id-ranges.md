@@ -36,6 +36,7 @@ Status: **reserved** (no rows in `decisions.md` yet), **in use** (some rows are 
 | SETUP-10 to SETUP-19 | setup-dress | in use | [id-ranges.toml](id-ranges.toml) |
 | SETUP-20 to SETUP-24 | appearance-page | in use | [id-ranges.toml](id-ranges.toml) |
 | SETUP-25 to SETUP-26 | appearance-fix | in use | [id-ranges.toml](id-ranges.toml) |
+| SETUP-27 to SETUP-29 | locale | in use | [id-ranges.toml](id-ranges.toml) |
 
 ## IMG
 
@@ -70,6 +71,7 @@ Status: **reserved** (no rows in `decisions.md` yet), **in use** (some rows are 
 | SHELL-55 to SHELL-58 | showdesk-browser | in use | [id-ranges.toml](id-ranges.toml) |
 | SHELL-59 to SHELL-61 | pointer-switch | in use | [id-ranges.toml](id-ranges.toml) |
 | SHELL-62 | quiet-defaults | in use | [id-ranges.toml](id-ranges.toml) |
+| SHELL-65 | display-default | in use | [id-ranges.toml](id-ranges.toml) |
 
 ## REL
 

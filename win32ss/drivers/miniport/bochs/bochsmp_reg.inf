@@ -1,3 +1,4 @@
+; Modified 2026-12-04 for Afterglow for ReactOS (Liminal HQ) (SHELL-65): the default mode is 1024 x 768 x 32
 [AddReg]
 HKLM,"SYSTEM\CurrentControlSet\Control\CriticalDeviceDatabase\PCI#VEN_1234&DEV_1111","Service",0x00000000,"bochsmp"
 HKLM,"SYSTEM\CurrentControlSet\Control\CriticalDeviceDatabase\PCI#VEN_1234&DEV_1111","ClassGUID",0x00000000,"{4D36E968-E325-11CE-BFC1-08002BE10318}"
@@ -12,11 +13,13 @@ HKLM,"SYSTEM\CurrentControlSet\Services\bochsmp\Video","Service",0x00000000,"boc
 HKLM,"SYSTEM\CurrentControlSet\Services\bochsmp\Device0","Device Description",0x00000000,"Bochs Graphics Adapter"
 HKLM,"SYSTEM\CurrentControlSet\Services\bochsmp\Device0","InstalledDisplayDrivers",0x00010000,"framebuf"
 HKLM,"SYSTEM\CurrentControlSet\Services\bochsmp\Device0","VgaCompatible",0x00010001,0
-HKLM,"SYSTEM\CurrentControlSet\Services\bochsmp\Device0","DefaultSettings.XResolution",0x00010001,800
-HKLM,"SYSTEM\CurrentControlSet\Services\bochsmp\Device0","DefaultSettings.YResolution",0x00010001,600
+HKLM,"SYSTEM\CurrentControlSet\Services\bochsmp\Device0","DefaultSettings.XResolution",0x00010001,1024
+HKLM,"SYSTEM\CurrentControlSet\Services\bochsmp\Device0","DefaultSettings.YResolution",0x00010001,768
+HKLM,"SYSTEM\CurrentControlSet\Services\bochsmp\Device0","DefaultSettings.BitsPerPel",0x00010001,32
 
 HKLM,"SYSTEM\CurrentControlSet\Services\bochsmp\Device1","Device Description",0x00000000,"Bochs Graphics Adapter"
 HKLM,"SYSTEM\CurrentControlSet\Services\bochsmp\Device1","InstalledDisplayDrivers",0x00010000,"framebuf"
 HKLM,"SYSTEM\CurrentControlSet\Services\bochsmp\Device1","VgaCompatible",0x00010001,0
-HKLM,"SYSTEM\CurrentControlSet\Services\bochsmp\Device1","DefaultSettings.XResolution",0x00010001,800
-HKLM,"SYSTEM\CurrentControlSet\Services\bochsmp\Device1","DefaultSettings.YResolution",0x00010001,600
+HKLM,"SYSTEM\CurrentControlSet\Services\bochsmp\Device1","DefaultSettings.XResolution",0x00010001,1024
+HKLM,"SYSTEM\CurrentControlSet\Services\bochsmp\Device1","DefaultSettings.YResolution",0x00010001,768
+HKLM,"SYSTEM\CurrentControlSet\Services\bochsmp\Device1","DefaultSettings.BitsPerPel",0x00010001,32

@@ -134,3 +134,11 @@ Add a row in the same commit as any change to a ReactOS file.
 | `dll/win32/CMakeLists.txt` | `add_subdirectory(imageres)` (SHELL-55) | 2026-12-04 |
 | `dll/win32/shell32/res/icons/512.ico` | Replaced with Afterglow's browser icon (16, 32 and 48 px), used by `IDI_SHELL_WEB_BROWSER` 512 and `IDI_SHELL_WEB_BROWSER2` 239, the "Internet Browser" desktop item (SHELL-57) | 2026-12-04 |
 | `modules/rosapps/applications/CMakeLists.txt` | `add_subdirectory(screensavers)` is removed, so rosapps' eight screen savers are not built or installed (REL-27) | 2026-12-04 |
+| `boot/bootdata/txtsetup.sif` | `[NLS] DefaultLanguage` is `00001009`, English (Canada) (SETUP-27) | 2026-12-04 |
+| `boot/bootdata/bootcd/unattend.inf` | `LocaleID` is `1009` (SETUP-27) | 2026-12-04 |
+| `boot/bootdata/livecd/unattend.inf` | `LocaleID` is `1009` (SETUP-27) | 2026-12-04 |
+| `boot/bootdata/hivesys.inf` | `Nls\Language` `Default` is `1009` (SETUP-29) | 2026-12-04 |
+| `boot/bootdata/hivedef.inf` | `Control Panel\International` `Locale` is `00001009` (SETUP-29) | 2026-12-04 |
+| `dll/win32/kernel32/winnls/nls/enc.nls` | English (Canada) uses 24-hour time, `yyyy-MM-dd` dates and "a.m." and "p.m." (SETUP-28) | 2026-12-04 |
+| `win32ss/drivers/miniport/bochs/bochsmp_reg.inf` | The default mode is 1024 x 768 x 32 (SHELL-65) | 2026-12-04 |
+| `win32ss/drivers/miniport/vbe/vbemp_reg.inf` | The default mode is 1024 x 768 (SHELL-65) | 2026-12-04 |
