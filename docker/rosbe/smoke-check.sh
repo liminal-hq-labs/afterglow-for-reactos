@@ -95,6 +95,25 @@ check "the host compiler builds a program" '
 
 check "Pillow 13.0.0 imports" 'python3 -c "import PIL; assert PIL.__version__ == \"13.0.0\", PIL.__version__"'
 
+tool_version "m4" m4 --version "m4"
+
+# bison and flex run m4 as a subprocess, so their --version passing proves nothing about it. These
+# generate a parser and a scanner and run them, as ReactOS's wpp tool does at build time.
+check "bison generates a parser that builds and runs" '
+	cd "$(mktemp -d)"
+	printf "%%{\n#include <stdio.h>\nint yylex(void) { return 0; }\nvoid yyerror(const char *s) { (void)s; }\n%%}\n%%%%\nstart: ;\n" > g.y
+	bison -d -o g.tab.c g.y
+	printf "#include \"g.tab.c\"\nint main(void) { return yyparse(); }\n" > main.c
+	"$CC" -o g main.c
+	./g'
+
+check "flex generates a scanner that builds and runs" '
+	cd "$(mktemp -d)"
+	printf "%%{\n#include <stdio.h>\n%%}\n%%option noyywrap\n%%%%\n[a-z]+ { puts(\"word\"); }\n[^a-z]+ { }\n%%%%\nint main(void) { yylex(); return 0; }\n" > s.l
+	flex -o s.c s.l
+	"$CC" -o s s.c
+	echo abc | ./s | grep -qx word'
+
 check "the user is builder (1001) and /opt/rosbe is read-only to it" '
 	[ "$(id -u)" = 1001 ] && [ "$(id -g)" = 1001 ] && [ ! -w /opt/rosbe ] && [ -w /work ]'
 
