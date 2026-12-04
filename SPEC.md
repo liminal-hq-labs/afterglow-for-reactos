@@ -67,6 +67,10 @@ Setup writes the installed `freeldr.ini` with the default entry (key `ReactOS`) 
 
 The boot CD's `freeldr.ini` (`boot/bootdata/bootcd.ini`) has the same colours, a 3 s countdown reading "Starting the selected entry in N s", and the three main entries named `ReactOS (Afterglow) …`; the debug entries below the separator are as upstream ships them (BOOT-13).
 
+### Logon screen saver
+
+Winlogon can run a screen saver at the logon screen, with nobody logged on (SHELL-19). When the system has been idle for the screen saver timeout, win32k asks winlogon to start the saver named by `SCRNSAVE.EXE` in `.DEFAULT` (`HKEY_USERS\.DEFAULT`, SYSTEM's own `HKCU`). Winlogon starts it as SYSTEM on `WinSta0\Winlogon`. A start request that queued before the last input is ignored, so a saver the person has just dismissed does not come back (SHELL-20). The logged-on behaviour is unchanged. Nothing is selected yet: no saver is set in `.DEFAULT`, so the logon screen stays as it was.
+
 ### Licences on the disc
 
 The boot CD carries the licence and credit texts and an Afterglow readme (REL-10 to REL-13). `LICENSES\` at the disc root holds ReactOS's `COPYING`, `COPYING.LIB`, `COPYING3`, `COPYING3.LIB`, `COPYING.ARM` and `CREDITS`, the third-party list as `THIRD-PARTY.txt`, and Liminal HQ's `LICENSE-APACHE` and `LICENSE-MIT`. `README-AFTERGLOW.txt` sits at the disc root next to ReactOS's `readme.txt`. The same files are installed in the Windows folder. The live disc's desktop has an "Afterglow Read Me" shortcut. The readme states that the build is unofficial, where to report bugs and where the corresponding source is, with a written offer.

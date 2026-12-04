@@ -189,3 +189,11 @@ last = 24
 owner = "afterglow-copyright"
 status = "in use"
 source = "docs/id-ranges.toml"
+
+[[block]]
+prefix = "SHELL"
+first = 19
+last = 27
+owner = "logon-saver"
+status = "in use"
+source = "docs/id-ranges.toml"

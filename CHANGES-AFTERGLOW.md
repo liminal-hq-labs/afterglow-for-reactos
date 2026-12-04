@@ -30,3 +30,4 @@ Add a row in the same commit as any change to a ReactOS file.
 | `base/shell/cmd/ver.c` | `ver` with a switch prints the Afterglow copyright line after ReactOS's, and a dated entry is added to the History block (REL-19, REL-21, REL-24) | 2026-12-04 |
 | `dll/win32/shell32/wine/shell32_main.c` | `SHELL_Authors`, the About box Authors list, gets `AFTERGLOW_STR_COPYRIGHT_U8` as a third entry, and a dated notice is added under the copyright block (REL-19, REL-22, REL-24) | 2026-12-04 |
 | `dll/cpl/sysdm/sysdm.rc` | `IDS_DEVS`, the System Properties credits, ends with an "Afterglow for ReactOS (unofficial)" and "Liminal HQ" section after "Wine Team", and a dated notice is added (REL-23, REL-24) | 2026-12-04 |
+| `base/system/winlogon/screensaver.c` | `StartScreenSaver` runs the screen saver as SYSTEM on the logon desktop when nobody is logged on, and ignores a start request that queued before the last input (SHELL-19, SHELL-20) | 2026-12-04 |
