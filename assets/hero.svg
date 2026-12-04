@@ -9,7 +9,8 @@
 	  Midnight   #0a1022 #16204a   the banner background (darker in dark mode)
 	  Indigo     #26338a           the card and window edges
 	  Cobalt     #2a3f9e           the middle of the window's sky
-	  Ember      #ff7a45           the horizon and the title gradient
+	  Ember      #ff7a45           the horizon of the window's sky
+	  Afterglow  #ffaa40 #f43f5e #a78bfa   the brand gradient of the title (orange, rose, violet), as in the Afterglow themes' own banner
 	  Gold       #ffc857 #ffb347   the sun, the Start pill, the highlight
 	  Sea glass  #7fe3c9           the applied ticks, the one cool accent
 	  Mist       #e8ecf8           text on the dark ground
@@ -28,6 +29,7 @@
 
 	<style>
 		.ui { font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', 'Adwaita Sans', Inter, sans-serif; }
+		.brand { font-family: 'Space Grotesk', Inter, ui-sans-serif, system-ui, sans-serif; }
 		.mono { font-family: ui-monospace, 'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace; }
 		.bg-a { stop-color: #0a1022; }
 		.bg-b { stop-color: #16204a; }
@@ -49,11 +51,18 @@
 			<stop class="bg-a" offset="0"/>
 			<stop class="bg-b" offset="1"/>
 		</linearGradient>
-		<linearGradient id="ember-title" x1="0" y1="0" x2="1" y2="0">
-			<stop offset="0" stop-color="#ffe08a"/>
-			<stop offset="0.5" stop-color="#ffb347"/>
-			<stop offset="1" stop-color="#ff7a45"/>
+		<linearGradient id="brand" x1="0" y1="0" x2="1" y2="0">
+			<stop offset="0" stop-color="#ffaa40"/>
+			<stop offset="0.5" stop-color="#f43f5e"/>
+			<stop offset="1" stop-color="#a78bfa"/>
 		</linearGradient>
+		<filter id="text-glow" x="-20%" y="-20%" width="140%" height="140%">
+			<feGaussianBlur stdDeviation="4" result="blur"/>
+			<feMerge>
+				<feMergeNode in="blur"/>
+				<feMergeNode in="SourceGraphic"/>
+			</feMerge>
+		</filter>
 		<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
 			<stop offset="0" stop-color="#141a4a"/>
 			<stop offset="0.45" stop-color="#2a3f9e"/>
@@ -87,7 +96,7 @@
 
 		<!-- Left: title, description, chips -->
 		<!-- hero-text:start (system font; outline it for the final wordmark) -->
-		<text class="ui" x="54" y="110" font-size="62" font-weight="800" letter-spacing="-1" fill="url(#ember-title)">Afterglow</text>
+		<text class="brand" x="54" y="110" font-size="62" font-weight="700" letter-spacing="-1.2" fill="url(#brand)" filter="url(#text-glow)">Afterglow</text>
 		<text class="ui" x="57" y="162" font-size="32" font-weight="700" fill="#e8ecf8">for ReactOS</text>
 		<!-- hero-text:end -->
 		<text class="ui" x="56" y="194" font-size="15" font-weight="500" fill="#e8ecf8">An unofficial remaster, built from the</text>
