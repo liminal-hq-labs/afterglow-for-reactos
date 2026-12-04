@@ -4,13 +4,15 @@ How to look at a CI-built ISO without a window. Decisions are CI-10 to CI-12 in 
 
 ## Get the ISO
 
-The build uploads the disc as one xz-compressed file, `bootcd.iso.xz`, and the sums and build info as a second artefact (CI-15). Download both with `gh` (the run id is in the pull request's checks, or `gh run list --branch BRANCH`):
+The build uploads the disc as one xz-compressed file, `bootcd.iso.xz`, and the sums and build info as a second artefact (CI-15). The disc is uploaded unzipped (`archive: false`), and `gh run download` fails on it with "error extracting zip archive: zip: not a valid zip file". Fetch it with `gh api`, which returns the file as it is. The run id is in the pull request's checks, or `gh run list --branch BRANCH`:
 
 ```sh
 export GH_REPO=liminal-hq-labs/afterglow-for-reactos
 mkdir /tmp/iso && cd /tmp/iso     # an empty directory of your own
-gh run download RUN_ID --name bootcd.iso.xz
-gh run download RUN_ID --name afterglow-bootcd-info-COMMIT   # `gh run view RUN_ID` lists the artefact names
+gh api repos/$GH_REPO/actions/runs/RUN_ID/artifacts --jq '.artifacts[]|"\(.id) \(.name)"'   # the artefact ids and names
+gh api repos/$GH_REPO/actions/artifacts/ARTIFACT_ID/zip > bootcd.iso.xz   # the id of `bootcd.iso.xz`
+xz -t bootcd.iso.xz               # a valid file prints nothing
+gh run download RUN_ID --name afterglow-bootcd-info-COMMIT   # the sums and build info are a normal zipped artefact
 xz -d bootcd.iso.xz               # makes bootcd.iso and removes the .xz; use `xz -dk` to keep both
 sha256sum -c SHA256SUMS --ignore-missing
 ```
