@@ -11,7 +11,7 @@ Add a row in the same commit as any change to a ReactOS file.
 | `base/applications/sndvol32/dialog.c` | `EnumConnectionsCallback` shows only the destination (master) line in the window when no choice is saved, deciding by `Line->dwLineID == LineID` (SHELL-1, CORE-18285) | 2026-12-04 |
 | `base/applications/sndvol32/sndvol32.c` | `PrefDlgAddConnection` ticks the same line in Properties when no choice is saved, so the window and Properties agree (SHELL-1) | 2026-12-04 |
 | `boot/bootdata/hivesft.inf` | `DisplayVersion` is `0`, so the desktop paints no version text, and `ProductName` is "ReactOS (Afterglow)" (SHELL-10, SHELL-11) | 2026-12-04 |
-| `boot/bootdata/hivedef.inf` | The 3D Text screen saver's `DisplayString` is "Afterglow" (SHELL-12) | 2026-12-04 |
+| `boot/bootdata/hivedef.inf` | The 3D Text screen saver's `DisplayString` is "Afterglow" (SHELL-12); the desktop background, selection colours and the console's sixteen-colour table and default colours are Afterglow's Dusk values (SHELL-28) | 2026-12-04 |
 | `base/setup/lib/bootsup.c` | The default boot entry's friendly name is `ReactOS (Afterglow)`, and the default entry and timeout rules are replaced: 10 s in a non-debug build, unattended or not (BOOT-10, BOOT-11) | 2026-12-04 |
 | `base/setup/lib/utils/bldrsup.c` | The `[Display]` section Setup writes gets the `ReactOS (Afterglow)` `TitleText` and `TimeText` and the `SelectedColor` and `SelectedTextColor` keys (BOOT-12) | 2026-12-04 |
 | `boot/bootdata/bootcd.ini` | The disc's boot menu gets the Afterglow colours, countdown and title, and the three main entries are named `ReactOS (Afterglow)` (BOOT-13) | 2026-12-04 |
@@ -31,3 +31,6 @@ Add a row in the same commit as any change to a ReactOS file.
 | `dll/win32/shell32/wine/shell32_main.c` | `SHELL_Authors`, the About box Authors list, gets `AFTERGLOW_STR_COPYRIGHT_U8` as a third entry, and a dated notice is added under the copyright block (REL-19, REL-22, REL-24) | 2026-12-04 |
 | `dll/cpl/sysdm/sysdm.rc` | `IDS_DEVS`, the System Properties credits, ends with an "Afterglow for ReactOS (unofficial)" and "Liminal HQ" section after "Wine Team", and a dated notice is added (REL-23, REL-24) | 2026-12-04 |
 | `base/system/winlogon/screensaver.c` | `StartScreenSaver` runs the screen saver as SYSTEM on the logon desktop when nobody is logged on, and ignores a start request that queued before the last input (SHELL-19, SHELL-20) | 2026-12-04 |
+| `dll/win32/syssetup/wizard.c` | `GenerateComputerName` names a new computer `AFTERGLOW-` plus five random characters instead of `REACTOS-` plus seven (SHELL-29) | 2026-12-04 |
+| `dll/cpl/sysdm/advanced.c` | `BugLink` is this repository's issue tracker instead of `jira.reactos.org` (SHELL-30) | 2026-12-04 |
+| `media/inf/shortcuts.inf` | The installed desktop's Read Me shortcut opens `README-AFTERGLOW.txt` and is titled "Afterglow Read Me" (SHELL-31) | 2026-12-04 |

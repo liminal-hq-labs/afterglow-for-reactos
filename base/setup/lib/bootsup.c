@@ -6,6 +6,8 @@
  *              Copyright 2017-2024 Hermès Bélusca-Maïto <hermes.belusca-maito@reactos.org>
  */
 
+/* Modified 2026-12-04 for Afterglow for ReactOS (Liminal HQ): the default boot entry is named ReactOS (Afterglow), with new default entry and timeout rules. */
+
 /* INCLUDES *****************************************************************/
 
 #include "precomp.h"

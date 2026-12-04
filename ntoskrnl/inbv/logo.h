@@ -5,6 +5,8 @@
  * COPYRIGHT:   Copyright 2020 Dmitry Borisov (di.sean@protonmail.com)
  */
 
+/* Modified 2026-12-04 for Afterglow for ReactOS (Liminal HQ): the shutdown logo and message positions follow the Afterglow boot logo. */
+
 #pragma once
 
 //

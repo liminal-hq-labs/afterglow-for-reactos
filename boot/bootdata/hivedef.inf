@@ -1,6 +1,8 @@
 [Version]
 Signature = "$Windows NT$"
 
+; Modified 2026-12-04 for Afterglow for ReactOS (Liminal HQ): 3D Text screen saver text, and Dusk desktop, selection and console colours (SHELL-12, SHELL-28).
+
 [AddReg]
 
 HKCU,"Control Panel",,0x00000012
@@ -82,6 +84,29 @@ HKCU,"Control Panel\Desktop","PowerOffTimeOut",2,"0"
 HKCU,"Control Panel\Desktop","MenuShowDelay",2,"400"
 HKCU,"Control Panel\Desktop","WheelScrollLines",2,"3"
 HKCU,"Control Panel\Desktop","WheelScrollChars",2,"3"
+
+; Afterglow for ReactOS (SHELL-28): Dusk desktop, selection and console colours from afterglow-themes desktop/install/afterglow-original.reg at d2ad3503
+HKCU,"Control Panel\Colors","Background",2,"9 14 42"
+HKCU,"Control Panel\Colors","Hilight",2,"66 57 108"
+HKCU,"Control Panel\Colors","HilightText",2,"255 255 255"
+HKCU,"Console","ColorTable00",0x00010001,0x0030120a
+HKCU,"Console","ColorTable01",0x00010001,0x00f2957f
+HKCU,"Console","ColorTable02",0x00010001,0x009acf86
+HKCU,"Console","ColorTable03",0x00010001,0x00d6c662
+HKCU,"Console","ColorTable04",0x00010001,0x005e3ff4
+HKCU,"Console","ColorTable05",0x00010001,0x00e68bc9
+HKCU,"Console","ColorTable06",0x00010001,0x0040aaff
+HKCU,"Console","ColorTable07",0x00010001,0x00d8e2e9
+HKCU,"Console","ColorTable08",0x00010001,0x0096877c
+HKCU,"Console","ColorTable09",0x00010001,0x00ffb8a9
+HKCU,"Console","ColorTable10",0x00010001,0x00c0efb0
+HKCU,"Console","ColorTable11",0x00010001,0x00f0e698
+HKCU,"Console","ColorTable12",0x00010001,0x00a695f9
+HKCU,"Console","ColorTable13",0x00010001,0x00f8b8e4
+HKCU,"Console","ColorTable14",0x00010001,0x008ed0ff
+HKCU,"Console","ColorTable15",0x00010001,0x00eaf7ff
+HKCU,"Console","ScreenColors",0x00010001,0x00000007
+HKCU,"Console","PopupColors",0x00010001,0x000000e0
 
 HKCU,"Control Panel\Desktop\WindowMetrics","AppliedDPI",0x00010003,0x00000060
 HKCU,"Control Panel\Desktop\WindowMetrics","ScrollWidth",2,"16"

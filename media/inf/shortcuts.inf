@@ -2,6 +2,8 @@
 Signature = $Windows NT$
 ClassGUID = {00000000-0000-0000-0000-000000000000}
 
+; Modified 2026-12-04 for Afterglow for ReactOS (Liminal HQ): the desktop Read Me opens README-AFTERGLOW.txt (SHELL-31).
+
 [ShortcutFolders]
 DesktopShortcuts=0,
 ProgramShortcuts=2,
@@ -15,7 +17,7 @@ GamesShortcuts=2, %GAMES%
 QuickLaunchShortcuts=26, Microsoft\Internet Explorer\Quick Launch
 
 [DesktopShortcuts]
-%SystemRoot%\readme.txt, %README_TITLE%, %README_DESC%
+%SystemRoot%\README-AFTERGLOW.txt, "Afterglow Read Me", "Afterglow for ReactOS, an unofficial remaster: what it is and where to report bugs"
 %SystemRoot%\system32\cmd.exe, %CMD_TITLE%, %CMD_DESC%, 0, %HOMEDRIVE%%HOMEPATH%
 %SystemRoot%\system32\rapps.exe, %RAPPS_TITLE_SHORT%, %RAPPS_DESC%, 0
 

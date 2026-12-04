@@ -6,6 +6,8 @@
  * COPYRIGHT:   Copyright 2017-2018 Hermes Belusca-Maito
  */
 
+/* Modified 2026-12-04 for Afterglow for ReactOS (Liminal HQ): the [Display] section Setup writes gets Afterglow title, countdown and selection colours. */
+
 // TODO: Add support for NT 6.x family! (detection + BCD manipulation).
 
 /* INCLUDES *****************************************************************/
