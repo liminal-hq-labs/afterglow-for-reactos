@@ -1,0 +1,11 @@
+# Decision-id block CI-18 to CI-20. Change the status here (reserved, in use, retired); do not edit by hand otherwise.
+#
+# (c) Copyright 2026 Liminal HQ, Scott Morris
+# SPDX-License-Identifier: Apache-2.0 OR MIT
+
+prefix = "CI"
+first = 18
+last = 20
+owner = "id-tooling"
+status = "in use"
+source = "docs/ci.md"

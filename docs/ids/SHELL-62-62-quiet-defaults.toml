@@ -1,0 +1,11 @@
+# Decision-id block SHELL-62. Change the status here (reserved, in use, retired); do not edit by hand otherwise.
+#
+# (c) Copyright 2026 Liminal HQ, Scott Morris
+# SPDX-License-Identifier: Apache-2.0 OR MIT
+
+prefix = "SHELL"
+first = 62
+last = 62
+owner = "quiet-defaults"
+status = "in use"
+source = "docs/id-ranges.toml"

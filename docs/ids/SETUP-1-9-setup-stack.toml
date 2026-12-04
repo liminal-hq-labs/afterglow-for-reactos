@@ -1,0 +1,11 @@
+# Decision-id block SETUP-1 to SETUP-9. Change the status here (reserved, in use, retired); do not edit by hand otherwise.
+#
+# (c) Copyright 2026 Liminal HQ, Scott Morris
+# SPDX-License-Identifier: Apache-2.0 OR MIT
+
+prefix = "SETUP"
+first = 1
+last = 9
+owner = "Setup stack"
+status = "in use"
+source = "docs/decisions.md#numbering"

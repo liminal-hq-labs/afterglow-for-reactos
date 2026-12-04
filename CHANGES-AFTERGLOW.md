@@ -148,3 +148,4 @@ Add a row in the same commit as any change to a ReactOS file.
 | `sdk/lib/3rdparty/cardlib/cardwindow.cpp` | The table's base colour is the dusk navy `#1f2554`, not green (SHELL-63) | 2026-12-04 |
 | `boot/bootdata/icon.ico` | Replaced with Afterglow's disc icon (16, 32 and 48 px, 32-bit), rendered from the pinned afterglow-themes commit (REL-30) | 2026-12-04 |
 | `base/setup/welcome/res/welcome.ico` | Replaced with Afterglow's disc icon (16, 32 and 48 px, 32-bit) (REL-30) | 2026-12-04 |
+| `.gitattributes` | `docs/decisions.md` and `CHANGES-AFTERGLOW.md` merge as unions, so two branches that each append a row do not conflict (CI-19) | 2026-12-04 |

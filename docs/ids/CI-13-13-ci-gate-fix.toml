@@ -1,0 +1,11 @@
+# Decision-id block CI-13. Change the status here (reserved, in use, retired); do not edit by hand otherwise.
+#
+# (c) Copyright 2026 Liminal HQ, Scott Morris
+# SPDX-License-Identifier: Apache-2.0 OR MIT
+
+prefix = "CI"
+first = 13
+last = 13
+owner = "ci-gate-fix"
+status = "in use"
+source = "docs/id-ranges.toml"

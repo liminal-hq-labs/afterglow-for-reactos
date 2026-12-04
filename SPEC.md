@@ -171,7 +171,7 @@ The holder, the year and both forms are defined in `sdk/include/reactos/afterglo
 
 ### Decision ids
 
-Decisions in `docs/decisions.md` are numbered by area prefix (`ART`, `BOOT`, `SETUP`, `IMG`, `CI`, `SHELL`, `REL`), with sub-decisions under a dot. The flat `AF-` series is closed: `AF-1` to `AF-10` are grandfathered and a new `AF-` id fails the check. `docs/id-ranges.toml` records each reserved block and its owner, and `docs/id-ranges.md` is generated from it. `scripts/next-id.sh PREFIX COUNT OWNER` reserves the next free block, and `scripts/check-ids.py` fails on an overlap, a duplicate, an id outside every block, a new `AF-` id or a stale `id-ranges.md`.
+Decisions in `docs/decisions.md` are numbered by area prefix (`ART`, `BOOT`, `SETUP`, `IMG`, `CI`, `SHELL`, `REL`), with sub-decisions under a dot. The flat `AF-` series is closed: `AF-1` to `AF-10` are grandfathered and a new `AF-` id fails the check. The folder `docs/ids` records each reserved block and its owner, one file per block, so a new reservation never conflicts with another. `scripts/next-id.sh PREFIX COUNT OWNER` reserves the next free block, also counting the blocks on every other local and remote-tracking branch, and `scripts/check-ids.py` fails on an overlap, a duplicate, an id outside every block or a new `AF-` id; `scripts/check-ids.py --print` lists every block (CI-18, CI-20).
 
 ## Interfaces
 

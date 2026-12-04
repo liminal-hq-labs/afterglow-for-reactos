@@ -16,7 +16,7 @@ Afterglow for ReactOS is a Liminal HQ Labs experiment: an unofficial remaster of
 - **Headers.** SPDX header on every source, script, YAML, TOML and SVG file under `assets/`, `scripts/`, `docs/`, `docker/` and `.github/` (and `.hadolint.yaml`) (`Apache-2.0 OR MIT`, `(c) Copyright 2026 Liminal HQ, Scott Morris`). A file inside a ReactOS module takes that module's licence.
 - **CI.** One job per check; the build job (`Build i386 (gcc, Release)`) makes `bootcd.iso` and runs only when `Changes` says the change touches the build (label `full-build` forces it); `CI result` is the one required check. Runs on pull requests to `afterglow/**`, pushes to `afterglow/**` and manual dispatch; no schedule. Dependabot is off.
 - **Disk.** The build needs room: keep the clone, build directories and caches on a big disk, and worktrees under `~/source/worktrees/afterglow-for-reactos/`.
-- **Decision ids.** By area prefix (`ART-`, `BOOT-`, `SETUP-`, `IMG-`, `CI-`, `SHELL-`, `REL-`, sub-decisions `ART-2.1`); the `AF-` series is closed (AF-1 to AF-10 only). Reserve a block with `scripts/next-id.sh PREFIX COUNT OWNER` before writing a plan.
+- **Decision ids.** By area prefix (`ART-`, `BOOT-`, `SETUP-`, `IMG-`, `CI-`, `SHELL-`, `REL-`, sub-decisions `ART-2.1`); the `AF-` series is closed (AF-1 to AF-10 only). Reserve a block with `scripts/next-id.sh PREFIX COUNT OWNER` before writing a plan; it writes a file in `docs/ids` and counts other branches' blocks, so `git fetch` first. The ledgers `docs/decisions.md` and `CHANGES-AFTERGLOW.md` merge as unions, so append rows at the end. An old branch converts with `scripts/check-ids.py migrate` (CI-18 to CI-20).
 - **Docs.** Update `SPEC.md` and `docs/decisions.md` in the same change as the behaviour.
 
 ## Commands

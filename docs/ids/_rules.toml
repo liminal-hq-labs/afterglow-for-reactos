@@ -1,0 +1,12 @@
+# Decision-id rules: ids that are accepted as they stand, and clashes recorded as found.
+#
+# `grandfather` lists ids in `docs/decisions.md` outside every block when the registry began (the flat series from before
+# area prefixes); they are never renumbered. `known_overlap` and `known_duplicate` accept exactly the clash they name and
+# fail if it stops applying. Blocks are not here: each is its own file in this folder.
+#
+# (c) Copyright 2026 Liminal HQ, Scott Morris
+# SPDX-License-Identifier: Apache-2.0 OR MIT
+
+[[grandfather]]
+prefix = "AF"
+numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]

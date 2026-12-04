@@ -1,0 +1,11 @@
+# Decision-id block IMG-10 to IMG-11. Change the status here (reserved, in use, retired); do not edit by hand otherwise.
+#
+# (c) Copyright 2026 Liminal HQ, Scott Morris
+# SPDX-License-Identifier: Apache-2.0 OR MIT
+
+prefix = "IMG"
+first = 10
+last = 11
+owner = "image-host-tools"
+status = "in use"
+source = "docs/id-ranges.toml"

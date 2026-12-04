@@ -1,0 +1,11 @@
+# Decision-id block SETUP-25 to SETUP-26. Change the status here (reserved, in use, retired); do not edit by hand otherwise.
+#
+# (c) Copyright 2026 Liminal HQ, Scott Morris
+# SPDX-License-Identifier: Apache-2.0 OR MIT
+
+prefix = "SETUP"
+first = 25
+last = 26
+owner = "appearance-fix"
+status = "in use"
+source = "docs/id-ranges.toml"
