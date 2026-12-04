@@ -129,3 +129,4 @@ Add a row in the same commit as any change to a ReactOS file.
 | `win32ss/user/user32/misc/desktop.c` | `SPI_SETCURSORS` is handled in `user32` by `LoadUserCursorScheme`, so Mouse Properties applies a scheme at once (SHELL-60) | 2026-12-04 |
 | `win32ss/user/user32/misc/logon.c` | `UpdatePerUserSystemParameters` applies the user's pointer scheme at logon (SHELL-61) | 2026-12-04 |
 | `win32ss/user/user32/include/user32p.h` | Declares `LoadUserCursorScheme` (SHELL-60) | 2026-12-04 |
+| `boot/bootdata/hivedef.inf` | `ScreenSaverIsSecure` is `0`, so "On resume, password protect" is off by default (SHELL-62) | 2026-12-04 |

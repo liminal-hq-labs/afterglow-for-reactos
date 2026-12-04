@@ -85,7 +85,7 @@ The saver for it is `AGLOGON.SCR`, "Afterglow Logon": a separate Liminal HQ prog
 
 ### Licences on the disc
 
-The boot CD carries the licence and credit texts and an Afterglow readme (REL-10 to REL-13). `LICENSES\` at the disc root holds ReactOS's `COPYING`, `COPYING.LIB`, `COPYING3`, `COPYING3.LIB`, `COPYING.ARM` and `CREDITS`, the third-party list as `THIRD-PARTY.txt`, and Liminal HQ's `LICENSE-APACHE` and `LICENSE-MIT`. `README-AFTERGLOW.txt` sits at the disc root next to ReactOS's `readme.txt`. The same files are installed in the Windows folder. The live disc's desktop has an "Afterglow Read Me" shortcut. The readme states that the build is unofficial, where to report bugs and where the corresponding source is, with a written offer.
+The boot CD carries the licence and credit texts and an Afterglow readme (REL-10 to REL-13). `LICENSES\` at the disc root holds ReactOS's `COPYING`, `COPYING.LIB`, `COPYING3`, `COPYING3.LIB`, `COPYING.ARM` and `CREDITS`, the third-party list as `THIRD-PARTY.txt`, and Liminal HQ's `LICENSE-APACHE` and `LICENSE-MIT`. `README-AFTERGLOW.txt` sits at the disc root next to ReactOS's `readme.txt` and carries the line "Afterglow additions (C) 2026 Liminal HQ" after a credit to the ReactOS Team (REL-25). The same files are installed in the Windows folder. The live disc's desktop has an "Afterglow Read Me" shortcut. The readme states that the build is unofficial, where to report bugs and where the corresponding source is, with a written offer.
 
 ### Setup art
 
@@ -174,6 +174,7 @@ Decisions in `docs/decisions.md` are numbered by area prefix (`ART`, `BOOT`, `SE
 | Afterglow commit | `09de123aefacfbc386892c415df2dec4f56a5929` | The afterglow-themes commit the art is rendered from, set in `assets/afterglow/art.toml`. |
 | Afterglow savers commit | `c4d8a1fe0b6c0a82b0a80e385cab996c0e248fe0` | The afterglow-savers commit `AGLOGON.SCR` is built from, set in `assets/afterglow/savers.toml` (SHELL-21). An unmerged pull request's head until the owner merges it. |
 | Logon screen saver | `AGLOGON.SCR`, after 600 s idle | Set in `.DEFAULT` by `LogonScreenSaver` in `syssetup.inf` when Setup installs the system (SHELL-25). A user's own profile and the live disc have none. |
+| Screen saver, password on resume | Off | `ScreenSaverIsSecure` is `0` in `hivedef.inf` (SHELL-62). |
 | Desktop version text | Off | `DisplayVersion` is `0` in `hivesft.inf` (SHELL-10). Safe mode still shows it. |
 | Product name | `ReactOS (Afterglow)` | `ProductName` in `hivesft.inf` (SHELL-11); `winver` and `ver` read it. |
 | 3D Text saver text | `Afterglow` | `Text3D` `DisplayString` in `hivedef.inf` (SHELL-12). |

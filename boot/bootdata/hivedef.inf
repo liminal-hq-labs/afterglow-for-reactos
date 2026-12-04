@@ -1,7 +1,7 @@
 [Version]
 Signature = "$Windows NT$"
 
-; Modified 2026-12-04 for Afterglow for ReactOS (Liminal HQ): 3D Text screen saver text, and Dusk desktop, selection and console colours, and the caption sizes and title colours of the Afterglow style, the pointer shadow and font smoothing on by default (SHELL-12, SHELL-28, SHELL-43, SHELL-51, SHELL-53).
+; Modified 2026-12-04 for Afterglow for ReactOS (Liminal HQ): 3D Text screen saver text, and Dusk desktop, selection and console colours, and the caption sizes and title colours of the Afterglow style, the pointer shadow and font smoothing on by default (SHELL-12, SHELL-28, SHELL-43, SHELL-51, SHELL-53, SHELL-62).
 
 [AddReg]
 
@@ -62,7 +62,8 @@ HKCU,"Control Panel\Desktop","DragWidth",0x00000000,"4"
 HKCU,"Control Panel\Desktop","PaintDesktopVersion",0x00010001,0x0
 HKCU,"Control Panel\Desktop","HungAppTimeout",2,"5000"
 HKCU,"Control Panel\Desktop","ScreenSaveActive",2,"0"
-HKCU,"Control Panel\Desktop","ScreenSaverIsSecure",2,"1"
+; Modified 2026-12-04 for Afterglow for ReactOS (Liminal HQ) (SHELL-62): "On resume, password protect" is off by default, as it is on a fresh Windows install.
+HKCU,"Control Panel\Desktop","ScreenSaverIsSecure",2,"0"
 HKCU,"Control Panel\Desktop","ScreenSaveTimeOut",2,"600"
 HKCU,"Control Panel\Desktop","WaitToKillAppTimeout",2,"20000"
 HKCU,"Control Panel\Desktop","Pattern",2,"(None)"
