@@ -10,6 +10,9 @@
  * Copyright 2009 Owen Rudge for CodeWeavers
  * Copyright 2012-2013 Daniel Jelinski
  *
+ * Afterglow for ReactOS: changed by Liminal HQ, 2026-12-04, so that LVS_EX_INFOTIP sends
+ * LVN_GETINFOTIPW and shows the tip it gets back (see CHANGES-AFTERGLOW.md)
+ *
  * This library is free software; you can redistribute it and/or
  * modify it under the terms of the GNU Lesser General Public
  * License as published by the Free Software Foundation; either
@@ -74,7 +77,6 @@
  * Extended Styles
  *   -- LVS_EX_BORDERSELECT
  *   -- LVS_EX_FLATSB
- *   -- LVS_EX_INFOTIP
  *   -- LVS_EX_LABELTIP
  *   -- LVS_EX_MULTIWORKAREAS
  *   -- LVS_EX_REGIONAL
@@ -85,7 +87,6 @@
  *   
  * Notifications:
  *   -- LVN_BEGINSCROLL, LVN_ENDSCROLL
- *   -- LVN_GETINFOTIP
  *   -- LVN_HOTTRACK
  *   -- LVN_SETDISPINFO
  *
@@ -233,6 +234,8 @@ typedef struct tagLISTVIEW_INFO
 
   /* tooltips */
   HWND hwndToolTip;
+  HWND hwndInfoTip;             /* the tracking tooltip of LVS_EX_INFOTIP, made when first needed */
+  INT iInfoTipItem;             /* the item it shows a tip for, or -1 */
 
   /* items */
   INT nItemCount;		/* the number of items in the list */
@@ -456,6 +459,7 @@ static HIMAGELIST LISTVIEW_SetImageList(LISTVIEW_INFO *, INT, HIMAGELIST);
 static INT LISTVIEW_HitTest(const LISTVIEW_INFO *, LPLVHITTESTINFO, BOOL, BOOL);
 static BOOL LISTVIEW_EndEditLabelT(LISTVIEW_INFO *, BOOL, BOOL);
 static BOOL LISTVIEW_Scroll(LISTVIEW_INFO *, INT, INT);
+static INT LISTVIEW_GetItemTextT(const LISTVIEW_INFO *, INT, LPLVITEMW, BOOL);
 
 /******** Text handling functions *************************************/
 
@@ -3903,13 +3907,133 @@ static inline BOOL LISTVIEW_IsHotTracking(const LISTVIEW_INFO *infoPtr)
  * over the item for a certain period of time.
  *
  */
+/***
+ * DESCRIPTION:
+ * Info tips (LVS_EX_INFOTIP): when the pointer rests on an item the parent is asked for its tip with
+ * LVN_GETINFOTIPW, and a non-empty answer is shown in a tracking tooltip just under the pointer. The tip
+ * goes when the pointer moves to another item or leaves, or a button goes down. Only a Unicode parent is
+ * asked.
+ */
+static void LISTVIEW_HideInfoTip(LISTVIEW_INFO *infoPtr)
+{
+    if (infoPtr->hwndInfoTip && infoPtr->iInfoTipItem != -1)
+    {
+        TTTOOLINFOW ti;
+
+        ZeroMemory(&ti, sizeof(ti));
+        ti.cbSize = sizeof(ti);
+        ti.hwnd = infoPtr->hwndSelf;
+        ti.uId = (UINT_PTR)infoPtr->hwndSelf;
+        SendMessageW(infoPtr->hwndInfoTip, TTM_TRACKACTIVATE, FALSE, (LPARAM)&ti);
+    }
+    infoPtr->iInfoTipItem = -1;
+}
+
+static void LISTVIEW_TrackInfoTip(LISTVIEW_INFO *infoPtr, INT x, INT y)
+{
+    TRACKMOUSEEVENT trackinfo;
+    LVHITTESTINFO ht;
+    const DWORD flags = TME_HOVER | TME_LEAVE;
+
+    if (!(infoPtr->dwLvExStyle & LVS_EX_INFOTIP)) return;
+
+    ZeroMemory(&ht, sizeof(ht));
+    ht.pt.x = x;
+    ht.pt.y = y;
+    LISTVIEW_HitTest(infoPtr, &ht, FALSE, FALSE);
+    if (ht.iItem != infoPtr->iInfoTipItem)
+        LISTVIEW_HideInfoTip(infoPtr);
+
+    /* ask for WM_MOUSEHOVER and WM_MOUSELEAVE; a hover is delivered once, so it is asked for again after each */
+    trackinfo.cbSize = sizeof(trackinfo);
+    trackinfo.dwFlags = TME_QUERY;
+    _TrackMouseEvent(&trackinfo);
+    if ((trackinfo.dwFlags & flags) != flags || trackinfo.hwndTrack != infoPtr->hwndSelf)
+    {
+        trackinfo.dwFlags = flags;
+        trackinfo.dwHoverTime = HOVER_DEFAULT;
+        trackinfo.hwndTrack = infoPtr->hwndSelf;
+        _TrackMouseEvent(&trackinfo);
+    }
+}
+
+static void LISTVIEW_ShowInfoTip(LISTVIEW_INFO *infoPtr, INT x, INT y)
+{
+    WCHAR szText[INFOTIPSIZE];
+    NMLVGETINFOTIPW nm;
+    LVHITTESTINFO ht;
+    LVITEMW item;
+    TTTOOLINFOW ti;
+    POINT pt;
+
+    if (!(infoPtr->dwLvExStyle & LVS_EX_INFOTIP) || infoPtr->notifyFormat != NFR_UNICODE) return;
+
+    ZeroMemory(&ht, sizeof(ht));
+    ht.pt.x = x;
+    ht.pt.y = y;
+    if (LISTVIEW_HitTest(infoPtr, &ht, FALSE, FALSE) < 0 || ht.iItem < 0)
+    {
+        LISTVIEW_HideInfoTip(infoPtr);
+        return;
+    }
+    if (ht.iItem == infoPtr->iInfoTipItem) return;
+
+    /* the text starts as the item's own, as in Windows, so a parent with nothing to add leaves it */
+    szText[0] = UNICODE_NULL;
+    ZeroMemory(&item, sizeof(item));
+    item.mask = LVIF_TEXT;
+    item.iItem = ht.iItem;
+    item.pszText = szText;
+    item.cchTextMax = _countof(szText);
+    LISTVIEW_GetItemTextT(infoPtr, ht.iItem, &item, TRUE);
+
+    ZeroMemory(&nm, sizeof(nm));
+    nm.dwFlags = 0;
+    nm.pszText = szText;
+    nm.cchTextMax = _countof(szText);
+    nm.iItem = ht.iItem;
+    notify_hdr(infoPtr, LVN_GETINFOTIPW, &nm.hdr);
+    szText[_countof(szText) - 1] = UNICODE_NULL;
+
+    if (!szText[0])
+    {
+        LISTVIEW_HideInfoTip(infoPtr);
+        return;
+    }
+
+    if (!infoPtr->hwndInfoTip)
+    {
+        infoPtr->hwndInfoTip = COMCTL32_CreateToolTip(infoPtr->hwndSelf);
+        if (!infoPtr->hwndInfoTip) return;
+        SendMessageW(infoPtr->hwndInfoTip, TTM_SETMAXTIPWIDTH, 0, 320);
+    }
+
+    ZeroMemory(&ti, sizeof(ti));
+    ti.cbSize = sizeof(ti);
+    ti.uFlags = TTF_TRACK | TTF_ABSOLUTE;
+    ti.hwnd = infoPtr->hwndSelf;
+    ti.uId = (UINT_PTR)infoPtr->hwndSelf;
+    ti.lpszText = szText;
+    SendMessageW(infoPtr->hwndInfoTip, TTM_DELTOOLW, 0, (LPARAM)&ti);
+    SendMessageW(infoPtr->hwndInfoTip, TTM_ADDTOOLW, 0, (LPARAM)&ti);
+
+    pt.x = x + 12;
+    pt.y = y + 22;
+    ClientToScreen(infoPtr->hwndSelf, &pt);
+    SendMessageW(infoPtr->hwndInfoTip, TTM_TRACKPOSITION, 0, MAKELPARAM(pt.x, pt.y));
+    SendMessageW(infoPtr->hwndInfoTip, TTM_TRACKACTIVATE, TRUE, (LPARAM)&ti);
+    infoPtr->iInfoTipItem = ht.iItem;
+}
+
 static LRESULT LISTVIEW_MouseHover(LISTVIEW_INFO *infoPtr, INT x, INT y)
 {
     NMHDR hdr;
 
     if (notify_hdr(infoPtr, NM_HOVER, &hdr)) return 0;
 
-    if (LISTVIEW_IsHotTracking(infoPtr))
+    LISTVIEW_ShowInfoTip(infoPtr, x, y);
+
+    if ((infoPtr->dwLvExStyle & LVS_EX_TRACKSELECT) && LISTVIEW_IsHotTracking(infoPtr))
     {
         LVITEMW item;
         POINT pt;
@@ -4137,6 +4261,8 @@ static LRESULT LISTVIEW_MouseMove(LISTVIEW_INFO *infoPtr, WORD fwKeys, INT x, IN
 
     pt.x = x;
     pt.y = y;
+
+    LISTVIEW_TrackInfoTip(infoPtr, x, y);
 
     if (!(fwKeys & MK_LBUTTON))
         infoPtr->bLButtonDown = FALSE;
@@ -9662,6 +9788,7 @@ static LRESULT LISTVIEW_NCCreate(HWND hwnd, WPARAM wParam, const CREATESTRUCTW *
   infoPtr->nFocusedItem = -1;
   infoPtr->nSelectionMark = -1;
   infoPtr->nHotItem = -1;
+  infoPtr->iInfoTipItem = -1;
   infoPtr->redraw = TRUE;
   infoPtr->bNoItemMetrics = TRUE;
   infoPtr->notify_mask = NOTIFY_MASK_UNMASK_ALL;
@@ -11916,7 +12043,12 @@ LISTVIEW_WindowProc(HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lParam)
   case WM_LBUTTONDBLCLK:
     return LISTVIEW_LButtonDblClk(infoPtr, (WORD)wParam, (SHORT)LOWORD(lParam), (SHORT)HIWORD(lParam));
 
+  case WM_MOUSELEAVE:
+    LISTVIEW_HideInfoTip(infoPtr);
+    return 0;
+
   case WM_LBUTTONDOWN:
+    LISTVIEW_HideInfoTip(infoPtr);
     return LISTVIEW_LButtonDown(infoPtr, (WORD)wParam, (SHORT)LOWORD(lParam), (SHORT)HIWORD(lParam));
 
   case WM_LBUTTONUP:
@@ -11950,6 +12082,7 @@ LISTVIEW_WindowProc(HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lParam)
     return LISTVIEW_RButtonDblClk(infoPtr, (WORD)wParam, (SHORT)LOWORD(lParam), (SHORT)HIWORD(lParam));
 
   case WM_RBUTTONDOWN:
+    LISTVIEW_HideInfoTip(infoPtr);
     return LISTVIEW_RButtonDown(infoPtr, (WORD)wParam, (SHORT)LOWORD(lParam), (SHORT)HIWORD(lParam));
 
   case WM_SETCURSOR:

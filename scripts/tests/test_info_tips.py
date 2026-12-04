@@ -28,6 +28,17 @@ class InfoTips(unittest.TestCase):
 		for name in ("PIDSI_COMMENTS", "PID_STG_STORAGETYPE", "PID_STG_WRITETIME", "PID_STG_SIZE"):
 			self.assertIn(name, body)
 
+	def test_the_list_view_sends_the_request_and_shows_the_answer(self):
+		listview = (REPO / "dll" / "win32" / "comctl32" / "listview.c").read_text(encoding="utf-8", errors="replace")
+		body = listview[listview.index("static void LISTVIEW_ShowInfoTip"):]
+		body = body[: body.index("static LRESULT LISTVIEW_MouseHover")]
+		for name in ("LVS_EX_INFOTIP", "LVN_GETINFOTIPW", "TTM_TRACKACTIVATE"):
+			self.assertIn(name, body)
+		self.assertIn("case WM_MOUSELEAVE:", listview)
+		hover = listview[listview.index("static LRESULT LISTVIEW_MouseHover"):]
+		hover = hover[: hover.index("#define SCROLL_LEFT")]
+		self.assertIn("LVS_EX_TRACKSELECT", hover)
+
 	def test_the_default_is_on(self):
 		defaults = (REPO / "dll" / "win32" / "shell32" / "dialogs" / "general.cpp").read_text(encoding="utf-8", errors="replace")
 		self.assertIn("pss->fShowInfoTip = TRUE;", defaults)
