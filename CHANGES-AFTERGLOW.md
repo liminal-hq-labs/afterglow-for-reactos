@@ -68,7 +68,7 @@ Add a row in the same commit as any change to a ReactOS file.
 | `dll/cpl/sysdm/sysdm.rc` | `IDS_DEVS`, the System Properties credits, ends with an "Afterglow for ReactOS (unofficial)" and "Liminal HQ" section after "Wine Team", and a dated notice is added (REL-23, REL-24) | 2026-12-04 |
 | `base/system/winlogon/screensaver.c` | `StartScreenSaver` runs the screen saver as SYSTEM on the logon desktop when nobody is logged on, and ignores a start request that queued before the last input (SHELL-19, SHELL-20) | 2026-12-04 |
 | `dll/win32/syssetup/wizard.c` | `GenerateComputerName` names a new computer `AFTERGLOW-` plus five random characters instead of `REACTOS-` plus seven (SHELL-29) | 2026-12-04 |
-| `dll/win32/syssetup/wizard.c` | The Appearance page selects and scrolls to the theme the setup INF names in `CustomDefaultThemeFile` (or the classic theme), without applying it again (SETUP-20) | 2026-12-04 |
+| `dll/win32/syssetup/wizard.c` | The Appearance page selects the theme the setup INF names in `CustomDefaultThemeFile` (or the classic theme) without applying it again (SETUP-20), and scrolls it into view after the page is shown (SETUP-25) | 2026-12-04 |
 | `dll/win32/syssetup/wizard.c` | `Themes[]` gets Afterglow as the fifth entry, with the preview bitmap `IDB_AFTERGLOW` and the name `IDS_AFTERGLOW` (SETUP-21) | 2026-12-04 |
 | `dll/win32/syssetup/resource.h` | `IDB_AFTERGLOW` (108) and `IDS_AFTERGLOW` (3804) (SETUP-21) | 2026-12-04 |
 | `dll/win32/syssetup/syssetup.rc` | `IDB_AFTERGLOW` names `resources/thmafterglow.bmp` (SETUP-21) | 2026-12-04 |
