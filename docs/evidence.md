@@ -46,6 +46,27 @@ python3 scripts/qemu-shots.py --iso /tmp/iso/bootcd.iso --disk disk.img --out fr
 
 ReactOS does not mount a bare FAT image, it needs a partition table, so `make-fat-disk.py` writes an MBR with one FAT32 (LBA) partition and copies the folder's files into the volume with mtools (`mformat`, `mcopy`; no root). The files appear on the first fixed partition, `C:` on the live disc. Programs started from the Run box (`Win+R`, `meta_l+r`) can be typed with `shift+semicolon` for `:`, `backslash` and `dot`; a capital letter needs `shift+LETTER`. Rebuild by running it again.
 
+## Install a disc
+
+```sh
+python3 scripts/qemu-install.py --iso /tmp/iso/bootcd.iso --disk ~/.cache/afterglow-qa/installed.img --out install-frames
+```
+
+Three runs of the capture tool: text-mode Setup from the CD (it picks "Setup (Text Mode)" and takes the defaults, about 80 s, and ends when the guest restarts), the graphical wizard from the new disk with Alt+N (about two minutes, ends at the finish page's restart) and the first desktop (frames at 60 and 90 s). Frames go to `install-frames/01-text`, `02-wizard` and `03-desktop`. The key times are the ones the first full install used (generous: each page was up within a few seconds), so it may need a slower host's `--time-scale 1.5`; `--cap SECONDS` stops before a stage that would start past the cap, and extra arguments (`--qemu`, `--lock`, `--memory`) go to `qemu-shots.py`.
+
+The ISO's SHA-256 is kept in `DISK.install.json` with the stages done. Run it again with the same disc and the same disk and finished stages are skipped (resume after a failed stage); a different disc, or a disk with no record, is refused, because an install from an older disc proves nothing about this one. `--fresh` deletes the disk and starts again. Not covered: the Appearance page's theme strip (it needs `--mouse` on the wizard stage) and the Optional Components dialog's answer, which Alt+N only dismisses.
+
+## Look at frames
+
+```sh
+python3 scripts/frame-tools.py crop frame.png title.png 190,150,300,40
+python3 scripts/frame-tools.py zoom frame.png icons-6x.png 6 --region 78,744,100,20     # nearest neighbour, pixels stay square
+python3 scripts/frame-tools.py diff before.png after.png --region 0,0,1024,768 --tolerance 4 --out marked.png
+python3 scripts/frame-tools.py strip strip.png frames/frame-*.png --every 3 --width 320 --columns 4
+```
+
+`diff` prints the number of differing pixels and the box around them (`x,y,w,h`) and exits 1 when any differ. `strip` lays out every K-th frame in a contact sheet. They need Pillow (`scripts/requirements-art.txt`); the unit tests skip without it.
+
 ## Compare a region
 
 ```sh
