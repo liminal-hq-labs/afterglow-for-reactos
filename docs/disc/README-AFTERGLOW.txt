@@ -66,6 +66,16 @@ License, version 2.0 or the MIT licence, at your option. Art that is part of
 a ReactOS module is also under that module's licence. A change to a ReactOS
 file takes that file's licence. Each file's own header says which applies.
 
+One program on this disc is not part of ReactOS and is not under the GNU
+General Public License. The logon screen saver, AGLOGON.SCR in the system32
+folder, is Liminal HQ's own program, licensed under either the Apache License,
+version 2.0 or the MIT licence, at your option. Its source is at
+https://github.com/liminal-hq-labs/afterglow-savers, built from commit
+c4d8a1fe0b6c0a82b0a80e385cab996c0e248fe0, and it is written in Rust. The
+parts of the Rust runtime in it (core, alloc and compiler_builtins) are the
+Rust project's, under the same two licences. It contains no ReactOS code.
+The written offer in section 5 covers it.
+
 
 5. Corresponding source and written offer
 -----------------------------------------
@@ -83,6 +93,9 @@ GNU Lesser General Public License. Ask in the repository's issue tracker
 (link in section 3), and name the disc or ISO you have. This offer is valid
 for at least three years from the date you received the disc, and any
 charge will be no more than the cost of physically providing the copy.
+
+The offer also covers the source of AGLOGON.SCR, which is at the address in
+section 4.
 
 To build it yourself, follow the INSTALL file and the building section of
 README.reactos.md in the repository.

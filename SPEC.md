@@ -22,7 +22,7 @@ Afterglow for ReactOS is an unofficial remaster of ReactOS. This repository hold
 |---|---|
 | The ReactOS tree | Everything at the repository root that is not listed below, as ReactOS ships it at `0.4.16-release`. |
 | The patch series | Commits on the default branch after the tag: the boot logo (`ntoskrnl/inbv`) so far. |
-| House files | `README.md`, `SPEC.md`, `AGENTS.md`, `CLAUDE.md`, `CHANGES-AFTERGLOW.md` (the GPL notice of changed ReactOS files), `assets/` (including `assets/afterglow/`, the art manifest and provenance), `docs/`, `scripts/`, `docker/` and `.github/`. |
+| House files | `README.md`, `SPEC.md`, `AGENTS.md`, `CLAUDE.md`, `CHANGES-AFTERGLOW.md` (the GPL notice of changed ReactOS files), `assets/` (including `assets/afterglow/`, the art manifest and provenance, and `savers.toml`, the manifest of built programs), `docs/`, `scripts/`, `docker/` and `.github/`. |
 | CI | `.github/workflows/ci.yml`: checks, and the build of `bootcd.iso`. `.github/workflows/rosbe-image.yml`: builds and publishes the RosBE toolchain image from `docker/rosbe/`. |
 
 ## Behaviour
@@ -73,6 +73,13 @@ The boot CD's `freeldr.ini` (`boot/bootdata/bootcd.ini`) has the same colours, a
 
 Winlogon can run a screen saver at the logon screen, with nobody logged on (SHELL-19). When the system has been idle for the screen saver timeout, win32k asks winlogon to start the saver named by `SCRNSAVE.EXE` in `.DEFAULT` (`HKEY_USERS\.DEFAULT`, SYSTEM's own `HKCU`). Winlogon starts it as SYSTEM on `WinSta0\Winlogon`. A start request that queued before the last input is ignored, so a saver the person has just dismissed does not come back (SHELL-20). The logged-on behaviour is unchanged. Nothing is selected yet: no saver is set in `.DEFAULT`, so the logon screen stays as it was.
 
+The saver for it is `AGLOGON.SCR`, "Afterglow Logon": a separate Liminal HQ program, `Apache-2.0 OR MIT`, written and built in [liminal-hq-labs/afterglow-savers](https://github.com/liminal-hq-labs/afterglow-savers) and committed here as a built file (SHELL-21), like the art but pinned by its source commit (see [docs/savers.md](docs/savers.md)).
+
+- `assets/afterglow/savers.toml` pins the saver repository's `commit` and the SHA-256 of its uncompressed tar, the build `script` and the Rust `toolchain`, and lists each built file: `name`, `to`, `sha256`, `bytes` and the two licences. The pin is an unmerged commit for now and moves to the merge commit after the owner merges (SHELL-27).
+- The file is `base/applications/screensavers/aglogon/AGLOGON.SCR`. Its `CMakeLists.txt` installs it in `reactos/system32` on the boot CD (inside `reactos.cab`) and the live CD, like `logon.scr` and `3dtext.scr` (SHELL-23). ReactOS's `logon.scr` stays and is not selected (SHELL-26).
+- `python3 scripts/check-savers.py --check` requires the committed file to equal the manifest's SHA-256 and size and to be named by its `CMakeLists.txt`; CI's `Savers` job runs it (SHELL-22). It does not rebuild.
+- `README-AFTERGLOW.txt` names the program, its licence, its source repository and the pinned commit, and the written offer covers it (SHELL-24).
+
 ### Licences on the disc
 
 The boot CD carries the licence and credit texts and an Afterglow readme (REL-10 to REL-13). `LICENSES\` at the disc root holds ReactOS's `COPYING`, `COPYING.LIB`, `COPYING3`, `COPYING3.LIB`, `COPYING.ARM` and `CREDITS`, the third-party list as `THIRD-PARTY.txt`, and Liminal HQ's `LICENSE-APACHE` and `LICENSE-MIT`. `README-AFTERGLOW.txt` sits at the disc root next to ReactOS's `readme.txt`. The same files are installed in the Windows folder. The live disc's desktop has an "Afterglow Read Me" shortcut. The readme states that the build is unofficial, where to report bugs and where the corresponding source is, with a written offer.
@@ -109,7 +116,7 @@ Decisions in `docs/decisions.md` are numbered by area prefix (`ART`, `BOOT`, `SE
 ## Interfaces
 
 - **Artefacts:** `bootcd.iso.xz` (the disc, xz-compressed, not zipped) and `afterglow-bootcd-info-<commit>`, containing `SHA256SUMS` and `BUILD-INFO.txt`.
-- **Checks:** `Markdown lint`, `Licence headers`, `Hero banner`, `Decision ids`, `Art` (unit tests, the art re-render and the boot screen layout), `Shell scripts`, `Workflows`, `Changes`, `CI scripts`, `Build i386 (gcc, Release)` and `CI result`, the one check a ruleset requires.
+- **Checks:** `Markdown lint`, `Licence headers`, `Hero banner`, `Decision ids`, `Art` (unit tests, the art re-render and the boot screen layout), `Savers` (the committed built programs against `savers.toml`), `Shell scripts`, `Workflows`, `Changes`, `CI scripts`, `Build i386 (gcc, Release)` and `CI result`, the one check a ruleset requires.
 
 ## Settings and defaults
 
@@ -121,6 +128,7 @@ Decisions in `docs/decisions.md` are numbered by area prefix (`ART`, `BOOT`, `SE
 | Build type | Release | |
 | Boot menu timeout | 10 s | The installed menu: `TimeOut` in the `freeldr.ini` Setup writes (BOOT-11). |
 | Afterglow commit | `fcf4a2e6e399e9b38b1c1547ec4607113d7bfb14` | The afterglow-themes commit the art is rendered from, set in `assets/afterglow/art.toml`. |
+| Afterglow savers commit | `c4d8a1fe0b6c0a82b0a80e385cab996c0e248fe0` | The afterglow-savers commit `AGLOGON.SCR` is built from, set in `assets/afterglow/savers.toml` (SHELL-21). An unmerged pull request's head until the owner merges it. |
 | Desktop version text | Off | `DisplayVersion` is `0` in `hivesft.inf` (SHELL-10). Safe mode still shows it. |
 | Product name | `ReactOS (Afterglow)` | `ProductName` in `hivesft.inf` (SHELL-11); `winver` and `ver` read it. |
 | 3D Text saver text | `Afterglow` | `Text3D` `DisplayString` in `hivedef.inf` (SHELL-12). |

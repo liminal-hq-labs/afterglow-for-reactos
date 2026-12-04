@@ -15,7 +15,7 @@ The group is `ci-<ref>`. A pull request's ref is its own merge ref, so a new pus
 
 ## What runs
 
-- **Always:** Markdown lint, Licence headers, Hero banner, Shell scripts, Workflows and CI scripts. They start at once and do not wait for anything.
+- **Always:** Markdown lint, Licence headers, Hero banner, Shell scripts, Workflows, Savers and CI scripts. They start at once and do not wait for anything.
 - **`Changes`:** reads the pull request's changed files (the API listing, with the old path of a rename) and its labels, and sets `build` to `none`, `targets` or `full`. A push or a dispatch is always `full`; so is a file list the API may have truncated.
 - **`Build i386 (gcc, Release)`:** runs when `build` is not `none`. Every build is a full build for now; the `targets` list is kept for a later partial build. It pulls the image named in `docker/rosbe/IMAGE` and runs configure, build and `bootcd` in it through `scripts/ci-build.sh` (CI-14). The ccache is keyed on the image's digest (CI-16). It uploads `bootcd.iso.xz` as an artefact of its own and `SHA256SUMS` with `BUILD-INFO.txt` as another (CI-15). To change the toolchain, merge a change under `docker/rosbe/`, wait for `RosBE image` to publish, and put the new `name@digest` line from its summary in `docker/rosbe/IMAGE`.
 - **`CI result`:** the one check a ruleset should require. It needs every other job and fails on any that is not a success, except a build that `Changes` rightly skipped (CI-7). A job skipped by its own `if:` counts as passing to GitHub, so without it a failed `Changes` would look green.

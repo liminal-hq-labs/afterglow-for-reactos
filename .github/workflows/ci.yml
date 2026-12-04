@@ -242,6 +242,23 @@ jobs:
       - name: Check the boot and shutdown screen layout
         run: '"${RUNNER_TEMP}/art/bin/python" scripts/check-boot-screen.py'
 
+  # The built Liminal HQ programs committed in the tree are the ones assets/afterglow/savers.toml pins. Standard library only.
+  savers:
+    name: Savers
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+
+      - name: Unit tests
+        run: python3 -I -m unittest discover -s scripts/tests -p 'test_check_savers.py' -v
+
+      - name: Check the committed files against the manifest
+        run: python3 -I scripts/check-savers.py --check
+
   build-i386:
     name: Build i386 (gcc, Release)
     runs-on: ubuntu-24.04
@@ -409,6 +426,7 @@ jobs:
       - dockerfile
       - ids
       - art
+      - savers
       - ci-scripts
       - build-i386
     runs-on: ubuntu-24.04
