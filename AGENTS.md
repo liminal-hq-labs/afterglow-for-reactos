@@ -101,13 +101,13 @@ ReactOS's own files keep their own headers. A C or resource file we add inside a
 - **No ReactOS logo, no endorsement.** Nothing we add uses the ReactOS logo or implies the ReactOS project made it. The name "ReactOS" is used descriptively, and "unofficial" appears wherever a user would otherwise be misled.
 - **No Microsoft files.** Nothing in the tree or the build carries a file from a Microsoft product.
 - **Upstream stays recognizable.** The default branch is the release tag plus a readable series. A reviewer must be able to see our whole change with `git diff 0.4.16-release..afterglow/0.4.16`.
-- **Decision ids have owners.** Decisions are numbered by area (`ART-`, `BOOT-`, `SETUP-`, `IMG-`, `CI-`, `SHELL-`, `REL-`; a sub-decision takes a dot, `ART-2.1`). The flat `AF-` series is closed: `AF-1` to `AF-10` stand and no new `AF-` id is allowed. Reserve a block with `scripts/next-id.sh PREFIX COUNT OWNER` **before writing a plan**; `docs/decisions.md` has the prefix table and `docs/id-ranges.md` the blocks.
+- **Decision ids have owners.** Decisions are numbered by area (`ART-`, `BOOT-`, `SETUP-`, `IMG-`, `CI-`, `SHELL-`, `REL-`; a sub-decision takes a dot, `ART-2.1`). The flat `AF-` series is closed: `AF-1` to `AF-10` stand and no new `AF-` id is allowed. Reserve a block with `scripts/next-id.sh PREFIX COUNT OWNER` **before writing a plan**; Each block is a file in `docs/ids` (`scripts/check-ids.py --print` lists them), and `next-id.sh` also counts other branches' blocks, so `git fetch` first. `docs/decisions.md` and `CHANGES-AFTERGLOW.md` merge as unions: append new rows at the end of the table (CI-18 to CI-20). A branch from before this change converts with `python3 scripts/check-ids.py migrate` after rebasing.
 - **SPEC first.** A change to behaviour, interfaces, settings or defaults updates `SPEC.md` in the same change.
 
 ## Testing
 
 - `bash scripts/check-headers.sh` — SPDX headers on the house folders
-- `python3 scripts/check-ids.py` — decision ids: no overlapping blocks, no duplicates, nothing outside a block, no new `AF-` id (tests: `python3 -m unittest discover -s scripts/tests`)
+- `python3 scripts/check-ids.py` — decision ids: no overlapping blocks, no duplicates, nothing outside a block, no new `AF-` id (`--print` lists the blocks) (tests: `python3 -m unittest discover -s scripts/tests`)
 - `bash scripts/check-banner.sh` — hero banner rules and text fit (needs `xmllint`, `rsvg-convert`, `python3` and Chromium; `--shots DIR` writes frames to look at)
 - `python3 -m unittest discover -s scripts/tests -v` — the art sync tool's unit tests (standard library only)
 - `python3 scripts/qemu-shots.py --iso bootcd.iso --out frames --at 5,15,30 --change 3000` — boot a CI ISO headless and capture frames; `--compare REF --frame IMG --region x,y,w,h --max-diff N` counts differing pixels (see `docs/evidence.md`)

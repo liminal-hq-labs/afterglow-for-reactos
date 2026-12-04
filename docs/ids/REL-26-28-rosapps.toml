@@ -1,0 +1,11 @@
+# Decision-id block REL-26 to REL-28. Change the status here (reserved, in use, retired); do not edit by hand otherwise.
+#
+# (c) Copyright 2026 Liminal HQ, Scott Morris
+# SPDX-License-Identifier: Apache-2.0 OR MIT
+
+prefix = "REL"
+first = 26
+last = 28
+owner = "rosapps"
+status = "in use"
+source = "docs/id-ranges.toml"

@@ -1,0 +1,11 @@
+# Decision-id block REL-10 to REL-18. Change the status here (reserved, in use, retired); do not edit by hand otherwise.
+#
+# (c) Copyright 2026 Liminal HQ, Scott Morris
+# SPDX-License-Identifier: Apache-2.0 OR MIT
+
+prefix = "REL"
+first = 10
+last = 18
+owner = "disc-documents"
+status = "in use"
+source = "docs/decisions.md#numbering"

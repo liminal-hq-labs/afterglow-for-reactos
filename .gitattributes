@@ -91,3 +91,7 @@ scripts/**/*.py text eol=lf
 assets/afterglow/** text eol=lf
 # The disc document is read in Notepad, so it is checked out with CRLF line ends (REL-29).
 docs/disc/AFTERGLOW-CHANGES.txt text eol=crlf
+# Append-only ledgers: two branches that each add rows at the end merge without a conflict (CI-18). A row edited in the middle
+# by both sides is not a conflict either, so the result can hold both versions; `scripts/check-ids.py` catches a duplicated decision id.
+docs/decisions.md merge=union
+CHANGES-AFTERGLOW.md merge=union

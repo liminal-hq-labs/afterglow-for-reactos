@@ -1,0 +1,11 @@
+# Decision-id block REL-19 to REL-24. Change the status here (reserved, in use, retired); do not edit by hand otherwise.
+#
+# (c) Copyright 2026 Liminal HQ, Scott Morris
+# SPDX-License-Identifier: Apache-2.0 OR MIT
+
+prefix = "REL"
+first = 19
+last = 24
+owner = "afterglow-copyright"
+status = "in use"
+source = "docs/id-ranges.toml"

@@ -1,0 +1,11 @@
+# Decision-id block ART-13 to ART-15. Change the status here (reserved, in use, retired); do not edit by hand otherwise.
+#
+# (c) Copyright 2026 Liminal HQ, Scott Morris
+# SPDX-License-Identifier: Apache-2.0 OR MIT
+
+prefix = "ART"
+first = 13
+last = 15
+owner = "art-subdir"
+status = "in use"
+source = "docs/id-ranges.toml"

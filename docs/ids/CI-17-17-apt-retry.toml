@@ -1,0 +1,11 @@
+# Decision-id block CI-17. Change the status here (reserved, in use, retired); do not edit by hand otherwise.
+#
+# (c) Copyright 2026 Liminal HQ, Scott Morris
+# SPDX-License-Identifier: Apache-2.0 OR MIT
+
+prefix = "CI"
+first = 17
+last = 17
+owner = "apt-retry"
+status = "in use"
+source = "docs/id-ranges.toml"

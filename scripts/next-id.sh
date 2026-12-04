@@ -6,9 +6,9 @@
 
 set -euo pipefail
 
-# Finds the first free id after the highest one reserved in docs/id-ranges.toml or used in docs/decisions.md for PREFIX,
-# appends a block of COUNT ids for OWNER with the status reserved, regenerates docs/id-ranges.md and prints the block.
-# Commit both files with the plan that names the block.
+# Finds the first free id after the highest one reserved in docs/ids, on any other local or remote-tracking branch, or used in
+# docs/decisions.md for PREFIX, writes a block of COUNT ids for OWNER with the status reserved as a new file in docs/ids and
+# prints the block. Commit the new file with the plan that names the block. Run `git fetch` first to see other builders' branches.
 
 if [ "$#" -lt 3 ]; then
 	echo "usage: scripts/next-id.sh PREFIX COUNT OWNER [--source PATH]" >&2

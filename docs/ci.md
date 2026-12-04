@@ -41,6 +41,25 @@ More than 8 module directories is `full`. Run `python3 scripts/ci-changes.py --f
 
 Apply the `full-build` label to the pull request, then re-run the workflow (`gh run rerun RUN_ID`). A run reads the label when it starts; a label change alone does not start one (CI-13). A push to `afterglow/**` and a manual dispatch always build.
 
+## Decision ids
+
+The `Decision ids` job runs the unit tests and `python3 scripts/check-ids.py`, then writes the table of every block to the job summary with `--print`.
+
+- **One file per block** (CI-18). `docs/ids/PREFIX-first-last-owner.toml` holds one block: `prefix`, `first`, `last`, `owner`, `status` and `source`. `docs/ids/_rules.toml` holds the grandfathered ids and any accepted clash. A new reservation is a new file, so it cannot conflict with another branch's.
+- **Reserving.** `scripts/next-id.sh PREFIX COUNT OWNER` takes the first id after the highest one in this tree, on any other local or remote-tracking branch (read from the object database, no fetch) or in `docs/decisions.md`. It prints the branches it counted. Run `git fetch` first, or a branch that is not on this machine yet is not seen. With no remote it counts only this tree.
+- **Nothing generated is committed** (CI-20). `--print` shows the table and `--write PATH` saves it.
+- **Converting an old branch.** After rebasing a branch that edited `docs/id-ranges.toml`, git reports it as deleted on one side: run `python3 scripts/check-ids.py migrate`, which writes the branch's blocks as files in `docs/ids` and removes the old file and `docs/id-ranges.md`. Then `git add docs/ids`, `git rm -f --ignore-unmatch docs/id-ranges.toml docs/id-ranges.md` and, if `docs/decisions.md` or `CHANGES-AFTERGLOW.md` also conflicted, keep both sides' rows and delete the conflict markers (the union rule only applies once this change is in the base, so the first rebase over it still conflicts there), then `git add` them and `git rebase --continue`. `migrate --old PATH` reads any copy of the old file and skips blocks already there.
+
+## Ledgers that merge as unions
+
+`.gitattributes` sets `merge=union` on `docs/decisions.md` and `CHANGES-AFTERGLOW.md` (CI-19). Both end in a table that every change appends to, and the union driver keeps both sides' added lines instead of conflicting. `scripts/tests/test_check_ids.py` merges two temporary branches that each append a row and checks both rows are kept, with no conflict marker and one table header.
+
+Limits:
+
+- Append rows at the end of the table. A row that both branches edit in the middle merges silently into both versions rather than conflicting, so read the merged table. `check-ids.py` fails on a decision id that appears twice; nothing catches a repeated `CHANGES-AFTERGLOW.md` row.
+- Two branches that append a whole new section at the same place merge with both sections, in an order you may want to fix.
+- `SPEC.md` stays manual: a conflict there carries meaning and should be resolved by reading it.
+
 ## What this does not catch
 
 A change classified `none` never builds on its pull request. A mistake in `ci.yml` itself, for example, shows up on the push build after the merge. That is the price of skipping the build for workflow, script and documentation changes (CI-3).
