@@ -2,6 +2,31 @@
 
 A phase log, newest first. Each entry says what is done and what is next, so a fresh agent can resume from this file.
 
+## 2026-12-04 — merge batch: from the foundation to a default Afterglow look
+
+### Done
+
+Merged on `afterglow/0.4.16` (pull request numbers):
+
+- **Build and process:** the CI builds in the pinned RosBE image (#19; a cold-cache build about 21 minutes, a warm one a few minutes; the disc uploads as one `bootcd.iso.xz`), the `m4` fix (#20), the tiers and the `CI result` gate (#6, #7, #18), the apt retry (#39), the checkout-only job guard (#25), the QEMU capture tool (#17), the decision-id registry (#2, #29), the art sync with new-file rows and subfolder outputs (#3, #27, #32) and the evidence doc fix (#33).
+- **Boot:** the Afterglow boot logo (#9) and Afterglow's copyright line beside ReactOS's on the boot screen (#40), the disc menu and Setup's installed menu (#11, #10).
+- **Setup and disc:** Setup and live first-page art, the ISO label and the text-mode palette (#21 to #23), the Appearance page with Afterglow as the fifth, pre-selected entry (#38), the licence texts and Afterglow readme on the disc (#16).
+- **Desktop:** the version text off and the product name (#15), Volume Control's master line (#13), console and desktop colours, the computer name, the Read Me and bug link (#30), the logon, About, Shut Down and System Properties art (#31), the Start orb, previews, pointers and message-box icons (#37), the Afterglow style as the default (#41), the Dusk wallpaper and the sound scheme (#42).
+- **Copyright:** Afterglow's line beside ReactOS's in the `cmd` banner, `ver`, the About box and System Properties (#26).
+- **Logon saver:** winlogon can run a saver on the logon desktop (#28), `AGLOGON.SCR` is on the disc as a pinned prebuilt file (#34), and installed systems select it for the logon screen only (#35), after a live-disc test showed the first version made the live window lose focus.
+
+### Seen on screen (QEMU frames in the diary)
+
+The boot splash with both copyright lines, the Afterglow disc menu, the LiveCD page with the Afterglow banner and the Afterglow style, and the live disc keeping focus past the saver timeout.
+
+### Not verified
+
+The installed system (its boot menu, Setup's graphical pages, the first logon), the saver at a logon screen, the Appearance page, the About box's copyright line, the wallpaper and the sounds.
+
+### Next
+
+An install run in QEMU to see the installed system, the remaining art that needs a design (title-bar icon, welcome banner, Logon saver bitmap), the icon families, cards and remaining logos, moving the pin when the saver repository's pull requests merge, and the owner's decisions listed in `Documents/Liminal HQ/Decisions for the owner.md`.
+
 ## 2026-12-04 — Text-mode Setup palette
 
 ### Done
