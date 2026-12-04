@@ -375,6 +375,118 @@
       "upstream_sha256": "693d9aa06d1ffe53d587e83c2d4cff7b0c07548f7a63057f9bd949d7763cac06",
       "licence": "Apache-2.0 OR MIT",
       "module_licence": "GPL-2.0-or-later"
+    },
+    {
+      "path": "win32ss/user/user32/resources/ocr_appstarting.cur",
+      "from": "desktop/pointers/afterglow-working.cur",
+      "sha256": "22e3a5b9ad94637e5ec8902abdb6ed97901c894565c7d9702e07d4d18327aa17",
+      "upstream_sha256": "59d087003ec3be16d2d1f991e2f8d9df49606e01a78fcb046c8cb74c0bf2d812",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
+      "path": "win32ss/user/user32/resources/ocr_cross.cur",
+      "from": "desktop/pointers/afterglow-cross.cur",
+      "sha256": "34ce701b74a9997c03de0ca6762314f8288f7d6452120ea02c39c9d4ec32b4a3",
+      "upstream_sha256": "e63d9ffeb30e4a9abeb3057225fbb09676a5487415b8683105dfd61bf90c66dc",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
+      "path": "win32ss/user/user32/resources/ocr_hand.cur",
+      "from": "desktop/pointers/afterglow-hand.cur",
+      "sha256": "a21353adf0b5a4ef0abc1b67ea10810e0fabce05b6d036d609d6165234e24cd6",
+      "upstream_sha256": "c6d1aabf4e01e7e65c01186174655212db7ff480a97727df3573808ed78e9058",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
+      "path": "win32ss/user/user32/resources/ocr_help.cur",
+      "from": "desktop/pointers/afterglow-help.cur",
+      "sha256": "f514b73d65d73ad4c23427949dc2f7923289452f4d4b85a01af4e23f42f7bba7",
+      "upstream_sha256": "db1a1677fde3b89e6124c94ae454264b4fab191dc82032a21a734f9955df4d68",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
+      "path": "win32ss/user/user32/resources/ocr_ibeam.cur",
+      "from": "desktop/pointers/afterglow-ibeam.cur",
+      "sha256": "ad27d983766b6dabaacfacfb5a9614329123c9ba4f16eb17465955d2da635ded",
+      "upstream_sha256": "8200e36d113d851c9db93a21e4e9ca791d1b6b56c599367a161faaa9da1c48af",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
+      "path": "win32ss/user/user32/resources/ocr_no.cur",
+      "from": "desktop/pointers/afterglow-no.cur",
+      "sha256": "5ec512c6d07e70253cf4b2dfbc6d761ea2f2765f73bcd27664df881a801bdf9c",
+      "upstream_sha256": "b3e8b209318afebe257a69e8dcdce599c4618e8b65650d4b5631652a82cde2be",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
+      "path": "win32ss/user/user32/resources/ocr_normal.cur",
+      "from": "desktop/pointers/afterglow-arrow.cur",
+      "sha256": "48f928da85720ed10c014cb645818b3d76f6dd26c7db7d8f401d5643087fcd65",
+      "upstream_sha256": "49c37ccd94cf9b23bc354221fc76735798ab3200ec9371ecdc7dc57b4d3a7cc2",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
+      "path": "win32ss/user/user32/resources/ocr_sizeall.cur",
+      "from": "desktop/pointers/afterglow-move.cur",
+      "sha256": "d52d8e8d2eb9ba3f1f330196128d4f2d8a9b14ebfbcd8b998c68150824a767e7",
+      "upstream_sha256": "cd84d5336c286644ef576976898c8770d4c839c7475a60bf8c9d321509b841a4",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
+      "path": "win32ss/user/user32/resources/ocr_sizenesw.cur",
+      "from": "desktop/pointers/afterglow-size-nesw.cur",
+      "sha256": "1caa04c04163334eaba91278a9f820069c284dc80c50c68e2d7155c28bc29fb8",
+      "upstream_sha256": "42bf9aed9a96d873d84251a6fe9e552c918109a32f6f8f86b66175a55622880a",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
+      "path": "win32ss/user/user32/resources/ocr_sizens.cur",
+      "from": "desktop/pointers/afterglow-size-ns.cur",
+      "sha256": "07b0304bface09a4522ce353ae8fb3b61ca49e148c824d376f42eca9b3799d89",
+      "upstream_sha256": "c0ec851026b193b27b38d92ecc32f17ccf3fb79925dc3dfd28e70f009575aa39",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
+      "path": "win32ss/user/user32/resources/ocr_sizenwse.cur",
+      "from": "desktop/pointers/afterglow-size-nwse.cur",
+      "sha256": "4ba750a3c8eca6c4c8054859258dbfe2d22478ffc40527987551f80ce4a6547f",
+      "upstream_sha256": "756ff93d566b4c276c8a5e1a05597c39ee67b91c13654a31df19c9671b3f3a40",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
+      "path": "win32ss/user/user32/resources/ocr_sizewe.cur",
+      "from": "desktop/pointers/afterglow-size-we.cur",
+      "sha256": "5a9b035081c944ebde7888dddf2f2cf709a93c0bf43f81940190b5c597d4f059",
+      "upstream_sha256": "e1613b1cb973673e7e8f8c75e39e0ddd903acfaf42c0ce85bc957e5c8b4fd20d",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
+      "path": "win32ss/user/user32/resources/ocr_up.cur",
+      "from": "desktop/pointers/afterglow-up.cur",
+      "sha256": "0e15d9c40a0f3cda67a44855252edfd9a385c309aa0c530ef55de15229e77614",
+      "upstream_sha256": "ff918c5032f980a35df7f18b0bf401676565c6acd8619d6cbc383de19d4d03db",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
+      "path": "win32ss/user/user32/resources/ocr_wait.cur",
+      "from": "desktop/pointers/afterglow-busy.cur",
+      "sha256": "7e72ea700d9c986119ff4fe912470b89c555c56a60be6c023c5c53b681b96d92",
+      "upstream_sha256": "1daadbd4459da71b61e297aade02d958cc9e88230d631593b42efe864eeddc2f",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
     }
   ]
 }

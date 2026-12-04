@@ -74,3 +74,17 @@ Add a row in the same commit as any change to a ReactOS file.
 | `base/shell/explorer/res/bmp/187.bmp` | Replaced with Afterglow's 336 x 35 24-bit preview for `IDB_SYSTRAYPROP_HIDE_NOCLOCK_DESK`, which shows the ReactOS Start flag in stock (SHELL-37) | 2026-12-04 |
 | `base/shell/explorer/res/bmp/188.bmp` | Replaced with Afterglow's 336 x 35 24-bit preview for `IDB_SYSTRAYPROP_SHOW_CLOCK_DESK`, which shows the ReactOS Start flag in stock (SHELL-37) | 2026-12-04 |
 | `base/shell/explorer/res/bmp/189.bmp` | Replaced with Afterglow's 336 x 35 24-bit preview for `IDB_SYSTRAYPROP_SHOW_NOCLOCK_DESK`, which shows the ReactOS Start flag in stock (SHELL-37) | 2026-12-04 |
+| `win32ss/user/user32/resources/ocr_normal.cur` | Replaced with Afterglow's 32 x 32 32-bit the arrow (SHELL-38) | 2026-12-04 |
+| `win32ss/user/user32/resources/ocr_ibeam.cur` | Replaced with Afterglow's 32 x 32 32-bit the text cursor (SHELL-38) | 2026-12-04 |
+| `win32ss/user/user32/resources/ocr_wait.cur` | Replaced with Afterglow's 32 x 32 32-bit the busy pointer (SHELL-38) | 2026-12-04 |
+| `win32ss/user/user32/resources/ocr_cross.cur` | Replaced with Afterglow's 32 x 32 32-bit the crosshair (SHELL-38) | 2026-12-04 |
+| `win32ss/user/user32/resources/ocr_up.cur` | Replaced with Afterglow's 32 x 32 32-bit the up arrow (SHELL-38) | 2026-12-04 |
+| `win32ss/user/user32/resources/ocr_sizenwse.cur` | Replaced with Afterglow's 32 x 32 32-bit the diagonal resize pointer (north-west to south-east) (SHELL-38) | 2026-12-04 |
+| `win32ss/user/user32/resources/ocr_sizenesw.cur` | Replaced with Afterglow's 32 x 32 32-bit the diagonal resize pointer (north-east to south-west) (SHELL-38) | 2026-12-04 |
+| `win32ss/user/user32/resources/ocr_sizewe.cur` | Replaced with Afterglow's 32 x 32 32-bit the horizontal resize pointer (SHELL-38) | 2026-12-04 |
+| `win32ss/user/user32/resources/ocr_sizens.cur` | Replaced with Afterglow's 32 x 32 32-bit the vertical resize pointer (SHELL-38) | 2026-12-04 |
+| `win32ss/user/user32/resources/ocr_sizeall.cur` | Replaced with Afterglow's 32 x 32 32-bit the move pointer (SHELL-38) | 2026-12-04 |
+| `win32ss/user/user32/resources/ocr_no.cur` | Replaced with Afterglow's 32 x 32 32-bit the unavailable pointer (SHELL-38) | 2026-12-04 |
+| `win32ss/user/user32/resources/ocr_appstarting.cur` | Replaced with Afterglow's 32 x 32 32-bit the working-in-background pointer (SHELL-38) | 2026-12-04 |
+| `win32ss/user/user32/resources/ocr_help.cur` | Replaced with Afterglow's 32 x 32 32-bit the help pointer (SHELL-38) | 2026-12-04 |
+| `win32ss/user/user32/resources/ocr_hand.cur` | Replaced with Afterglow's 32 x 32 32-bit the link hand (SHELL-38) | 2026-12-04 |

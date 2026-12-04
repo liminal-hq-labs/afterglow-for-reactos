@@ -336,3 +336,101 @@ to = "base/shell/explorer/res/bmp/189.bmp"  # IDB_SYSTRAYPROP_SHOW_NOCLOCK_DESK 
 upstream_sha256 = "ffa66b6831c99abdf7cab601c8987d364ecc9a42fdb9524ccf71b438ca15cb6a"
 licence = "Apache-2.0 OR MIT"
 module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/pointers/afterglow-arrow.cur"
+to = "win32ss/user/user32/resources/ocr_normal.cur"  # OCR_NORMAL
+upstream_sha256 = "49c37ccd94cf9b23bc354221fc76735798ab3200ec9371ecdc7dc57b4d3a7cc2"
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/pointers/afterglow-ibeam.cur"
+to = "win32ss/user/user32/resources/ocr_ibeam.cur"  # OCR_IBEAM
+upstream_sha256 = "8200e36d113d851c9db93a21e4e9ca791d1b6b56c599367a161faaa9da1c48af"
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/pointers/afterglow-busy.cur"
+to = "win32ss/user/user32/resources/ocr_wait.cur"  # OCR_WAIT
+upstream_sha256 = "1daadbd4459da71b61e297aade02d958cc9e88230d631593b42efe864eeddc2f"
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/pointers/afterglow-cross.cur"
+to = "win32ss/user/user32/resources/ocr_cross.cur"  # OCR_CROSS
+upstream_sha256 = "e63d9ffeb30e4a9abeb3057225fbb09676a5487415b8683105dfd61bf90c66dc"
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/pointers/afterglow-up.cur"
+to = "win32ss/user/user32/resources/ocr_up.cur"  # OCR_UP
+upstream_sha256 = "ff918c5032f980a35df7f18b0bf401676565c6acd8619d6cbc383de19d4d03db"
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/pointers/afterglow-size-nwse.cur"
+to = "win32ss/user/user32/resources/ocr_sizenwse.cur"  # OCR_SIZENWSE
+upstream_sha256 = "756ff93d566b4c276c8a5e1a05597c39ee67b91c13654a31df19c9671b3f3a40"
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/pointers/afterglow-size-nesw.cur"
+to = "win32ss/user/user32/resources/ocr_sizenesw.cur"  # OCR_SIZENESW
+upstream_sha256 = "42bf9aed9a96d873d84251a6fe9e552c918109a32f6f8f86b66175a55622880a"
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/pointers/afterglow-size-we.cur"
+to = "win32ss/user/user32/resources/ocr_sizewe.cur"  # OCR_SIZEWE
+upstream_sha256 = "e1613b1cb973673e7e8f8c75e39e0ddd903acfaf42c0ce85bc957e5c8b4fd20d"
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/pointers/afterglow-size-ns.cur"
+to = "win32ss/user/user32/resources/ocr_sizens.cur"  # OCR_SIZENS
+upstream_sha256 = "c0ec851026b193b27b38d92ecc32f17ccf3fb79925dc3dfd28e70f009575aa39"
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/pointers/afterglow-move.cur"
+to = "win32ss/user/user32/resources/ocr_sizeall.cur"  # OCR_SIZEALL
+upstream_sha256 = "cd84d5336c286644ef576976898c8770d4c839c7475a60bf8c9d321509b841a4"
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/pointers/afterglow-no.cur"
+to = "win32ss/user/user32/resources/ocr_no.cur"  # OCR_NO
+upstream_sha256 = "b3e8b209318afebe257a69e8dcdce599c4618e8b65650d4b5631652a82cde2be"
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/pointers/afterglow-working.cur"
+to = "win32ss/user/user32/resources/ocr_appstarting.cur"  # OCR_APPSTARTING
+upstream_sha256 = "59d087003ec3be16d2d1f991e2f8d9df49606e01a78fcb046c8cb74c0bf2d812"
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/pointers/afterglow-help.cur"
+to = "win32ss/user/user32/resources/ocr_help.cur"  # OCR_HELP
+upstream_sha256 = "db1a1677fde3b89e6124c94ae454264b4fab191dc82032a21a734f9955df4d68"
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/pointers/afterglow-hand.cur"
+to = "win32ss/user/user32/resources/ocr_hand.cur"  # OCR_HAND
+upstream_sha256 = "c6d1aabf4e01e7e65c01186174655212db7ff480a97727df3573808ed78e9058"
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
