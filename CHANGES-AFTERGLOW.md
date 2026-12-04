@@ -182,3 +182,4 @@ Add a row in the same commit as any change to a ReactOS file.
 | `media/CMakeLists.txt` | `add_subdirectory(cursors)` (SHELL-69) | 2026-12-04 |
 | `boot/bootdata/hivesft.inf` | The "Afterglow Outline" and "Afterglow Large" pointer schemes are added; "ReactOS Default" is not changed (SHELL-70) | 2026-12-04 |
 | `base/shell/explorer/syspager.cpp` | `CBalloonQueue::UpdateInfo` ignores a balloon when `EnableBalloonTips` is 0 or the `TaskbarNoNotification` policy is set; a missing value is on, and a dated notice is added (SHELL-71) | 2026-12-04 |
+| `dll/win32/shell32/CDefView.cpp` | `LVN_GETINFOTIPW` is answered with the item's info tip (`GetItemInfoTip`: `IQueryInfo`, else the comment column, else type, date modified and size), unless `ShowInfoTip` is off; a dated notice is added (SHELL-73) | 2026-12-04 |
