@@ -144,3 +144,5 @@ Add a row in the same commit as any change to a ReactOS file.
 | `win32ss/drivers/miniport/vbe/vbemp_reg.inf` | The default mode is 1024 x 768 (SHELL-65) | 2026-12-04 |
 | `boot/bootdata/CMakeLists.txt` | `AFTERGLOW-CHANGES.txt` goes on the disc beside `README-AFTERGLOW.txt` (REL-29) | 2026-12-04 |
 | `.gitattributes` | `docs/disc/AFTERGLOW-CHANGES.txt` is checked out with CRLF line ends, so the disc document reads in Notepad (REL-29) | 2026-12-04 |
+| `dll/win32/cards/res/default/*.bmp` (57 files) | Replaced with Afterglow's 72 x 112 24-bit card bitmaps rendered from the pinned afterglow-themes commit: the 52 classic faces, `FreeCard.bmp`, `Joker.bmp`, the sunset back as `Background_1.bmp`, `XSign.bmp` and `OSign.bmp` (ART-22, ART-23) | 2026-12-04 |
+| `sdk/lib/3rdparty/cardlib/cardwindow.cpp` | The table's base colour is the dusk navy `#1f2554`, not green (SHELL-63) | 2026-12-04 |

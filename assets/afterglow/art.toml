@@ -625,3 +625,402 @@ to = "dll/win32/shell32/res/icons/512.ico"  # shell32.dll IDI_SHELL_WEB_BROWSER 
 upstream_sha256 = "6ed41de156838be7de4e63d057ac12e545bd035621d72a8b82c63e1f5629129a"
 licence = "Apache-2.0 OR MIT"
 module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/cards/card-back-sunset.bmp"
+to = "dll/win32/cards/res/default/Background_1.bmp"  # cards.dll bitmap 54
+upstream_sha256 = "334fa6672fca30570dd1a13c05f78d9a3871bab0a0d2b6490b4c3bca2529ebe0"
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/cards/card-x.bmp"
+to = "dll/win32/cards/res/default/XSign.bmp"  # cards.dll bitmap 67
+upstream_sha256 = "7163d5cbe30985e1c978773e18396ee8131624f7ab570640d7646bf5d87ade6f"
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/cards/card-o.bmp"
+to = "dll/win32/cards/res/default/OSign.bmp"  # cards.dll bitmap 68
+upstream_sha256 = "f1641f0546f98dd60cd3169ec95335dac9d4516589d90d8cf225830cce4e1473"
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/cards/card-01-clubs-ace.bmp"
+to = "dll/win32/cards/res/default/Clubs_Ace.bmp"  # cards.dll bitmap 1
+upstream_sha256 = "db8a85a63b7475bef5d97ea877695f69de6407c616d7d5c26fa8f4b9842fdaf4"
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/cards/card-02-clubs-two.bmp"
+to = "dll/win32/cards/res/default/Clubs_Two.bmp"  # cards.dll bitmap 2
+upstream_sha256 = "26e6d7cc41aa6d0dbd30a4dc9dbc2ab6628ed7793029ae98d80a0a643e88ec6a"
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/cards/card-03-clubs-three.bmp"
+to = "dll/win32/cards/res/default/Clubs_Three.bmp"  # cards.dll bitmap 3
+upstream_sha256 = "7bbca01105a61ec33fccb9d53c0be631f61a180b8c866f84c4406be825a85bb4"
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/cards/card-04-clubs-four.bmp"
+to = "dll/win32/cards/res/default/Clubs_Four.bmp"  # cards.dll bitmap 4
+upstream_sha256 = "785e86c7faeda172970cc7d2eea3af441ee75ccdb92f8630f26d45c07e63cfb2"
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/cards/card-05-clubs-five.bmp"
+to = "dll/win32/cards/res/default/Clubs_Five.bmp"  # cards.dll bitmap 5
+upstream_sha256 = "275339d87210f1d131fe15edf5e3750c7f19dfba7d66c176bc2b089a3fd35330"
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/cards/card-06-clubs-six.bmp"
+to = "dll/win32/cards/res/default/Clubs_Six.bmp"  # cards.dll bitmap 6
+upstream_sha256 = "0048777559b0ee6866a8114289ceeb3140d1fe00a531dcc04743a47fd9ad2bdc"
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/cards/card-07-clubs-seven.bmp"
+to = "dll/win32/cards/res/default/Clubs_Seven.bmp"  # cards.dll bitmap 7
+upstream_sha256 = "ea99cf64138c292317d4dc39d51e75472f75110a0c0c0b5b93d18a9bfa26b6ae"
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/cards/card-08-clubs-eight.bmp"
+to = "dll/win32/cards/res/default/Clubs_Eight.bmp"  # cards.dll bitmap 8
+upstream_sha256 = "f9c7969f3abfcf82c8dc6a7f9be2684cace72c5b391e9aca929f28b7708c5525"
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/cards/card-09-clubs-nine.bmp"
+to = "dll/win32/cards/res/default/Clubs_Nine.bmp"  # cards.dll bitmap 9
+upstream_sha256 = "350f768762e67af3f9b5ca2e2ad5befb29acba0d3083b1d034dc3c86b358d915"
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/cards/card-10-clubs-ten.bmp"
+to = "dll/win32/cards/res/default/Clubs_Ten.bmp"  # cards.dll bitmap 10
+upstream_sha256 = "489ff93f4cc7f8e1df2beecd4bb206f684539e8ccf62a996e356ac735e90ad94"
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/cards/card-11-clubs-jack.bmp"
+to = "dll/win32/cards/res/default/Clubs_Jack.bmp"  # cards.dll bitmap 11
+upstream_sha256 = "740f829f25af4e1277ca4d6566546c80570d1f2a8da2ba5f43d6d109313ea70c"
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/cards/card-12-clubs-queen.bmp"
+to = "dll/win32/cards/res/default/Clubs_Queen.bmp"  # cards.dll bitmap 12
+upstream_sha256 = "af2cf5231920ee7f4463479dee9e724ba7bbb9023d19b4894a6431bf6fc4da0e"
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/cards/card-13-clubs-king.bmp"
+to = "dll/win32/cards/res/default/Clubs_King.bmp"  # cards.dll bitmap 13
+upstream_sha256 = "73c7854684480fbc7a336fb70d5bbc081b5b888ed5618220d2863467dfb15fa4"
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/cards/card-14-diamonds-ace.bmp"
+to = "dll/win32/cards/res/default/Diamonds_Ace.bmp"  # cards.dll bitmap 14
+upstream_sha256 = "99ec1f5adec76ec880f0dfe433ac084f974a7e93b78a77dd66cee09de04157c2"
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/cards/card-15-diamonds-two.bmp"
+to = "dll/win32/cards/res/default/Diamonds_Two.bmp"  # cards.dll bitmap 15
+upstream_sha256 = "5a80b01f35be49dcdf188da24160e1706165d3cb7c5d9e04b7f8072afd121505"
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/cards/card-16-diamonds-three.bmp"
+to = "dll/win32/cards/res/default/Diamonds_Three.bmp"  # cards.dll bitmap 16
+upstream_sha256 = "5bdaa97db8b54860a8d7f7bb60b5e2fbd12687d5c7d34b8c99bc2d95d8037139"
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/cards/card-17-diamonds-four.bmp"
+to = "dll/win32/cards/res/default/Diamonds_Four.bmp"  # cards.dll bitmap 17
+upstream_sha256 = "6d77c6a578f2adbcb2f4c983aa6209ad20d1451322fe66718a709d2577de9fb2"
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/cards/card-18-diamonds-five.bmp"
+to = "dll/win32/cards/res/default/Diamonds_Five.bmp"  # cards.dll bitmap 18
+upstream_sha256 = "edabff33e22ccb72e0bbb4ae490371271f23bc27988ec204cb766292b156630f"
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/cards/card-19-diamonds-six.bmp"
+to = "dll/win32/cards/res/default/Diamonds_Six.bmp"  # cards.dll bitmap 19
+upstream_sha256 = "4aa8062827dad2c36a0e2d389a93daf8ea5f57fb1f9093c93b620d4dc1906663"
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/cards/card-20-diamonds-seven.bmp"
+to = "dll/win32/cards/res/default/Diamonds_Seven.bmp"  # cards.dll bitmap 20
+upstream_sha256 = "fbbdc534b27bfac082708b9bd5b80e54b55e89d0f6268a6658bf9b6bb5ae2038"
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/cards/card-21-diamonds-eight.bmp"
+to = "dll/win32/cards/res/default/Diamonds_Eight.bmp"  # cards.dll bitmap 21
+upstream_sha256 = "830e76a2d0066abd2213b8c63ceabed31cbd81dc2327a38d1bd7158c4114a327"
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/cards/card-22-diamonds-nine.bmp"
+to = "dll/win32/cards/res/default/Diamonds_Nine.bmp"  # cards.dll bitmap 22
+upstream_sha256 = "48d4cd08d382b6869962026c118abc0c2348ae70b6b82d90ad0f37d024775ece"
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/cards/card-23-diamonds-ten.bmp"
+to = "dll/win32/cards/res/default/Diamonds_Ten.bmp"  # cards.dll bitmap 23
+upstream_sha256 = "12a9799e76ddcf2bde6790d99f212c7519fea9717a960ea3d92c5b56268a5546"
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/cards/card-24-diamonds-jack.bmp"
+to = "dll/win32/cards/res/default/Diamonds_Jack.bmp"  # cards.dll bitmap 24
+upstream_sha256 = "90df3d912215034b915a389a25c52a6a392a18d480503c2909866e608486761c"
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/cards/card-25-diamonds-queen.bmp"
+to = "dll/win32/cards/res/default/Diamonds_Queen.bmp"  # cards.dll bitmap 25
+upstream_sha256 = "1e1ef06d8a12d4f8fbdb8898887269dc7df7b8d4b60fa50c5855786aad0099e3"
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/cards/card-26-diamonds-king.bmp"
+to = "dll/win32/cards/res/default/Diamonds_King.bmp"  # cards.dll bitmap 26
+upstream_sha256 = "f3321b68f1c852b61ed58984650730448871da3442415710dd9ab009d9aa7ecb"
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/cards/card-27-hearts-ace.bmp"
+to = "dll/win32/cards/res/default/Hearts_Ace.bmp"  # cards.dll bitmap 27
+upstream_sha256 = "478bacf556275cd29881ece26f28b011fc8429b693f8073d3bbdf22749ce16a6"
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/cards/card-28-hearts-two.bmp"
+to = "dll/win32/cards/res/default/Hearts_Two.bmp"  # cards.dll bitmap 28
+upstream_sha256 = "b1684afe2aa9a2d919b4e24a7b64e9720cfd3641c81e5116fd9d886c80738d3d"
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/cards/card-29-hearts-three.bmp"
+to = "dll/win32/cards/res/default/Hearts_Three.bmp"  # cards.dll bitmap 29
+upstream_sha256 = "12143873804a75a2bbbea694d2a27bdd0cc1a3536cc62fec848b52168837bf22"
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/cards/card-30-hearts-four.bmp"
+to = "dll/win32/cards/res/default/Hearts_Four.bmp"  # cards.dll bitmap 30
+upstream_sha256 = "7952b1de0e09604f3b902586a0fcd52d25bbd6425d6a1fcc642d2f7c806c04fa"
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/cards/card-31-hearts-five.bmp"
+to = "dll/win32/cards/res/default/Hearts_Five.bmp"  # cards.dll bitmap 31
+upstream_sha256 = "2d2245d1cd94471b75ffe3ac79c50f7da9126b23f94aaf6227a39902e9235b16"
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/cards/card-32-hearts-six.bmp"
+to = "dll/win32/cards/res/default/Hearts_Six.bmp"  # cards.dll bitmap 32
+upstream_sha256 = "d7c65ad68a963d16e83adfa9f07d1daadd3ca63cd80568e86bd8ce0cb4f0a7a3"
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/cards/card-33-hearts-seven.bmp"
+to = "dll/win32/cards/res/default/Hearts_Seven.bmp"  # cards.dll bitmap 33
+upstream_sha256 = "1135a217e5f3a5dd9e193e0407f6ff1d4637d3530ed7a995dc6a59d6b79bff37"
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/cards/card-34-hearts-eight.bmp"
+to = "dll/win32/cards/res/default/Hearts_Eight.bmp"  # cards.dll bitmap 34
+upstream_sha256 = "814c28459a449662d6eae52c79a7d9e10a09992c651f96288c5e2a483e366315"
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/cards/card-35-hearts-nine.bmp"
+to = "dll/win32/cards/res/default/Hearts_Nine.bmp"  # cards.dll bitmap 35
+upstream_sha256 = "56e1265b5a4ed49f33e5929cc30d15766a11f094fc1d65ec4d478e402423d1c0"
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/cards/card-36-hearts-ten.bmp"
+to = "dll/win32/cards/res/default/Hearts_Ten.bmp"  # cards.dll bitmap 36
+upstream_sha256 = "a0c2abc8ed41a01c5211d30f5564792ea57748a8a46cf9781ea7cddc7fd24d81"
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/cards/card-37-hearts-jack.bmp"
+to = "dll/win32/cards/res/default/Hearts_Jack.bmp"  # cards.dll bitmap 37
+upstream_sha256 = "8fb12e39533972a012776a6aeb3cbccf66a9e167d0b0d0441b786f18fb86c85e"
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/cards/card-38-hearts-queen.bmp"
+to = "dll/win32/cards/res/default/Hearts_Queen.bmp"  # cards.dll bitmap 38
+upstream_sha256 = "427e2acea23953ba26e8752cc32ca20fb991d5d5de8703a5b95e7a2fd9412cac"
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/cards/card-39-hearts-king.bmp"
+to = "dll/win32/cards/res/default/Hearts_King.bmp"  # cards.dll bitmap 39
+upstream_sha256 = "7026757985ceb21b79cff60704951d58e494dd1f9f9039a03db757493f2c7de6"
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/cards/card-40-spades-ace.bmp"
+to = "dll/win32/cards/res/default/Spades_Ace.bmp"  # cards.dll bitmap 40
+upstream_sha256 = "5425248f95953cef5996c2d19669e5b578e6ace7b1242b9d58c33a74786c1d9e"
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/cards/card-41-spades-two.bmp"
+to = "dll/win32/cards/res/default/Spades_Two.bmp"  # cards.dll bitmap 41
+upstream_sha256 = "828ae57003027f0a9032d8527c0508e851a7a6bc8ee5a736b3e7113b6d46acf9"
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/cards/card-42-spades-three.bmp"
+to = "dll/win32/cards/res/default/Spades_Three.bmp"  # cards.dll bitmap 42
+upstream_sha256 = "a52209398f66003ffa1d4b30b7de96fe8a0f60baa7b91d73f3cb4079f2eeda9a"
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/cards/card-43-spades-four.bmp"
+to = "dll/win32/cards/res/default/Spades_Four.bmp"  # cards.dll bitmap 43
+upstream_sha256 = "9c94e90c98e619c05015ae2e8f8637390178379031cc6a799cd9ee56a36756f6"
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/cards/card-44-spades-five.bmp"
+to = "dll/win32/cards/res/default/Spades_Five.bmp"  # cards.dll bitmap 44
+upstream_sha256 = "7a1a2748f88b4e51613872b056c896850db41970457c45f5fffdb76a67be8bd2"
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/cards/card-45-spades-six.bmp"
+to = "dll/win32/cards/res/default/Spades_Six.bmp"  # cards.dll bitmap 45
+upstream_sha256 = "4cb18685edc7a15f095b228d5eaa8223b656625e94ac5476359f3e029988b05e"
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/cards/card-46-spades-seven.bmp"
+to = "dll/win32/cards/res/default/Spades_Seven.bmp"  # cards.dll bitmap 46
+upstream_sha256 = "98ac8d450dbb51ee6caadb3aec9fb41cf3427af89d306a547f4142583340582c"
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/cards/card-47-spades-eight.bmp"
+to = "dll/win32/cards/res/default/Spades_Eight.bmp"  # cards.dll bitmap 47
+upstream_sha256 = "e5246ce58ec6f00ed791037a8f28aeeecfafc1c3032c366b2314d227268223a7"
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/cards/card-48-spades-nine.bmp"
+to = "dll/win32/cards/res/default/Spades_Nine.bmp"  # cards.dll bitmap 48
+upstream_sha256 = "6cf35b5781bc87b0a8f70747bcd5543504dc39be8b4862828cc910a1cdb9cb94"
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/cards/card-49-spades-ten.bmp"
+to = "dll/win32/cards/res/default/Spades_Ten.bmp"  # cards.dll bitmap 49
+upstream_sha256 = "cc4de4396b6136cc2df255474f31635e7aea858d7b9c1681715be68b119c6000"
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/cards/card-50-spades-jack.bmp"
+to = "dll/win32/cards/res/default/Spades_Jack.bmp"  # cards.dll bitmap 50
+upstream_sha256 = "47987784ad7e8115896e5201ae04f03e3083323be127a820dbabe314b2ba20f8"
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/cards/card-51-spades-queen.bmp"
+to = "dll/win32/cards/res/default/Spades_Queen.bmp"  # cards.dll bitmap 51
+upstream_sha256 = "77f944c9d7192cb3f2393a69f881cf7efa2242897ea49aaddfcfcc01f338650b"
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/cards/card-52-spades-king.bmp"
+to = "dll/win32/cards/res/default/Spades_King.bmp"  # cards.dll bitmap 52
+upstream_sha256 = "be3bd91f7263fa0f153f045229ff7340450d131529f1d733da3a0e6e5fc2d2ef"
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/cards/card-53-free-cell.bmp"
+to = "dll/win32/cards/res/default/FreeCard.bmp"  # cards.dll bitmap 53
+upstream_sha256 = "7a9d183580384eda3d2028a08cc67d24b0246b5e931a1c7c0d83ea9af33f7553"
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/cards/card-66-joker.bmp"
+to = "dll/win32/cards/res/default/Joker.bmp"  # cards.dll bitmap 66
+upstream_sha256 = "e18db6e097cf8a27fd3c41fbf4398151a86296c95ca613cb07b6b2003b2e314c"
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"

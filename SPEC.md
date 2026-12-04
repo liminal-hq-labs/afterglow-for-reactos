@@ -53,7 +53,7 @@ Afterglow art is rendered from the masters in [liminal-hq/afterglow-themes](http
 - `scripts/requirements-art.txt` pins Pillow and numpy by hash (ART-14). numpy is used by the pointer and style renders.
 - `python3 scripts/sync-art.py --check` writes nothing and exits 1 if any target or the provenance file differs from a fresh render. It exits 2 when the pin, the tarball or the renderer fails.
 - `art-provenance.json` is generated and never edited: the source pin, and for each file its path, hashes and licences. It has no dates or paths, so a re-run is byte-identical.
-- The manifest has eighty-seven `[[file]]` entries: the boot logo over `ntoskrnl/inbv/resources/logo.bmp`, the eight Setup and live first-page bitmaps of [Setup art](#setup-art), the twelve logon, About, Shut Down and System Properties bitmaps of [Logon and dialog art](#logon-and-dialog-art), the Start orb, menu banner and Properties previews, fourteen pointers and five message-box icons of [Start menu and pointers](#start-menu-and-pointers), the new Afterglow preview of the [Appearance page](#appearance-page), the style of the [Visual style](#visual-style), the wallpaper and 16 sounds of [Wallpaper and sounds](#wallpaper-and-sounds), the Show Desktop icon of [Show Desktop icon](#show-desktop-icon), and the browser icon over `shell32.dll`'s `res/icons/512.ico`.
+- The manifest has 144 `[[file]]` entries: the boot logo over `ntoskrnl/inbv/resources/logo.bmp`, the eight Setup and live first-page bitmaps of [Setup art](#setup-art), the twelve logon, About, Shut Down and System Properties bitmaps of [Logon and dialog art](#logon-and-dialog-art), the Start orb, menu banner and Properties previews, fourteen pointers and five message-box icons of [Start menu and pointers](#start-menu-and-pointers), the new Afterglow preview of the [Appearance page](#appearance-page), the style of the [Visual style](#visual-style), the wallpaper and 16 sounds of [Wallpaper and sounds](#wallpaper-and-sounds), the Show Desktop icon of [Show Desktop icon](#show-desktop-icon), the browser icon over `shell32.dll`'s `res/icons/512.ico`, and the 57 card bitmaps of [Cards](#cards).
 
 ### Boot screen
 
@@ -117,6 +117,16 @@ The Start button, the Start menu's side banner and the Taskbar and Start Menu Pr
 - `base/shell/explorer/res/bmp/145.bmp` to `155.bmp`, `170.bmp`, `171.bmp` and `180.bmp` to `189.bmp`: the 23 previews on the pages of Taskbar and Start Menu Properties. They are 24-bit, where stock has 4-bit and 8-bit files; the dialog loads them at the screen's depth.
 - `win32ss/user/user32/resources/ocr_*.cur`: the arrow, text cursor, busy, crosshair, up arrow, four resize pointers, move, unavailable, working, help and link hand (14 files). Each is one 32 x 32 32-bit frame; the busy and working pointers are the static images, not animated. The `pen`, `icon`, `size`, `cdautostart` and `dragobject` pointers and the pointer scheme names stay stock (SHELL-39).
 - `win32ss/user/user32/resources/oic_{sample,bang,ques,hand,note}.ico`: the default program icon and the warning, question, error and information icons of message boxes. Each has 16, 32 and 48 px 32-bit frames. The title-bar logo icon `oic_reactos.ico` stays ReactOS's (SHELL-40).
+
+### Cards
+
+Solitaire and Spider draw Afterglow's cards (ART-22, SHELL-63). `scripts/sync-art.py` renders 57 bitmaps from `desktop/cards` at the pin and commits them over the stock files in `dll/win32/cards/res/default/`, the default card style that `cards.dll` embeds:
+
+- The 52 faces in the classic style, the Free Cell card (resource 53) and the joker (66): `Clubs_Ace.bmp` to `Spades_King.bmp`, `FreeCard.bmp` and `Joker.bmp`. The classic faces are the shipped style; the horizon and pixel faces stay in the themes repository as alternatives and are not taken (ART-23).
+- The sunset card back over `Background_1.bmp` (resource 54, the default back) and the tic-tac-toe `XSign.bmp` and `OSign.bmp` (67, 68). `Background_2.bmp` to `Background_12.bmp`, the other selectable backs, stay ReactOS's.
+- Each bitmap is 72 x 112, the stock size, but 24-bit where stock is 8-bit (24,246 bytes against 9,142). `cards.rc` is unchanged: `cardlib` loads each with `LoadBitmap` and copies it with `BitBlt`, so the depth does not matter. The `[[file]]` rows give `module_licence = "LGPL-2.1-or-later"`, the licence of `cards.dll`.
+
+The table is the dusk felt `#1f2554`, the deepest tone of the card back's sky. `CardWindow::CardWindow` in `sdk/lib/3rdparty/cardlib/cardwindow.cpp` sets it as the base colour, and `cardlib` calculates the empty piles, buttons and highlights from that one colour, so Solitaire and Spider (the programs that link `cardlib`) change together with no change of their own (SHELL-63). A dated notice marks the changed line.
 
 ### Pointer shadow
 

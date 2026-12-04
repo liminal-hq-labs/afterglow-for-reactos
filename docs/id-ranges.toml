@@ -341,3 +341,19 @@ last = 29
 owner = "disc-document"
 status = "in use"
 source = "docs/id-ranges.toml"
+
+[[block]]
+prefix = "ART"
+first = 22
+last = 23
+owner = "cards"
+status = "in use"
+source = "docs/id-ranges.toml"
+
+[[block]]
+prefix = "SHELL"
+first = 63
+last = 64
+owner = "cards-felt"
+status = "in use"
+source = "docs/id-ranges.toml"
