@@ -107,8 +107,12 @@ class WorkflowGuard(unittest.TestCase):
 		missing = sorted(set(self.jobs) - {"ci-result"} - set(needed_by(self.jobs["ci-result"])))
 		self.assertEqual(missing, [], "add these jobs to ci-result.needs")
 
-	def test_ci_result_always_runs(self):
-		self.assertIn("    if: always()", self.jobs["ci-result"])
+	def test_ci_result_runs_after_failures_but_not_on_a_cancelled_run(self):
+		# always() would run the gate on a run a newer event cancelled; it fails there, and a failed check on a commit
+		# blocks the merge even when a later run passes (CI-13). !cancelled() still runs after a failed job.
+		job = self.jobs["ci-result"]
+		self.assertIn("    if: ${{ !cancelled() }}", job)
+		self.assertNotIn("    if: always()", job)
 
 	def test_ci_result_is_named_for_the_ruleset(self):
 		self.assertIn("    name: CI result", self.jobs["ci-result"])

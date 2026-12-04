@@ -53,3 +53,11 @@ source = "docs/decisions.md#numbering"
 [[grandfather]]
 prefix = "AF"
 numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+
+[[block]]
+prefix = "CI"
+first = 13
+last = 13
+owner = "ci-gate-fix"
+status = "in use"
+source = "docs/id-ranges.toml"
