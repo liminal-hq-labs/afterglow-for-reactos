@@ -18,6 +18,7 @@ Status: **reserved** (no rows in `decisions.md` yet), **in use** (some rows are 
 | ART-16 to ART-17 | copyright-art | in use | [id-ranges.toml](id-ranges.toml) |
 | ART-18 to ART-19 | afterglow-style | in use | [id-ranges.toml](id-ranges.toml) |
 | ART-20 to ART-21 | desktop-media | in use | [id-ranges.toml](id-ranges.toml) |
+| ART-22 to ART-23 | cards | in use | [id-ranges.toml](id-ranges.toml) |
 
 ## BOOT
 
@@ -71,6 +72,7 @@ Status: **reserved** (no rows in `decisions.md` yet), **in use** (some rows are 
 | SHELL-55 to SHELL-58 | showdesk-browser | in use | [id-ranges.toml](id-ranges.toml) |
 | SHELL-59 to SHELL-61 | pointer-switch | in use | [id-ranges.toml](id-ranges.toml) |
 | SHELL-62 | quiet-defaults | in use | [id-ranges.toml](id-ranges.toml) |
+| SHELL-63 to SHELL-64 | cards-felt | in use | [id-ranges.toml](id-ranges.toml) |
 | SHELL-65 | display-default | in use | [id-ranges.toml](id-ranges.toml) |
 
 ## REL
