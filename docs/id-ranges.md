@@ -13,6 +13,7 @@ Status: **reserved** (no rows in `decisions.md` yet), **in use** (some rows are 
 | Range | Owner | Status | Source |
 |---|---|---|---|
 | ART-1 to ART-9 | Art sync stack | in use | [decisions.md](decisions.md#numbering) |
+| ART-10 to ART-12 | art-tooling | in use | [decisions.md](decisions.md#numbering) |
 
 ## BOOT
 

@@ -117,3 +117,11 @@ last = 16
 owner = "use-rosbe-image"
 status = "in use"
 source = "docs/id-ranges.toml"
+
+[[block]]
+prefix = "ART"
+first = 10
+last = 12
+owner = "art-tooling"
+status = "in use"
+source = "docs/decisions.md#numbering"

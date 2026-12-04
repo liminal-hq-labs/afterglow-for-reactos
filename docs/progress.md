@@ -2,6 +2,21 @@
 
 A phase log, newest first. Each entry says what is done and what is next, so a fresh agent can resume from this file.
 
+## 2026-12-04 — art tool places new files
+
+### Done
+
+- `scripts/sync-art.py` takes a `new = true` row that creates a file the tree does not have, with refusals for a missing target without `new`, an existing target with it, a target outside the ReactOS module folders and a git-ignored target. `--pin COMMIT` prints the tar SHA-256 for a commit. Decisions ART-10 to ART-12. Unit tests cover each case with a fake tarball.
+- The afterglow-themes pin moved to `d2ad3503ab61` (PR #66). The logo render is byte-identical, and the provenance changed only in its `source` block.
+
+### Not verified
+
+- No `new = true` row is in the manifest yet, so the path is tested only against the fake tree.
+
+### Next
+
+- The rows that add the Start `.bmp` files and the style module use `new = true`.
+
 ## 2026-12-04 — the build runs in the RosBE image
 
 ### Done

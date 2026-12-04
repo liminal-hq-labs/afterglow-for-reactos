@@ -75,6 +75,20 @@ class SyncArt(unittest.TestCase):
 		)
 		(self.repo / "assets" / "afterglow" / "art.toml").write_text(text)
 
+	def write_new_manifest(self, to="media/new/x.bmp", extra=""):
+		"""The usual row plus a `new = true` row that creates `to`."""
+		self.write_manifest()
+		manifest = self.repo / "assets" / "afterglow" / "art.toml"
+		manifest.write_text(
+			manifest.read_text()
+			+ f'\n[[file]]\nfrom = "desktop/boot/x.bmp"\nto = "{to}"\nnew = true\n{extra}'
+			'licence = "Apache-2.0 OR MIT"\nmodule_licence = "Apache-2.0 OR MIT"\n'
+		)
+
+	@property
+	def created(self):
+		return self.repo / "media" / "new" / "x.bmp"
+
 	def run_tool(self, *args, tarball=True, env=None):
 		command = [sys.executable, str(TOOL), "--root", str(self.repo), "--cache", str(self.cache)]
 		if tarball:
@@ -204,6 +218,132 @@ class SyncArt(unittest.TestCase):
 		done = self.run_tool("--check", "--source", str(tree), tarball=False, env={"CI": "true"})
 		self.assertEqual(done.returncode, 1)
 		self.assertIn("CI", done.stderr)
+
+	def test_a_new_file_is_created_recorded_and_then_left_alone(self):
+		self.write_new_manifest()
+		first = self.run_tool()
+		self.assertEqual(first.returncode, 0, first.stderr)
+		self.assertEqual(self.created.read_bytes(), RENDER)
+		rows = {row["path"]: row for row in json.loads(self.provenance.read_text())["files"]}
+		self.assertTrue(rows["media/new/x.bmp"]["new"])
+		self.assertNotIn("upstream_sha256", rows["media/new/x.bmp"])
+		self.assertEqual(rows["media/new/x.bmp"]["sha256"], sha(RENDER))
+		self.assertNotIn("new", rows["res/x.bmp"])
+		before = (self.created.stat().st_mtime_ns, self.provenance.read_bytes())
+		second = self.run_tool()
+		self.assertEqual(second.returncode, 0, second.stderr)
+		self.assertEqual(before, (self.created.stat().st_mtime_ns, self.provenance.read_bytes()))
+		self.assertEqual(self.run_tool("--check").returncode, 0)
+
+	def test_a_new_file_replaces_the_last_render_when_the_pin_moves(self):
+		self.write_new_manifest()
+		self.run_tool()
+		newer = b"afterglow bitmap, newer\n"
+		self.tar_sha = make_tarball(self.tarball, render=newer)
+		self.write_new_manifest()
+		manifest = self.repo / "assets" / "afterglow" / "art.toml"
+		manifest.write_text(manifest.read_text().replace(COMMIT, "b" * 40).replace(sha(RENDER), self.tar_sha))
+		done = self.run_tool()
+		self.assertEqual(done.returncode, 0, done.stderr)
+		self.assertEqual(self.created.read_bytes(), newer)
+
+	def test_check_fails_while_a_new_file_is_missing(self):
+		self.write_new_manifest()
+		self.run_tool()
+		self.created.unlink()
+		done = self.run_tool("--check")
+		self.assertEqual(done.returncode, 1)
+		self.assertIn("media/new/x.bmp is missing", done.stdout)
+
+	def test_check_fails_on_an_edited_new_file(self):
+		self.write_new_manifest()
+		self.run_tool()
+		self.created.write_bytes(b"edited\n")
+		done = self.run_tool("--check")
+		self.assertEqual(done.returncode, 1)
+		self.assertIn("media/new/x.bmp", done.stdout)
+
+	def test_a_hand_edited_new_file_is_refused_unless_forced(self):
+		self.write_new_manifest()
+		self.run_tool()
+		self.created.write_bytes(b"edited by hand\n")
+		refused = self.run_tool()
+		self.assertEqual(refused.returncode, 1)
+		self.assertIn("refused", refused.stdout)
+		self.assertEqual(self.created.read_bytes(), b"edited by hand\n")
+		self.assertEqual(self.run_tool("--force").returncode, 0)
+		self.assertEqual(self.created.read_bytes(), RENDER)
+
+	def test_a_row_without_new_whose_target_is_missing_is_refused(self):
+		self.write_manifest(to="res/z.bmp")
+		done = self.run_tool()
+		self.assertEqual(done.returncode, 2)
+		self.assertIn("new = true", done.stderr)
+		self.assertFalse((self.repo / "res" / "z.bmp").exists())
+
+	def test_a_tracked_target_deleted_from_the_tree_is_refused(self):
+		self.target.unlink()
+		done = self.run_tool()
+		self.assertEqual(done.returncode, 2)
+		self.assertIn("missing from the working tree", done.stderr)
+
+	def test_a_new_row_whose_target_exists_is_refused(self):
+		for name, tracked in (("untracked", False), ("tracked", True)):
+			with self.subTest(name):
+				self.created.parent.mkdir(parents=True, exist_ok=True)
+				self.created.write_bytes(STOCK)
+				if tracked:
+					self.git("add", "media/new/x.bmp")
+				self.write_new_manifest()
+				done = self.run_tool()
+				self.assertEqual(done.returncode, 2)
+				self.assertIn("already exists", done.stderr)
+				self.assertEqual(self.created.read_bytes(), STOCK)
+				if tracked:
+					self.git("rm", "-q", "-f", "media/new/x.bmp")
+
+	def test_a_new_row_cannot_claim_a_file_the_provenance_calls_a_replacement(self):
+		self.created.parent.mkdir(parents=True)
+		self.created.write_bytes(STOCK)
+		self.git("add", "media/new/x.bmp")
+		self.write_manifest(to="media/new/x.bmp")
+		self.assertEqual(self.run_tool().returncode, 0)
+		self.git("rm", "-q", "-f", "--cached", "media/new/x.bmp")
+		self.write_new_manifest()
+		manifest = self.repo / "assets" / "afterglow" / "art.toml"
+		manifest.write_text(manifest.read_text().split("[[file]]")[0] + "[[file]]" + manifest.read_text().split("[[file]]")[2])
+		done = self.run_tool()
+		self.assertEqual(done.returncode, 2)
+		self.assertIn("replaced file", done.stderr)
+
+	def test_a_new_row_with_an_upstream_hash_is_refused(self):
+		self.write_new_manifest(extra=f'upstream_sha256 = "{sha(STOCK)}"\n')
+		done = self.run_tool()
+		self.assertEqual(done.returncode, 2)
+		self.assertIn("no upstream_sha256", done.stderr)
+
+	def test_new_targets_outside_the_allowed_folders_are_refused(self):
+		for to in ("assets/afterglow/x.bmp", "scripts/x.bmp", "docs/x.bmp", ".github/x.bmp", "misc/x.bmp", "media/../x.bmp", "/media/x.bmp"):
+			with self.subTest(to):
+				self.write_new_manifest(to=to)
+				done = self.run_tool()
+				self.assertEqual(done.returncode, 2)
+				self.assertFalse((self.repo / "misc").exists())
+
+	def test_a_new_target_git_ignores_is_refused(self):
+		(self.repo / ".gitignore").write_text("media/new/\n")
+		self.write_new_manifest()
+		done = self.run_tool()
+		self.assertEqual(done.returncode, 2)
+		self.assertIn("ignores", done.stderr)
+		self.assertFalse(self.created.exists())
+
+	def test_pin_prints_the_tar_hash_without_touching_the_tree(self):
+		done = self.run_tool("--pin", COMMIT)
+		self.assertEqual(done.returncode, 0, done.stderr)
+		self.assertEqual(done.stdout.strip(), self.tar_sha)
+		self.assertEqual(self.target.read_bytes(), STOCK)
+		self.assertEqual(self.run_tool("--pin", "nope").returncode, 2)
 
 
 if __name__ == "__main__":
