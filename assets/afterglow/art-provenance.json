@@ -7,5 +7,14 @@
     "tar_sha256": "a812d6c47ed7dd8488680ef6f6fefeb7e218e19a2a2c631c128e45199cfd7713",
     "url": "https://codeload.github.com/liminal-hq/afterglow-themes/tar.gz/fcf4a2e6e399e9b38b1c1547ec4607113d7bfb14"
   },
-  "files": []
+  "files": [
+    {
+      "path": "ntoskrnl/inbv/resources/logo.bmp",
+      "from": "desktop/boot/afterglow-logo-rle4.bmp",
+      "sha256": "1180132b2d01cf984f5d18f8672fa3dcf34aa3c64dae8e1773b0f61c1254c43a",
+      "upstream_sha256": "693d9aa06d1ffe53d587e83c2d4cff7b0c07548f7a63057f9bd949d7763cac06",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    }
+  ]
 }

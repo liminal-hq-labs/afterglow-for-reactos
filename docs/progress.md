@@ -2,6 +2,28 @@
 
 A phase log, newest first. Each entry says what is done and what is next, so a fresh agent can resume from this file.
 
+## 2026-12-04 — Afterglow boot logo
+
+### Done
+
+- The logo entry in `assets/afterglow/art.toml`, and `ntoskrnl/inbv/resources/logo.bmp` rendered over the stock bitmap (11,302 bytes, SHA-256 `1180132b…`, equal to Afterglow's `SHA256SUMS`), with `art-provenance.json` regenerated.
+- The three shutdown-screen constants in `ntoskrnl/inbv/logo.h`: logo at 113, 23, message at 213, 405. No other ReactOS source changed.
+- `scripts/check-boot-screen.py` and its unit tests: the layout from the source tree, and with `--kernel` the RT_BITMAP 5 and 13 resources of a built kernel. The `Art` job runs the layout check, and the build job runs the kernel check after `Build` (BOOT-2).
+- The `Art` job had only a checkout step in the merged art-sync change; its install, unit test and `--check` steps are now in it.
+- `CHANGES-AFTERGLOW.md` starts the GPL 2(a) notice with the two changed files (BOOT-3). Decisions BOOT-1 to BOOT-3.
+- Model screenshots from `--shots` match the planner's `model-shutdown-proposed.png` exactly and `model-boot.png` apart from the progress bar fill.
+
+### Not verified
+
+- No kernel was built or booted here (no toolchain). The resource ids, the RLE path and the shutdown screen at run time are unproven until CI builds the branch and the ISO is booted.
+- The `Art` job and the kernel step have not run on GitHub.
+
+### Next
+
+- When the pull request has an ISO: run `check-boot-screen.py --kernel` on its `ntoskrnl.exe` and boot it in QEMU; try the shutdown screen with `acpi=off`.
+- The other boot-screen bitmaps (copyright, shutdown message, `/SOS` header) stay stock until Afterglow draws them; each is one `[[file]]` row.
+- A stock-logo kernel as a second target needs the stock bitmap kept somewhere.
+
 ## 2026-12-04 — image gets m4, and a host-tools check
 
 ### Done
