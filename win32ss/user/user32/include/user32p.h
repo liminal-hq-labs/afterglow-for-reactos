@@ -132,5 +132,6 @@ HRESULT User32GetSystemFilePath(_Out_writes_(cchBuffer) PWSTR lpBuffer, _In_ SIZ
 BOOL WINAPI UpdatePerUserImmEnabling(VOID);
 VOID APIENTRY CliImmInitializeHotKeys(DWORD dwAction, HKL hKL);
 VOID IntLoadPreloadKeyboardLayouts(VOID);
+VOID LoadUserCursorScheme(VOID); /* Afterglow for ReactOS: Liminal HQ, 2026-12-04 */
 
 /* EOF */

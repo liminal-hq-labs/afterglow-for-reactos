@@ -5,6 +5,10 @@
  * COPYRIGHT:   Copyright Jérôme Gardou <jerome.gardou@reactos.org>
  *              Copyright 2022-2025 Doug Lyons <douglyons@douglyons.com>
  *              Copyright 2025 Katayama Hirofumi MZ <katayama.hirofumi.mz@gmail.com>
+ *
+ * Afterglow for ReactOS: changed by Liminal HQ, 2026-12-04, to apply the
+ * pointer scheme from the registry to the system cursors with
+ * LoadUserCursorScheme (see CHANGES-AFTERGLOW.md)
  */
 
 #include <user32.h>
@@ -289,6 +293,75 @@ VOID LoadSystemCursors(VOID)
        NtUserSetSystemCursor(LoadImageW( 0, IDC_APPSTARTING, IMAGE_CURSOR, 0, 0, LR_DEFAULTSIZE ), OCR_APPSTARTING);
        NtUserSetSystemCursor(LoadImageW( 0, IDC_HELP,        IMAGE_CURSOR, 0, 0, LR_DEFAULTSIZE ), OCR_HELP);
    }
+}
+
+/*
+ * Applies the pointer scheme in HKCU\Control Panel\Cursors to the system
+ * cursors, in place. A value that names a file loads that file at its own
+ * size; an empty or missing value restores the built-in pointer.
+ */
+VOID LoadUserCursorScheme(VOID)
+{
+    static const struct
+    {
+        LPCWSTR pszValue;
+        LPCWSTR pszBuiltIn;
+        DWORD dwId;
+    } schemeCursors[] =
+    {
+        { L"Arrow",       IDC_ARROW,       OCR_NORMAL },
+        { L"Help",        IDC_HELP,        OCR_HELP },
+        { L"AppStarting", IDC_APPSTARTING, OCR_APPSTARTING },
+        { L"Wait",        IDC_WAIT,        OCR_WAIT },
+        { L"Crosshair",   IDC_CROSS,       OCR_CROSS },
+        { L"IBeam",       IDC_IBEAM,       OCR_IBEAM },
+        { L"No",          IDC_NO,          OCR_NO },
+        { L"SizeNS",      IDC_SIZENS,      OCR_SIZENS },
+        { L"SizeWE",      IDC_SIZEWE,      OCR_SIZEWE },
+        { L"SizeNWSE",    IDC_SIZENWSE,    OCR_SIZENWSE },
+        { L"SizeNESW",    IDC_SIZENESW,    OCR_SIZENESW },
+        { L"SizeAll",     IDC_SIZEALL,     OCR_SIZEALL },
+        { L"UpArrow",     IDC_UPARROW,     OCR_UP },
+        { L"Hand",        IDC_HAND,        OCR_HAND },
+    };
+    WCHAR szValue[MAX_PATH], szPath[MAX_PATH];
+    DWORD cbValue, dwType;
+    HCURSOR hCursor;
+    HKEY hKey;
+    UINT i;
+
+    if (RegOpenKeyExW(HKEY_CURRENT_USER, L"Control Panel\\Cursors", 0, KEY_READ, &hKey) != ERROR_SUCCESS)
+        return;
+
+    for (i = 0; i < _countof(schemeCursors); i++)
+    {
+        hCursor = NULL;
+        cbValue = sizeof(szValue) - sizeof(WCHAR);
+        szValue[0] = UNICODE_NULL;
+        if (RegQueryValueExW(hKey, schemeCursors[i].pszValue, NULL, &dwType,
+                             (LPBYTE)szValue, &cbValue) == ERROR_SUCCESS &&
+            (dwType == REG_SZ || dwType == REG_EXPAND_SZ))
+        {
+            szValue[cbValue / sizeof(WCHAR)] = UNICODE_NULL;
+            if (szValue[0] &&
+                ExpandEnvironmentStringsW(szValue, szPath, _countof(szPath)) &&
+                szPath[0])
+            {
+                hCursor = LoadImageW(NULL, szPath, IMAGE_CURSOR, 0, 0, LR_LOADFROMFILE);
+            }
+        }
+
+        /* No file, or one that did not load: the built-in pointer */
+        if (!hCursor)
+        {
+            hCursor = LoadImageW(0, schemeCursors[i].pszBuiltIn, IMAGE_CURSOR,
+                                 0, 0, LR_DEFAULTSIZE);
+        }
+        if (hCursor)
+            NtUserSetSystemCursor(hCursor, schemeCursors[i].dwId);
+    }
+
+    RegCloseKey(hKey);
 }
 
 /* This callback routine is called directly after switching to gui mode */

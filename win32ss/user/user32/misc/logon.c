@@ -4,6 +4,9 @@
  * FILE:            win32ss/user/user32/misc/logon.c
  * PURPOSE:         Logon functions
  * PROGRAMMER:      Thomas Weidenmueller (w3seek@users.sourceforge.net)
+ *
+ * Afterglow for ReactOS: changed by Liminal HQ, 2026-12-04, so that logon
+ * applies the pointer scheme (see CHANGES-AFTERGLOW.md)
  */
 
 #include <user32.h>
@@ -109,6 +112,9 @@ UpdatePerUserSystemParameters(DWORD dwReserved,
 
     /* Load Preload keyboard layouts */
     IntLoadPreloadKeyboardLayouts();
+
+    if (bEnable)
+        LoadUserCursorScheme();
 
     return NtUserUpdatePerUserSystemParameters(dwReserved, bEnable);
 }

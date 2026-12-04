@@ -6,6 +6,9 @@
  * PROGRAMMER:      Casper S. Hornstrup (chorns@users.sourceforge.net)
  * UPDATE HISTORY:
  *      06-06-2001  CSH  Created
+ *
+ * Afterglow for ReactOS: changed by Liminal HQ, 2026-12-04, so that
+ * SPI_SETCURSORS applies the pointer scheme (see CHANGES-AFTERGLOW.md)
  */
 
 #include <user32.h>
@@ -353,6 +356,10 @@ RealSystemParametersInfoW(UINT uiAction,
           RtlInitUnicodeString(&ustrWallpaper, pvParam);
           return NtUserSystemParametersInfo(SPI_SETDESKWALLPAPER, uiParam, &ustrWallpaper, fWinIni);
       }
+
+    case SPI_SETCURSORS:
+      LoadUserCursorScheme();
+      return TRUE;
   }
   return NtUserSystemParametersInfo(uiAction, uiParam, pvParam, fWinIni);
 }
