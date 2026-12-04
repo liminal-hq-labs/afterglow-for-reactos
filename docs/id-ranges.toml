@@ -179,7 +179,7 @@ prefix = "SETUP"
 first = 20
 last = 24
 owner = "appearance-page"
-status = "reserved"
+status = "in use"
 source = "docs/id-ranges.toml"
 
 [[block]]
