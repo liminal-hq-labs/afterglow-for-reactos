@@ -97,6 +97,7 @@ ReactOS's own files keep their own headers. A C or resource file we add inside a
 
 - **Smallest patch.** A change to a ReactOS file is the smallest one that does the job, in ReactOS's style. No drive-by cleanups, no reformatting, no renames.
 - **Art is rendered, then committed.** Art is rendered from the pinned Afterglow masters by `scripts/sync-art.py` and committed over the ReactOS file; never edit those files by hand. The masters and renderers stay in the Afterglow themes repository; `assets/afterglow/art.toml` pins the commit and lists the files, `assets/afterglow/art-provenance.json` records what was rendered, and CI's `Art` job re-renders and compares (ART-1).
+- **Built programs from other Liminal HQ repositories are committed, pinned and checked.** A program built elsewhere, such as the logon screen saver `AGLOGON.SCR`, is committed as the built file inside a ReactOS module folder, pinned by source commit in `assets/afterglow/savers.toml`, and `scripts/check-savers.py --check` (CI's `Savers` job) proves the bytes. Never edit the committed file by hand, and the ReactOS build gets no second toolchain (SHELL-21, SHELL-22).
 - **No ReactOS logo, no endorsement.** Nothing we add uses the ReactOS logo or implies the ReactOS project made it. The name "ReactOS" is used descriptively, and "unofficial" appears wherever a user would otherwise be misled.
 - **No Microsoft files.** Nothing in the tree or the build carries a file from a Microsoft product.
 - **Upstream stays recognizable.** The default branch is the release tag plus a readable series. A reviewer must be able to see our whole change with `git diff 0.4.16-release..afterglow/0.4.16`.
@@ -110,6 +111,7 @@ ReactOS's own files keep their own headers. A C or resource file we add inside a
 - `bash scripts/check-banner.sh` — hero banner rules and text fit (needs `xmllint`, `rsvg-convert`, `python3` and Chromium; `--shots DIR` writes frames to look at)
 - `python3 -m unittest discover -s scripts/tests -v` — the art sync tool's unit tests (standard library only)
 - `python3 scripts/qemu-shots.py --iso bootcd.iso --out frames --at 5,15,30 --change 3000` — boot a CI ISO headless and capture frames; `--compare REF --frame IMG --region x,y,w,h --max-diff N` counts differing pixels (see `docs/evidence.md`)
+- `python3 scripts/check-savers.py --check` — the committed built programs equal `assets/afterglow/savers.toml` (standard library only; tests: `python3 -m unittest discover -s scripts/tests -p 'test_check_savers.py'`)
 - `python3 scripts/sync-art.py --check` — the committed art equals a fresh render of the pinned masters (needs `rsvg-convert` and the Pillow in `scripts/requirements-art.txt`; CI runs it in a venv)
 - `docker run --rm -v "$PWD:/workdir" davidanson/markdownlint-cli2:v0.17.2 README.md AGENTS.md CLAUDE.md SPEC.md CHANGES-AFTERGLOW.md "docs/*.md" docs/licences/README.md "#docs/README.reactos.md" "#docs/CONTRIBUTING.reactos.md"` — our markdown
 - `docker run --rm -i -v "$PWD:/repo" -w /repo hadolint/hadolint:v2.14.0 hadolint --config .hadolint.yaml - < docker/rosbe/Dockerfile` — the RosBE image's Dockerfile
@@ -130,9 +132,9 @@ State exactly what was and was not run when reporting results.
 
 ```text
 README.md SPEC.md AGENTS.md CLAUDE.md
-assets/        hero banner, and the Afterglow art manifest and provenance (`assets/afterglow/`)
+assets/        hero banner, and the Afterglow art manifest and provenance and built-programs manifest (`assets/afterglow/`)
 docs/          decisions, decision-id ranges, progress, licences, and ReactOS's own README and contribution guide
-scripts/       header check, banner check, decision-id check and `next-id.sh`, art sync tool and its tests, and the RosBE build wrapper
+scripts/       header check, banner check, decision-id check and `next-id.sh`, art sync tool, saver manifest check and their tests, and the RosBE build wrapper
 docker/rosbe/  the RosBE CI image: Dockerfile, pinned sources, build and check scripts
 .github/       CI workflow, issue and pull request templates, release notes configuration
 (everything else is the ReactOS source tree: base/, boot/, dll/, drivers/, ntoskrnl/, sdk/, win32ss/ and so on)

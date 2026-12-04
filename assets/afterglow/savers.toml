@@ -1,0 +1,29 @@
+# The Afterglow program this tree ships from another Liminal HQ repository: its pinned source commit and the built file.
+#
+# (c) Copyright 2026 Liminal HQ, Scott Morris
+# SPDX-License-Identifier: Apache-2.0 OR MIT
+#
+# AGLOGON.SCR is built from liminal-hq-labs/afterglow-savers with `scripts/build-scr.sh` (Rust 1.98.0, i586) and the
+# built file is committed here, so the ReactOS build needs no Rust toolchain (SHELL-21). `python3 scripts/check-savers.py
+# --check` requires the committed file to match `sha256` and `bytes` below. It does not rebuild: the source is pinned
+# by `commit` and `tar_sha256`, and a rebuild from that tar is how a new pin is made (docs/savers.md).
+#
+# The pin is the head of an open pull request in the saver repository (feat/logon-scr), not a merged commit. After
+# the owner merges that stack, move `commit` and `tar_sha256` to the merge commit and check that `sha256` has not
+# changed (the build is byte-identical in any folder), as SHELL-27 says.
+
+[source]
+repo = "liminal-hq-labs/afterglow-savers"
+commit = "c4d8a1fe0b6c0a82b0a80e385cab996c0e248fe0"
+# SHA-256 of the *uncompressed* tar GitHub serves for the commit (GitHub may recompress the .tar.gz).
+tar_sha256 = "4c84de436c743f2f785a704ea9658bfe4bae460eafc6498ffff1204b2b11d84e"
+script = "scripts/build-scr.sh"  # run in the extracted tar with the output folder as its one argument
+toolchain = "1.98.0"             # rust-toolchain.toml of the pinned commit, with rust-src and llvm-tools
+
+[[file]]
+name = "AGLOGON.SCR"                                        # the file build-scr.sh writes
+to = "base/applications/screensavers/aglogon/AGLOGON.SCR"  # where it is committed
+sha256 = "8629a4365e1c980b7a14f12177543d02076e415b2520ae9c9b43777be70f7ef0"
+bytes = 95232
+licence = "Apache-2.0 OR MIT"         # the program's own licence
+module_licence = "Apache-2.0 OR MIT"  # the aglogon module is this one file, with no ReactOS code in it
