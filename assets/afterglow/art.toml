@@ -1024,3 +1024,17 @@ to = "dll/win32/cards/res/default/Joker.bmp"  # cards.dll bitmap 66
 upstream_sha256 = "e18db6e097cf8a27fd3c41fbf4398151a86296c95ca613cb07b6b2003b2e314c"
 licence = "Apache-2.0 OR MIT"
 module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/icons/ico/cd-disc.ico"
+to = "boot/bootdata/icon.ico"  # the disc's autorun icon (autorun.inf icon=icon.ico)
+upstream_sha256 = "6e3270c3f8be1f7318bc7f3d3d31627255fbd6f41ee0f799ce2cbf2b86032991"
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"  # boot/bootdata has no module header; ReactOS's COPYING applies
+
+[[file]]
+from = "desktop/icons/ico/cd-disc.ico"
+to = "base/setup/welcome/res/welcome.ico"  # IDI_MAIN of the disc's setup.exe, the Welcome program
+upstream_sha256 = "bfe2c30eb3c77aa4dd25eb10024276532ab2e54ca38b0d945b0e4c2405754b51"
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"  # welcome.c: GPL-2.0-or-later
