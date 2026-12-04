@@ -6,8 +6,8 @@
  * PROGRAMER:        ReactOS Team
  * Afterglow for ReactOS: changed by Liminal HQ, 2026-12-04, so that
  * NtUserSetSystemCursor replaces a loaded system cursor in place, and
- * IntGetCursorFrame returns the image to draw for an animated cursor
- * (see CHANGES-AFTERGLOW.md)
+ * IntGetCursorFrame returns the image to draw for an animated cursor, and
+ * the system cursors can be replaced by animated ones (see CHANGES-AFTERGLOW.md)
  */
 /*
  * We handle two types of cursors/icons:
@@ -250,6 +250,91 @@ IntGetCursorFrame(PCURICON_OBJECT pcur)
     return pacon->aspcur[0];
 }
 
+/* The step that is showing now is due again at gdwNextCursorStep (milliseconds) */
+static volatile BOOLEAN gbAnimateCursor = FALSE;
+static ULONG gdwNextCursorStep = 0;
+
+static
+VOID
+IntScheduleCursorStep(PACON pacon)
+{
+    INT iJiffies = pacon->ajifRate[pacon->iicur];
+
+    /* A rate is in jiffies of 1/60 s; never faster than one jiffy */
+    if (iJiffies < 1)
+        iJiffies = 1;
+    gdwNextCursorStep = EngGetTickCount32() + (ULONG)iJiffies * 1000 / 60;
+    gbAnimateCursor = TRUE;
+}
+
+/*
+ * Draws the pointer. A cursor that has just been put on screen (bRestart)
+ * starts an animated one from its first step.
+ */
+VOID FASTCALL
+IntSetPointerShape(HDC hdc, PCURICON_OBJECT pcur, BOOL bRestart)
+{
+    PCURICON_OBJECT pcurFrame = IntGetCursorFrame(pcur);
+
+    if (bRestart)
+    {
+        gbAnimateCursor = FALSE;
+        if ((pcur->CURSORF_flags & CURSORF_ACON) && ((PACON)pcur)->aspcur &&
+            ((PACON)pcur)->cicur > 1)
+        {
+            ((PACON)pcur)->iicur = 0;
+            pcurFrame = IntGetCursorFrame(pcur);
+            IntScheduleCursorStep((PACON)pcur);
+        }
+    }
+
+    GreSetPointerShape(hdc,
+                       pcurFrame->hbmAlpha ? NULL : pcurFrame->hbmMask,
+                       pcurFrame->hbmAlpha ? pcurFrame->hbmAlpha : pcurFrame->hbmColor,
+                       pcurFrame->xHotspot,
+                       pcurFrame->yHotspot,
+                       gpsi->ptCursor.x,
+                       gpsi->ptCursor.y,
+                       pcurFrame->hbmAlpha ? SPS_ALPHA : 0);
+}
+
+/*
+ * Steps the animated cursor on screen. Called by the raw input thread after
+ * each timer tick, outside the timer lock, so it can take the user lock.
+ */
+VOID FASTCALL
+IntAnimateCursor(VOID)
+{
+    PSYSTEM_CURSORINFO pci;
+    PCURICON_OBJECT pcur;
+    PACON pacon;
+    HDC hdcScreen;
+
+    if (!gbAnimateCursor || (LONG)(EngGetTickCount32() - gdwNextCursorStep) < 0)
+        return;
+
+    UserEnterExclusive();
+    pci = IntGetSysCursorInfo();
+    pcur = pci->CurrentCursorObject;
+    if (pcur && (pcur->CURSORF_flags & CURSORF_ACON) && ((PACON)pcur)->aspcur &&
+        ((PACON)pcur)->cicur > 1)
+    {
+        pacon = (PACON)pcur;
+        /* A hidden pointer keeps its step */
+        if (pci->ShowingCursor >= 0 && (hdcScreen = IntGetScreenDC()) != NULL)
+        {
+            pacon->iicur = (pacon->iicur + 1) % pacon->cicur;
+            IntSetPointerShape(hdcScreen, pcur, FALSE);
+        }
+        IntScheduleCursorStep(pacon);
+    }
+    else
+    {
+        gbAnimateCursor = FALSE;
+    }
+    UserLeave();
+}
+
 PCURICON_OBJECT
 IntSystemSetCursor(PCURICON_OBJECT pcurNew)
 {
@@ -317,7 +402,7 @@ IntCreateCurIconHandle(BOOLEAN Animated)
         GetW32ThreadInfo(),
         &hCurIcon,
         TYPE_CURSOR,
-        Animated ? sizeof(ACON) : sizeof(CURICON_OBJECT));
+        sizeof(CURICON_OBJECT)); /* An ACON fits too: a system cursor can swap shapes in place */
 
     if (!CurIcon)
     {
@@ -2230,49 +2315,36 @@ IntReplaceSystemCursor(
     _Inout_ PCURICON_OBJECT pcurOrig,
     _Inout_ PCURICON_OBJECT pcurNew)
 {
+    BYTE abTemp[sizeof(CURICON_OBJECT) - FIELD_OFFSET(CURICON_OBJECT, xHotspot)];
     PCURICON_OBJECT pcurCurrent;
-    HBITMAP hbm;
-    SHORT s;
-    ULONG ul;
-    RECT rc;
+    ULONG ulAcon;
     HDC hdcScreen;
 
     if (pcurOrig == pcurNew)
         return TRUE;
 
-    /* Animated cursors are not replaced */
-    if (((pcurOrig->CURSORF_flags | pcurNew->CURSORF_flags) & CURSORF_ACON) ||
-        !pcurNew->hbmMask)
+    /* A still donor needs a mask */
+    if (!(pcurNew->CURSORF_flags & CURSORF_ACON) && !pcurNew->hbmMask)
     {
         UserDereferenceObject(pcurNew);
         return FALSE;
     }
 
-#define SWAP(a, b, t) do { (t) = (a); (a) = (b); (b) = (t); } while (0)
-    SWAP(pcurOrig->hbmMask, pcurNew->hbmMask, hbm);
-    SWAP(pcurOrig->hbmColor, pcurNew->hbmColor, hbm);
-    SWAP(pcurOrig->hbmAlpha, pcurNew->hbmAlpha, hbm);
-    SWAP(pcurOrig->hbmUserAlpha, pcurNew->hbmUserAlpha, hbm);
-    SWAP(pcurOrig->xHotspot, pcurNew->xHotspot, s);
-    SWAP(pcurOrig->yHotspot, pcurNew->yHotspot, s);
-    SWAP(pcurOrig->bpp, pcurNew->bpp, ul);
-    SWAP(pcurOrig->cx, pcurNew->cx, ul);
-    SWAP(pcurOrig->cy, pcurNew->cy, ul);
-    SWAP(pcurOrig->rcBounds, pcurNew->rcBounds, rc);
-#undef SWAP
+    /* Swap everything after the flags: a still cursor's bitmaps, hot spot and
+     * size, or an animated one's frames and steps. Every cursor object has room
+     * for either (see IntCreateCurIconHandle). */
+    RtlCopyMemory(abTemp, &pcurOrig->xHotspot, sizeof(abTemp));
+    RtlCopyMemory(&pcurOrig->xHotspot, &pcurNew->xHotspot, sizeof(abTemp));
+    RtlCopyMemory(&pcurNew->xHotspot, abTemp, sizeof(abTemp));
+    ulAcon = (pcurOrig->CURSORF_flags ^ pcurNew->CURSORF_flags) & CURSORF_ACON;
+    pcurOrig->CURSORF_flags ^= ulAcon;
+    pcurNew->CURSORF_flags ^= ulAcon;
 
     /* Draw the new image when the replaced cursor is the one on screen */
     pcurCurrent = IntGetSysCursorInfo()->CurrentCursorObject;
     if (pcurCurrent == pcurOrig && (hdcScreen = IntGetScreenDC()) != NULL)
     {
-        GreSetPointerShape(hdcScreen,
-                           pcurOrig->hbmAlpha ? NULL : pcurOrig->hbmMask,
-                           pcurOrig->hbmAlpha ? pcurOrig->hbmAlpha : pcurOrig->hbmColor,
-                           pcurOrig->xHotspot,
-                           pcurOrig->yHotspot,
-                           gpsi->ptCursor.x,
-                           gpsi->ptCursor.y,
-                           pcurOrig->hbmAlpha ? SPS_ALPHA : 0);
+        IntSetPointerShape(hdcScreen, pcurOrig, TRUE);
     }
 
     /* The donor is not used any more: SetSystemCursor takes ownership */

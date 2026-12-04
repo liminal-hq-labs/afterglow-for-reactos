@@ -151,3 +151,6 @@ Add a row in the same commit as any change to a ReactOS file.
 | `.gitattributes` | `docs/decisions.md` and `CHANGES-AFTERGLOW.md` merge as unions, so two branches that each append a row do not conflict (CI-19) | 2026-12-04 |
 | `win32ss/user/ntuser/msgqueue.c` | `UserSetCursor` and `co_MsqInsertMouseMessage` draw the current frame of an animated cursor, where they passed the ACON's own empty bitmaps to `GreSetPointerShape` (SHELL-66) | 2026-12-04 |
 | `win32ss/user/ntuser/cursoricon.c`, `win32ss/user/ntuser/cursoricon.h` | `IntGetCursorFrame` returns the frame an animated cursor shows now (SHELL-66) | 2026-12-04 |
+| `win32ss/user/ntuser/input.c` | `RawInputThreadMain` calls `IntAnimateCursor` after each timer tick, which steps an animated pointer (SHELL-67) | 2026-12-04 |
+| `win32ss/user/ntuser/cursoricon.c`, `win32ss/user/ntuser/cursoricon.h`, `win32ss/user/ntuser/msgqueue.c` | Every cursor object has room for an animated cursor, `NtUserSetSystemCursor` replaces a system cursor with an animated one (and back), and the pointer on screen steps through its frames (SHELL-67) | 2026-12-04 |
+| `win32ss/user/user32/windows/cursoricon.c` | `LoadImage` with `LR_LOADFROMFILE` loads an `.ani` file, where it logged "unimplemented" (SHELL-67) | 2026-12-04 |
