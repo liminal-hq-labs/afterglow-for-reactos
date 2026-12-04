@@ -71,13 +71,14 @@ The boot CD's `freeldr.ini` (`boot/bootdata/bootcd.ini`) has the same colours, a
 
 ### Logon screen saver
 
-Winlogon can run a screen saver at the logon screen, with nobody logged on (SHELL-19). When the system has been idle for the screen saver timeout, win32k asks winlogon to start the saver named by `SCRNSAVE.EXE` in `.DEFAULT` (`HKEY_USERS\.DEFAULT`, SYSTEM's own `HKCU`). Winlogon starts it as SYSTEM on `WinSta0\Winlogon`. A start request that queued before the last input is ignored, so a saver the person has just dismissed does not come back (SHELL-20). The logged-on behaviour is unchanged. Nothing is selected yet: no saver is set in `.DEFAULT`, so the logon screen stays as it was.
+Winlogon can run a screen saver at the logon screen, with nobody logged on (SHELL-19). When the system has been idle for the screen saver timeout, win32k asks winlogon to start the saver named by `SCRNSAVE.EXE` in `.DEFAULT` (`HKEY_USERS\.DEFAULT`, SYSTEM's own `HKCU`). Winlogon starts it as SYSTEM on `WinSta0\Winlogon`. A start request that queued before the last input is ignored, so a saver the person has just dismissed does not come back (SHELL-20). The logged-on behaviour is unchanged. The logon screen has the Afterglow saver selected (SHELL-25), described below.
 
 The saver for it is `AGLOGON.SCR`, "Afterglow Logon": a separate Liminal HQ program, `Apache-2.0 OR MIT`, written and built in [liminal-hq-labs/afterglow-savers](https://github.com/liminal-hq-labs/afterglow-savers) and committed here as a built file (SHELL-21), like the art but pinned by its source commit (see [docs/savers.md](docs/savers.md)).
 
 - `assets/afterglow/savers.toml` pins the saver repository's `commit` and the SHA-256 of its uncompressed tar, the build `script` and the Rust `toolchain`, and lists each built file: `name`, `to`, `sha256`, `bytes` and the two licences. The pin is an unmerged commit for now and moves to the merge commit after the owner merges (SHELL-27).
 - The file is `base/applications/screensavers/aglogon/AGLOGON.SCR`. Its `CMakeLists.txt` installs it in `reactos/system32` on the boot CD (inside `reactos.cab`) and the live CD, like `logon.scr` and `3dtext.scr` (SHELL-23). ReactOS's `logon.scr` stays and is not selected (SHELL-26).
 - `python3 scripts/check-savers.py --check` requires the committed file to equal the manifest's SHA-256 and size and to be named by its `CMakeLists.txt`; CI's `Savers` job runs it (SHELL-22). It does not rebuild.
+- `media/inf/syssetup.inf` selects it for the logon screen of an installed system only: its `LogonScreenSaver` section, which `RegisterDlls` in `wizard.c` installs after `RegistrationPhase2` as SYSTEM, once the Default User hive is saved, writes `SCRNSAVE.EXE` (`%11%\AGLOGON.SCR`, REG_SZ), `ScreenSaveActive` `1` and `ScreenSaverIsSecure` `0` into `.DEFAULT`. The timeout is 600 s, `hivedef.inf`'s value. A person's own profile has no saver, and the live disc does not select it either, because its live shell runs as SYSTEM with the same profile (SHELL-25).
 - `README-AFTERGLOW.txt` names the program, its licence, its source repository and the pinned commit, and the written offer covers it (SHELL-24).
 
 ### Licences on the disc
@@ -149,6 +150,7 @@ Decisions in `docs/decisions.md` are numbered by area prefix (`ART`, `BOOT`, `SE
 | Boot menu timeout | 10 s | The installed menu: `TimeOut` in the `freeldr.ini` Setup writes (BOOT-11). |
 | Afterglow commit | `d2ad3503ab6109c80d55e79ef7274ab09c84bc3d` | The afterglow-themes commit the art is rendered from, set in `assets/afterglow/art.toml`. |
 | Afterglow savers commit | `c4d8a1fe0b6c0a82b0a80e385cab996c0e248fe0` | The afterglow-savers commit `AGLOGON.SCR` is built from, set in `assets/afterglow/savers.toml` (SHELL-21). An unmerged pull request's head until the owner merges it. |
+| Logon screen saver | `AGLOGON.SCR`, after 600 s idle | Set in `.DEFAULT` by `LogonScreenSaver` in `syssetup.inf` when Setup installs the system (SHELL-25). A user's own profile and the live disc have none. |
 | Desktop version text | Off | `DisplayVersion` is `0` in `hivesft.inf` (SHELL-10). Safe mode still shows it. |
 | Product name | `ReactOS (Afterglow)` | `ProductName` in `hivesft.inf` (SHELL-11); `winver` and `ver` read it. |
 | 3D Text saver text | `Afterglow` | `Text3D` `DisplayString` in `hivedef.inf` (SHELL-12). |
@@ -172,3 +174,4 @@ Decisions in `docs/decisions.md` are numbered by area prefix (`ART`, `BOOT`, `SE
 - A cold-ccache build compiles all of ReactOS and is slow; a warm one is much shorter. The toolchain is pulled, not compiled. Changing `docker/rosbe/IMAGE` makes the ccache start cold.
 - GitHub keeps 10 GB of caches per repository; the toolchain and ccache stay well inside it.
 - Other ReactOS identity stays in wave 1: the same stock bitmaps copied into `appwiz` (`watermark.bmp`), `sysdm` (`rosbitmap.bmp`, `rosbitmap_mask.bmp`), `msgina` and `shell32` (`reactos.bmp`, `line.bmp`), the Setup window icons, `welcome.exe` and the "ReactOS Setup" page strings (SETUP-12).
+- The live disc's shell is started by Setup as SYSTEM (`InstallLiveCD` runs `userinit.exe`), so `.DEFAULT` is also its profile, and a saver set there would start on the hidden Winlogon desktop and take the live window's focus. The live disc therefore never selects the saver (SHELL-25). The installed system's logon screen is the one place it runs, and a boot of an installed system has not been run.

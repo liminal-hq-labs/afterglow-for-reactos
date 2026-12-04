@@ -2388,6 +2388,29 @@ RegisterDlls(
         {
             Error = GetLastError();
         }
+
+        /*
+         * Modified 2026-12-04 for Afterglow for ReactOS (Liminal HQ): select the
+         * logon screen's saver. This runs only here, in the installed system's
+         * setup, as SYSTEM and after SaveDefaultUserHive(), so HKCU is the logon
+         * screen's profile and new users do not inherit it. InstallLiveCD() does
+         * not reach it: the live disc never selects the saver.
+         */
+        if (Error == NO_ERROR &&
+            !SetupInstallFromInfSectionW(NULL,
+                                         hSysSetupInf,
+                                         L"LogonScreenSaver",
+                                         SPINST_REGISTRY,
+                                         0,
+                                         NULL,
+                                         0,
+                                         NULL,
+                                         NULL,
+                                         NULL,
+                                         NULL))
+        {
+            DPRINT1("SetupInstallFromInfSectionW(LogonScreenSaver) failed!\n");
+        }
     }
     _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
     {
