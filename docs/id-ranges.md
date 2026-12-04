@@ -82,6 +82,7 @@ Status: **reserved** (no rows in `decisions.md` yet), **in use** (some rows are 
 | REL-19 to REL-24 | afterglow-copyright | in use | [id-ranges.toml](id-ranges.toml) |
 | REL-25 | disc-copyright | in use | [id-ranges.toml](id-ranges.toml) |
 | REL-26 to REL-28 | rosapps | in use | [id-ranges.toml](id-ranges.toml) |
+| REL-29 | disc-document | in use | [id-ranges.toml](id-ranges.toml) |
 
 ## Grandfathered ids
 

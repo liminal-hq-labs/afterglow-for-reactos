@@ -1,4 +1,4 @@
-# Modified 2026-12-04 for Afterglow for ReactOS (Liminal HQ): licence texts and the Afterglow readme go on the disc, and the live desktop shortcut is Afterglow Read Me (REL-10, REL-11, REL-13).
+# Modified 2026-12-04 for Afterglow for ReactOS (Liminal HQ): licence texts and the Afterglow readme go on the disc, the live desktop shortcut is Afterglow Read Me, and a plain-language change list goes beside the readme (REL-10, REL-11, REL-13, REL-29).
 
 add_subdirectory(packages)
 
@@ -51,6 +51,10 @@ add_cd_file(FILE ${_afterglow_licence_files} DESTINATION reactos FOR bootcd live
 
 add_cd_file(FILE ${REACTOS_SOURCE_DIR}/docs/disc/README-AFTERGLOW.txt DESTINATION root NO_CAB FOR bootcd)
 add_cd_file(FILE ${REACTOS_SOURCE_DIR}/docs/disc/README-AFTERGLOW.txt DESTINATION reactos FOR bootcd livecd)
+
+# The plain-language list of what Afterglow changes, beside the readme (REL-29).
+add_cd_file(FILE ${REACTOS_SOURCE_DIR}/docs/disc/AFTERGLOW-CHANGES.txt DESTINATION root NO_CAB FOR bootcd)
+add_cd_file(FILE ${REACTOS_SOURCE_DIR}/docs/disc/AFTERGLOW-CHANGES.txt DESTINATION reactos FOR bootcd livecd)
 
 ## NOTE: The root setup.exe file is a renamed welcome.exe for BootCD purposes.
 # welcome.exe optional custom configuration (only for LiveImage)

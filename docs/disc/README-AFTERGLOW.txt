@@ -28,6 +28,9 @@ this release is in readme.txt on this disc.
 Liminal HQ Labs (Scott Morris). The project is at
 https://github.com/liminal-hq-labs/afterglow-for-reactos
 
+What this disc changes from the official ReactOS is listed in plain
+language in AFTERGLOW-CHANGES.txt, next to this file.
+
 ReactOS is the work of the ReactOS Team and its contributors, who are named
 in the CREDITS file on this disc, and stays under its own copyright and
 licences. Afterglow for ReactOS adds to it:

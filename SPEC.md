@@ -85,7 +85,7 @@ The saver for it is `AGLOGON.SCR`, "Afterglow Logon": a separate Liminal HQ prog
 
 ### Licences on the disc
 
-The boot CD carries the licence and credit texts and an Afterglow readme (REL-10 to REL-13). `LICENSES\` at the disc root holds ReactOS's `COPYING`, `COPYING.LIB`, `COPYING3`, `COPYING3.LIB`, `COPYING.ARM` and `CREDITS`, the third-party list as `THIRD-PARTY.txt`, and Liminal HQ's `LICENSE-APACHE` and `LICENSE-MIT`. `README-AFTERGLOW.txt` sits at the disc root next to ReactOS's `readme.txt` and carries the line "Afterglow additions (C) 2026 Liminal HQ" after a credit to the ReactOS Team (REL-25). The same files are installed in the Windows folder. The live disc's desktop has an "Afterglow Read Me" shortcut. The readme states that the build is unofficial, where to report bugs and where the corresponding source is, with a written offer.
+The boot CD carries the licence and credit texts and an Afterglow readme (REL-10 to REL-13). `LICENSES\` at the disc root holds ReactOS's `COPYING`, `COPYING.LIB`, `COPYING3`, `COPYING3.LIB`, `COPYING.ARM` and `CREDITS`, the third-party list as `THIRD-PARTY.txt`, and Liminal HQ's `LICENSE-APACHE` and `LICENSE-MIT`. `README-AFTERGLOW.txt` and `AFTERGLOW-CHANGES.txt`, a plain-language list of what Afterglow changes (REL-29), sit at the disc root next to ReactOS's `readme.txt` and carries the line "Afterglow additions (C) 2026 Liminal HQ" after a credit to the ReactOS Team (REL-25). The same files are installed in the Windows folder. The live disc's desktop has an "Afterglow Read Me" shortcut. The readme states that the build is unofficial, where to report bugs and where the corresponding source is, with a written offer.
 
 ### Setup art
 
