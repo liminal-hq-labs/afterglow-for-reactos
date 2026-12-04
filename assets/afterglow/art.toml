@@ -91,3 +91,17 @@ to = "dll/win32/msgina/resources/line.bmp"  # IDI_BAR 20001, msgina.rc:23
 upstream_sha256 = "5f67b3f8626ec16c7de22a2c30757192cadc789d90cdd28c938167aceda22b3e"
 licence = "Apache-2.0 OR MIT"
 module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/dialogs/about-banner.bmp"
+to = "dll/win32/shell32/res/bitmaps/reactos.bmp"  # IDB_REACTOS 131, bitmap_res.rc:1
+upstream_sha256 = "1cacd3e29792a63ddc61f0d6a70ad874b195e07933cb338bbda1758bacc58cfe"
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"  # shell32.cpp header
+
+[[file]]
+from = "desktop/logon/afterglow-bar.bmp"
+to = "dll/win32/shell32/res/bitmaps/line.bmp"  # IDB_LINEBAR 138, bitmap_res.rc:2
+upstream_sha256 = "5f67b3f8626ec16c7de22a2c30757192cadc789d90cdd28c938167aceda22b3e"
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
