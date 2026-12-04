@@ -111,7 +111,7 @@ ReactOS's own files keep their own headers. A C or resource file we add inside a
 - `python3 -m unittest discover -s scripts/tests -v` — the art sync tool's unit tests (standard library only)
 - `python3 scripts/qemu-shots.py --iso bootcd.iso --out frames --at 5,15,30 --change 3000` — boot a CI ISO headless and capture frames; `--compare REF --frame IMG --region x,y,w,h --max-diff N` counts differing pixels (see `docs/evidence.md`)
 - `python3 scripts/sync-art.py --check` — the committed art equals a fresh render of the pinned masters (needs `rsvg-convert` and the Pillow in `scripts/requirements-art.txt`; CI runs it in a venv)
-- `docker run --rm -v "$PWD:/workdir" davidanson/markdownlint-cli2:v0.17.2 README.md AGENTS.md CLAUDE.md SPEC.md "docs/*.md" docs/licences/README.md "#docs/README.reactos.md" "#docs/CONTRIBUTING.reactos.md"` — our markdown
+- `docker run --rm -v "$PWD:/workdir" davidanson/markdownlint-cli2:v0.17.2 README.md AGENTS.md CLAUDE.md SPEC.md CHANGES-AFTERGLOW.md "docs/*.md" docs/licences/README.md "#docs/README.reactos.md" "#docs/CONTRIBUTING.reactos.md"` — our markdown
 - `docker run --rm -i -v "$PWD:/repo" -w /repo hadolint/hadolint:v2.14.0 hadolint --config .hadolint.yaml - < docker/rosbe/Dockerfile` — the RosBE image's Dockerfile
 - `docker run --rm -v "$PWD:/mnt" -w /mnt koalaman/shellcheck:stable scripts/*.sh docker/rosbe/*.sh` — shell scripts
 - `docker run --rm -v "$PWD:/repo" -w /repo rhysd/actionlint` — workflows

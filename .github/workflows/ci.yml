@@ -119,6 +119,7 @@ jobs:
             AGENTS.md
             CLAUDE.md
             SPEC.md
+            CHANGES-AFTERGLOW.md
             docs/*.md
             docs/licences/README.md
             docker/rosbe/*.md
@@ -224,6 +225,22 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Install the renderer
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends librsvg2-bin
+          python3 -m venv "${RUNNER_TEMP}/art"
+          "${RUNNER_TEMP}/art/bin/pip" install --require-hashes -r scripts/requirements-art.txt
+          rsvg-convert --version
+
+      - name: Unit tests
+        run: '"${RUNNER_TEMP}/art/bin/python" -m unittest discover -s scripts/tests -v'
+
+      - name: Re-render and compare
+        run: '"${RUNNER_TEMP}/art/bin/python" scripts/sync-art.py --check'
+
+      - name: Check the boot and shutdown screen layout
+        run: '"${RUNNER_TEMP}/art/bin/python" scripts/check-boot-screen.py'
 
   build-i386:
     name: Build i386 (gcc, Release)
@@ -299,6 +316,9 @@ jobs:
 
       - name: Build
         run: echo "cmake --build ${GITHUB_WORKSPACE}/build -- -k0" | "${GITHUB_WORKSPACE}/RosBE-CI/RosBE.sh" . 0 "${ARCH}"
+
+      - name: Check the boot logo in the kernel
+        run: python3 -I src/scripts/check-boot-screen.py --root src --kernel build/ntoskrnl/ntoskrnl.exe
 
       - name: Generate the boot CD
         run: echo "cmake --build ${GITHUB_WORKSPACE}/build --target bootcd" | "${GITHUB_WORKSPACE}/RosBE-CI/RosBE.sh" . 0 "${ARCH}"

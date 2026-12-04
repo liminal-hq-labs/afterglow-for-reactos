@@ -21,8 +21,8 @@ Afterglow for ReactOS is an unofficial remaster of ReactOS. This repository hold
 | Part | What |
 |---|---|
 | The ReactOS tree | Everything at the repository root that is not listed below, as ReactOS ships it at `0.4.16-release`. |
-| The patch series | Commits on the default branch after the tag. Empty so far. |
-| House files | `README.md`, `SPEC.md`, `AGENTS.md`, `CLAUDE.md`, `assets/` (including `assets/afterglow/`, the art manifest and provenance), `docs/`, `scripts/`, `docker/` and `.github/`. |
+| The patch series | Commits on the default branch after the tag: the boot logo (`ntoskrnl/inbv`) so far. |
+| House files | `README.md`, `SPEC.md`, `AGENTS.md`, `CLAUDE.md`, `CHANGES-AFTERGLOW.md` (the GPL notice of changed ReactOS files), `assets/` (including `assets/afterglow/`, the art manifest and provenance), `docs/`, `scripts/`, `docker/` and `.github/`. |
 | CI | `.github/workflows/ci.yml`: checks, and the build of `bootcd.iso`. `.github/workflows/rosbe-image.yml`: builds and publishes the RosBE toolchain image from `docker/rosbe/`. |
 
 ## Behaviour
@@ -51,7 +51,11 @@ Afterglow art is rendered from the masters in [liminal-hq/afterglow-themes](http
 - `python3 scripts/sync-art.py` fetches and checks the pin, runs Afterglow's own `render.py` for each art folder, requires every output to equal the `SHA256SUMS` Afterglow records, writes the files and then `assets/afterglow/art-provenance.json`. A second run changes nothing. It refuses to overwrite a target that is neither the `0.4.16` file nor the last render, unless `--force` is given.
 - `python3 scripts/sync-art.py --check` writes nothing and exits 1 if any target or the provenance file differs from a fresh render. It exits 2 when the pin, the tarball or the renderer fails.
 - `art-provenance.json` is generated and never edited: the source pin, and for each file its path, hashes and licences. It has no dates or paths, so a re-run is byte-identical.
-- The manifest has no `[[file]]` entries yet, so nothing is replaced.
+- The manifest has one `[[file]]` entry so far: the boot logo over `ntoskrnl/inbv/resources/logo.bmp`.
+
+### Boot screen
+
+The kernel's boot screen shows Afterglow's 414 x 366 logo (BOOT-1). The boot code is unchanged: it centres the logo by its size, at 113, 23, and the progress frame and bar fall on the logo's index 0 box. The shutdown screen draws the logo at the same place with the "safe to turn off" message 16 px below, at 213, 405 (three constants in `ntoskrnl/inbv/logo.h`). The copyright text, progress frame, rotating line and shutdown message are still the stock bitmaps, shown through the logo's palette. `scripts/check-boot-screen.py` checks this layout from the source tree, and with `--kernel` the logo resources in a built `ntoskrnl.exe` (BOOT-2).
 
 ### Volume Control
 
@@ -70,7 +74,7 @@ Decisions in `docs/decisions.md` are numbered by area prefix (`ART`, `BOOT`, `SE
 ## Interfaces
 
 - **Artefact:** `afterglow-bootcd-<commit>`, containing `bootcd.iso`, `SHA256SUMS` and `BUILD-INFO.txt`.
-- **Checks:** `Markdown lint`, `Licence headers`, `Hero banner`, `Decision ids`, `Art`, `Shell scripts`, `Workflows`, `Changes`, `CI scripts`, `Build i386 (gcc, Release)` and `CI result`, the one check a ruleset requires.
+- **Checks:** `Markdown lint`, `Licence headers`, `Hero banner`, `Decision ids`, `Art` (unit tests, the art re-render and the boot screen layout), `Shell scripts`, `Workflows`, `Changes`, `CI scripts`, `Build i386 (gcc, Release)` and `CI result`, the one check a ruleset requires.
 
 ## Settings and defaults
 

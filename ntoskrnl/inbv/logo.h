@@ -21,11 +21,12 @@
 #define VID_PROGRESS_BAR_WIDTH    121
 #define VID_PROGRESS_BAR_HEIGHT   12
 
-/* 16px space between shutdown logo and message */
-#define VID_SHUTDOWN_LOGO_LEFT    225
-#define VID_SHUTDOWN_LOGO_TOP     114
+/* 16px space between shutdown logo and message.
+ * Afterglow: the logo (414 x 366) sits where the boot screen centres it, and the message goes below it. */
+#define VID_SHUTDOWN_LOGO_LEFT    113
+#define VID_SHUTDOWN_LOGO_TOP      23
 #define VID_SHUTDOWN_MSG_LEFT     213
-#define VID_SHUTDOWN_MSG_TOP      354
+#define VID_SHUTDOWN_MSG_TOP      405
 
 #define VID_SKU_AREA_LEFT         418
 #define VID_SKU_AREA_TOP          230
