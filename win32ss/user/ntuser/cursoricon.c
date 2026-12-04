@@ -4,6 +4,9 @@
  * PURPOSE:          Cursor and icon functions
  * FILE:             win32ss/user/ntuser/cursoricon.c
  * PROGRAMER:        ReactOS Team
+ * Afterglow for ReactOS: changed by Liminal HQ, 2026-12-04, so that
+ * NtUserSetSystemCursor replaces a loaded system cursor in place
+ * (see CHANGES-AFTERGLOW.md)
  */
 /*
  * We handle two types of cursors/icons:
@@ -2196,6 +2199,68 @@ NtUserGetCursorFrameInfo(
 }
 
 /*
+ * Replaces the image of a loaded system cursor in place. Window classes and
+ * programs hold the original handle, so it must stay valid and show the new
+ * image. The data is swapped, so that destroying the donor frees the old one.
+ */
+static
+BOOL
+IntReplaceSystemCursor(
+    _Inout_ PCURICON_OBJECT pcurOrig,
+    _Inout_ PCURICON_OBJECT pcurNew)
+{
+    PCURICON_OBJECT pcurCurrent;
+    HBITMAP hbm;
+    SHORT s;
+    ULONG ul;
+    RECT rc;
+    HDC hdcScreen;
+
+    if (pcurOrig == pcurNew)
+        return TRUE;
+
+    /* Animated cursors are not replaced */
+    if (((pcurOrig->CURSORF_flags | pcurNew->CURSORF_flags) & CURSORF_ACON) ||
+        !pcurNew->hbmMask)
+    {
+        UserDereferenceObject(pcurNew);
+        return FALSE;
+    }
+
+#define SWAP(a, b, t) do { (t) = (a); (a) = (b); (b) = (t); } while (0)
+    SWAP(pcurOrig->hbmMask, pcurNew->hbmMask, hbm);
+    SWAP(pcurOrig->hbmColor, pcurNew->hbmColor, hbm);
+    SWAP(pcurOrig->hbmAlpha, pcurNew->hbmAlpha, hbm);
+    SWAP(pcurOrig->hbmUserAlpha, pcurNew->hbmUserAlpha, hbm);
+    SWAP(pcurOrig->xHotspot, pcurNew->xHotspot, s);
+    SWAP(pcurOrig->yHotspot, pcurNew->yHotspot, s);
+    SWAP(pcurOrig->bpp, pcurNew->bpp, ul);
+    SWAP(pcurOrig->cx, pcurNew->cx, ul);
+    SWAP(pcurOrig->cy, pcurNew->cy, ul);
+    SWAP(pcurOrig->rcBounds, pcurNew->rcBounds, rc);
+#undef SWAP
+
+    /* Draw the new image when the replaced cursor is the one on screen */
+    pcurCurrent = IntGetSysCursorInfo()->CurrentCursorObject;
+    if (pcurCurrent == pcurOrig && (hdcScreen = IntGetScreenDC()) != NULL)
+    {
+        GreSetPointerShape(hdcScreen,
+                           pcurOrig->hbmAlpha ? NULL : pcurOrig->hbmMask,
+                           pcurOrig->hbmAlpha ? pcurOrig->hbmAlpha : pcurOrig->hbmColor,
+                           pcurOrig->xHotspot,
+                           pcurOrig->yHotspot,
+                           gpsi->ptCursor.x,
+                           gpsi->ptCursor.y,
+                           pcurOrig->hbmAlpha ? SPS_ALPHA : 0);
+    }
+
+    /* The donor is not used any more: SetSystemCursor takes ownership */
+    IntDestroyCurIconObject(pcurNew);
+    UserDereferenceObject(pcurNew);
+    return TRUE;
+}
+
+/*
  * @implemented
  */
 BOOL
@@ -2247,7 +2312,11 @@ NtUserSetSystemCursor(
         }
         if (pcurOrig)
         {
-           FIXME("Need to copy cursor data or do something! pcurOrig %p new pcur %p\n",pcurOrig,pcur);
+            Ret = IntReplaceSystemCursor(pcurOrig, pcur);
+        }
+        else if (!Ret)
+        {
+            UserDereferenceObject(pcur);
         }
     }
 Exit:

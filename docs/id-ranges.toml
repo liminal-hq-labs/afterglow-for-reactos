@@ -277,3 +277,11 @@ last = 54
 owner = "cursor-and-fonts"
 status = "in use"
 source = "docs/id-ranges.toml"
+
+[[block]]
+prefix = "SHELL"
+first = 59
+last = 61
+owner = "pointer-switch"
+status = "in use"
+source = "docs/id-ranges.toml"

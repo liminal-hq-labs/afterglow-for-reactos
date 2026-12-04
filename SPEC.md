@@ -125,6 +125,7 @@ When the pointer shadow setting is on (SHELL-51), `GreSetPointerShape` in `win32
 ### Font smoothing
 
 The "Smooth edges of screen fonts" box and the Effects page's method work (SHELL-52). `IntGetFontRenderMode` in `win32ss/gdi/ntgdi/freetype.c` draws text with greyscale anti-aliasing when `FontSmoothing` is on and with hard mono edges when it is off; `ANTIALIASED_QUALITY` and `NONANTIALIASED_QUALITY` fonts keep their own choice and `DRAFT_QUALITY` stays light. ClearType is not implemented: the "ClearType" entry stays in the list and renders as Standard, and a font that asks for `CLEARTYPE_QUALITY` gets greyscale, where it used to get a smeared glyph. New users start with smoothing on and the Standard type (SHELL-53), which is the look text has always had here. Open windows pick a change up when they repaint.
+Mouse Properties applies a pointer scheme at once (SHELL-59, SHELL-60). `SystemParametersInfo(SPI_SETCURSORS)` reads the 14 values `Arrow`, `Help`, `AppStarting`, `Wait`, `Crosshair`, `IBeam`, `No`, `SizeNS`, `SizeWE`, `SizeNWSE`, `SizeNESW`, `SizeAll`, `UpArrow` and `Hand` of `HKCU\Control Panel\Cursors`. A value that names a `.cur` file loads it at its own size, and an empty value or a file that does not load restores the built-in pointer. Each system cursor is replaced in place, so open windows and the pointer on screen change without a logoff. The same is done when a user logs on (SHELL-61). Animated pointers and the `NWPen` slot are not applied.
 
 ### Visual style
 

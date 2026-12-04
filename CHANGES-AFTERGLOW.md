@@ -124,3 +124,8 @@ Add a row in the same commit as any change to a ReactOS file.
 | `win32ss/user/ntuser/sysparams.c` | `SPI_SETCURSORSHADOW` makes the next mouse move send the pointer shape again, so the shadow changes at once (SHELL-49) | 2026-12-04 |
 | `boot/bootdata/hivedef.inf` | `UserPreferencesMask` is `10,20,00,80`, so the pointer shadow is on (SHELL-51), and `FontSmoothing` is `"2"` (SHELL-53) | 2026-12-04 |
 | `win32ss/gdi/ntgdi/freetype.c` | `IntGetFontRenderMode` honours the font smoothing setting and draws `CLEARTYPE_QUALITY` as greyscale instead of the LCD mode (SHELL-52) | 2026-12-04 |
+| `win32ss/user/ntuser/cursoricon.c` | `NtUserSetSystemCursor` replaces the image of an already loaded system cursor in place (swaps the bitmaps, hot spot and size into the original object, redraws it if it is on screen and destroys the donor), where it only logged a FIXME (SHELL-59) | 2026-12-04 |
+| `win32ss/user/user32/windows/cursoricon.c` | New `LoadUserCursorScheme` reads the 14 pointer values of `HKCU\Control Panel\Cursors` and sets each system cursor, a file at its own size or the built-in pointer for an empty value (SHELL-60) | 2026-12-04 |
+| `win32ss/user/user32/misc/desktop.c` | `SPI_SETCURSORS` is handled in `user32` by `LoadUserCursorScheme`, so Mouse Properties applies a scheme at once (SHELL-60) | 2026-12-04 |
+| `win32ss/user/user32/misc/logon.c` | `UpdatePerUserSystemParameters` applies the user's pointer scheme at logon (SHELL-61) | 2026-12-04 |
+| `win32ss/user/user32/include/user32p.h` | Declares `LoadUserCursorScheme` (SHELL-60) | 2026-12-04 |
