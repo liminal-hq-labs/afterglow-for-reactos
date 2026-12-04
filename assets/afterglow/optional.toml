@@ -1,0 +1,47 @@
+# The optional files the disc takes from outside the tree: four files that ReactOS's build looks for in modules/optional.
+#
+# (c) Copyright 2026 Liminal HQ, Scott Morris
+# SPDX-License-Identifier: Apache-2.0 OR MIT
+#
+# `python3 scripts/fetch-optional.py` downloads each file into modules/optional (git-ignored), and refuses a file whose size or SHA-256 differs
+# from the row. `--check` verifies a folder that is already there. The ReactOS build finds the files by name (boot/bootdata/packages/reactos.dff.in
+# and modules/CMakeLists.txt); nothing in ReactOS changes. Setup's second stage installs the first two silently (dll/win32/syssetup/addons.c).
+#
+# A row has: name (the file name in modules/optional), urls (tried in order), sha256, bytes, licence (SPDX or plain words), source (where
+# the matching source is, for the licences that ask for it) and note.
+
+[[file]]
+name = "wine_gecko-2.40-x86.msi"
+urls = ["https://svn.reactos.org/optional/wine_gecko-2.40-x86.msi"]
+sha256 = "3cc26670b7f212dc8f3db92b26796df411aeff6892ef081bc461ebbff12fc02c"
+bytes = 27959808
+licence = "MPL-2.0 with the licences of the bundled libraries (see the package's own license.html)"
+source = "https://dl.winehq.org/wine/wine-gecko/2.40/wine-mozilla-2.40-src.tar.bz2"
+note = "SHA-1 8a3adedf3707973d1ed4ac3b2e791486abf814bd, the value dll/cpl/appwiz/addons.c checks. The copy on dl.winehq.org has a different hash, so it is not listed."
+
+[[file]]
+name = "winevdm_setup.exe"
+urls = ["https://svn.reactos.org/optional/winevdm_setup.exe"]
+sha256 = "49d75b3d015569afb9da088a2e666fd4ca5d9ed4cd08cee38e94c14c747465e4"
+bytes = 3304645
+licence = "GPL-2.0"
+source = "https://github.com/otya128/winevdm"
+note = "otvdm, an Inno Setup installer. The upload on svn.reactos.org was replaced in 2026; this is the hash of the file that was there on 2026-12-04."
+
+[[file]]
+name = "DroidSansFallback.ttf"
+urls = ["https://svn.reactos.org/optional/DroidSansFallback.ttf"]
+sha256 = "82a74d0ef369ec7979172023cfff87f04f0a617a2871c39ef6aeb0f399c5cdaf"
+bytes = 3081908
+licence = "Apache-2.0"
+source = "https://android.googlesource.com/platform/frameworks/base/+/master/data/fonts"
+note = "The CJK fallback font of the official disc. Its NOTICE file below goes with it."
+
+[[file]]
+name = "NOTICE_for_Droid_Font.txt"
+urls = ["https://svn.reactos.org/optional/NOTICE_for_Droid_Font.txt"]
+sha256 = "1ba17402513c55e15c483ce5ffaa15b13445c0bf7e278d8f65cc959e8ceb5ce9"
+bytes = 12138
+licence = "Apache-2.0"
+source = "https://android.googlesource.com/platform/frameworks/base/+/master/data/fonts"
+note = "The notice the Apache licence asks to travel with the font."

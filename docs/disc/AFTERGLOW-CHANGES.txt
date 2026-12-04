@@ -66,6 +66,9 @@ What is included
    SnapShot and FontSub) are built into this disc, as on the official
    disc, with ReactOS's names and credits. The eight screen savers that
    come with them are left out.
+ * Wine Gecko (the web page engine) and WineVDM (16-bit programs) are
+   installed on the system when Setup finishes, and the Droid Sans
+   Fallback font is on the disc, as on the official disc.
 
 
 What stays the same

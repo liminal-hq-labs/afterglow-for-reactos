@@ -85,6 +85,16 @@ parts of the Rust runtime in it (core, alloc and compiler_builtins) are the
 Rust project's, under the same two licences. It contains no ReactOS code.
 The written offer in section 5 covers it.
 
+Three files on this disc come from outside the ReactOS tree and are not
+changed: Wine Gecko 2.40 (the web page engine), WineVDM (which runs 16-bit
+programs) and the Droid Sans Fallback font. Each keeps its own licence: Wine
+Gecko's is the Mozilla Public License with the licences of its parts, WineVDM
+is under the GNU General Public License, version 2, and the font is under the
+Apache License, version 2.0 with the notice that comes with it. Their source
+is at https://dl.winehq.org/wine/wine-gecko/2.40/wine-mozilla-2.40-src.tar.bz2
+and https://github.com/otya128/winevdm, and the written offer in section 5
+covers them.
+
 
 5. Corresponding source and written offer
 -----------------------------------------
@@ -103,8 +113,8 @@ GNU Lesser General Public License. Ask in the repository's issue tracker
 for at least three years from the date you received the disc, and any
 charge will be no more than the cost of physically providing the copy.
 
-The offer also covers the source of AGLOGON.SCR, which is at the address in
-section 4.
+The offer also covers the source of AGLOGON.SCR, Wine Gecko and WineVDM, which
+are at the addresses in section 4.
 
 To build it yourself, follow the INSTALL file and the building section of
 README.reactos.md in the repository.

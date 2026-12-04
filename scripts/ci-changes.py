@@ -45,6 +45,8 @@ def _build_system(path, parents):
 		return True
 	return path.startswith(("sdk/", "boot/bootdata/", "media/", "dll/win32/dbghelp/")) or path in (
 		"scripts/ci-build.sh",
+		"scripts/fetch-optional.py",
+		"assets/afterglow/optional.toml",
 		"docker/rosbe/IMAGE",
 	)
 

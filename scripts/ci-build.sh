@@ -6,7 +6,7 @@
 
 set -euo pipefail
 
-# Usage: ci-build.sh pull | configure | build | bootcd | ccache-stats | versions
+# Usage: ci-build.sh pull | optional | configure | build | bootcd | ccache-stats | versions
 #
 # The image is the one line in docker/rosbe/IMAGE (CI-16). The workspace is mounted at /work, with the
 # ReactOS tree in src/, the build in build/ and the ccache in ccache/ beside it, so the same command works
@@ -22,7 +22,7 @@ workspace="$(cd "${WORKSPACE:-${GITHUB_WORKSPACE:-.}}" && pwd)"
 arch="${ARCH:-i386}"
 dll_version="${DLL_VERSION:-0x502}"
 
-step="${1:?usage: ci-build.sh pull|configure|build|bootcd|ccache-stats|versions}"
+step="${1:?usage: ci-build.sh pull|optional|configure|build|bootcd|ccache-stats|versions}"
 
 # in_image COMMAND...: runs the command in the image with the workspace mounted at /work. HOME is set to
 # a folder that exists, because the caller's uid has no home folder in the image.
@@ -44,6 +44,10 @@ in_rosbe() {
 case "${step}" in
 pull)
 	docker pull "${image}"
+	;;
+optional)
+	# Wine Gecko, WineVDM and the Droid fallback font come from outside the tree, hash-checked (REL-31, CI-21); this runs on the host, not in the image.
+	python3 -I "${here}/fetch-optional.py" --dest "${workspace}/src/modules/optional"
 	;;
 configure)
 	mkdir -p "${workspace}/build" "${workspace}/ccache"
