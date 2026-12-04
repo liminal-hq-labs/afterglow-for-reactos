@@ -2,6 +2,23 @@
 
 A phase log, newest first. Each entry says what is done and what is next, so a fresh agent can resume from this file.
 
+## 2026-12-04 — frame capture tool
+
+### Done
+
+- `scripts/qemu-shots.py` and its tests in `scripts/tests/test_qemu_shots.py` (a fake QEMU stands in for the real one). How to use it is in [evidence.md](evidence.md). Decisions CI-10 to CI-12.
+- Run against the stock fork ISO (`a66bbc8`) for 90 seconds with KVM: it caught the boot menu, the splash fade-in, the mode switch, the "Please wait" dialog and the LiveCD welcome page. The frames and a README are in the Evidence folder, outside git.
+
+### Not verified
+
+- Keys (`--keys`) were exercised only against the fake QEMU, not a real guest. Runs without KVM (TCG) and the `--vmem-mb` cap with other settings were not tried.
+- Setup and the LiveCD desktop past the welcome page.
+
+### Next
+
+- Run it on the first ISO with Afterglow art and use `--compare` on the boot logo region against the render.
+- Decide whether CI should run a short capture and attach the frames to the build artefact.
+
 ## 2026-12-04 — RosBE image written
 
 ### Done
