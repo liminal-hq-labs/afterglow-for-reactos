@@ -2,6 +2,20 @@
 
 A phase log, newest first. Each entry says what is done and what is next, so a fresh agent can resume from this file.
 
+## 2026-12-04 — CI triggers
+
+### Done
+
+- `ci.yml` also runs on every push to `afterglow/**`, so the default branch's cache scope is written and every pull request starts from it (CI-5). Pull requests keep the `afterglow/**` base filter, now with label and ready events (CI-2). Concurrency cancels a pull request's own stale run and queues pushes (CI-6). `docs/ci.md` started.
+
+### Not verified
+
+- That the push run writes caches the next pull request restores: it needs a merge to the default branch first.
+
+### Next
+
+- The `changes` job and the `CI result` gate, then per-module builds and a boot smoke.
+
 ## 2026-12-04 — repository created
 
 ### Done

@@ -5,9 +5,10 @@
 #
 # The build job follows ReactOS's own CI for gcc, i386, Release and DLL version 0x502 (the 0.4.16
 # release's configuration), with the toolchain pinned (scripts/ci-rosbe.sh) and ccache. It runs
-# on pull requests and by hand only: dispatch it on the default branch to warm the caches. A
-# release-sized build is slow when the toolchain cache is cold (RosBE compiles gcc 8.4) and
-# quick when it is warm.
+# on pull requests to afterglow/**, on every push to afterglow/** and by hand. The push build
+# exists to warm the caches: only push and dispatch runs write the default branch's cache scope,
+# the one scope every pull request can read. There is no schedule. A release-sized build is slow
+# when the toolchain cache is cold (RosBE compiles gcc 8.4) and quick when it is warm.
 
 name: CI
 
@@ -15,14 +16,21 @@ on:
   pull_request:
     branches:
       - 'afterglow/**'
+    # labeled and unlabeled re-run the whole workflow, so a label such as full-build takes effect at once.
+    types: [opened, synchronize, reopened, ready_for_review, labeled, unlabeled]
+  push:
+    branches:
+      - 'afterglow/**'
   workflow_dispatch:
 
 permissions:
   contents: read
 
+# github.ref is refs/pull/<n>/merge for a pull request, so each one cancels only its own stale run. Pushes
+# queue instead, so a trunk build is never cut off mid-save and a burst of merges ends in one build.
 concurrency:
   group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 defaults:
   run:

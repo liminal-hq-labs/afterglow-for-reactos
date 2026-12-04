@@ -41,7 +41,7 @@ Afterglow for ReactOS is an unofficial remaster of ReactOS. This repository hold
 2. Configure with `cmake -G Ninja -DCMAKE_TOOLCHAIN_FILE=toolchain-gcc.cmake -DARCH=i386 -DCMAKE_BUILD_TYPE=Release -DDLL_EXPORT_VERSION=0x502 -DENABLE_CCACHE=1`, build with `-k0`, then build the `bootcd` target.
 3. Upload `bootcd.iso`, `SHA256SUMS` and `BUILD-INFO.txt` as one artefact, kept seven days.
 
-CI runs on pull requests to `afterglow/**` and by manual dispatch. There is no schedule.
+CI runs on pull requests to `afterglow/**`, on pushes to `afterglow/**` (which warm the default branch's caches) and by manual dispatch. There is no schedule.
 
 ## Interfaces
 

@@ -63,6 +63,7 @@ Afterglow for ReactOS is a [Liminal HQ Labs](https://github.com/liminal-hq-labs)
 - `afterglow/0.4.16` is the default branch: the `0.4.16-release` tag plus our commits. Work on topic branches (`feat/`, `fix/`, `docs/`, `chore/`, `ci/`, `build/`). Never commit to the default branch.
 - `upstream/0.4.16` mirrors the release tag and is never written to. Never merge `master` or any other upstream line into a topic branch; take upstream fixes by cherry-pick with `-x`, labelled `upstream-backport`.
 - **Merge commits only.** No squash and no rebase merges. Branches are deleted on merge. Update a pull request's branch by rebasing it onto the default branch with `--force-with-lease`; never merge the default branch into it.
+- CI runs on pull requests to `afterglow/**`, on every push to `afterglow/**` and on manual dispatch; there is no schedule (CI-5).
 - **Never** push, tag, publish or dispatch workflows unless asked.
 - **Never** run `git add -A` or `git commit -a`, because checkouts may be shared. Stage explicit paths.
 - Prefer the `gh` CLI for GitHub work.
