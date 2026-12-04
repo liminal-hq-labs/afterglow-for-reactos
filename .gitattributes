@@ -87,3 +87,5 @@
 
 # Liminal HQ house scripts stay LF, whatever the ReactOS rule above says for JavaScript.
 scripts/*.js text eol=lf
+scripts/**/*.py text eol=lf
+assets/afterglow/** text eol=lf

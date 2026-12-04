@@ -2,6 +2,23 @@
 
 A phase log, newest first. Each entry says what is done and what is next, so a fresh agent can resume from this file.
 
+## 2026-12-04 — art sync tool
+
+### Done
+
+- `scripts/sync-art.py`, its manifest `assets/afterglow/art.toml` (the pin, no files yet) and the generated `assets/afterglow/art-provenance.json`. Unit tests in `scripts/tests/`, Pillow pinned by hash in `scripts/requirements-art.txt`, and a CI job, `Art`, that runs the tests and `--check` on `ubuntu-24.04` (ART-1, ART-2, ART-3).
+- `AGENTS.md` and `CLAUDE.md` now say art is rendered and committed, not overlaid at build time.
+- Measured: the logo renders to the same bytes as Afterglow's `SHA256SUMS` on Arch (rsvg-convert 2.63.4) and in `ubuntu:24.04` (rsvg-convert 2.58.0), with Pillow 13.0.0, under a different `TZ` and `LANG`.
+
+### Not verified
+
+- The `Art` job on GitHub's runner image: the same steps ran in an `ubuntu:24.04` container, not on the runner.
+
+### Next
+
+- Add the logo entry to the manifest with the kernel change that uses it, and the shutdown-screen constants in `ntoskrnl/inbv/logo.h`.
+- A stock-logo kernel as a second target needs the stock bitmap kept somewhere once `logo.bmp` is replaced.
+
 ## 2026-12-04 — CI changes gate
 
 ### Done

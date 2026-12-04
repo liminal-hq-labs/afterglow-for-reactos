@@ -1,0 +1,20 @@
+# The Afterglow art this tree takes: the pinned afterglow-themes commit, and which rendered file replaces which ReactOS file.
+#
+# (c) Copyright 2026 Liminal HQ, Scott Morris
+# SPDX-License-Identifier: Apache-2.0 OR MIT
+#
+# Edit this file, then run `python3 scripts/sync-art.py` and commit the changed files together with art-provenance.json.
+
+[source]
+repo = "liminal-hq/afterglow-themes"
+commit = "fcf4a2e6e399e9b38b1c1547ec4607113d7bfb14"
+# SHA-256 of the *uncompressed* tar GitHub serves for the commit (GitHub may recompress the .tar.gz).
+tar_sha256 = "a812d6c47ed7dd8488680ef6f6fefeb7e218e19a2a2c631c128e45199cfd7713"
+
+# The logo entry is added with the change that uses it:
+# [[file]]
+# from = "desktop/boot/afterglow-logo-rle4.bmp"    # <art folder>/<render output>; the folder holds render.py and SHA256SUMS
+# to = "ntoskrnl/inbv/resources/logo.bmp"           # the ReactOS file it replaces
+# upstream_sha256 = "693d9aa06d1ffe53d587e83c2d4cff7b0c07548f7a63057f9bd949d7763cac06"  # that file at 0.4.16-release
+# licence = "Apache-2.0 OR MIT"                     # the art's own licence
+# module_licence = "GPL-2.0-or-later"               # the ReactOS module it now ships in (bootanim.c:3)

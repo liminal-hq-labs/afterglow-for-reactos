@@ -13,7 +13,7 @@ prefix = "ART"
 first = 1
 last = 9
 owner = "Art sync stack"
-status = "reserved"
+status = "in use"
 source = "docs/decisions.md#numbering"
 
 [[block]]

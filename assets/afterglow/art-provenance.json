@@ -1,0 +1,11 @@
+{
+  "generator": "scripts/sync-art.py",
+  "note": "Generated; do not edit. Each file below is Afterglow art rendered from the masters at this commit and committed over the ReactOS file at path.",
+  "source": {
+    "repo": "liminal-hq/afterglow-themes",
+    "commit": "fcf4a2e6e399e9b38b1c1547ec4607113d7bfb14",
+    "tar_sha256": "a812d6c47ed7dd8488680ef6f6fefeb7e218e19a2a2c631c128e45199cfd7713",
+    "url": "https://codeload.github.com/liminal-hq/afterglow-themes/tar.gz/fcf4a2e6e399e9b38b1c1547ec4607113d7bfb14"
+  },
+  "files": []
+}
