@@ -22,8 +22,8 @@ Afterglow for ReactOS is an unofficial remaster of ReactOS. This repository hold
 |---|---|
 | The ReactOS tree | Everything at the repository root that is not listed below, as ReactOS ships it at `0.4.16-release`. |
 | The patch series | Commits on the default branch after the tag. Empty so far. |
-| House files | `README.md`, `SPEC.md`, `AGENTS.md`, `CLAUDE.md`, `assets/` (including `assets/afterglow/`, the art manifest and provenance), `docs/`, `scripts/` and `.github/`. |
-| CI | `.github/workflows/ci.yml`: checks, and the build of `bootcd.iso`. |
+| House files | `README.md`, `SPEC.md`, `AGENTS.md`, `CLAUDE.md`, `assets/` (including `assets/afterglow/`, the art manifest and provenance), `docs/`, `scripts/`, `docker/` and `.github/`. |
+| CI | `.github/workflows/ci.yml`: checks, and the build of `bootcd.iso`. `.github/workflows/rosbe-image.yml`: builds and publishes the RosBE toolchain image from `docker/rosbe/`. |
 
 ## Behaviour
 

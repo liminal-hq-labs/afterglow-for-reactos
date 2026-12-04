@@ -2,6 +2,24 @@
 
 A phase log, newest first. Each entry says what is done and what is next, so a fresh agent can resume from this file.
 
+## 2026-12-04 — RosBE image written
+
+### Done
+
+- `docker/rosbe/`: Dockerfile (two stages), `sources.lock` with every input hashed, `build-toolchain.sh`, `smoke-check.sh`, README and source offer. Decisions IMG-1 to IMG-5.
+- `.github/workflows/rosbe-image.yml`: lint, build, smoke check, then publish to `ghcr.io/liminal-hq-labs/afterglow-for-reactos/rosbe`. A `Dockerfile` job in CI runs hadolint, shellcheck covers `docker/rosbe/*.sh`, and actionlint is pinned.
+- `scripts/check-headers.sh` checks `docker/`, Dockerfiles and `.hadolint.yaml`.
+- Checked locally: hadolint, shellcheck, actionlint, `check-headers.sh`, and `build-toolchain.sh --fetch-only` (all nine tarballs and both Git pins match).
+
+### Not verified
+
+- The image has not been built. Timings, size, the library scan, the SEH assembly check and whether the toolchain builds on Ubuntu 22.04 with generic flags are all unproven until the first publish.
+- Whether `RosBE.sh` runs with `/opt/rosbe` read-only, and whether ReactOS's host tools compile with the 24.04 host compiler (gcc 13).
+
+### Next
+
+- Merge, let the workflow publish, then set the package to public and record the publish time and image size here.
+- Switch CI to the image by digest and retire `scripts/ci-rosbe.sh` (AF-6 and AF-10 are superseded then).
 ## 2026-12-04 — art sync tool
 
 ### Done

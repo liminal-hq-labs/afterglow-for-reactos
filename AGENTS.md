@@ -75,12 +75,12 @@ Afterglow for ReactOS is a [Liminal HQ Labs](https://github.com/liminal-hq-labs)
 - **Build:** ReactOS builds with RosBE (gcc 8.4, cmake and ninja). CI builds the boot CD with `scripts/ci-rosbe.sh` and the steps in `.github/workflows/ci.yml`; follow the same steps by hand with `-DENABLE_CCACHE=1` for a warm rebuild.
 - **Editor settings:** `.editorconfig` is ReactOS's and stays as it is. Files we author in house folders follow the house style: tabs everywhere except YAML, which uses spaces.
 - **C:** ReactOS's `CODING_STYLE.md` and `.clang-format` govern every C change. Do not reformat code we are not changing.
-- **Shared CI images** come from [`liminal-hq/.github`](https://github.com/liminal-hq/.github). A ReactOS build image is planned there; until then the build installs RosBE from pinned inputs.
+- **Shared CI images** come from [`liminal-hq/.github`](https://github.com/liminal-hq/.github). The RosBE image for this project is built here, in `docker/rosbe/`, and published to `ghcr.io/liminal-hq-labs/afterglow-for-reactos/rosbe` (IMG-1); CI still builds RosBE from pinned inputs until it switches to the image.
 - **Dependabot** is off.
 
 ## Licence headers
 
-Every source, script, YAML, TOML and SVG file **we add under a house folder** (`assets/`, `scripts/`, `docs/`, `.github/`) starts with a one-line summary, a blank comment line and the copyright block:
+Every source, script, YAML, TOML and SVG file **we add under a house folder** (`assets/`, `scripts/`, `docs/`, `docker/`, `.github/`, and `.hadolint.yaml`) starts with a one-line summary, a blank comment line and the copyright block:
 
 ```sh
 # One-line summary of the file.
@@ -111,7 +111,8 @@ ReactOS's own files keep their own headers. A C or resource file we add inside a
 - `python3 -m unittest discover -s scripts/tests -v` — the art sync tool's unit tests (standard library only)
 - `python3 scripts/sync-art.py --check` — the committed art equals a fresh render of the pinned masters (needs `rsvg-convert` and the Pillow in `scripts/requirements-art.txt`; CI runs it in a venv)
 - `docker run --rm -v "$PWD:/workdir" davidanson/markdownlint-cli2:v0.17.2 README.md AGENTS.md CLAUDE.md SPEC.md "docs/*.md" docs/licences/README.md "#docs/README.reactos.md" "#docs/CONTRIBUTING.reactos.md"` — our markdown
-- `docker run --rm -v "$PWD:/mnt" -w /mnt koalaman/shellcheck:stable scripts/*.sh` — shell scripts
+- `docker run --rm -i -v "$PWD:/repo" -w /repo hadolint/hadolint:v2.14.0 hadolint --config .hadolint.yaml - < docker/rosbe/Dockerfile` — the RosBE image's Dockerfile
+- `docker run --rm -v "$PWD:/mnt" -w /mnt koalaman/shellcheck:stable scripts/*.sh docker/rosbe/*.sh` — shell scripts
 - `docker run --rm -v "$PWD:/repo" -w /repo rhysd/actionlint` — workflows
 - `python3 -m unittest discover -s scripts/tests -p 'test_ci_*.py'` — the scripts that decide what CI runs; `python3 scripts/ci-changes.py --files LIST --cmake-list LIST --explain` shows how a change is classified
 - CI's `Build i386 (gcc, Release)` job builds `bootcd.iso` when a change touches the build (see `docs/ci.md`); a change to the source tree is not done until `CI result` passes with that build run, which the `full-build` label or the push build forces.
@@ -131,6 +132,7 @@ README.md SPEC.md AGENTS.md CLAUDE.md
 assets/        hero banner, and the Afterglow art manifest and provenance (`assets/afterglow/`)
 docs/          decisions, decision-id ranges, progress, licences, and ReactOS's own README and contribution guide
 scripts/       header check, banner check, decision-id check and `next-id.sh`, art sync tool and its tests, and the RosBE build wrapper
+docker/rosbe/  the RosBE CI image: Dockerfile, pinned sources, build and check scripts
 .github/       CI workflow, issue and pull request templates, release notes configuration
 (everything else is the ReactOS source tree: base/, boot/, dll/, drivers/, ntoskrnl/, sdk/, win32ss/ and so on)
 ```

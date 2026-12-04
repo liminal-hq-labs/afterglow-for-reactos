@@ -13,7 +13,7 @@ Afterglow for ReactOS is a Liminal HQ Labs experiment: an unofficial remaster of
 - **Git.** The default branch is `afterglow/0.4.16` (the `0.4.16-release` tag plus our commits). `upstream/0.4.16` is a mirror nobody writes to. Topic branches, merge commits only, branches deleted on merge, PR branches updated by rebase with `--force-with-lease`. Never push, tag, publish or dispatch workflows unless asked. Never `git add -A` or `git commit -a`. Never open a pull request against `reactos/reactos` from here. `PLAN.md` stays out of git. Every PR is labelled when opened.
 - **Smallest patch.** Change ReactOS files minimally and in ReactOS's style (`CODING_STYLE.md`, `.clang-format`). No drive-by cleanups or reformatting.
 - **Names and art.** No ReactOS logo, "unofficial" wherever a user could be misled, no Microsoft files. Art is rendered from the pinned Afterglow masters by `scripts/sync-art.py` and committed over the ReactOS file; never edit those files by hand.
-- **Headers.** SPDX header on every source, script, YAML, TOML and SVG file under `assets/`, `scripts/`, `docs/` and `.github/` (`Apache-2.0 OR MIT`, `(c) Copyright 2026 Liminal HQ, Scott Morris`). A file inside a ReactOS module takes that module's licence.
+- **Headers.** SPDX header on every source, script, YAML, TOML and SVG file under `assets/`, `scripts/`, `docs/`, `docker/` and `.github/` (and `.hadolint.yaml`) (`Apache-2.0 OR MIT`, `(c) Copyright 2026 Liminal HQ, Scott Morris`). A file inside a ReactOS module takes that module's licence.
 - **CI.** One job per check; the build job (`Build i386 (gcc, Release)`) makes `bootcd.iso` and runs only when `Changes` says the change touches the build (label `full-build` forces it); `CI result` is the one required check. Runs on pull requests to `afterglow/**`, pushes to `afterglow/**` and manual dispatch; no schedule. Dependabot is off.
 - **Disk.** The build needs room: keep the clone, build directories and caches on a big disk, and worktrees under `~/source/worktrees/afterglow-for-reactos/`.
 - **Decision ids.** By area prefix (`ART-`, `BOOT-`, `SETUP-`, `IMG-`, `CI-`, `SHELL-`, `REL-`, sub-decisions `ART-2.1`); the `AF-` series is closed (AF-1 to AF-10 only). Reserve a block with `scripts/next-id.sh PREFIX COUNT OWNER` before writing a plan.
@@ -27,7 +27,7 @@ python3 scripts/check-ids.py
 bash scripts/check-banner.sh        # add --shots /tmp/shots for review frames
 python3 -m unittest discover -s scripts/tests -v
 python3 scripts/sync-art.py --check  # needs rsvg-convert and the pinned Pillow
-docker run --rm -v "$PWD:/mnt" -w /mnt koalaman/shellcheck:stable scripts/*.sh
+docker run --rm -v "$PWD:/mnt" -w /mnt koalaman/shellcheck:stable scripts/*.sh docker/rosbe/*.sh
 docker run --rm -v "$PWD:/repo" -w /repo rhysd/actionlint
 docker run --rm -v "$PWD:/workdir" davidanson/markdownlint-cli2:v0.17.2 README.md AGENTS.md CLAUDE.md SPEC.md "docs/*.md" docs/licences/README.md "#docs/README.reactos.md" "#docs/CONTRIBUTING.reactos.md"
 ```
