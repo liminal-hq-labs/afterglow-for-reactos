@@ -10,7 +10,7 @@
     python3 scripts/qemu-shots.py --iso bootcd.iso --out frames --keys '10:ret,40:ret' --at 20,50
     python3 scripts/qemu-shots.py --compare ref.png --frame frames/frame-001.png --region 100,80,200,120 --max-diff 50
 
-Capture mode starts `qemu-system-i386` (KVM when the host has it, else TCG) with a CD-ROM boot, no network and no display,
+Capture mode starts `qemu-system-i386` (KVM when the host has it, else TCG) with a CD-ROM boot (or `--boot disk` for the attached `--disk`), no network and no display,
 under the shared lock `~/.cache/reactos-liminal/qemu.lock`, a wall-clock timeout and an address-space cap. It talks to
 QEMU over a QMP socket kept in a private temporary directory:
 
@@ -19,6 +19,9 @@ QEMU over a QMP socket kept in a private temporary directory:
                    (checked every --poll seconds, at most one frame per --min-gap seconds), which catches the boot menu,
                    the splash animation, Setup and the desktop without knowing when they appear
   --keys SCRIPT    `SECONDS:KEY[+KEY],...`, sent with `send-key` at those times (QEMU qcodes: ret, esc, down, f8, spc ...)
+  --mouse SCRIPT   `SECONDS:ACTION@X,Y;...`, pointer actions (`move`, `click`, `rightclick`, `dblclick`) sent with
+                   `input-send-event`; X and Y are pixels of the screen as the last frame shows it. The default PS/2 mouse is
+                   walked from the top left corner in small relative steps; `--pointer abs` uses a USB tablet instead
 
 QEMU is always stopped by its own PID (QMP `quit`, then SIGTERM, then SIGKILL), also on an error or Ctrl-C. `--out` gets the
 PNGs and a `manifest.json` (times, sizes, SHA-256 of each frame, whether KVM was used). Exit codes: 0 done, 1 QEMU crashed or the
@@ -82,6 +85,70 @@ def parse_keys(text):
 		except ValueError:
 			raise ShotsError(f"bad key step {item!r}: {when!r} is not a number of seconds")
 	return sorted(script, key=lambda step: step[0])
+
+
+MOUSE_ACTIONS = ("move", "click", "rightclick", "dblclick")
+
+
+def parse_mouse(text):
+	"""'30:click@400,300;35:move@10,10' -> [(30.0, 'click', 400, 300), (35.0, 'move', 10, 10)], sorted by time."""
+	script = []
+	for item in filter(None, (part.strip() for part in text.split(";"))):
+		when, sep, rest = item.partition(":")
+		action, at, point = rest.partition("@")
+		x, comma, y = point.partition(",")
+		if not sep or not at or not comma:
+			raise ShotsError(f"bad mouse step {item!r}: expected SECONDS:ACTION@X,Y")
+		if action not in MOUSE_ACTIONS:
+			raise ShotsError(f"bad mouse step {item!r}: the action must be one of {', '.join(MOUSE_ACTIONS)}")
+		try:
+			script.append((float(when), action, int(x), int(y)))
+		except ValueError:
+			raise ShotsError(f"bad mouse step {item!r}: the time and the coordinates must be numbers")
+		if script[-1][2] < 0 or script[-1][3] < 0:
+			raise ShotsError(f"bad mouse step {item!r}: the coordinates must not be negative")
+	return sorted(script, key=lambda step: step[0])
+
+
+def abs_value(pixel, size):
+	"""A pixel of a screen `size` pixels across -> QEMU's absolute axis range 0..0x7fff."""
+	return round(min(pixel, size - 1) * 0x7FFF / max(size - 1, 1))
+
+
+def send_mouse(qmp, action, x, y, size, pointer="rel"):
+	"""Moves the pointer to pixel (x, y) of a screen of `size` = (width, height), then clicks as the action says.
+
+	`rel` is for QEMU's default PS/2 mouse, which takes no absolute events: the pointer is first pushed into the top left
+	corner, then walked to the pixel in steps small enough that the guest applies no pointer acceleration. `abs` is for a
+	machine with a tablet (`--pointer abs` adds a USB one) and sends the position at once."""
+	if pointer == "abs":
+		qmp.command("input-send-event", events=[{"type": "abs", "data": {"axis": "x", "value": abs_value(x, size[0])}},
+			{"type": "abs", "data": {"axis": "y", "value": abs_value(y, size[1])}}])
+	else:
+		for dx, dy in rel_path(x, y, size):
+			qmp.command("input-send-event", events=[{"type": "rel", "data": {"axis": "x", "value": dx}},
+				{"type": "rel", "data": {"axis": "y", "value": dy}}])
+			time.sleep(0.002)
+	button = "right" if action == "rightclick" else "left"
+	for _ in range({"move": 0, "click": 1, "rightclick": 1, "dblclick": 2}[action]):
+		for down in (True, False):
+			qmp.command("input-send-event", events=[{"type": "btn", "data": {"down": down, "button": button}}])
+			time.sleep(0.05)
+
+
+REL_STEP = 3
+
+
+def rel_path(x, y, size):
+	"""The relative moves that take the pointer from anywhere on a screen of `size` to pixel (x, y): enough steps up and left
+	to reach the corner, then steps of at most REL_STEP pixels to the target."""
+	moves = [(-REL_STEP, -REL_STEP)] * (-(-max(size) // REL_STEP) + 2)
+	x, y = min(x, size[0] - 1), min(y, size[1] - 1)
+	while x > 0 or y > 0:
+		dx, dy = min(x, REL_STEP), min(y, REL_STEP)
+		moves.append((dx, dy))
+		x, y = x - dx, y - dy
+	return moves
 
 
 def parse_region(text):
@@ -245,8 +312,12 @@ def kvm_usable():
 
 def qemu_command(args, qmp_path):
 	cmd = [args.qemu, "-machine", "pc,accel=kvm:tcg", "-cpu", "qemu32", "-m", str(args.memory), "-vga", "std",
-		"-display", "none", "-boot", "d", "-cdrom", str(args.iso), "-qmp", f"unix:{qmp_path},server=on,wait=off",
-		"-no-reboot", "-nic", "none"]
+		"-display", "none", "-boot", "d" if args.boot == "cd" else "c"]
+	if args.iso:
+		cmd += ["-cdrom", str(args.iso)]
+	cmd += ["-qmp", f"unix:{qmp_path},server=on,wait=off", "-no-reboot", "-nic", "none"]
+	if args.pointer == "abs":
+		cmd += ["-device", "qemu-xhci", "-device", "usb-tablet"]
 	if args.disk:
 		cmd += ["-drive", f"file={args.disk},format=raw,if=ide,index=0"]
 	return cmd
@@ -301,17 +372,17 @@ class Capture:
 
 
 def write_manifest(args, info, frames):
-	manifest = {"iso": str(args.iso), "disk": str(args.disk) if args.disk else None, **info, "frames": frames}
+	manifest = {"iso": str(args.iso) if args.iso else None, "boot": args.boot, "disk": str(args.disk) if args.disk else None, **info, "frames": frames}
 	(args.out / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
 
 
 def capture(args):
 	"""Runs the capture. Returns the exit code."""
-	times, keys = parse_times(args.at or ""), parse_keys(args.keys or "")
+	times, keys, mouse = parse_times(args.at or ""), parse_keys(args.keys or ""), parse_mouse(args.mouse or "")
 	if not times and not args.change:
 		raise ShotsError("nothing to capture: give --at and/or --change")
-	until = args.until if args.until is not None else max(times + [step[0] for step in keys] + [0]) + 1
-	if not args.iso.is_file():
+	until = args.until if args.until is not None else max(times + [step[0] for step in keys] + [step[0] for step in mouse] + [0]) + 1
+	if args.iso and not args.iso.is_file():
 		raise ShotsError(f"no such ISO: {args.iso}")
 	if shutil.which(args.qemu) is None:
 		raise ShotsError(f"{args.qemu} not found")
@@ -343,7 +414,7 @@ def capture(args):
 		print(f"QEMU pid {proc.pid}, KVM {'on' if info['kvm_used'] else 'off (TCG)'}", flush=True)
 
 		cap = Capture(args.out, scratch, qmp)
-		pending_at, pending_keys = list(times), list(keys)
+		pending_at, pending_keys, pending_mouse = list(times), list(keys), list(mouse)
 		next_poll = 0.0
 		while True:
 			now = time.monotonic() - start
@@ -356,6 +427,10 @@ def capture(args):
 			while pending_keys and pending_keys[0][0] <= now:
 				_, chord = pending_keys.pop(0)
 				qmp.command("send-key", keys=[{"type": "qcode", "data": key} for key in chord])
+			while pending_mouse and pending_mouse[0][0] <= now:
+				_, action, x, y = pending_mouse.pop(0)
+				size = (cap.last or cap.grab())[:2]
+				send_mouse(qmp, action, x, y, size, args.pointer)
 			if pending_at and pending_at[0] <= now:
 				while pending_at and pending_at[0] <= now:
 					pending_at.pop(0)
@@ -370,7 +445,7 @@ def capture(args):
 				elif (now - cap.last_saved_at >= args.min_gap and len(cap.frames) < args.max_frames
 						and count_diff(image, cap.last) > args.change):
 					cap.save(image, now, "change")
-			if now >= until and not pending_at and not pending_keys:
+			if now >= until and not pending_at and not pending_keys and not pending_mouse:
 				break
 			time.sleep(0.1)
 	except KeyboardInterrupt:
@@ -410,6 +485,8 @@ def build_parser():
 	p = argparse.ArgumentParser(description="Capture frames from an ISO booted headless in QEMU, or compare two images.")
 	p.add_argument("--iso", type=Path, help="the ISO to boot (CD-ROM boot)")
 	p.add_argument("--disk", type=Path, help="a raw disk image to attach (none by default)")
+	p.add_argument("--boot", choices=("cd", "disk"), default="cd",
+		help="what to boot: the CD-ROM (default; --iso is required) or the --disk image (--iso is then optional and stays attached)")
 	p.add_argument("--out", type=Path, default=Path("qemu-shots"), help="where frames and manifest.json go")
 	p.add_argument("--at", help="seconds after launch to take a frame, e.g. 5,15,30,60")
 	p.add_argument("--change", type=int, default=0, metavar="PIXELS", help="also save a frame when this many pixels changed")
@@ -417,6 +494,9 @@ def build_parser():
 	p.add_argument("--min-gap", type=float, default=2.0, help="least seconds between change frames (default 2)")
 	p.add_argument("--max-frames", type=int, default=60, help="cap on change frames (default 60)")
 	p.add_argument("--keys", help="key script, e.g. '10:ret,40:ret' or '5:ctrl+alt+delete'")
+	p.add_argument("--mouse", help="mouse script, e.g. '30:click@400,300;35:move@10,10' (move, click, rightclick, dblclick)")
+	p.add_argument("--pointer", choices=("rel", "abs"), default="rel",
+		help="how --mouse moves the pointer: rel (default) walks the PS/2 mouse from the corner, abs adds a USB tablet and jumps")
 	p.add_argument("--until", type=float, help="seconds to keep running (default: last --at or key time, plus 1)")
 	p.add_argument("--timeout", type=float, default=300, help="wall-clock cap in seconds; exceeding it fails (default 300)")
 	p.add_argument("--memory", type=int, default=1024, help="guest memory in MiB (default 1024)")
@@ -436,7 +516,9 @@ def main(argv=None):
 	try:
 		if args.compare:
 			return compare(args)
-		if not args.iso:
+		if args.boot == "disk" and not args.disk:
+			raise ShotsError("--boot disk needs --disk")
+		if args.boot == "cd" and not args.iso:
 			raise ShotsError("--iso is required (or use --compare)")
 		return capture(args)
 	except ShotsError as err:

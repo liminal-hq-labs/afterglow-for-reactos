@@ -110,7 +110,10 @@ ReactOS's own files keep their own headers. A C or resource file we add inside a
 - `python3 scripts/check-ids.py` — decision ids: no overlapping blocks, no duplicates, nothing outside a block, no new `AF-` id (`--print` lists the blocks) (tests: `python3 -m unittest discover -s scripts/tests`)
 - `bash scripts/check-banner.sh` — hero banner rules and text fit (needs `xmllint`, `rsvg-convert`, `python3` and Chromium; `--shots DIR` writes frames to look at)
 - `python3 -m unittest discover -s scripts/tests -v` — the art sync tool's unit tests (standard library only)
-- `python3 scripts/qemu-shots.py --iso bootcd.iso --out frames --at 5,15,30 --change 3000` — boot a CI ISO headless and capture frames; `--compare REF --frame IMG --region x,y,w,h --max-diff N` counts differing pixels (see `docs/evidence.md`)
+- `python3 scripts/qemu-shots.py --iso bootcd.iso --out frames --at 5,15,30 --change 3000` — boot a CI ISO headless and capture frames; `--compare REF --frame IMG --region x,y,w,h --max-diff N` counts differing pixels; `--mouse`, `--pointer rel|abs`, `--boot cd|disk` and `--disk` are in `docs/evidence.md`
+- `python3 scripts/qemu-install.py --iso bootcd.iso --disk installed.img --out frames` — installs a disc into a disk image by driving Setup, three stages, tied to the ISO's hash (`--fresh` starts again)
+- `python3 scripts/frame-tools.py crop|zoom|diff|strip ...` — look at frames: crop, nearest-neighbour zoom, pixel diff with its box, contact strip (Pillow)
+- `python3 scripts/make-fat-disk.py FOLDER disk.img` — a raw disk image with an MBR partition and a FAT32 volume holding FOLDER's files, for `qemu-shots.py --disk` (needs mtools)
 - `python3 scripts/check-savers.py --check` — the committed built programs equal `assets/afterglow/savers.toml` (standard library only; tests: `python3 -m unittest discover -s scripts/tests -p 'test_check_savers.py'`)
 - `python3 scripts/sync-art.py --check` — the committed art equals a fresh render of the pinned masters (needs `rsvg-convert` and the Pillow in `scripts/requirements-art.txt`; CI runs it in a venv)
 - `docker run --rm -v "$PWD:/workdir" davidanson/markdownlint-cli2:v0.17.2 README.md AGENTS.md CLAUDE.md SPEC.md CHANGES-AFTERGLOW.md "docs/*.md" docs/licences/README.md "#docs/README.reactos.md" "#docs/CONTRIBUTING.reactos.md"` — our markdown
