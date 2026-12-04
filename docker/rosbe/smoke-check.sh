@@ -84,10 +84,13 @@ check "the patched binutils assembles a .seh_pushframe directive" '
 	printf "\t.text\n\t.globl f\n\t.def f; .scl 2; .type 32; .endef\n\t.seh_proc f\nf:\n\t.seh_pushframe\n\t.seh_endprologue\n\tret\n\t.seh_endproc\n" > t.s
 	x86_64-w64-mingw32-as -o t.o t.s'
 
+tool_version "host compiler (CC)" '$CC' --version "11.4.0"
+tool_version "host C++ compiler (CXX)" '$CXX' --version "11.4.0"
+
 check "the host compiler builds a program" '
 	cd "$(mktemp -d)"
 	printf "#include <stdio.h>\nint main(void) { puts(\"ok\"); return 0; }\n" > t.c
-	gcc -o t t.c && ./t'
+	"$CC" -o t t.c && ./t'
 
 check "Pillow 13.0.0 imports" 'python3 -c "import PIL; assert PIL.__version__ == \"13.0.0\", PIL.__version__"'
 

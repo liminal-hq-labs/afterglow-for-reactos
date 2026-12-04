@@ -38,13 +38,14 @@ FROM ${UBUNTU_RUNTIME} AS runtime
 ARG APT_SNAPSHOT
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 
-# build-essential is the host compiler: ReactOS builds its own build tools (widl, spec2def, mkhive and
-# others) for the machine it runs on before it cross-compiles anything.
+# gcc 11 is the host compiler: ReactOS builds its own build tools (widl, spec2def, mkhive and others)
+# for the machine it runs on before it cross-compiles anything. It is the compiler of the Ubuntu 22.04
+# runner this tree was first built on, so 24.04's default gcc 13 is left out on purpose.
 RUN --mount=type=bind,source=apt-snapshot.sh,target=/usr/local/sbin/apt-snapshot.sh \
 	bash /usr/local/sbin/apt-snapshot.sh "${APT_SNAPSHOT}" \
 	&& apt-get install --yes --no-install-recommends \
-		bash build-essential ca-certificates ccache file fonts-dejavu-core fonts-liberation git gzip libstdc++6 libxml2-utils \
-		librsvg2-bin make python3 python3-pip python3-venv tar xz-utils zstd \
+		bash ca-certificates ccache file fonts-dejavu-core fonts-liberation g++-11 gcc-11 git gzip libc6-dev libstdc++6 \
+		libxml2-utils librsvg2-bin make python3 python3-pip python3-venv tar xz-utils zstd \
 	&& rm -rf /var/lib/apt/lists/*
 
 # Ubuntu 24.04 does not allow pip into the system Python, so Pillow goes into a virtual environment.
@@ -67,7 +68,9 @@ RUN groupadd --gid 1001 builder \
 	&& chown builder:builder /work
 
 ENV PATH=/opt/venv/bin:${PATH} \
-	ROSBE_DIR=/opt/rosbe
+	ROSBE_DIR=/opt/rosbe \
+	CC=gcc-11 \
+	CXX=g++-11
 
 LABEL org.opencontainers.image.title="rosbe" \
 	org.opencontainers.image.source="https://github.com/liminal-hq-labs/afterglow-for-reactos" \
