@@ -434,3 +434,38 @@ to = "win32ss/user/user32/resources/ocr_hand.cur"  # OCR_HAND
 upstream_sha256 = "c6d1aabf4e01e7e65c01186174655212db7ff480a97727df3573808ed78e9058"
 licence = "Apache-2.0 OR MIT"
 module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/icons/ico/program.ico"
+to = "win32ss/user/user32/resources/oic_sample.ico"  # IDI_APPLICATION 100
+upstream_sha256 = "86d819580fa3ad4946a8d8f37739379b90a3841884f56a27e421588724765b22"
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/icons/ico/warning.ico"
+to = "win32ss/user/user32/resources/oic_bang.ico"  # IDI_WARNING 101
+upstream_sha256 = "b603ad14a3bc6cdcd6e7d6dcb3de44f732c14131ec50d38266a6fcf22dc9d952"
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/icons/ico/question.ico"
+to = "win32ss/user/user32/resources/oic_ques.ico"  # IDI_QUESTION 102
+upstream_sha256 = "ab42145080ff7c13b8c3a99bcd969d3a9ea62432dfab3a4bb8d504eeba44fe53"
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/icons/ico/error.ico"
+to = "win32ss/user/user32/resources/oic_hand.ico"  # IDI_ERROR 103
+upstream_sha256 = "d927612ad1d989e20c3178bb4e281482af8d87344e1de226db09a9910838a5eb"
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/icons/ico/info.ico"
+to = "win32ss/user/user32/resources/oic_note.ico"  # IDI_INFORMATION 104
+upstream_sha256 = "bed2d39d7a27b6b6b2ac043ebb98318f32e7b3463d4dc4ae21d5687d10512c5c"
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"

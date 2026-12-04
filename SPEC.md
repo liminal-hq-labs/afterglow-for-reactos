@@ -53,7 +53,7 @@ Afterglow art is rendered from the masters in [liminal-hq/afterglow-themes](http
 - `scripts/requirements-art.txt` pins Pillow and numpy by hash (ART-14). numpy is used by the pointer and style renders.
 - `python3 scripts/sync-art.py --check` writes nothing and exits 1 if any target or the provenance file differs from a fresh render. It exits 2 when the pin, the tarball or the renderer fails.
 - `art-provenance.json` is generated and never edited: the source pin, and for each file its path, hashes and licences. It has no dates or paths, so a re-run is byte-identical.
-- The manifest has sixty `[[file]]` entries: the boot logo over `ntoskrnl/inbv/resources/logo.bmp`, the eight Setup and live first-page bitmaps of [Setup art](#setup-art), the twelve logon, About, Shut Down and System Properties bitmaps of [Logon and dialog art](#logon-and-dialog-art), the Start orb, menu banner and Properties previews and fourteen pointers of [Start menu and pointers](#start-menu-and-pointers).
+- The manifest has sixty-five `[[file]]` entries: the boot logo over `ntoskrnl/inbv/resources/logo.bmp`, the eight Setup and live first-page bitmaps of [Setup art](#setup-art), the twelve logon, About, Shut Down and System Properties bitmaps of [Logon and dialog art](#logon-and-dialog-art), the Start orb, menu banner and Properties previews, fourteen pointers and five message-box icons of [Start menu and pointers](#start-menu-and-pointers).
 
 ### Boot screen
 
@@ -107,12 +107,13 @@ The text, links, licence and credits on these screens stay ReactOS's.
 
 ### Start menu and pointers
 
-The Start button, the Start menu's side banner and the Taskbar and Start Menu Properties previews use Afterglow's art (SHELL-36, SHELL-37), as do the standard mouse pointers (SHELL-38), rendered by `scripts/sync-art.py` from `desktop/start`, `desktop/icons` and `desktop/pointers` at the pin. Each file has the stock size, and no `.rc`, `.h` or C file changes:
+The Start button, the Start menu's side banner and the Taskbar and Start Menu Properties previews use Afterglow's art (SHELL-36, SHELL-37), as do the standard mouse pointers (SHELL-38) and the message-box icons (SHELL-40), rendered by `scripts/sync-art.py` from `desktop/start`, `desktop/icons` and `desktop/pointers` at the pin. The bitmaps have the stock size, the pointers and icons the stock slot size, and no `.rc`, `.h` or C file changes:
 
 - `base/shell/explorer/res/bmp/143.bmp`: the 25 x 20 Start button orb, replacing the ReactOS flag.
 - `base/shell/explorer/res/bmp/158.bmp`: the 21 x 233 Start menu side banner, replacing the "ReactOS" wordmark.
 - `base/shell/explorer/res/bmp/145.bmp` to `155.bmp`, `170.bmp`, `171.bmp` and `180.bmp` to `189.bmp`: the 23 previews on the pages of Taskbar and Start Menu Properties. They are 24-bit, where stock has 4-bit and 8-bit files; the dialog loads them at the screen's depth.
 - `win32ss/user/user32/resources/ocr_*.cur`: the arrow, text cursor, busy, crosshair, up arrow, four resize pointers, move, unavailable, working, help and link hand (14 files). Each is one 32 x 32 32-bit frame; the busy and working pointers are the static images, not animated. The `pen`, `icon`, `size`, `cdautostart` and `dragobject` pointers and the pointer scheme names stay stock (SHELL-39).
+- `win32ss/user/user32/resources/oic_{sample,bang,ques,hand,note}.ico`: the default program icon and the warning, question, error and information icons of message boxes. Each has 16, 32 and 48 px 32-bit frames. The title-bar logo icon `oic_reactos.ico` stays ReactOS's (SHELL-40).
 
 ### Text-mode palette
 
@@ -146,7 +147,7 @@ Decisions in `docs/decisions.md` are numbered by area prefix (`ART`, `BOOT`, `SE
 | DLL export version | `0x502` | Windows Server 2003 exports, as the release uses. |
 | Build type | Release | |
 | Boot menu timeout | 10 s | The installed menu: `TimeOut` in the `freeldr.ini` Setup writes (BOOT-11). |
-| Afterglow commit | `fcf4a2e6e399e9b38b1c1547ec4607113d7bfb14` | The afterglow-themes commit the art is rendered from, set in `assets/afterglow/art.toml`. |
+| Afterglow commit | `d2ad3503ab6109c80d55e79ef7274ab09c84bc3d` | The afterglow-themes commit the art is rendered from, set in `assets/afterglow/art.toml`. |
 | Afterglow savers commit | `c4d8a1fe0b6c0a82b0a80e385cab996c0e248fe0` | The afterglow-savers commit `AGLOGON.SCR` is built from, set in `assets/afterglow/savers.toml` (SHELL-21). An unmerged pull request's head until the owner merges it. |
 | Desktop version text | Off | `DisplayVersion` is `0` in `hivesft.inf` (SHELL-10). Safe mode still shows it. |
 | Product name | `ReactOS (Afterglow)` | `ProductName` in `hivesft.inf` (SHELL-11); `winver` and `ver` read it. |

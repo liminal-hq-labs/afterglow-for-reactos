@@ -88,3 +88,8 @@ Add a row in the same commit as any change to a ReactOS file.
 | `win32ss/user/user32/resources/ocr_appstarting.cur` | Replaced with Afterglow's 32 x 32 32-bit the working-in-background pointer (SHELL-38) | 2026-12-04 |
 | `win32ss/user/user32/resources/ocr_help.cur` | Replaced with Afterglow's 32 x 32 32-bit the help pointer (SHELL-38) | 2026-12-04 |
 | `win32ss/user/user32/resources/ocr_hand.cur` | Replaced with Afterglow's 32 x 32 32-bit the link hand (SHELL-38) | 2026-12-04 |
+| `win32ss/user/user32/resources/oic_sample.ico` | Replaced with Afterglow's 16, 32 and 48 px 32-bit the default program icon (`IDI_APPLICATION`, group 100) (SHELL-40) | 2026-12-04 |
+| `win32ss/user/user32/resources/oic_bang.ico` | Replaced with Afterglow's 16, 32 and 48 px 32-bit the warning message-box icon (`IDI_WARNING`, group 101) (SHELL-40) | 2026-12-04 |
+| `win32ss/user/user32/resources/oic_ques.ico` | Replaced with Afterglow's 16, 32 and 48 px 32-bit the question message-box icon (`IDI_QUESTION`, group 102) (SHELL-40) | 2026-12-04 |
+| `win32ss/user/user32/resources/oic_hand.ico` | Replaced with Afterglow's 16, 32 and 48 px 32-bit the error message-box icon (`IDI_ERROR`, group 103) (SHELL-40) | 2026-12-04 |
+| `win32ss/user/user32/resources/oic_note.ico` | Replaced with Afterglow's 16, 32 and 48 px 32-bit the information message-box icon (`IDI_INFORMATION`, group 104) (SHELL-40) | 2026-12-04 |

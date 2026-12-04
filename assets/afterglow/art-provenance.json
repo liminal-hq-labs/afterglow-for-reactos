@@ -487,6 +487,46 @@
       "upstream_sha256": "1daadbd4459da71b61e297aade02d958cc9e88230d631593b42efe864eeddc2f",
       "licence": "Apache-2.0 OR MIT",
       "module_licence": "GPL-2.0-or-later"
+    },
+    {
+      "path": "win32ss/user/user32/resources/oic_bang.ico",
+      "from": "desktop/icons/ico/warning.ico",
+      "sha256": "44278d187785e01dec4742e264e2db1078f2aa82094972ae8584a1079531a72c",
+      "upstream_sha256": "b603ad14a3bc6cdcd6e7d6dcb3de44f732c14131ec50d38266a6fcf22dc9d952",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
+      "path": "win32ss/user/user32/resources/oic_hand.ico",
+      "from": "desktop/icons/ico/error.ico",
+      "sha256": "d12fff621228f35b6d6ad015778b8b381efe852d21e832f53556da661937d9f4",
+      "upstream_sha256": "d927612ad1d989e20c3178bb4e281482af8d87344e1de226db09a9910838a5eb",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
+      "path": "win32ss/user/user32/resources/oic_note.ico",
+      "from": "desktop/icons/ico/info.ico",
+      "sha256": "38d043055b50e29ac17a1991f586157bdefaa218dab291ad1a2874aae66241be",
+      "upstream_sha256": "bed2d39d7a27b6b6b2ac043ebb98318f32e7b3463d4dc4ae21d5687d10512c5c",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
+      "path": "win32ss/user/user32/resources/oic_ques.ico",
+      "from": "desktop/icons/ico/question.ico",
+      "sha256": "e644f15938cea41de357ab4e7b7e90d96870234aa4aeb489d42774d02f4c7594",
+      "upstream_sha256": "ab42145080ff7c13b8c3a99bcd969d3a9ea62432dfab3a4bb8d504eeba44fe53",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
+      "path": "win32ss/user/user32/resources/oic_sample.ico",
+      "from": "desktop/icons/ico/program.ico",
+      "sha256": "5b9cc8dac6c08cd44c478f359b86b0348977ac137b36de3094cb2d1eda07661c",
+      "upstream_sha256": "86d819580fa3ad4946a8d8f37739379b90a3841884f56a27e421588724765b22",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
     }
   ]
 }
