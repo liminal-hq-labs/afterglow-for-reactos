@@ -17,7 +17,7 @@ The group is `ci-<ref>`. A pull request's ref is its own merge ref, so a new pus
 
 - **Always:** Markdown lint, Licence headers, Hero banner, Shell scripts, Workflows, Savers and CI scripts. They start at once and do not wait for anything.
 - **`Changes`:** reads the pull request's changed files (the API listing, with the old path of a rename) and its labels, and sets `build` to `none`, `targets` or `full`. A push or a dispatch is always `full`; so is a file list the API may have truncated.
-- **`Build i386 (gcc, Release)`:** runs when `build` is not `none`. Every build is a full build for now; the `targets` list is kept for a later partial build. It pulls the image named in `docker/rosbe/IMAGE` and runs configure, build and `bootcd` in it through `scripts/ci-build.sh` (CI-14). The ccache is keyed on the image's digest (CI-16). It uploads `bootcd.iso.xz` as an artefact of its own and `SHA256SUMS` with `BUILD-INFO.txt` as another (CI-15). To change the toolchain, merge a change under `docker/rosbe/`, wait for `RosBE image` to publish, and put the new `name@digest` line from its summary in `docker/rosbe/IMAGE`.
+- **`Build i386 (gcc, Release)`:** runs when `build` is not `none`. Every build is a full build for now; the `targets` list is kept for a later partial build. It pulls the image named in `docker/rosbe/IMAGE` and fetches the optional files (Wine Gecko, WineVDM and the Droid font: `scripts/fetch-optional.py`, cached on the hash of `assets/afterglow/optional.toml`, CI-21), runs configure, build and `bootcd` in the image through `scripts/ci-build.sh` (CI-14), and checks the four files are in the disc's cabinet (`scripts/check-optional-disc.py`). The ccache is keyed on the image's digest (CI-16). It uploads `bootcd.iso.xz` as an artefact of its own and `SHA256SUMS` with `BUILD-INFO.txt` as another (CI-15). To change the toolchain, merge a change under `docker/rosbe/`, wait for `RosBE image` to publish, and put the new `name@digest` line from its summary in `docker/rosbe/IMAGE`.
 - **`CI result`:** the one check a ruleset should require. It needs every other job and fails on any that is not a success, except a build that `Changes` rightly skipped (CI-7). A job skipped by its own `if:` counts as passing to GitHub, so without it a failed `Changes` would look green.
 
 A new job must be added to `ci-result.needs`, and every job needs a step beyond checkout (CI-8); `scripts/tests/test_ci_gate.py` fails until both hold.
@@ -28,11 +28,11 @@ A new job must be added to `ci-result.needs`, and every job needs a step beyond 
 
 | Class | Paths |
 |---|---|
-| `full` | Root `CMakeLists.txt`, root `*.cmake`, `configure.sh`, `configure.cmd`, `sdk/**`, `boot/bootdata/**`, `media/**`, `modules/CMakeLists.txt`, `dll/win32/dbghelp/**`, `scripts/ci-build.sh`, `docker/rosbe/IMAGE` |
+| `full` | Root `CMakeLists.txt`, root `*.cmake`, `configure.sh`, `configure.cmd`, `sdk/**`, `boot/bootdata/**`, `media/**`, `modules/CMakeLists.txt`, `dll/win32/dbghelp/**`, `scripts/ci-build.sh`, `scripts/fetch-optional.py`, `assets/afterglow/optional.toml`, `docker/rosbe/IMAGE` |
 | `full` | `*.spec` and `*.def` anywhere (importers relink) |
 | `full` | `*.h`, `*.hpp`, `*.inc`, `*.idl`, `*.mc` and `*.rh` under an `include/` folder, or in a directory whose nearest `CMakeLists.txt` calls `add_subdirectory` |
 | `none` | `modules/rostests/**`, `modules/wallpapers/**` (not built, AF-6; rosapps is built since REL-26, so its files fall to `targets`) |
-| `none` | `docs/**`, `assets/**`, `docker/**`, `.github/**`, `scripts/**` (except `scripts/ci-build.sh` and `docker/rosbe/IMAGE` above), root `*.md`, licence and housekeeping files at the root |
+| `none` | `docs/**`, `assets/**`, `docker/**`, `.github/**`, `scripts/**` (except the files named above), root `*.md`, licence and housekeeping files at the root |
 | `targets` | Any other file: the module directory is the nearest ancestor that has a `CMakeLists.txt` (a file at the root, or with none found, is `full`) |
 
 More than 8 module directories is `full`. Run `python3 scripts/ci-changes.py --files LIST --cmake-list LIST --parent-cmake-list LIST --explain` to see each file's rule; `LIST` is a file of paths, and `-` reads standard input.

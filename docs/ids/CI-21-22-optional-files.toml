@@ -1,0 +1,11 @@
+# Decision-id block CI-21 to CI-22. Change the status here (reserved, in use, retired); do not edit by hand otherwise.
+#
+# (c) Copyright 2026 Liminal HQ, Scott Morris
+# SPDX-License-Identifier: Apache-2.0 OR MIT
+
+prefix = "CI"
+first = 21
+last = 22
+owner = "optional-files"
+status = "reserved"
+source = "docs/decisions.md"

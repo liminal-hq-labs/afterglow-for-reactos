@@ -324,6 +324,17 @@ jobs:
             echo "CCACHE_COMPILERCHECK=string:${IMAGE_DIGEST}"
           } >> "$GITHUB_ENV"
 
+      # Wine Gecko, WineVDM and the Droid fallback font are not in the tree. The manifest pins each by size and SHA-256, so the cache key is the
+      # manifest's hash and a changed pin fetches again. The fetch fails the job on any mismatch; nothing downloaded is trusted without it.
+      - name: Cache the optional files
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: src/modules/optional
+          key: optional-${{ hashFiles('src/assets/afterglow/optional.toml') }}
+
+      - name: Fetch the optional files
+        run: bash src/scripts/ci-build.sh optional
+
       - name: Configure
         run: bash src/scripts/ci-build.sh configure
 
@@ -335,6 +346,13 @@ jobs:
 
       - name: Generate the boot CD
         run: bash src/scripts/ci-build.sh bootcd
+
+      # The same four files must be in the cabinet and the disc layout the ReactOS build wrote, by name and size.
+      - name: Check the optional files are on the disc
+        run: |
+          python3 -I src/scripts/fetch-optional.py --check --dest src/modules/optional
+          sudo bash src/scripts/apt-retry.sh p7zip-full
+          python3 -I src/scripts/check-optional-disc.py --iso build/bootcd.iso
 
       - name: Print ccache statistics
         if: always()

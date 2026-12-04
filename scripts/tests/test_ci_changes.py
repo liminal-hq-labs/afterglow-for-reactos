@@ -94,6 +94,8 @@ class Classify(unittest.TestCase):
 			"dll/ntdll/def/ntdll.spec",
 			"dll/win32/dbghelp/x.c",
 			"scripts/ci-build.sh",
+			"scripts/fetch-optional.py",
+			"assets/afterglow/optional.toml",
 			"docker/rosbe/IMAGE",
 			"ntoskrnl/include/internal/ke.h",
 			"drivers/setup/shared.h",
