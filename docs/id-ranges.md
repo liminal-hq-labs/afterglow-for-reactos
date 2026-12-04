@@ -1,0 +1,47 @@
+# Decision id ranges
+
+<!-- Generated from docs/id-ranges.toml by `python3 scripts/check-ids.py --write`. Do not edit by hand. -->
+
+Every block of decision ids that a plan or a package has reserved, per prefix. The source of truth is [id-ranges.toml](id-ranges.toml); this page is rendered from it and CI fails when it is stale.
+
+**Before writing a plan, reserve its block:** `scripts/next-id.sh PREFIX COUNT OWNER` finds the next free block after the highest id reserved or used for that prefix, records it here and prints it. Then name the block in the plan. Packages take ids from inside their owner's block; `python3 scripts/check-ids.py` fails on two overlapping blocks, a decision id used twice, or a decision id outside every block. The area prefixes are in [decisions.md](decisions.md#numbering). The legacy `AF-` series is closed: AF-1 to AF-10 stand and no new `AF-` id is allowed.
+
+Status: **reserved** (no rows in `decisions.md` yet), **in use** (some rows are written) or **retired** (the owner is finished and the spare ids stay unused).
+
+## ART
+
+| Range | Owner | Status | Source |
+|---|---|---|---|
+| ART-1 to ART-9 | Art sync stack | reserved | [decisions.md](decisions.md#numbering) |
+
+## BOOT
+
+| Range | Owner | Status | Source |
+|---|---|---|---|
+| BOOT-1 to BOOT-9 | Boot menu and logo stack | reserved | [decisions.md](decisions.md#numbering) |
+
+## SETUP
+
+| Range | Owner | Status | Source |
+|---|---|---|---|
+| SETUP-1 to SETUP-9 | Setup stack | reserved | [decisions.md](decisions.md#numbering) |
+
+## IMG
+
+| Range | Owner | Status | Source |
+|---|---|---|---|
+| IMG-1 to IMG-9 | CI image plan | reserved | [decisions.md](decisions.md#numbering) |
+
+## CI
+
+| Range | Owner | Status | Source |
+|---|---|---|---|
+| CI-1 to CI-9 | CI workflows and checks | in use | [decisions.md](decisions.md#numbering) |
+
+## Grandfathered ids
+
+Ids that `decisions.md` already used outside every block when the registry began. They stay as they are; a new id outside a block is an error.
+
+| Prefix | Numbers |
+|---|---|
+| AF | 1 to 10 |

@@ -43,10 +43,14 @@ Afterglow for ReactOS is an unofficial remaster of ReactOS. This repository hold
 
 CI runs on pull requests to `afterglow/**`, on pushes to `afterglow/**` and by manual dispatch. There is no schedule. The checks always run; the build job runs only when the `Changes` job (`scripts/ci-changes.py`) says the change touches the build, or on a push, a dispatch or the `full-build` label. See [docs/ci.md](docs/ci.md).
 
+### Decision ids
+
+Decisions in `docs/decisions.md` are numbered by area prefix (`ART`, `BOOT`, `SETUP`, `IMG`, `CI`, `SHELL`, `REL`), with sub-decisions under a dot. The flat `AF-` series is closed: `AF-1` to `AF-10` are grandfathered and a new `AF-` id fails the check. `docs/id-ranges.toml` records each reserved block and its owner, and `docs/id-ranges.md` is generated from it. `scripts/next-id.sh PREFIX COUNT OWNER` reserves the next free block, and `scripts/check-ids.py` fails on an overlap, a duplicate, an id outside every block, a new `AF-` id or a stale `id-ranges.md`.
+
 ## Interfaces
 
 - **Artefact:** `afterglow-bootcd-<commit>`, containing `bootcd.iso`, `SHA256SUMS` and `BUILD-INFO.txt`.
-- **Checks:** `Markdown lint`, `Licence headers`, `Hero banner`, `Shell scripts`, `Workflows`, `Changes`, `CI scripts`, `Build i386 (gcc, Release)` and `CI result`, the one check a ruleset requires.
+- **Checks:** `Markdown lint`, `Licence headers`, `Hero banner`, `Decision ids`, `Shell scripts`, `Workflows`, `Changes`, `CI scripts`, `Build i386 (gcc, Release)` and `CI result`, the one check a ruleset requires.
 
 ## Settings and defaults
 

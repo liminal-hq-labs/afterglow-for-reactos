@@ -1,0 +1,55 @@
+# Decision-id range registry: every block of decision ids a plan or a package has reserved, per prefix.
+#
+# (c) Copyright 2026 Liminal HQ, Scott Morris
+# SPDX-License-Identifier: Apache-2.0 OR MIT
+#
+# Reserve a block with `scripts/next-id.sh PREFIX COUNT OWNER` before writing a plan; do not edit blocks by hand
+# except to change a status (reserved, in use, retired) or to correct an owner or source. `python3 scripts/check-ids.py`
+# checks this file against docs/decisions.md, and `--write` regenerates docs/id-ranges.md from it. The flat `AF-`
+# series is closed: AF-1 to AF-10 are grandfathered below and no new `AF-` id is allowed.
+
+[[block]]
+prefix = "ART"
+first = 1
+last = 9
+owner = "Art sync stack"
+status = "reserved"
+source = "docs/decisions.md#numbering"
+
+[[block]]
+prefix = "BOOT"
+first = 1
+last = 9
+owner = "Boot menu and logo stack"
+status = "reserved"
+source = "docs/decisions.md#numbering"
+
+[[block]]
+prefix = "SETUP"
+first = 1
+last = 9
+owner = "Setup stack"
+status = "reserved"
+source = "docs/decisions.md#numbering"
+
+[[block]]
+prefix = "IMG"
+first = 1
+last = 9
+owner = "CI image plan"
+status = "reserved"
+source = "docs/decisions.md#numbering"
+
+[[block]]
+prefix = "CI"
+first = 1
+last = 9
+owner = "CI workflows and checks"
+status = "in use"
+source = "docs/decisions.md#numbering"
+
+# Ids already in `docs/decisions.md` outside every block when the registry began: the flat series from before area
+# prefixes. They are accepted as they stand and never renumbered.
+[[grandfather]]
+prefix = "AF"
+numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]

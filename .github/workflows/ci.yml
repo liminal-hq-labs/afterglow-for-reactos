@@ -183,6 +183,22 @@ jobs:
       - name: Run actionlint
         run: docker run --rm -v "${GITHUB_WORKSPACE}:/repo" -w /repo rhysd/actionlint:latest -color
 
+  ids:
+    name: Decision ids
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+
+      - name: Unit tests
+        run: python3 -I -m unittest discover -s scripts/tests -p 'test_check_ids.py' -v
+
+      - name: Check the decision-id registry
+        run: python3 -I scripts/check-ids.py
+
   build-i386:
     name: Build i386 (gcc, Release)
     runs-on: ubuntu-22.04
@@ -331,6 +347,7 @@ jobs:
       - banner
       - shellcheck
       - actionlint
+      - ids
       - ci-scripts
       - build-i386
     runs-on: ubuntu-24.04

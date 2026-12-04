@@ -100,11 +100,13 @@ ReactOS's own files keep their own headers. A C or resource file we add inside a
 - **No ReactOS logo, no endorsement.** Nothing we add uses the ReactOS logo or implies the ReactOS project made it. The name "ReactOS" is used descriptively, and "unofficial" appears wherever a user would otherwise be misled.
 - **No Microsoft files.** Nothing in the tree or the build carries a file from a Microsoft product.
 - **Upstream stays recognizable.** The default branch is the release tag plus a readable series. A reviewer must be able to see our whole change with `git diff 0.4.16-release..afterglow/0.4.16`.
+- **Decision ids have owners.** Decisions are numbered by area (`ART-`, `BOOT-`, `SETUP-`, `IMG-`, `CI-`, `SHELL-`, `REL-`; a sub-decision takes a dot, `ART-2.1`). The flat `AF-` series is closed: `AF-1` to `AF-10` stand and no new `AF-` id is allowed. Reserve a block with `scripts/next-id.sh PREFIX COUNT OWNER` **before writing a plan**; `docs/decisions.md` has the prefix table and `docs/id-ranges.md` the blocks.
 - **SPEC first.** A change to behaviour, interfaces, settings or defaults updates `SPEC.md` in the same change.
 
 ## Testing
 
 - `bash scripts/check-headers.sh` — SPDX headers on the house folders
+- `python3 scripts/check-ids.py` — decision ids: no overlapping blocks, no duplicates, nothing outside a block, no new `AF-` id (tests: `python3 -m unittest discover -s scripts/tests`)
 - `bash scripts/check-banner.sh` — hero banner rules and text fit (needs `xmllint`, `rsvg-convert`, `python3` and Chromium; `--shots DIR` writes frames to look at)
 - `docker run --rm -v "$PWD:/workdir" davidanson/markdownlint-cli2:v0.17.2 README.md AGENTS.md CLAUDE.md SPEC.md "docs/*.md" docs/licences/README.md "#docs/README.reactos.md" "#docs/CONTRIBUTING.reactos.md"` — our markdown
 - `docker run --rm -v "$PWD:/mnt" -w /mnt koalaman/shellcheck:stable scripts/*.sh` — shell scripts
@@ -125,8 +127,8 @@ State exactly what was and was not run when reporting results.
 ```text
 README.md SPEC.md AGENTS.md CLAUDE.md
 assets/        hero banner
-docs/          decisions, progress, licences, and ReactOS's own README and contribution guide
-scripts/       header check, banner check, and the RosBE build wrapper
+docs/          decisions, decision-id ranges, progress, licences, and ReactOS's own README and contribution guide
+scripts/       header check, banner check, decision-id check and `next-id.sh`, and the RosBE build wrapper
 .github/       CI workflow, issue and pull request templates, release notes configuration
 (everything else is the ReactOS source tree: base/, boot/, dll/, drivers/, ntoskrnl/, sdk/, win32ss/ and so on)
 ```

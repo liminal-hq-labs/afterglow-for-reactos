@@ -34,6 +34,17 @@ A phase log, newest first. Each entry says what is done and what is next, so a f
 
 - The `changes` job and the `CI result` gate, then per-module builds and a boot smoke.
 
+## 2026-12-04 — decision-id ranges
+
+### Done
+
+- Ported Quill's decision-id range registry: `docs/id-ranges.toml`, the generated `docs/id-ranges.md`, `scripts/check-ids.py`, `scripts/next-id.sh` and unit tests. Prefixes `ART`, `BOOT`, `SETUP`, `IMG`, `CI`, `SHELL` and `REL`; `AF-1` to `AF-10` are grandfathered and the `AF-` series is closed. Blocks 1 to 9 are reserved for `ART`, `BOOT`, `SETUP`, `IMG` and `CI`.
+- CI job `Decision ids` runs the tests and the check.
+
+### Next
+
+- Each plan reserves its block with `scripts/next-id.sh` before it is written.
+
 ## 2026-12-04 — repository created
 
 ### Done

@@ -1,6 +1,26 @@
 # Decisions
 
-Each decision is numbered `AF-n` and stays here even when superseded, with a note on what replaced it. Open questions move here once they are answered.
+Each decision is numbered and stays here even when superseded, with a note on what replaced it. Open questions move here once they are answered. See [Numbering](#numbering).
+
+## Numbering
+
+Ids are `PREFIX-n`, by the area the decision belongs to. `AF-1` to `AF-10` are the original flat series: they stay as they are, the series is closed, and `scripts/check-ids.py` fails on a new `AF-` id.
+
+| Prefix | Area |
+|---|---|
+| `ART` | Art sync and overlay: the manifest, the render, the committed art |
+| `BOOT` | The FreeLoader menu, the kernel boot logo and bootvid |
+| `SETUP` | Text-mode and GUI Setup, syssetup and the Appearance page |
+| `IMG` | The CI toolchain image and RosBE |
+| `CI` | Workflows and checks |
+| `SHELL` | Explorer, desktop defaults and hives |
+| `REL` | Releases, the ISO and licences in a release |
+
+- A sub-decision takes a dot under its parent: `ART-2.1` refines `ART-2`.
+- Ids are reserved in blocks. Reserve one **before writing a plan** with `scripts/next-id.sh PREFIX COUNT OWNER`, which records it in [id-ranges.toml](id-ranges.toml) and regenerates [id-ranges.md](id-ranges.md). The plan and its package take their ids from inside that block.
+- CI's `Decision ids` job fails on two overlapping blocks, an id used twice and an id outside every block.
+
+## Decisions
 
 | # | Decision | Choice | Why |
 |---|---|---|---|
