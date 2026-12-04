@@ -67,6 +67,10 @@ Setup writes the installed `freeldr.ini` with the default entry (key `ReactOS`) 
 
 The boot CD's `freeldr.ini` (`boot/bootdata/bootcd.ini`) has the same colours, a 3 s countdown reading "Starting the selected entry in N s", and the three main entries named `ReactOS (Afterglow) …`; the debug entries below the separator are as upstream ships them (BOOT-13).
 
+### Licences on the disc
+
+The boot CD carries the licence and credit texts and an Afterglow readme (REL-10 to REL-13). `LICENSES\` at the disc root holds ReactOS's `COPYING`, `COPYING.LIB`, `COPYING3`, `COPYING3.LIB`, `COPYING.ARM` and `CREDITS`, the third-party list as `THIRD-PARTY.txt`, and Liminal HQ's `LICENSE-APACHE` and `LICENSE-MIT`. `README-AFTERGLOW.txt` sits at the disc root next to ReactOS's `readme.txt`. The same files are installed in the Windows folder. The live disc's desktop has an "Afterglow Read Me" shortcut. The readme states that the build is unofficial, where to report bugs and where the corresponding source is, with a written offer.
+
 ### Decision ids
 
 Decisions in `docs/decisions.md` are numbered by area prefix (`ART`, `BOOT`, `SETUP`, `IMG`, `CI`, `SHELL`, `REL`), with sub-decisions under a dot. The flat `AF-` series is closed: `AF-1` to `AF-10` are grandfathered and a new `AF-` id fails the check. `docs/id-ranges.toml` records each reserved block and its owner, and `docs/id-ranges.md` is generated from it. `scripts/next-id.sh PREFIX COUNT OWNER` reserves the next free block, and `scripts/check-ids.py` fails on an overlap, a duplicate, an id outside every block, a new `AF-` id or a stale `id-ranges.md`.

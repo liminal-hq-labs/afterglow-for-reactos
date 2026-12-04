@@ -49,6 +49,12 @@ Status: **reserved** (no rows in `decisions.md` yet), **in use** (some rows are 
 | SHELL-1 to SHELL-3 | volume-control | in use | [id-ranges.toml](id-ranges.toml) |
 | SHELL-10 to SHELL-18 | desktop-defaults | in use | [id-ranges.toml](id-ranges.toml) |
 
+## REL
+
+| Range | Owner | Status | Source |
+|---|---|---|---|
+| REL-10 to REL-18 | disc-documents | in use | [decisions.md](decisions.md#numbering) |
+
 ## Grandfathered ids
 
 Ids that `decisions.md` already used outside every block when the registry began. They stay as they are; a new id outside a block is an error.

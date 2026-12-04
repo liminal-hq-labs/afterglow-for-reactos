@@ -29,6 +29,28 @@ add_cd_file(FILE ${CMAKE_CURRENT_SOURCE_DIR}/icon.ico DESTINATION root NO_CAB FO
 add_cd_file(FILE ${CMAKE_CURRENT_SOURCE_DIR}/readme.txt DESTINATION root NO_CAB FOR bootcd)
 add_cd_file(FILE ${CMAKE_CURRENT_SOURCE_DIR}/readme.txt DESTINATION reactos FOR all)
 
+# Afterglow readme and licence texts. On the boot CD they go in the LICENSES folder at the disc root (the readme at
+# the root, as readme.txt does) and, installed, in the Windows folder, because the cab has no subfolder for them.
+# The ReactOS texts are the files of the source tree, verbatim. "3rd Party Files.txt" has spaces in its name, which
+# the cab would carry into reactos.inf, so a byte-for-byte copy named THIRD-PARTY.txt is made at configure time.
+configure_file("${REACTOS_SOURCE_DIR}/media/doc/3rd Party Files.txt" ${CMAKE_CURRENT_BINARY_DIR}/THIRD-PARTY.txt COPYONLY)
+
+set(_afterglow_licence_files
+    ${REACTOS_SOURCE_DIR}/COPYING
+    ${REACTOS_SOURCE_DIR}/COPYING.LIB
+    ${REACTOS_SOURCE_DIR}/COPYING3
+    ${REACTOS_SOURCE_DIR}/COPYING3.LIB
+    ${REACTOS_SOURCE_DIR}/COPYING.ARM
+    ${REACTOS_SOURCE_DIR}/CREDITS
+    ${CMAKE_CURRENT_BINARY_DIR}/THIRD-PARTY.txt
+    ${REACTOS_SOURCE_DIR}/docs/licences/LICENSE-APACHE
+    ${REACTOS_SOURCE_DIR}/docs/licences/LICENSE-MIT)
+add_cd_file(FILE ${_afterglow_licence_files} DESTINATION LICENSES NO_CAB FOR bootcd)
+add_cd_file(FILE ${_afterglow_licence_files} DESTINATION reactos FOR bootcd livecd)
+
+add_cd_file(FILE ${REACTOS_SOURCE_DIR}/docs/disc/README-AFTERGLOW.txt DESTINATION root NO_CAB FOR bootcd)
+add_cd_file(FILE ${REACTOS_SOURCE_DIR}/docs/disc/README-AFTERGLOW.txt DESTINATION reactos FOR bootcd livecd)
+
 ## NOTE: The root setup.exe file is a renamed welcome.exe for BootCD purposes.
 # welcome.exe optional custom configuration (only for LiveImage)
 if(EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/welcome_config/)
@@ -120,8 +142,8 @@ add_livecd_shortcut("Install ReactOS"
     MINIMIZE
     DESTINATION "${dir_allusers_desktop}")
 
-add_livecd_shortcut("Read Me"
-    "shell:windows\\readme.txt"
+add_livecd_shortcut("Afterglow Read Me"
+    "shell:windows\\README-AFTERGLOW.txt"
     ICON "${envvar_systemroot}\\system32\\shell32.dll" ICON_INDEX -152
     DESTINATION "${dir_allusers_desktop}")
 add_livecd_shortcut("ReactOS Explorer"

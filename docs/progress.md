@@ -2,6 +2,22 @@
 
 A phase log, newest first. Each entry says what is done and what is next, so a fresh agent can resume from this file.
 
+## 2026-12-04 — licences and readme on the disc
+
+### Done
+
+- `boot/bootdata/CMakeLists.txt` puts the licence and credit texts in `LICENSES\` at the boot CD root and in the Windows folder, with `docs/disc/README-AFTERGLOW.txt` beside ReactOS's `readme.txt`. The live disc's desktop shortcut is now "Afterglow Read Me". Decisions REL-10 to REL-13.
+- Checked: the `add_cd_file` calls expand to the expected disc and cab lists in a scripted CMake run.
+
+### Not verified
+
+- A full build. The ISO has not been inspected for `LICENSES\`, the installed files or the shortcut, and Setup has not been run from it.
+- The written offer's wording is the owner's to confirm.
+
+### Next
+
+- Inspect the CI ISO with `isoinfo` or `7z`. Then the autorun icon and welcome banner, which need art.
+
 ## 2026-12-04 — Afterglow boot logo
 
 ### Done
