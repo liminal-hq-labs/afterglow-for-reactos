@@ -49,9 +49,23 @@ What behaves differently
    named AFTERGLOW- and five letters or digits.
  * The volume control shows only the main volume line until you choose
    the lines you want in its Properties.
+ * Setup and the live disc start in English (Canada) with the US keyboard.
+   In English (Canada), times use 24 hours (15:53) and dates read
+   year-month-day (2026-12-04). Other languages keep their own formats.
+ * The screen starts at 1024 x 768 on the emulated and VBE video
+   adapters, not 800 x 600.
  * The disc's name is "Afterglow".
  * The bug-report link in System Properties goes to this project's issue
    tracker, not to ReactOS's.
+
+
+What is included
+----------------
+
+ * The extra ReactOS programs (the rosapps set, such as Fraginator,
+   SnapShot and FontSub) are built into this disc, as on the official
+   disc, with ReactOS's names and credits. The eight screen savers that
+   come with them are left out.
 
 
 What stays the same
