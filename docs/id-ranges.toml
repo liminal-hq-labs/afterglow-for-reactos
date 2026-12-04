@@ -56,6 +56,14 @@ numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
 
 [[block]]
 prefix = "CI"
+first = 10
+last = 12
+owner = "qemu-evidence"
+status = "in use"
+source = "docs/decisions.md"
+
+[[block]]
+prefix = "CI"
 first = 13
 last = 13
 owner = "ci-gate-fix"

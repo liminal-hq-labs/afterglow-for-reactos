@@ -37,6 +37,7 @@ Status: **reserved** (no rows in `decisions.md` yet), **in use** (some rows are 
 | Range | Owner | Status | Source |
 |---|---|---|---|
 | CI-1 to CI-9 | CI workflows and checks | in use | [decisions.md](decisions.md#numbering) |
+| CI-10 to CI-12 | qemu-evidence | in use | [decisions.md](decisions.md) |
 | CI-13 | ci-gate-fix | in use | [id-ranges.toml](id-ranges.toml) |
 
 ## Grandfathered ids
