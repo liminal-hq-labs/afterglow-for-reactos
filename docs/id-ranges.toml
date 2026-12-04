@@ -301,3 +301,11 @@ last = 25
 owner = "disc-copyright"
 status = "in use"
 source = "docs/id-ranges.toml"
+
+[[block]]
+prefix = "SHELL"
+first = 55
+last = 58
+owner = "showdesk-browser"
+status = "in use"
+source = "docs/id-ranges.toml"

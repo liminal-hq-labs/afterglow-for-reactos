@@ -611,3 +611,17 @@ to = "media/sounds/Afterglow_Startup.wav"
 new = true
 licence = "Apache-2.0 OR MIT"
 module_licence = "Apache-2.0 OR MIT"
+
+[[file]]
+from = "desktop/icons/ico/showdesktop.ico"
+to = "dll/win32/imageres/res/showdesktop.ico"  # imageres.dll icon group 110, the Show Desktop button's icon (SHELL-55)
+new = true
+licence = "Apache-2.0 OR MIT"
+module_licence = "Apache-2.0 OR MIT"  # no ReactOS code: imageres.dll is a new resource-only module of ours
+
+[[file]]
+from = "desktop/icons/ico/browser.ico"
+to = "dll/win32/shell32/res/icons/512.ico"  # shell32.dll IDI_SHELL_WEB_BROWSER 512 and IDI_SHELL_WEB_BROWSER2 239, the "Internet Browser" icon (SHELL-57)
+upstream_sha256 = "6ed41de156838be7de4e63d057ac12e545bd035621d72a8b82c63e1f5629129a"
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"

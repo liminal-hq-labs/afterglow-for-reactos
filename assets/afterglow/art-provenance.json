@@ -257,6 +257,14 @@
       "module_licence": "GPL-2.0-or-later"
     },
     {
+      "path": "dll/win32/imageres/res/showdesktop.ico",
+      "from": "desktop/icons/ico/showdesktop.ico",
+      "sha256": "405660030fe6218e638c3d05c0bb2e464e669f764571b8a8d2ec4900062b74e5",
+      "new": true,
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "Apache-2.0 OR MIT"
+    },
+    {
       "path": "dll/win32/msgina/resources/dlg_bg.bmp",
       "from": "desktop/dialogs/shutdown-bg.bmp",
       "sha256": "49179401b16ebe9309482b398fa4be5494d16664c81445707b12628649b09cde",
@@ -335,6 +343,14 @@
       "upstream_sha256": "8446d7bd86d4b9e79096db75d35fa34313f685365b03d3756f163c7c3f341bb5",
       "licence": "Apache-2.0 OR MIT",
       "module_licence": "LGPL-2.1-or-later"
+    },
+    {
+      "path": "dll/win32/shell32/res/icons/512.ico",
+      "from": "desktop/icons/ico/browser.ico",
+      "sha256": "3789d75245b047711764f65717f1b52e9393327d72759a4fb2f20478614e7c64",
+      "upstream_sha256": "6ed41de156838be7de4e63d057ac12e545bd035621d72a8b82c63e1f5629129a",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
     },
     {
       "path": "dll/win32/syssetup/resources/header.bmp",

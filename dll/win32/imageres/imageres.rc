@@ -1,0 +1,20 @@
+/*
+ * PROJECT:     Afterglow for ReactOS
+ * LICENSE:     Apache-2.0 OR MIT (https://spdx.org/licenses/Apache-2.0, https://spdx.org/licenses/MIT)
+ * PURPOSE:     Icons that Windows programs look for in imageres.dll
+ * COPYRIGHT:   Copyright 2026 Liminal HQ, Scott Morris
+ */
+
+#include <windef.h>
+#include <winuser.h>
+
+LANGUAGE LANG_NEUTRAL, SUBLANG_NEUTRAL
+
+#define REACTOS_VERSION_DLL
+#define REACTOS_STR_FILE_DESCRIPTION    "Afterglow Image Resources"
+#define REACTOS_STR_INTERNAL_NAME       "imageres"
+#define REACTOS_STR_ORIGINAL_FILENAME   "imageres.dll"
+#include <reactos/version.rc>
+
+/* The Show Desktop button on the taskbar loads this one (IDI_IMAGERES_DESKTOP) */
+110 ICON "res/showdesktop.ico"
