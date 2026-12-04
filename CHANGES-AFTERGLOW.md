@@ -49,3 +49,47 @@ Add a row in the same commit as any change to a ReactOS file.
 | `dll/win32/syssetup/wizard.c` | `GenerateComputerName` names a new computer `AFTERGLOW-` plus five random characters instead of `REACTOS-` plus seven (SHELL-29) | 2026-12-04 |
 | `dll/cpl/sysdm/advanced.c` | `BugLink` is this repository's issue tracker instead of `jira.reactos.org` (SHELL-30) | 2026-12-04 |
 | `media/inf/shortcuts.inf` | The installed desktop's Read Me shortcut opens `README-AFTERGLOW.txt` and is titled "Afterglow Read Me" (SHELL-31) | 2026-12-04 |
+| `base/shell/explorer/res/bmp/143.bmp` | Replaced with Afterglow's 25 x 20 32-bit Start button orb, which carries the ReactOS flag in stock (SHELL-36) | 2026-12-04 |
+| `base/shell/explorer/res/bmp/158.bmp` | Replaced with Afterglow's 21 x 233 24-bit Start menu side banner, which reads "ReactOS" in stock (SHELL-36) | 2026-12-04 |
+| `base/shell/explorer/res/bmp/145.bmp` | Replaced with Afterglow's 336 x 35 24-bit preview for `IDB_TASKBARPROP_AUTOHIDE`, which shows the ReactOS Start flag in stock (SHELL-37) | 2026-12-04 |
+| `base/shell/explorer/res/bmp/146.bmp` | Replaced with Afterglow's 336 x 35 24-bit preview for `IDB_TASKBARPROP_LOCK_GROUP_QL`, which shows the ReactOS Start flag in stock (SHELL-37) | 2026-12-04 |
+| `base/shell/explorer/res/bmp/147.bmp` | Replaced with Afterglow's 336 x 35 24-bit preview for `IDB_TASKBARPROP_NOLOCK_GROUP_QL`, which shows the ReactOS Start flag in stock (SHELL-37) | 2026-12-04 |
+| `base/shell/explorer/res/bmp/148.bmp` | Replaced with Afterglow's 336 x 35 24-bit preview for `IDB_TASKBARPROP_LOCK_NOGROUP_QL`, which shows the ReactOS Start flag in stock (SHELL-37) | 2026-12-04 |
+| `base/shell/explorer/res/bmp/149.bmp` | Replaced with Afterglow's 336 x 35 24-bit preview for `IDB_TASKBARPROP_NOLOCK_NOGROUP_QL`, which shows the ReactOS Start flag in stock (SHELL-37) | 2026-12-04 |
+| `base/shell/explorer/res/bmp/150.bmp` | Replaced with Afterglow's 336 x 35 24-bit preview for `IDB_TASKBARPROP_LOCK_GROUP_NOQL`, which shows the ReactOS Start flag in stock (SHELL-37) | 2026-12-04 |
+| `base/shell/explorer/res/bmp/151.bmp` | Replaced with Afterglow's 336 x 35 24-bit preview for `IDB_TASKBARPROP_NOLOCK_GROUP_NOQL`, which shows the ReactOS Start flag in stock (SHELL-37) | 2026-12-04 |
+| `base/shell/explorer/res/bmp/152.bmp` | Replaced with Afterglow's 336 x 35 24-bit preview for `IDB_TASKBARPROP_LOCK_NOGROUP_NOQL`, which shows the ReactOS Start flag in stock (SHELL-37) | 2026-12-04 |
+| `base/shell/explorer/res/bmp/153.bmp` | Replaced with Afterglow's 336 x 35 24-bit preview for `IDB_TASKBARPROP_NOLOCK_NOGROUP_NOQL`, which shows the ReactOS Start flag in stock (SHELL-37) | 2026-12-04 |
+| `base/shell/explorer/res/bmp/154.bmp` | Replaced with Afterglow's 336 x 35 24-bit preview for `IDB_SYSTRAYPROP_SHOW_SECONDS_NODESK`, which shows the ReactOS Start flag in stock (SHELL-37) | 2026-12-04 |
+| `base/shell/explorer/res/bmp/155.bmp` | Replaced with Afterglow's 336 x 35 24-bit preview for `IDB_SYSTRAYPROP_HIDE_SECONDS_NODESK`, which shows the ReactOS Start flag in stock (SHELL-37) | 2026-12-04 |
+| `base/shell/explorer/res/bmp/170.bmp` | Replaced with Afterglow's 300 x 180 24-bit preview for `IDB_STARTPREVIEW`, which shows the ReactOS Start flag in stock (SHELL-37) | 2026-12-04 |
+| `base/shell/explorer/res/bmp/171.bmp` | Replaced with Afterglow's 300 x 180 24-bit preview for `IDB_STARTPREVIEW_CLASSIC`, which shows the ReactOS Start flag in stock (SHELL-37) | 2026-12-04 |
+| `base/shell/explorer/res/bmp/180.bmp` | Replaced with Afterglow's 336 x 35 24-bit preview for `IDB_SYSTRAYPROP_HIDE_CLOCK_NODESK`, which shows the ReactOS Start flag in stock (SHELL-37) | 2026-12-04 |
+| `base/shell/explorer/res/bmp/181.bmp` | Replaced with Afterglow's 336 x 35 24-bit preview for `IDB_SYSTRAYPROP_HIDE_NOCLOCK_NODESK`, which shows the ReactOS Start flag in stock (SHELL-37) | 2026-12-04 |
+| `base/shell/explorer/res/bmp/182.bmp` | Replaced with Afterglow's 336 x 35 24-bit preview for `IDB_SYSTRAYPROP_SHOW_CLOCK_NODESK`, which shows the ReactOS Start flag in stock (SHELL-37) | 2026-12-04 |
+| `base/shell/explorer/res/bmp/183.bmp` | Replaced with Afterglow's 336 x 35 24-bit preview for `IDB_SYSTRAYPROP_SHOW_NOCLOCK_NODESK`, which shows the ReactOS Start flag in stock (SHELL-37) | 2026-12-04 |
+| `base/shell/explorer/res/bmp/184.bmp` | Replaced with Afterglow's 336 x 35 24-bit preview for `IDB_SYSTRAYPROP_SHOW_SECONDS_DESK`, which shows the ReactOS Start flag in stock (SHELL-37) | 2026-12-04 |
+| `base/shell/explorer/res/bmp/185.bmp` | Replaced with Afterglow's 336 x 35 24-bit preview for `IDB_SYSTRAYPROP_HIDE_SECONDS_DESK`, which shows the ReactOS Start flag in stock (SHELL-37) | 2026-12-04 |
+| `base/shell/explorer/res/bmp/186.bmp` | Replaced with Afterglow's 336 x 35 24-bit preview for `IDB_SYSTRAYPROP_HIDE_CLOCK_DESK`, which shows the ReactOS Start flag in stock (SHELL-37) | 2026-12-04 |
+| `base/shell/explorer/res/bmp/187.bmp` | Replaced with Afterglow's 336 x 35 24-bit preview for `IDB_SYSTRAYPROP_HIDE_NOCLOCK_DESK`, which shows the ReactOS Start flag in stock (SHELL-37) | 2026-12-04 |
+| `base/shell/explorer/res/bmp/188.bmp` | Replaced with Afterglow's 336 x 35 24-bit preview for `IDB_SYSTRAYPROP_SHOW_CLOCK_DESK`, which shows the ReactOS Start flag in stock (SHELL-37) | 2026-12-04 |
+| `base/shell/explorer/res/bmp/189.bmp` | Replaced with Afterglow's 336 x 35 24-bit preview for `IDB_SYSTRAYPROP_SHOW_NOCLOCK_DESK`, which shows the ReactOS Start flag in stock (SHELL-37) | 2026-12-04 |
+| `win32ss/user/user32/resources/ocr_normal.cur` | Replaced with Afterglow's 32 x 32 32-bit the arrow (SHELL-38) | 2026-12-04 |
+| `win32ss/user/user32/resources/ocr_ibeam.cur` | Replaced with Afterglow's 32 x 32 32-bit the text cursor (SHELL-38) | 2026-12-04 |
+| `win32ss/user/user32/resources/ocr_wait.cur` | Replaced with Afterglow's 32 x 32 32-bit the busy pointer (SHELL-38) | 2026-12-04 |
+| `win32ss/user/user32/resources/ocr_cross.cur` | Replaced with Afterglow's 32 x 32 32-bit the crosshair (SHELL-38) | 2026-12-04 |
+| `win32ss/user/user32/resources/ocr_up.cur` | Replaced with Afterglow's 32 x 32 32-bit the up arrow (SHELL-38) | 2026-12-04 |
+| `win32ss/user/user32/resources/ocr_sizenwse.cur` | Replaced with Afterglow's 32 x 32 32-bit the diagonal resize pointer (north-west to south-east) (SHELL-38) | 2026-12-04 |
+| `win32ss/user/user32/resources/ocr_sizenesw.cur` | Replaced with Afterglow's 32 x 32 32-bit the diagonal resize pointer (north-east to south-west) (SHELL-38) | 2026-12-04 |
+| `win32ss/user/user32/resources/ocr_sizewe.cur` | Replaced with Afterglow's 32 x 32 32-bit the horizontal resize pointer (SHELL-38) | 2026-12-04 |
+| `win32ss/user/user32/resources/ocr_sizens.cur` | Replaced with Afterglow's 32 x 32 32-bit the vertical resize pointer (SHELL-38) | 2026-12-04 |
+| `win32ss/user/user32/resources/ocr_sizeall.cur` | Replaced with Afterglow's 32 x 32 32-bit the move pointer (SHELL-38) | 2026-12-04 |
+| `win32ss/user/user32/resources/ocr_no.cur` | Replaced with Afterglow's 32 x 32 32-bit the unavailable pointer (SHELL-38) | 2026-12-04 |
+| `win32ss/user/user32/resources/ocr_appstarting.cur` | Replaced with Afterglow's 32 x 32 32-bit the working-in-background pointer (SHELL-38) | 2026-12-04 |
+| `win32ss/user/user32/resources/ocr_help.cur` | Replaced with Afterglow's 32 x 32 32-bit the help pointer (SHELL-38) | 2026-12-04 |
+| `win32ss/user/user32/resources/ocr_hand.cur` | Replaced with Afterglow's 32 x 32 32-bit the link hand (SHELL-38) | 2026-12-04 |
+| `win32ss/user/user32/resources/oic_sample.ico` | Replaced with Afterglow's 16, 32 and 48 px 32-bit the default program icon (`IDI_APPLICATION`, group 100) (SHELL-40) | 2026-12-04 |
+| `win32ss/user/user32/resources/oic_bang.ico` | Replaced with Afterglow's 16, 32 and 48 px 32-bit the warning message-box icon (`IDI_WARNING`, group 101) (SHELL-40) | 2026-12-04 |
+| `win32ss/user/user32/resources/oic_ques.ico` | Replaced with Afterglow's 16, 32 and 48 px 32-bit the question message-box icon (`IDI_QUESTION`, group 102) (SHELL-40) | 2026-12-04 |
+| `win32ss/user/user32/resources/oic_hand.ico` | Replaced with Afterglow's 16, 32 and 48 px 32-bit the error message-box icon (`IDI_ERROR`, group 103) (SHELL-40) | 2026-12-04 |
+| `win32ss/user/user32/resources/oic_note.ico` | Replaced with Afterglow's 16, 32 and 48 px 32-bit the information message-box icon (`IDI_INFORMATION`, group 104) (SHELL-40) | 2026-12-04 |

@@ -161,3 +161,311 @@ to = "dll/cpl/sysdm/resources/rosbitmap_mask.bmp"  # IDB_ROSMASK 56, sysdm.rc:24
 upstream_sha256 = "b2962940ab2863cd63656a93e53192e855575ef800737b8d48d85e7c627023b1"
 licence = "Apache-2.0 OR MIT"
 module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/start/start-orb.bmp"
+to = "base/shell/explorer/res/bmp/143.bmp"  # IDB_START 143, explorer.rc:42
+upstream_sha256 = "4ac259086906a9b17c8642addc8df50a572e750cc715f9a83aa6325b7a9583c8"
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/start/start-banner.bmp"
+to = "base/shell/explorer/res/bmp/158.bmp"  # IDB_STARTMENU 158, explorer.rc:54
+upstream_sha256 = "889f02f60bc648d0b7b6b92de7c9ca9a9e48b294c955c2dadd5544666e86a4df"
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/icons/bmp/tb-autohide.bmp"
+to = "base/shell/explorer/res/bmp/145.bmp"  # IDB_TASKBARPROP_AUTOHIDE 145
+upstream_sha256 = "e99e6c21819a9faec00df5732292f9a7d0ae079be52977ec8af5925a66f8e21c"
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/icons/bmp/tb-lock-group-ql.bmp"
+to = "base/shell/explorer/res/bmp/146.bmp"  # IDB_TASKBARPROP_LOCK_GROUP_QL 146
+upstream_sha256 = "28f5fa1780929091b58acbda0c07bc842bba1d0d04345961f20e671e3d976bd7"
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/icons/bmp/tb-nolock-group-ql.bmp"
+to = "base/shell/explorer/res/bmp/147.bmp"  # IDB_TASKBARPROP_NOLOCK_GROUP_QL 147
+upstream_sha256 = "6bb325184425577610ba328c277b2a7077794f517a657ab55a271b3b63436514"
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/icons/bmp/tb-lock-nogroup-ql.bmp"
+to = "base/shell/explorer/res/bmp/148.bmp"  # IDB_TASKBARPROP_LOCK_NOGROUP_QL 148
+upstream_sha256 = "31a937110018c17e5c187586f791f5de6e386f040900cb8dec68c5b5ed80856a"
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/icons/bmp/tb-nolock-nogroup-ql.bmp"
+to = "base/shell/explorer/res/bmp/149.bmp"  # IDB_TASKBARPROP_NOLOCK_NOGROUP_QL 149
+upstream_sha256 = "cf8c43c20fdf365b1be6d246090c8acbadb50f16c5028b2eb3396334d9296204"
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/icons/bmp/tb-lock-group-noql.bmp"
+to = "base/shell/explorer/res/bmp/150.bmp"  # IDB_TASKBARPROP_LOCK_GROUP_NOQL 150
+upstream_sha256 = "5bc9b5ee894e7d6080a7bdc51b7344fc6ccb3351b0ef4aa6fb401430b149f045"
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/icons/bmp/tb-nolock-group-noql.bmp"
+to = "base/shell/explorer/res/bmp/151.bmp"  # IDB_TASKBARPROP_NOLOCK_GROUP_NOQL 151
+upstream_sha256 = "6632da06b09b3f88a73377760c11336327719b5457e9e608dae474699b59a77a"
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/icons/bmp/tb-lock-nogroup-noql.bmp"
+to = "base/shell/explorer/res/bmp/152.bmp"  # IDB_TASKBARPROP_LOCK_NOGROUP_NOQL 152
+upstream_sha256 = "f4b2ad79f678c46f44e0912a8c855a334e47ad46070910946781ffc9708378b8"
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/icons/bmp/tb-nolock-nogroup-noql.bmp"
+to = "base/shell/explorer/res/bmp/153.bmp"  # IDB_TASKBARPROP_NOLOCK_NOGROUP_NOQL 153
+upstream_sha256 = "8ab94b38c8a3e77eab802d80391413f6f35e2a95a2ab930c8cbe464467d0ba1a"
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/icons/bmp/tray-show-seconds-nodesk.bmp"
+to = "base/shell/explorer/res/bmp/154.bmp"  # IDB_SYSTRAYPROP_SHOW_SECONDS_NODESK 154
+upstream_sha256 = "a318fed4703e85cf3704dd84a21cb4c2c5d67dc6a513d7a8bda5be98aed83c33"
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/icons/bmp/tray-hide-seconds-nodesk.bmp"
+to = "base/shell/explorer/res/bmp/155.bmp"  # IDB_SYSTRAYPROP_HIDE_SECONDS_NODESK 155
+upstream_sha256 = "a0ba1a41ef33d3647ed3bd16b36f2ea030bde393f239f4da91a1ef680e1a7437"
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/icons/bmp/start-preview.bmp"
+to = "base/shell/explorer/res/bmp/170.bmp"  # IDB_STARTPREVIEW 170
+upstream_sha256 = "7dd603b96945d85d2cfdf23216d5603f5cdb4bd805912ebcbe4f438765e1edda"
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/icons/bmp/start-preview-classic.bmp"
+to = "base/shell/explorer/res/bmp/171.bmp"  # IDB_STARTPREVIEW_CLASSIC 171
+upstream_sha256 = "6cfceae63588c8098f607caa3d9c0441fb4bbde4575e66b733a07b1cf7b15583"
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/icons/bmp/tray-hide-clock-nodesk.bmp"
+to = "base/shell/explorer/res/bmp/180.bmp"  # IDB_SYSTRAYPROP_HIDE_CLOCK_NODESK 180
+upstream_sha256 = "3b2e8351a856bea9eb0d43763de57fcdb97abe2c8e3243085aa9188897a1c433"
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/icons/bmp/tray-hide-noclock-nodesk.bmp"
+to = "base/shell/explorer/res/bmp/181.bmp"  # IDB_SYSTRAYPROP_HIDE_NOCLOCK_NODESK 181
+upstream_sha256 = "9dc9cb7f533e8344c18570f0fbe190afc564f2da5a8b90af5a5572ff73fc8968"
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/icons/bmp/tray-show-clock-nodesk.bmp"
+to = "base/shell/explorer/res/bmp/182.bmp"  # IDB_SYSTRAYPROP_SHOW_CLOCK_NODESK 182
+upstream_sha256 = "534c20475007e26edd71b129b3e3f4a8062fa182253d932a74321d6a24751337"
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/icons/bmp/tray-show-noclock-nodesk.bmp"
+to = "base/shell/explorer/res/bmp/183.bmp"  # IDB_SYSTRAYPROP_SHOW_NOCLOCK_NODESK 183
+upstream_sha256 = "396ab315694225d3ab54e2a35c1e4fabd600bffd2bb8c564054395aaf3a0ede2"
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/icons/bmp/tray-show-seconds-desk.bmp"
+to = "base/shell/explorer/res/bmp/184.bmp"  # IDB_SYSTRAYPROP_SHOW_SECONDS_DESK 184
+upstream_sha256 = "8591ee93295008d6ac8d3405affde9350638b8721368c48a213b0ab17f2f3fcb"
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/icons/bmp/tray-hide-seconds-desk.bmp"
+to = "base/shell/explorer/res/bmp/185.bmp"  # IDB_SYSTRAYPROP_HIDE_SECONDS_DESK 185
+upstream_sha256 = "e82c46f4535d9e98a4880e9206ca32d9aaa2ea47abb5740ef10a705fe2c86085"
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/icons/bmp/tray-hide-clock-desk.bmp"
+to = "base/shell/explorer/res/bmp/186.bmp"  # IDB_SYSTRAYPROP_HIDE_CLOCK_DESK 186
+upstream_sha256 = "e30332ec173cd4b37081b5a30f51b737bcebe4a53106cfcfa9d0cedb9b6ff996"
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/icons/bmp/tray-hide-noclock-desk.bmp"
+to = "base/shell/explorer/res/bmp/187.bmp"  # IDB_SYSTRAYPROP_HIDE_NOCLOCK_DESK 187
+upstream_sha256 = "629b1d9f1f1126d538acade0ea2733774be090d9b300172cfbda9c08c4308e31"
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/icons/bmp/tray-show-clock-desk.bmp"
+to = "base/shell/explorer/res/bmp/188.bmp"  # IDB_SYSTRAYPROP_SHOW_CLOCK_DESK 188
+upstream_sha256 = "3c5be69e90da4db89fb41317bda5b2e7a24d0dfc89aaee72dfec1deeccc318a0"
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/icons/bmp/tray-show-noclock-desk.bmp"
+to = "base/shell/explorer/res/bmp/189.bmp"  # IDB_SYSTRAYPROP_SHOW_NOCLOCK_DESK 189
+upstream_sha256 = "ffa66b6831c99abdf7cab601c8987d364ecc9a42fdb9524ccf71b438ca15cb6a"
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/pointers/afterglow-arrow.cur"
+to = "win32ss/user/user32/resources/ocr_normal.cur"  # OCR_NORMAL
+upstream_sha256 = "49c37ccd94cf9b23bc354221fc76735798ab3200ec9371ecdc7dc57b4d3a7cc2"
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/pointers/afterglow-ibeam.cur"
+to = "win32ss/user/user32/resources/ocr_ibeam.cur"  # OCR_IBEAM
+upstream_sha256 = "8200e36d113d851c9db93a21e4e9ca791d1b6b56c599367a161faaa9da1c48af"
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/pointers/afterglow-busy.cur"
+to = "win32ss/user/user32/resources/ocr_wait.cur"  # OCR_WAIT
+upstream_sha256 = "1daadbd4459da71b61e297aade02d958cc9e88230d631593b42efe864eeddc2f"
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/pointers/afterglow-cross.cur"
+to = "win32ss/user/user32/resources/ocr_cross.cur"  # OCR_CROSS
+upstream_sha256 = "e63d9ffeb30e4a9abeb3057225fbb09676a5487415b8683105dfd61bf90c66dc"
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/pointers/afterglow-up.cur"
+to = "win32ss/user/user32/resources/ocr_up.cur"  # OCR_UP
+upstream_sha256 = "ff918c5032f980a35df7f18b0bf401676565c6acd8619d6cbc383de19d4d03db"
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/pointers/afterglow-size-nwse.cur"
+to = "win32ss/user/user32/resources/ocr_sizenwse.cur"  # OCR_SIZENWSE
+upstream_sha256 = "756ff93d566b4c276c8a5e1a05597c39ee67b91c13654a31df19c9671b3f3a40"
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/pointers/afterglow-size-nesw.cur"
+to = "win32ss/user/user32/resources/ocr_sizenesw.cur"  # OCR_SIZENESW
+upstream_sha256 = "42bf9aed9a96d873d84251a6fe9e552c918109a32f6f8f86b66175a55622880a"
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/pointers/afterglow-size-we.cur"
+to = "win32ss/user/user32/resources/ocr_sizewe.cur"  # OCR_SIZEWE
+upstream_sha256 = "e1613b1cb973673e7e8f8c75e39e0ddd903acfaf42c0ce85bc957e5c8b4fd20d"
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/pointers/afterglow-size-ns.cur"
+to = "win32ss/user/user32/resources/ocr_sizens.cur"  # OCR_SIZENS
+upstream_sha256 = "c0ec851026b193b27b38d92ecc32f17ccf3fb79925dc3dfd28e70f009575aa39"
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/pointers/afterglow-move.cur"
+to = "win32ss/user/user32/resources/ocr_sizeall.cur"  # OCR_SIZEALL
+upstream_sha256 = "cd84d5336c286644ef576976898c8770d4c839c7475a60bf8c9d321509b841a4"
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/pointers/afterglow-no.cur"
+to = "win32ss/user/user32/resources/ocr_no.cur"  # OCR_NO
+upstream_sha256 = "b3e8b209318afebe257a69e8dcdce599c4618e8b65650d4b5631652a82cde2be"
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/pointers/afterglow-working.cur"
+to = "win32ss/user/user32/resources/ocr_appstarting.cur"  # OCR_APPSTARTING
+upstream_sha256 = "59d087003ec3be16d2d1f991e2f8d9df49606e01a78fcb046c8cb74c0bf2d812"
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/pointers/afterglow-help.cur"
+to = "win32ss/user/user32/resources/ocr_help.cur"  # OCR_HELP
+upstream_sha256 = "db1a1677fde3b89e6124c94ae454264b4fab191dc82032a21a734f9955df4d68"
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/pointers/afterglow-hand.cur"
+to = "win32ss/user/user32/resources/ocr_hand.cur"  # OCR_HAND
+upstream_sha256 = "c6d1aabf4e01e7e65c01186174655212db7ff480a97727df3573808ed78e9058"
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/icons/ico/program.ico"
+to = "win32ss/user/user32/resources/oic_sample.ico"  # IDI_APPLICATION 100
+upstream_sha256 = "86d819580fa3ad4946a8d8f37739379b90a3841884f56a27e421588724765b22"
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/icons/ico/warning.ico"
+to = "win32ss/user/user32/resources/oic_bang.ico"  # IDI_WARNING 101
+upstream_sha256 = "b603ad14a3bc6cdcd6e7d6dcb3de44f732c14131ec50d38266a6fcf22dc9d952"
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/icons/ico/question.ico"
+to = "win32ss/user/user32/resources/oic_ques.ico"  # IDI_QUESTION 102
+upstream_sha256 = "ab42145080ff7c13b8c3a99bcd969d3a9ea62432dfab3a4bb8d504eeba44fe53"
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/icons/ico/error.ico"
+to = "win32ss/user/user32/resources/oic_hand.ico"  # IDI_ERROR 103
+upstream_sha256 = "d927612ad1d989e20c3178bb4e281482af8d87344e1de226db09a9910838a5eb"
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/icons/ico/info.ico"
+to = "win32ss/user/user32/resources/oic_note.ico"  # IDI_INFORMATION 104
+upstream_sha256 = "bed2d39d7a27b6b6b2ac043ebb98318f32e7b3463d4dc4ae21d5687d10512c5c"
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
