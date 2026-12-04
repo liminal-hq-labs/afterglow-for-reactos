@@ -12,7 +12,7 @@ TileWallpaper=0
 WallpaperStyle=10
 
 [Control Panel\Cursors]
-DefaultValue=Afterglow
+DefaultValue=Afterglow Default
 
 [VisualStyles]
 Path=%WINDIR%\Resources\Themes\Afterglow\afterglow.msstyles

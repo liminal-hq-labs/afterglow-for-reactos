@@ -3,9 +3,9 @@
   "note": "Generated; do not edit. Each file below is Afterglow art rendered from the masters at this commit and committed over the ReactOS file at path.",
   "source": {
     "repo": "liminal-hq/afterglow-themes",
-    "commit": "c0dcdb3b28f2508e1fb44393e8f970b4112b69e9",
-    "tar_sha256": "e4729767f6076cb51522b69a43a09540e182c3c94bcccf18b268f891331bc884",
-    "url": "https://codeload.github.com/liminal-hq/afterglow-themes/tar.gz/c0dcdb3b28f2508e1fb44393e8f970b4112b69e9"
+    "commit": "e87157bfa56d8283baca9d34903506257d372501",
+    "tar_sha256": "ae39824e6ffa0489b933f264b6ac27daa302f6de591a1f73eccc44b5df6cb79a",
+    "url": "https://codeload.github.com/liminal-hq/afterglow-themes/tar.gz/e87157bfa56d8283baca9d34903506257d372501"
   },
   "files": [
     {
@@ -1443,7 +1443,7 @@
     {
       "path": "media/themes/Afterglow/aurora-light.theme",
       "from": "desktop/themes/aurora-light.theme",
-      "sha256": "2a139ff5f492fd1e2aa134d296ac3fc866fd850637d801e42acacef88024517e",
+      "sha256": "9d7dfbaca2c0d30880a04d83562ba0c6aeac202b7228cd8a8fee57e4921b551d",
       "new": true,
       "licence": "Apache-2.0 OR MIT",
       "module_licence": "Apache-2.0 OR MIT"
@@ -1451,7 +1451,7 @@
     {
       "path": "media/themes/Afterglow/aurora.theme",
       "from": "desktop/themes/aurora.theme",
-      "sha256": "e3242e2de0cfb8ee3e829c150ea04eec52b91a35ae3005e9e27f393c24558265",
+      "sha256": "78b7b89506a7ffb017e8bd1c5ba3b04b783de218bbc9ffb052fc9b32d1fdbc13",
       "new": true,
       "licence": "Apache-2.0 OR MIT",
       "module_licence": "Apache-2.0 OR MIT"
@@ -1459,7 +1459,7 @@
     {
       "path": "media/themes/Afterglow/dusk-light.theme",
       "from": "desktop/themes/dusk-light.theme",
-      "sha256": "85d35e8f82abcd5ca0f276ce8e0d3a9fce2f6caabed8e76bb577e118acb7249a",
+      "sha256": "83c841346fc2993a3ec0d6268ec01a91da2ec9ad3dc604ecd2fefa11e9179689",
       "new": true,
       "licence": "Apache-2.0 OR MIT",
       "module_licence": "Apache-2.0 OR MIT"
@@ -1467,7 +1467,7 @@
     {
       "path": "media/themes/Afterglow/dusk.theme",
       "from": "desktop/themes/dusk.theme",
-      "sha256": "896b3fdf62dbff109f81968350634a8f243c681c6a265d569de67f0c561f9607",
+      "sha256": "b2c98fb3607ff51fdb631be0758f69f8e0b3978440c0163104b3cc4e58d7b79a",
       "new": true,
       "licence": "Apache-2.0 OR MIT",
       "module_licence": "Apache-2.0 OR MIT"
@@ -1475,7 +1475,7 @@
     {
       "path": "media/themes/Afterglow/ember-light.theme",
       "from": "desktop/themes/ember-light.theme",
-      "sha256": "c0d66cc379c143e870d4e179f5169eb2e02b85d72fe8eba7d2af6fb6fc509982",
+      "sha256": "0632fa209068e1b8abdf75798c667e71c46f4e9d4d488c2407a84468196ddd18",
       "new": true,
       "licence": "Apache-2.0 OR MIT",
       "module_licence": "Apache-2.0 OR MIT"
@@ -1483,7 +1483,7 @@
     {
       "path": "media/themes/Afterglow/ember.theme",
       "from": "desktop/themes/ember.theme",
-      "sha256": "f14d2e89a21a7da72359413eafccdc4e8e311307c29d47e3a5cffe1b2808c6d6",
+      "sha256": "0d559f89a82b3ecb85421079dc03f26d9dacf5d77e0e428fb2bf43530736d8c6",
       "new": true,
       "licence": "Apache-2.0 OR MIT",
       "module_licence": "Apache-2.0 OR MIT"
@@ -1491,7 +1491,7 @@
     {
       "path": "media/themes/Afterglow/graphite-light.theme",
       "from": "desktop/themes/graphite-light.theme",
-      "sha256": "2f9a9d9899fa5c07f40830a742ea5ba955401ea88ed504ea2431d6e89782a4d4",
+      "sha256": "a9db3466342a62d04904add6486d7f378936868df39f2c07cefc85b118255a7a",
       "new": true,
       "licence": "Apache-2.0 OR MIT",
       "module_licence": "Apache-2.0 OR MIT"
@@ -1499,7 +1499,7 @@
     {
       "path": "media/themes/Afterglow/graphite.theme",
       "from": "desktop/themes/graphite.theme",
-      "sha256": "6110d6a373fc83db20415280303f2264fec6e467e0bfb7e06f7689c4f2a3c68f",
+      "sha256": "c97c25a3ce1296cff8f4f1b0a11484462c93097f10abf8b0ef7156b2e5e9adbb",
       "new": true,
       "licence": "Apache-2.0 OR MIT",
       "module_licence": "Apache-2.0 OR MIT"
@@ -1507,7 +1507,7 @@
     {
       "path": "media/themes/Afterglow/indigo-light.theme",
       "from": "desktop/themes/indigo-light.theme",
-      "sha256": "3aad014f98ebc4e2d2f1972c894e0b975fa5c7b7cd698298de1b9f6f06a0a716",
+      "sha256": "86abe49e6b56057f80836e4a5314c0152ca0c6dea28e1235f2ee3d9644c21769",
       "new": true,
       "licence": "Apache-2.0 OR MIT",
       "module_licence": "Apache-2.0 OR MIT"
@@ -1515,7 +1515,7 @@
     {
       "path": "media/themes/Afterglow/indigo.theme",
       "from": "desktop/themes/indigo.theme",
-      "sha256": "72a14576e09549745523dae8c63a86deca16230006f92ef0f0b98a67b09d17e6",
+      "sha256": "19e1d764fdce40b34e3ddff33905b15d3243cd1bc97935f0cc9f72e4d23c1b79",
       "new": true,
       "licence": "Apache-2.0 OR MIT",
       "module_licence": "Apache-2.0 OR MIT"
