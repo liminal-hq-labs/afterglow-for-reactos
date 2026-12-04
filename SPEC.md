@@ -129,7 +129,7 @@ Mouse Properties applies a pointer scheme at once (SHELL-59, SHELL-60). `SystemP
 
 ### Visual style
 
-The Afterglow visual style is installed with the stock styles as `Resources\Themes\Afterglow\afterglow.msstyles` (SHELL-41). It is built by afterglow-themes (`desktop/style/render.py`: its generator, then `llvm-rc` and `lld-link /Brepro`) and committed as the built file `media/themes/Afterglow/afterglow.msstyles`, 654,848 bytes, SHA-256 `a6b5467cfb91c0d91e2482afe2aeb567ec5ae36dedcc49b2270ffd382f15cc1a` (ART-18). The `Art` job installs `llvm lld clang` to rebuild it and requires that sum. Afterglow is the default style (SHELL-42), with the caption sizes and title colours it needs in the user hive (SHELL-43); the four stock styles stay installed.
+The Afterglow visual style is installed with the stock styles as `Resources\Themes\Afterglow\afterglow.msstyles` (SHELL-41). It is built by afterglow-themes (`desktop/style/render.py`: its generator, then `llvm-rc` and `lld-link /Brepro`) and committed as the built file `media/themes/Afterglow/afterglow.msstyles`, 834,560 bytes, SHA-256 `b260b43b6828a7935546b3a69a61e8b6f33102bb9702573052cd601195413362` (ART-18). The `Art` job installs `llvm lld clang` to rebuild it and requires that sum. Afterglow is the default style (SHELL-42), with the caption sizes and title colours it needs in the user hive (SHELL-43); the four stock styles stay installed.
 
 ### Appearance page
 
@@ -171,7 +171,7 @@ Decisions in `docs/decisions.md` are numbered by area prefix (`ART`, `BOOT`, `SE
 | DLL export version | `0x502` | Windows Server 2003 exports, as the release uses. |
 | Build type | Release | |
 | Boot menu timeout | 10 s | The installed menu: `TimeOut` in the `freeldr.ini` Setup writes (BOOT-11). |
-| Afterglow commit | `d2ad3503ab6109c80d55e79ef7274ab09c84bc3d` | The afterglow-themes commit the art is rendered from, set in `assets/afterglow/art.toml`. |
+| Afterglow commit | `09de123aefacfbc386892c415df2dec4f56a5929` | The afterglow-themes commit the art is rendered from, set in `assets/afterglow/art.toml`. |
 | Afterglow savers commit | `c4d8a1fe0b6c0a82b0a80e385cab996c0e248fe0` | The afterglow-savers commit `AGLOGON.SCR` is built from, set in `assets/afterglow/savers.toml` (SHELL-21). An unmerged pull request's head until the owner merges it. |
 | Logon screen saver | `AGLOGON.SCR`, after 600 s idle | Set in `.DEFAULT` by `LogonScreenSaver` in `syssetup.inf` when Setup installs the system (SHELL-25). A user's own profile and the live disc have none. |
 | Desktop version text | Off | `DisplayVersion` is `0` in `hivesft.inf` (SHELL-10). Safe mode still shows it. |

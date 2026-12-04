@@ -121,9 +121,9 @@ HKCU,"Console","PopupColors",0x00010001,0x000000e0
 HKCU,"Control Panel\Desktop\WindowMetrics","AppliedDPI",0x00010003,0x00000060
 HKCU,"Control Panel\Desktop\WindowMetrics","ScrollWidth",2,"16"
 HKCU,"Control Panel\Desktop\WindowMetrics","ScrollHeight",2,"16"
-; Afterglow for ReactOS (SHELL-43): caption metrics in negative twips (-15 per pixel at 96 dpi) so the Afterglow style's 14 px title box does not clip an 8 pt bold title: 24 px captions (stock 18 and 12/15), 23 px small captions
-HKCU,"Control Panel\Desktop\WindowMetrics","CaptionWidth",2,"-360"
-HKCU,"Control Panel\Desktop\WindowMetrics","CaptionHeight",2,"-360"
+; Afterglow for ReactOS (SHELL-43): caption metrics in negative twips (-15 per pixel at 96 dpi) so the Afterglow style's 15 px title box does not clip an 8 pt bold title: 25 px captions (30 px with the frame) (stock 18 and 12/15), 23 px small captions
+HKCU,"Control Panel\Desktop\WindowMetrics","CaptionWidth",2,"-375"
+HKCU,"Control Panel\Desktop\WindowMetrics","CaptionHeight",2,"-375"
 HKCU,"Control Panel\Desktop\WindowMetrics","SmCaptionWidth",2,"-345"
 HKCU,"Control Panel\Desktop\WindowMetrics","SmCaptionHeight",2,"-345"
 HKCU,"Control Panel\Desktop\WindowMetrics","MenuWidth",2,"18"
