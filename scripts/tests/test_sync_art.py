@@ -338,6 +338,65 @@ class SyncArt(unittest.TestCase):
 		self.assertIn("ignores", done.stderr)
 		self.assertFalse(self.created.exists())
 
+	def subfolder_tree(self, source, top_level=False):
+		"""A pinned tree whose only render.py is in desktop/art and writes sub/x.bin; the manifest row names `source`."""
+		payload = b"subfolder output\n"
+		script = (
+			"import os, sys\nos.makedirs(sys.argv[1] + '/sub')\n"
+			f"open(sys.argv[1] + '/sub/x.bin', 'wb').write({payload!r})\n"
+		).encode()
+
+		def add(archive):
+			files = [
+				("fake-abc/desktop/art/render.py", script),
+				("fake-abc/desktop/art/SHA256SUMS", f"{sha(payload)}  sub/x.bin\n".encode()),
+			]
+			if top_level:
+				files.append(("fake-abc/render.py", script))
+				files.append(("fake-abc/SHA256SUMS", f"{sha(payload)}  sub/x.bin\n".encode()))
+			for name, data in files:
+				info = tarfile.TarInfo(name)
+				info.size = len(data)
+				archive.addfile(info, io.BytesIO(data))
+
+		self.tar_sha = make_tarball(self.tarball, extra=add)
+		self.write_manifest()
+		manifest = self.repo / "assets" / "afterglow" / "art.toml"
+		manifest.write_text(manifest.read_text().replace('from = "desktop/boot/x.bmp"', f'from = "{source}"'))
+		return payload
+
+	def test_a_row_may_name_a_file_in_a_subfolder_of_the_art_folder(self):
+		payload = self.subfolder_tree("desktop/art/sub/x.bin")
+		first = self.run_tool()
+		self.assertEqual(first.returncode, 0, first.stderr)
+		self.assertEqual(self.target.read_bytes(), payload)
+		self.assertEqual(json.loads(self.provenance.read_text())["files"][0]["from"], "desktop/art/sub/x.bin")
+		before = (self.target.stat().st_mtime_ns, self.provenance.read_bytes())
+		second = self.run_tool()
+		self.assertEqual(second.returncode, 0, second.stderr)
+		self.assertEqual(before, (self.target.stat().st_mtime_ns, self.provenance.read_bytes()))
+		self.assertEqual(self.run_tool("--check").returncode, 0)
+
+	def test_a_row_with_no_render_script_in_its_folders_is_refused(self):
+		self.subfolder_tree("desktop/none/sub/x.bin")
+		done = self.run_tool()
+		self.assertEqual(done.returncode, 2)
+		self.assertIn("desktop/none/sub/x.bin", done.stderr)
+		self.assertEqual(self.target.read_bytes(), STOCK)
+
+	def test_a_render_script_at_the_top_of_the_tree_is_never_used(self):
+		self.subfolder_tree("sub/x.bin", top_level=True)
+		done = self.run_tool()
+		self.assertEqual(done.returncode, 2)
+		self.assertIn("sub/x.bin", done.stderr)
+
+	def test_keep_render_keeps_the_subfolder(self):
+		payload = self.subfolder_tree("desktop/art/sub/x.bin")
+		kept = self.work / "kept"
+		done = self.run_tool("--keep-render", str(kept))
+		self.assertEqual(done.returncode, 0, done.stderr)
+		self.assertEqual((kept / "desktop" / "art" / "sub" / "x.bin").read_bytes(), payload)
+
 	def test_pin_prints_the_tar_hash_without_touching_the_tree(self):
 		done = self.run_tool("--pin", COMMIT)
 		self.assertEqual(done.returncode, 0, done.stderr)

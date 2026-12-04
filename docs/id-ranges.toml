@@ -147,7 +147,7 @@ prefix = "ART"
 first = 13
 last = 15
 owner = "art-subdir"
-status = "reserved"
+status = "in use"
 source = "docs/id-ranges.toml"
 
 [[block]]

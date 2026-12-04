@@ -14,7 +14,7 @@ Status: **reserved** (no rows in `decisions.md` yet), **in use** (some rows are 
 |---|---|---|---|
 | ART-1 to ART-9 | Art sync stack | in use | [decisions.md](decisions.md#numbering) |
 | ART-10 to ART-12 | art-tooling | in use | [decisions.md](decisions.md#numbering) |
-| ART-13 to ART-15 | art-subdir | reserved | [id-ranges.toml](id-ranges.toml) |
+| ART-13 to ART-15 | art-subdir | in use | [id-ranges.toml](id-ranges.toml) |
 | ART-16 to ART-17 | copyright-art | reserved | [id-ranges.toml](id-ranges.toml) |
 | ART-18 to ART-19 | afterglow-style | reserved | [id-ranges.toml](id-ranges.toml) |
 

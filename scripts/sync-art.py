@@ -241,6 +241,20 @@ def read_sums(path):
 	return sums
 
 
+def split_from(tree, source_path):
+	"""Split a manifest `from` into the art folder and the output name.
+
+	The art folder is the nearest folder above the file that holds render.py, so `desktop/icons/ico/error.ico` is the
+	output `ico/error.ico` of `desktop/icons`. The tree's top level is never an art folder.
+	"""
+	parts = source_path.split("/")
+	for count in range(len(parts) - 1, 0, -1):
+		folder = "/".join(parts[:count])
+		if (tree / folder / "render.py").is_file():
+			return folder, "/".join(parts[count:])
+	raise ToolError(2, f"{source_path}: no folder above it in the pinned Afterglow tree has a render.py")
+
+
 def render_folder(tree, folder, names, scratch):
 	"""Run one art folder's render.py and return {name: path} for the outputs named, each checked against SHA256SUMS."""
 	art = tree / folder
@@ -359,7 +373,7 @@ def run(args):
 	try:
 		folders = {}
 		for entry in manifest["files"]:
-			folder, _, name = entry["from"].rpartition("/")
+			folder, name = split_from(tree, entry["from"])
 			folders.setdefault(folder, []).append(name)
 		rendered = {}
 		for folder, names in folders.items():
@@ -371,7 +385,7 @@ def run(args):
 		contents = {}
 		sums = {}
 		for entry in manifest["files"]:
-			folder, _, name = entry["from"].rpartition("/")
+			folder, name = split_from(tree, entry["from"])
 			contents[entry["to"]] = rendered[folder][name].read_bytes()
 			sums[entry["to"]] = sha256_bytes(contents[entry["to"]])
 		expected_provenance = provenance_text(manifest, sums)
