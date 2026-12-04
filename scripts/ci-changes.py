@@ -47,6 +47,8 @@ def _build_system(path, parents):
 		"scripts/ci-build.sh",
 		"scripts/fetch-optional.py",
 		"assets/afterglow/optional.toml",
+		"assets/afterglow/boot-frames.toml",
+		"scripts/check-boot-frames.py",
 		"docker/rosbe/IMAGE",
 	)
 

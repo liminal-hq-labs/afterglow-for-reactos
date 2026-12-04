@@ -417,6 +417,85 @@ jobs:
           if-no-files-found: error
           retention-days: 7
 
+  # Boots the disc the build made, headless, and checks frames of the boot, the welcome page and the desktop against known
+  # pixels (CI-26). It needs KVM and fails without it: a TCG boot takes ten minutes and flakes, and a check that did not run
+  # must not look like one that passed. Runs exactly when the build runs.
+  boot-frames:
+    name: Boot frames
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    needs:
+      - changes
+      - build-i386
+    if: needs.changes.outputs.build != 'none'
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            scripts
+            assets/afterglow
+
+      # GitHub's public Linux runners expose /dev/kvm to root only; the udev rule opens it to the runner user. The probe
+      # prints what the machine has first, so a runner without it says so in the log.
+      - name: Open KVM
+        run: |
+          ls -l /dev/kvm || true
+          nproc
+          free -m
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          ls -l /dev/kvm
+          if [ ! -w /dev/kvm ]; then
+            echo "::error::/dev/kvm is missing or not writable on this runner; the boot frames are not checked without it"
+            exit 1
+          fi
+
+      - name: Install QEMU and Pillow
+        run: sudo bash scripts/apt-retry.sh qemu-system-x86 python3-pil
+
+      # The build job uploaded the disc unzipped, so the API returns the .xz as it is.
+      - name: Download the boot CD
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          id="$(gh api "repos/${REPO}/actions/runs/${RUN_ID}/artifacts" --jq '.artifacts[] | select(.name == "bootcd.iso.xz") | .id')"
+          [ -n "${id}" ] || { echo "::error::the build uploaded no bootcd.iso.xz"; exit 1; }
+          gh api "repos/${REPO}/actions/artifacts/${id}/zip" > bootcd.iso.xz
+          xz -d bootcd.iso.xz
+          ls -l bootcd.iso
+
+      - name: Boot and check the frames
+        run: python3 -I scripts/check-boot-frames.py run --iso bootcd.iso --out frames
+
+      - name: Summarise
+        if: ${{ !cancelled() }}
+        run: |
+          {
+            echo "### Boot frames"
+            echo
+            echo '```'
+            python3 -I scripts/check-boot-frames.py check --frames frames || true
+            echo '```'
+          } >> "${GITHUB_STEP_SUMMARY}"
+
+      # The frames, the manifest and the report, whether the check passed or not, to look at.
+      - name: Upload the frames
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: boot-frames-${{ github.sha }}
+          path: frames
+          if-no-files-found: ignore
+          retention-days: 7
+
   # The scripts that decide what CI runs are tested here, so a mistake in them is caught before it skips a build.
   ci-scripts:
     name: CI scripts
@@ -451,6 +530,7 @@ jobs:
       - savers
       - ci-scripts
       - build-i386
+      - boot-frames
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:

@@ -1,0 +1,197 @@
+# What the boot-frame check expects to see (CI-26). Regions are [x, y, width, height] in frame pixels; colours are [r, g, b].
+# `python3 scripts/check-boot-frames.py update --frames DIR` measures a run's frames and prints the new numbers beside the
+# old; add `--write` to save them, then read the diff and look at the frames before committing: a human decides what the
+# disc is meant to look like, the script only measures.
+#
+# (c) Copyright 2026 Liminal HQ, Scott Morris
+# SPDX-License-Identifier: Apache-2.0 OR MIT
+
+# How the disc is booted: key presses (the LiveCD pages take Enter), the times of extra frames, and how long to run.
+[run]
+keys = "30:ret,40:ret"
+at = "2,3.5,20,32,48,62"
+until = 66
+change = 3000
+poll = 0.5
+min_gap = 1
+
+# No frame after the kernel logo may have this much stock ReactOS blue (the desktop and logo blue of the unmodified disc).
+[stock_blue]
+colour = [58, 110, 165]
+tolerance = 6
+max_fraction = 0.01
+
+# A stage passes when any captured frame of its size passes all its checks (so boot timing does not matter). Check types:
+#   fraction  the share of region pixels within `tolerance` (per channel) of `colour` is between `min` and `max`
+#   count     the number of such pixels is `expect` give or take `slack`
+#   mean      the region's mean colour is within `tolerance` of `expect` on each channel
+#   extent    the left and right edge of the pixels that match `colour` (or, with no colour, that are lit) are `expect`
+#             give or take `slack`
+
+[[stage]]
+id = "menu"
+what = "the FreeLoader menu: Afterglow's names and the brown selection bar, on a black screen"
+size = [720, 400]
+
+[[stage.check]]
+type = "fraction"
+what = "the screen is mostly black"
+region = [0, 0, 720, 400]
+colour = [0, 0, 0]
+tolerance = 8
+min = 0.85
+max = 1.0
+
+[[stage.check]]
+type = "fraction"
+what = "the selection bar is VGA brown"
+region = [0, 0, 720, 400]
+colour = [168, 87, 0]
+tolerance = 8
+min = 0.01
+max = 0.05
+
+[[stage.check]]
+type = "extent"
+what = "the bar is as wide as '(Afterglow)' makes the selected line"
+region = [0, 96, 720, 16]
+colour = [168, 87, 0]
+tolerance = 8
+expect = [0, 503]
+slack = 9
+
+[[stage.check]]
+type = "extent"
+what = "the 'Setup (Text Mode)' line above it"
+region = [0, 80, 720, 16]
+expect = [36, 365]
+slack = 9
+
+[[stage.check]]
+type = "extent"
+what = "the 'Live Environment - RamDisk' line below it"
+region = [0, 112, 720, 16]
+expect = [36, 447]
+slack = 9
+
+[[stage]]
+id = "logo"
+what = "the kernel boot screen: the Afterglow logo, ReactOS's copyright on the left and Afterglow's on the right"
+size = [640, 480]
+
+[[stage.check]]
+type = "fraction"
+what = "the screen is the logo's deep navy, not black or stock blue"
+region = [0, 0, 640, 430]
+colour = [8, 15, 40]
+tolerance = 10
+min = 0.5
+max = 1.0
+
+[[stage.check]]
+type = "fraction"
+what = "the logo's cream wordmark"
+region = [100, 330, 440, 70]
+colour = [255, 240, 223]
+tolerance = 10
+min = 0.01
+max = 0.2
+
+[[stage.check]]
+type = "fraction"
+what = "the logo's amber glow"
+region = [100, 150, 440, 180]
+colour = [255, 168, 64]
+tolerance = 12
+min = 0.002
+max = 0.05
+
+[[stage.check]]
+type = "extent"
+what = "the ReactOS copyright, bottom left"
+region = [0, 432, 250, 42]
+expect = [22, 206]
+slack = 3
+
+[[stage.check]]
+type = "extent"
+what = "Afterglow's copyright, bottom right, right-aligned 22 px in"
+region = [250, 432, 390, 42]
+expect = [466, 616]
+slack = 3
+
+[[stage]]
+id = "welcome"
+what = "the LiveCD welcome page: the Afterglow banner and a dusk title bar 30 px high"
+size = [1024, 768]
+
+[[stage.check]]
+type = "count"
+what = "the title bar is the dusk indigo for about 25 rows of the column through it (the 30 px bar less its two rim rows)"
+region = [420, 200, 1, 62]
+colour = [56, 58, 108]
+tolerance = 12
+expect = 25
+slack = 3
+
+[[stage.check]]
+type = "mean"
+what = "the page under the title bar is the dialog grey"
+region = [300, 242, 200, 8]
+expect = [212, 208, 200]
+tolerance = 6
+
+[[stage.check]]
+type = "fraction"
+what = "the banner's amber sun"
+region = [366, 250, 304, 145]
+colour = [255, 170, 64]
+tolerance = 8
+min = 0.01
+max = 0.2
+
+[[stage.check]]
+type = "mean"
+what = "the wallpaper's sky above the dialog is near black"
+region = [100, 20, 300, 100]
+expect = [10, 10, 16]
+tolerance = 14
+
+[[stage]]
+id = "desktop"
+what = "the live desktop: Dusk wallpaper with its sun, the taskbar and the Start button"
+size = [1024, 768]
+
+[[stage.check]]
+type = "fraction"
+what = "the Dusk wallpaper's sun"
+region = [836, 636, 52, 8]
+colour = [231, 173, 39]
+tolerance = 10
+min = 0.6
+max = 1.0
+
+[[stage.check]]
+type = "mean"
+what = "the taskbar is dark"
+region = [300, 746, 300, 18]
+expect = [15, 17, 22]
+tolerance = 14
+
+[[stage.check]]
+type = "fraction"
+what = "the Start button is Afterglow amber"
+region = [2, 745, 44, 16]
+colour = [255, 177, 79]
+tolerance = 14
+min = 0.1
+max = 0.5
+
+[[stage.check]]
+type = "fraction"
+what = "no dialog covers the desktop (the dialog grey is absent)"
+region = [200, 100, 600, 500]
+colour = [212, 208, 200]
+tolerance = 6
+min = 0.0
+max = 0.01

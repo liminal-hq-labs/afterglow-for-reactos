@@ -41,6 +41,15 @@ class Gate(unittest.TestCase):
 		self.assertEqual(len(problems), 1)
 		self.assertIn("build-i386", problems[0])
 
+	def test_a_skipped_boot_frames_job_passes_only_with_the_build(self):
+		self.assertEqual(ci_gate.evaluate(needs("none", build_i386="skipped", boot_frames="skipped")), [])
+		problems = ci_gate.evaluate(needs("full", build_i386="success", boot_frames="skipped"))
+		self.assertEqual(len(problems), 1)
+		self.assertIn("boot-frames", problems[0])
+
+	def test_a_failed_boot_frames_job_fails(self):
+		self.assertEqual(ci_gate.evaluate(needs("full", build_i386="success", boot_frames="failure")), ["boot-frames is failure"])
+
 	def test_a_failed_or_cancelled_job_fails(self):
 		for result in ("failure", "cancelled"):
 			with self.subTest(result):
@@ -154,6 +163,15 @@ class WorkflowGuard(unittest.TestCase):
 	def test_the_build_waits_for_changes(self):
 		self.assertIn("changes", needed_by(self.jobs["build-i386"]))
 		self.assertTrue(any(line.startswith("    if: needs.changes.outputs.build != 'none'") for line in self.jobs["build-i386"]))
+
+	def test_boot_frames_runs_after_the_build_and_exactly_when_it_runs(self):
+		job = self.jobs["boot-frames"]
+		self.assertEqual(sorted(needed_by(job)), ["build-i386", "changes"])
+		self.assertTrue(any(line.startswith("    if: needs.changes.outputs.build != 'none'") for line in job))
+		text = "\n".join(job)
+		self.assertIn("/dev/kvm", text)
+		self.assertIn("check-boot-frames.py run", text)
+		self.assertRegex(text, r"(?m)^        if: \$\{\{ !cancelled\(\) \}\}\n        uses: actions/upload-artifact@")
 
 	def test_no_workflow_level_paths_filter(self):
 		header = self.text.split("\njobs:")[0]

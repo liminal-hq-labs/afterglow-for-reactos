@@ -15,7 +15,7 @@ import os
 import sys
 
 # Jobs that `changes` can legitimately skip: they only run when the change touches the build.
-SKIPPABLE = ("build-i386",)
+SKIPPABLE = ("build-i386", "boot-frames")
 
 
 def evaluate(needs):
