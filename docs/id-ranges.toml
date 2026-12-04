@@ -85,3 +85,11 @@ last = 18
 owner = "desktop-defaults"
 status = "in use"
 source = "docs/id-ranges.toml"
+
+[[block]]
+prefix = "BOOT"
+first = 10
+last = 18
+owner = "boot-menu-stack"
+status = "in use"
+source = "docs/id-ranges.toml"

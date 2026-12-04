@@ -391,9 +391,12 @@ CreateCommonFreeLdrSections(
     /* Create "Display" section */
     IniSection = IniAddSection(BootStore->IniCache, L"Display");
 
-    /* TitleText and MinimalUI */
-    IniAddKey(IniSection, L"TitleText", L"ReactOS Boot Manager");
+    /* TitleText, MinimalUI and the menu look */
+    IniAddKey(IniSection, L"TitleText", L"ReactOS (Afterglow) Boot Manager");
     IniAddKey(IniSection, L"MinimalUI", L"Yes");
+    IniAddKey(IniSection, L"SelectedColor", L"Brown");
+    IniAddKey(IniSection, L"SelectedTextColor", L"Black");
+    IniAddKey(IniSection, L"TimeText", L"Starting ReactOS (Afterglow) in %d s");
 
     /*
      * Cache the "Operating Systems" section for our future usage.
