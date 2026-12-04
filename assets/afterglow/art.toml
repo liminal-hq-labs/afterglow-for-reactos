@@ -1519,3 +1519,145 @@ to = "media/cursors/afterglow-large-working.ani"
 new = true
 licence = "Apache-2.0 OR MIT"
 module_licence = "Apache-2.0 OR MIT"  # media/cursors holds only Liminal HQ's files
+
+# The ten Afterglow theme files (a palette in a dark and a light mode) and their Setup previews (SETUP-26 and SETUP-27).
+
+[[file]]
+from = "desktop/themes/dusk.theme"
+to = "media/themes/Afterglow/dusk.theme"  # read by Setup's Appearance page and unattend.inf: the style, colour scheme, wallpaper and size of one palette and mode
+new = true
+licence = "Apache-2.0 OR MIT"
+module_licence = "Apache-2.0 OR MIT"  # no ReactOS module: media/themes/Afterglow is Liminal HQ's own
+
+[[file]]
+from = "desktop/themes/dusk-light.theme"
+to = "media/themes/Afterglow/dusk-light.theme"  # read by Setup's Appearance page and unattend.inf: the style, colour scheme, wallpaper and size of one palette and mode
+new = true
+licence = "Apache-2.0 OR MIT"
+module_licence = "Apache-2.0 OR MIT"  # no ReactOS module: media/themes/Afterglow is Liminal HQ's own
+
+[[file]]
+from = "desktop/themes/ember.theme"
+to = "media/themes/Afterglow/ember.theme"  # read by Setup's Appearance page and unattend.inf: the style, colour scheme, wallpaper and size of one palette and mode
+new = true
+licence = "Apache-2.0 OR MIT"
+module_licence = "Apache-2.0 OR MIT"  # no ReactOS module: media/themes/Afterglow is Liminal HQ's own
+
+[[file]]
+from = "desktop/themes/ember-light.theme"
+to = "media/themes/Afterglow/ember-light.theme"  # read by Setup's Appearance page and unattend.inf: the style, colour scheme, wallpaper and size of one palette and mode
+new = true
+licence = "Apache-2.0 OR MIT"
+module_licence = "Apache-2.0 OR MIT"  # no ReactOS module: media/themes/Afterglow is Liminal HQ's own
+
+[[file]]
+from = "desktop/themes/aurora.theme"
+to = "media/themes/Afterglow/aurora.theme"  # read by Setup's Appearance page and unattend.inf: the style, colour scheme, wallpaper and size of one palette and mode
+new = true
+licence = "Apache-2.0 OR MIT"
+module_licence = "Apache-2.0 OR MIT"  # no ReactOS module: media/themes/Afterglow is Liminal HQ's own
+
+[[file]]
+from = "desktop/themes/aurora-light.theme"
+to = "media/themes/Afterglow/aurora-light.theme"  # read by Setup's Appearance page and unattend.inf: the style, colour scheme, wallpaper and size of one palette and mode
+new = true
+licence = "Apache-2.0 OR MIT"
+module_licence = "Apache-2.0 OR MIT"  # no ReactOS module: media/themes/Afterglow is Liminal HQ's own
+
+[[file]]
+from = "desktop/themes/graphite.theme"
+to = "media/themes/Afterglow/graphite.theme"  # read by Setup's Appearance page and unattend.inf: the style, colour scheme, wallpaper and size of one palette and mode
+new = true
+licence = "Apache-2.0 OR MIT"
+module_licence = "Apache-2.0 OR MIT"  # no ReactOS module: media/themes/Afterglow is Liminal HQ's own
+
+[[file]]
+from = "desktop/themes/graphite-light.theme"
+to = "media/themes/Afterglow/graphite-light.theme"  # read by Setup's Appearance page and unattend.inf: the style, colour scheme, wallpaper and size of one palette and mode
+new = true
+licence = "Apache-2.0 OR MIT"
+module_licence = "Apache-2.0 OR MIT"  # no ReactOS module: media/themes/Afterglow is Liminal HQ's own
+
+[[file]]
+from = "desktop/themes/indigo.theme"
+to = "media/themes/Afterglow/indigo.theme"  # read by Setup's Appearance page and unattend.inf: the style, colour scheme, wallpaper and size of one palette and mode
+new = true
+licence = "Apache-2.0 OR MIT"
+module_licence = "Apache-2.0 OR MIT"  # no ReactOS module: media/themes/Afterglow is Liminal HQ's own
+
+[[file]]
+from = "desktop/themes/indigo-light.theme"
+to = "media/themes/Afterglow/indigo-light.theme"  # read by Setup's Appearance page and unattend.inf: the style, colour scheme, wallpaper and size of one palette and mode
+new = true
+licence = "Apache-2.0 OR MIT"
+module_licence = "Apache-2.0 OR MIT"  # no ReactOS module: media/themes/Afterglow is Liminal HQ's own
+
+[[file]]
+from = "desktop/appearance/afterglow-preview-dusk.bmp"
+to = "dll/win32/syssetup/resources/thmdusk.bmp"  # syssetup.dll preview of Dusk on the Appearance page (180 x 163, 24-bit)
+new = true
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/appearance/afterglow-preview-dusk-light.bmp"
+to = "dll/win32/syssetup/resources/thmdusklight.bmp"  # syssetup.dll preview of Dusk Light on the Appearance page (180 x 163, 24-bit)
+new = true
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/appearance/afterglow-preview-ember.bmp"
+to = "dll/win32/syssetup/resources/thmember.bmp"  # syssetup.dll preview of Ember on the Appearance page (180 x 163, 24-bit)
+new = true
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/appearance/afterglow-preview-ember-light.bmp"
+to = "dll/win32/syssetup/resources/thmemberlight.bmp"  # syssetup.dll preview of Ember Light on the Appearance page (180 x 163, 24-bit)
+new = true
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/appearance/afterglow-preview-aurora.bmp"
+to = "dll/win32/syssetup/resources/thmaurora.bmp"  # syssetup.dll preview of Aurora on the Appearance page (180 x 163, 24-bit)
+new = true
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/appearance/afterglow-preview-aurora-light.bmp"
+to = "dll/win32/syssetup/resources/thmauroralight.bmp"  # syssetup.dll preview of Aurora Light on the Appearance page (180 x 163, 24-bit)
+new = true
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/appearance/afterglow-preview-graphite.bmp"
+to = "dll/win32/syssetup/resources/thmgraphite.bmp"  # syssetup.dll preview of Graphite on the Appearance page (180 x 163, 24-bit)
+new = true
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/appearance/afterglow-preview-graphite-light.bmp"
+to = "dll/win32/syssetup/resources/thmgraphitelight.bmp"  # syssetup.dll preview of Graphite Light on the Appearance page (180 x 163, 24-bit)
+new = true
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/appearance/afterglow-preview-indigo.bmp"
+to = "dll/win32/syssetup/resources/thmindigo.bmp"  # syssetup.dll preview of Indigo on the Appearance page (180 x 163, 24-bit)
+new = true
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/appearance/afterglow-preview-indigo-light.bmp"
+to = "dll/win32/syssetup/resources/thmindigolight.bmp"  # syssetup.dll preview of Indigo Light on the Appearance page (180 x 163, 24-bit)
+new = true
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"

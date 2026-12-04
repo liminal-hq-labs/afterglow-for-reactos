@@ -95,3 +95,5 @@ docs/disc/AFTERGLOW-CHANGES.txt text eol=crlf
 # by both sides is not a conflict either, so the result can hold both versions; `scripts/check-ids.py` catches a duplicated decision id.
 docs/decisions.md merge=union
 CHANGES-AFTERGLOW.md merge=union
+# The Afterglow theme files are read in Windows format (CRLF), and the art tool checks their bytes (SETUP-30).
+media/themes/Afterglow/*.theme text eol=crlf
