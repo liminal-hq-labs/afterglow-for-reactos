@@ -6,6 +6,7 @@
 # Run: python3 -m unittest discover -s scripts/tests -v
 
 import gzip
+import importlib.util
 import hashlib
 import io
 import json
@@ -403,6 +404,17 @@ class SyncArt(unittest.TestCase):
 		self.assertEqual(done.stdout.strip(), self.tar_sha)
 		self.assertEqual(self.target.read_bytes(), STOCK)
 		self.assertEqual(self.run_tool("--pin", "nope").returncode, 2)
+
+
+class ReadSums(unittest.TestCase):
+	def test_names_with_spaces_are_kept_whole(self):
+		spec = importlib.util.spec_from_file_location("sync_art", TOOL)
+		module = importlib.util.module_from_spec(spec)
+		spec.loader.exec_module(module)
+		with tempfile.TemporaryDirectory() as folder:
+			path = Path(folder) / "SHA256SUMS"
+			path.write_text("a" * 64 + "  Dusk Light Stepped.bmp\n" + "b" * 64 + " *plain.bmp\n", encoding="utf-8")
+			self.assertEqual(module.read_sums(path), {"Dusk Light Stepped.bmp": "a" * 64, "plain.bmp": "b" * 64})
 
 
 if __name__ == "__main__":
