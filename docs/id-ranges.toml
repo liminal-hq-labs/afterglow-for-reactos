@@ -181,3 +181,11 @@ last = 24
 owner = "appearance-page"
 status = "reserved"
 source = "docs/id-ranges.toml"
+
+[[block]]
+prefix = "REL"
+first = 19
+last = 24
+owner = "afterglow-copyright"
+status = "in use"
+source = "docs/id-ranges.toml"
