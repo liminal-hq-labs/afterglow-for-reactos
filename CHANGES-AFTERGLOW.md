@@ -154,3 +154,6 @@ Add a row in the same commit as any change to a ReactOS file.
 | `win32ss/user/ntuser/input.c` | `RawInputThreadMain` calls `IntAnimateCursor` after each timer tick, which steps an animated pointer (SHELL-67) | 2026-12-04 |
 | `win32ss/user/ntuser/cursoricon.c`, `win32ss/user/ntuser/cursoricon.h`, `win32ss/user/ntuser/msgqueue.c` | Every cursor object has room for an animated cursor, `NtUserSetSystemCursor` replaces a system cursor with an animated one (and back), and the pointer on screen steps through its frames (SHELL-67) | 2026-12-04 |
 | `win32ss/user/user32/windows/cursoricon.c` | `LoadImage` with `LR_LOADFROMFILE` loads an `.ani` file, where it logged "unimplemented" (SHELL-67) | 2026-12-04 |
+| `media/wallpapers/Dusk.bmp` and 19 more | New: Afterglow's twenty 1024 x 768 wallpapers, rendered from the pinned afterglow-themes commit; `Dusk.bmp` is the old `Afterglow.bmp` renamed (ART-24, REL-32) | 2026-12-04 |
+| `media/wallpapers/CMakeLists.txt` | Installs the twenty wallpapers, each as one quoted item because the names hold spaces (REL-32) | 2026-12-04 |
+| `boot/bootdata/hivedef.inf` | The default `Wallpaper` is `Dusk.bmp` (SHELL-45) | 2026-12-04 |

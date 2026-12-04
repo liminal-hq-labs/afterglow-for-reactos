@@ -11,9 +11,9 @@
 
 [source]
 repo = "liminal-hq/afterglow-themes"
-commit = "09de123aefacfbc386892c415df2dec4f56a5929"
+commit = "c0dcdb3b28f2508e1fb44393e8f970b4112b69e9"
 # SHA-256 of the *uncompressed* tar GitHub serves for the commit (GitHub may recompress the .tar.gz).
-tar_sha256 = "0951519a18ec337098d28cc774c042124d58c4feac18e77f34beecd5fa781c53"
+tar_sha256 = "e4729767f6076cb51522b69a43a09540e182c3c94bcccf18b268f891331bc884"
 
 [[file]]
 from = "desktop/boot/afterglow-logo-rle4.bmp"    # <art folder>/<render output>; the folder holds render.py and SHA256SUMS
@@ -492,11 +492,144 @@ licence = "Apache-2.0 OR MIT"
 module_licence = "GPL-2.0-or-later"
 
 [[file]]
-from = "desktop/wallpapers/afterglow-dusk-dark-smooth-1024x768.bmp"
-to = "media/wallpapers/Afterglow.bmp"  # the default wallpaper: Dusk, dark, smooth, 1024 x 768 24-bit; installed in Web\Wallpaper, which desk.cpl lists
+from = "desktop/wallpapers/Dusk.bmp"
+to = "media/wallpapers/Dusk.bmp"  # the default wallpaper: Dusk, dark, smooth; installed in Web\Wallpaper, which desk.cpl lists
 new = true
 licence = "Apache-2.0 OR MIT"
-module_licence = "Apache-2.0 OR MIT"  # media/wallpapers holds only Liminal HQ's file; the stock wallpapers in modules/wallpapers stay out
+module_licence = "Apache-2.0 OR MIT"  # media/wallpapers holds only Liminal HQ's files; the stock wallpapers in modules/wallpapers stay out
+
+[[file]]
+from = "desktop/wallpapers/Dusk Stepped.bmp"
+to = "media/wallpapers/Dusk Stepped.bmp"
+new = true
+licence = "Apache-2.0 OR MIT"
+module_licence = "Apache-2.0 OR MIT"  # media/wallpapers holds only Liminal HQ's files; the stock wallpapers in modules/wallpapers stay out
+
+[[file]]
+from = "desktop/wallpapers/Dusk Light.bmp"
+to = "media/wallpapers/Dusk Light.bmp"
+new = true
+licence = "Apache-2.0 OR MIT"
+module_licence = "Apache-2.0 OR MIT"  # media/wallpapers holds only Liminal HQ's files; the stock wallpapers in modules/wallpapers stay out
+
+[[file]]
+from = "desktop/wallpapers/Dusk Light Stepped.bmp"
+to = "media/wallpapers/Dusk Light Stepped.bmp"
+new = true
+licence = "Apache-2.0 OR MIT"
+module_licence = "Apache-2.0 OR MIT"  # media/wallpapers holds only Liminal HQ's files; the stock wallpapers in modules/wallpapers stay out
+
+[[file]]
+from = "desktop/wallpapers/Ember.bmp"
+to = "media/wallpapers/Ember.bmp"
+new = true
+licence = "Apache-2.0 OR MIT"
+module_licence = "Apache-2.0 OR MIT"  # media/wallpapers holds only Liminal HQ's files; the stock wallpapers in modules/wallpapers stay out
+
+[[file]]
+from = "desktop/wallpapers/Ember Stepped.bmp"
+to = "media/wallpapers/Ember Stepped.bmp"
+new = true
+licence = "Apache-2.0 OR MIT"
+module_licence = "Apache-2.0 OR MIT"  # media/wallpapers holds only Liminal HQ's files; the stock wallpapers in modules/wallpapers stay out
+
+[[file]]
+from = "desktop/wallpapers/Ember Light.bmp"
+to = "media/wallpapers/Ember Light.bmp"
+new = true
+licence = "Apache-2.0 OR MIT"
+module_licence = "Apache-2.0 OR MIT"  # media/wallpapers holds only Liminal HQ's files; the stock wallpapers in modules/wallpapers stay out
+
+[[file]]
+from = "desktop/wallpapers/Ember Light Stepped.bmp"
+to = "media/wallpapers/Ember Light Stepped.bmp"
+new = true
+licence = "Apache-2.0 OR MIT"
+module_licence = "Apache-2.0 OR MIT"  # media/wallpapers holds only Liminal HQ's files; the stock wallpapers in modules/wallpapers stay out
+
+[[file]]
+from = "desktop/wallpapers/Aurora.bmp"
+to = "media/wallpapers/Aurora.bmp"
+new = true
+licence = "Apache-2.0 OR MIT"
+module_licence = "Apache-2.0 OR MIT"  # media/wallpapers holds only Liminal HQ's files; the stock wallpapers in modules/wallpapers stay out
+
+[[file]]
+from = "desktop/wallpapers/Aurora Stepped.bmp"
+to = "media/wallpapers/Aurora Stepped.bmp"
+new = true
+licence = "Apache-2.0 OR MIT"
+module_licence = "Apache-2.0 OR MIT"  # media/wallpapers holds only Liminal HQ's files; the stock wallpapers in modules/wallpapers stay out
+
+[[file]]
+from = "desktop/wallpapers/Aurora Light.bmp"
+to = "media/wallpapers/Aurora Light.bmp"
+new = true
+licence = "Apache-2.0 OR MIT"
+module_licence = "Apache-2.0 OR MIT"  # media/wallpapers holds only Liminal HQ's files; the stock wallpapers in modules/wallpapers stay out
+
+[[file]]
+from = "desktop/wallpapers/Aurora Light Stepped.bmp"
+to = "media/wallpapers/Aurora Light Stepped.bmp"
+new = true
+licence = "Apache-2.0 OR MIT"
+module_licence = "Apache-2.0 OR MIT"  # media/wallpapers holds only Liminal HQ's files; the stock wallpapers in modules/wallpapers stay out
+
+[[file]]
+from = "desktop/wallpapers/Graphite.bmp"
+to = "media/wallpapers/Graphite.bmp"
+new = true
+licence = "Apache-2.0 OR MIT"
+module_licence = "Apache-2.0 OR MIT"  # media/wallpapers holds only Liminal HQ's files; the stock wallpapers in modules/wallpapers stay out
+
+[[file]]
+from = "desktop/wallpapers/Graphite Stepped.bmp"
+to = "media/wallpapers/Graphite Stepped.bmp"
+new = true
+licence = "Apache-2.0 OR MIT"
+module_licence = "Apache-2.0 OR MIT"  # media/wallpapers holds only Liminal HQ's files; the stock wallpapers in modules/wallpapers stay out
+
+[[file]]
+from = "desktop/wallpapers/Graphite Light.bmp"
+to = "media/wallpapers/Graphite Light.bmp"
+new = true
+licence = "Apache-2.0 OR MIT"
+module_licence = "Apache-2.0 OR MIT"  # media/wallpapers holds only Liminal HQ's files; the stock wallpapers in modules/wallpapers stay out
+
+[[file]]
+from = "desktop/wallpapers/Graphite Light Stepped.bmp"
+to = "media/wallpapers/Graphite Light Stepped.bmp"
+new = true
+licence = "Apache-2.0 OR MIT"
+module_licence = "Apache-2.0 OR MIT"  # media/wallpapers holds only Liminal HQ's files; the stock wallpapers in modules/wallpapers stay out
+
+[[file]]
+from = "desktop/wallpapers/Indigo.bmp"
+to = "media/wallpapers/Indigo.bmp"
+new = true
+licence = "Apache-2.0 OR MIT"
+module_licence = "Apache-2.0 OR MIT"  # media/wallpapers holds only Liminal HQ's files; the stock wallpapers in modules/wallpapers stay out
+
+[[file]]
+from = "desktop/wallpapers/Indigo Stepped.bmp"
+to = "media/wallpapers/Indigo Stepped.bmp"
+new = true
+licence = "Apache-2.0 OR MIT"
+module_licence = "Apache-2.0 OR MIT"  # media/wallpapers holds only Liminal HQ's files; the stock wallpapers in modules/wallpapers stay out
+
+[[file]]
+from = "desktop/wallpapers/Indigo Light.bmp"
+to = "media/wallpapers/Indigo Light.bmp"
+new = true
+licence = "Apache-2.0 OR MIT"
+module_licence = "Apache-2.0 OR MIT"  # media/wallpapers holds only Liminal HQ's files; the stock wallpapers in modules/wallpapers stay out
+
+[[file]]
+from = "desktop/wallpapers/Indigo Light Stepped.bmp"
+to = "media/wallpapers/Indigo Light Stepped.bmp"
+new = true
+licence = "Apache-2.0 OR MIT"
+module_licence = "Apache-2.0 OR MIT"  # media/wallpapers holds only Liminal HQ's files; the stock wallpapers in modules/wallpapers stay out
 
 # The Afterglow sound scheme: 16 synthesized WAV files, each the output of afterglow-themes' desktop/sounds/render.py alone (no recording, no third-party audio).
 

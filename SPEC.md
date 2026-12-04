@@ -149,7 +149,7 @@ The second-stage Setup wizard's Appearance page lists Classic, Lautus, Lunar, Mi
 
 ### Wallpaper and sounds
 
-The default wallpaper is Afterglow's Dusk, dark, smooth, 1024 x 768 BMP, installed as `Web\Wallpaper\Afterglow.bmp` and named by `Control Panel\Desktop` `Wallpaper`, with the existing Fill style (SHELL-45, ART-20). The stock wallpapers are not in the image: `ENABLE_WALLPAPERS` stays OFF. The sound scheme is 16 synthesized WAV files in `reactos\media` (ART-21, SHELL-46) and the "Afterglow" scheme, which `hivedef.inf` selects and maps to 28 events (SHELL-47); 27 of them play a sound where one did before (SHELL-48). "ReactOS Default" and "No sounds" stay in the list.
+Twenty Afterglow wallpapers, 1024 x 768 24-bit BMPs, are installed in `Web\Wallpaper`: five palettes (Dusk, Ember, Aurora, Graphite, Indigo), each dark and light, smooth and stepped, named as Display Properties shows them (`Dusk.bmp`, `Dusk Light.bmp`, `Dusk Stepped.bmp`, `Dusk Light Stepped.bmp`, and so on; ART-24, REL-32). The default is `Dusk.bmp`, named by `Control Panel\Desktop` `Wallpaper`, with the existing Fill style (SHELL-45). The stock wallpapers are not in the image: `ENABLE_WALLPAPERS` stays OFF. The sound scheme is 16 synthesized WAV files in `reactos\media` (ART-21, SHELL-46) and the "Afterglow" scheme, which `hivedef.inf` selects and maps to 28 events (SHELL-47); 27 of them play a sound where one did before (SHELL-48). "ReactOS Default" and "No sounds" stay in the list.
 
 ### Show Desktop icon
 

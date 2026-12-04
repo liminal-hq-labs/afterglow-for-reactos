@@ -3,9 +3,9 @@
   "note": "Generated; do not edit. Each file below is Afterglow art rendered from the masters at this commit and committed over the ReactOS file at path.",
   "source": {
     "repo": "liminal-hq/afterglow-themes",
-    "commit": "09de123aefacfbc386892c415df2dec4f56a5929",
-    "tar_sha256": "0951519a18ec337098d28cc774c042124d58c4feac18e77f34beecd5fa781c53",
-    "url": "https://codeload.github.com/liminal-hq/afterglow-themes/tar.gz/09de123aefacfbc386892c415df2dec4f56a5929"
+    "commit": "c0dcdb3b28f2508e1fb44393e8f970b4112b69e9",
+    "tar_sha256": "e4729767f6076cb51522b69a43a09540e182c3c94bcccf18b268f891331bc884",
+    "url": "https://codeload.github.com/liminal-hq/afterglow-themes/tar.gz/c0dcdb3b28f2508e1fb44393e8f970b4112b69e9"
   },
   "files": [
     {
@@ -1001,9 +1001,161 @@
       "module_licence": "Apache-2.0 OR MIT"
     },
     {
-      "path": "media/wallpapers/Afterglow.bmp",
-      "from": "desktop/wallpapers/afterglow-dusk-dark-smooth-1024x768.bmp",
+      "path": "media/wallpapers/Aurora Light Stepped.bmp",
+      "from": "desktop/wallpapers/Aurora Light Stepped.bmp",
+      "sha256": "fe736e22d8aabbdfb0b07b430904af5acca33ca2b14517db1166dbeb3f0ed7a3",
+      "new": true,
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "Apache-2.0 OR MIT"
+    },
+    {
+      "path": "media/wallpapers/Aurora Light.bmp",
+      "from": "desktop/wallpapers/Aurora Light.bmp",
+      "sha256": "acf2598a60f0283cc0e7ac8dac5743cc454bcdc5328118a9bb032d4f7026153a",
+      "new": true,
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "Apache-2.0 OR MIT"
+    },
+    {
+      "path": "media/wallpapers/Aurora Stepped.bmp",
+      "from": "desktop/wallpapers/Aurora Stepped.bmp",
+      "sha256": "5cc23afc9f5f14cbbdb28c349eb0850692c74adde7007664db18862b865d2902",
+      "new": true,
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "Apache-2.0 OR MIT"
+    },
+    {
+      "path": "media/wallpapers/Aurora.bmp",
+      "from": "desktop/wallpapers/Aurora.bmp",
+      "sha256": "29b8d2ff17a38954fabc6a620ff6149682b4076c20359846ec7107dfc9262ca3",
+      "new": true,
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "Apache-2.0 OR MIT"
+    },
+    {
+      "path": "media/wallpapers/Dusk Light Stepped.bmp",
+      "from": "desktop/wallpapers/Dusk Light Stepped.bmp",
+      "sha256": "a9c1cdcbaf1993b1a99e8eb2b4c836de8754333c7c073d4929e1fcde40d3f36a",
+      "new": true,
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "Apache-2.0 OR MIT"
+    },
+    {
+      "path": "media/wallpapers/Dusk Light.bmp",
+      "from": "desktop/wallpapers/Dusk Light.bmp",
+      "sha256": "4c03716fdc11f9a6fe6ce904c09d91fbd112a00c2b4b02dc928301b0ce3c52db",
+      "new": true,
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "Apache-2.0 OR MIT"
+    },
+    {
+      "path": "media/wallpapers/Dusk Stepped.bmp",
+      "from": "desktop/wallpapers/Dusk Stepped.bmp",
+      "sha256": "6fba4a971eaef2f2c3e733519ab0a5f87b639d357852f3155eac2cbd3326f89c",
+      "new": true,
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "Apache-2.0 OR MIT"
+    },
+    {
+      "path": "media/wallpapers/Dusk.bmp",
+      "from": "desktop/wallpapers/Dusk.bmp",
       "sha256": "71cdfd787f10cc1e1dbf361920857073914769899ba6b6c1a569909a063c825d",
+      "new": true,
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "Apache-2.0 OR MIT"
+    },
+    {
+      "path": "media/wallpapers/Ember Light Stepped.bmp",
+      "from": "desktop/wallpapers/Ember Light Stepped.bmp",
+      "sha256": "7e8d441c897d0597fd7acb2c681a6eedb6b438fabef3d0f9ccdd5e5ce8296710",
+      "new": true,
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "Apache-2.0 OR MIT"
+    },
+    {
+      "path": "media/wallpapers/Ember Light.bmp",
+      "from": "desktop/wallpapers/Ember Light.bmp",
+      "sha256": "2278ad86afa64e61e271e1cd5352ec9b87496909a3ed63aeacb01a94e90b4167",
+      "new": true,
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "Apache-2.0 OR MIT"
+    },
+    {
+      "path": "media/wallpapers/Ember Stepped.bmp",
+      "from": "desktop/wallpapers/Ember Stepped.bmp",
+      "sha256": "ad3a09652fb9240de03b2e49fd57ab343bb04a26f4df3ae9bd0af752bf0601a3",
+      "new": true,
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "Apache-2.0 OR MIT"
+    },
+    {
+      "path": "media/wallpapers/Ember.bmp",
+      "from": "desktop/wallpapers/Ember.bmp",
+      "sha256": "94d6a39c0473433c214456483b9d358951d38ce9b739ccdac45f22b7b721704e",
+      "new": true,
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "Apache-2.0 OR MIT"
+    },
+    {
+      "path": "media/wallpapers/Graphite Light Stepped.bmp",
+      "from": "desktop/wallpapers/Graphite Light Stepped.bmp",
+      "sha256": "3627d58c51200815c491e8b2cf3432e914711989830dba2423d8f1205e4a6355",
+      "new": true,
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "Apache-2.0 OR MIT"
+    },
+    {
+      "path": "media/wallpapers/Graphite Light.bmp",
+      "from": "desktop/wallpapers/Graphite Light.bmp",
+      "sha256": "5a697a8f96811faa564d124bc07738f0a2d0ff1f76e605fa762d605a0f9dc6c8",
+      "new": true,
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "Apache-2.0 OR MIT"
+    },
+    {
+      "path": "media/wallpapers/Graphite Stepped.bmp",
+      "from": "desktop/wallpapers/Graphite Stepped.bmp",
+      "sha256": "8add04074bc39405b46d18f57dbefe990225164310f85bbfd59a9d7f58428eac",
+      "new": true,
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "Apache-2.0 OR MIT"
+    },
+    {
+      "path": "media/wallpapers/Graphite.bmp",
+      "from": "desktop/wallpapers/Graphite.bmp",
+      "sha256": "57406d0dec9e1e7d6d7425fd96540419fba304312affd2ba3b13eadebf694e72",
+      "new": true,
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "Apache-2.0 OR MIT"
+    },
+    {
+      "path": "media/wallpapers/Indigo Light Stepped.bmp",
+      "from": "desktop/wallpapers/Indigo Light Stepped.bmp",
+      "sha256": "b7a85b671cf91d5bfb7004801a03e97b44afa264d971e2650a2223dc55831288",
+      "new": true,
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "Apache-2.0 OR MIT"
+    },
+    {
+      "path": "media/wallpapers/Indigo Light.bmp",
+      "from": "desktop/wallpapers/Indigo Light.bmp",
+      "sha256": "a0ae1c61930d8a6c74355896877d9df11843fc33bfd68a1ee559b5dc70b788f9",
+      "new": true,
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "Apache-2.0 OR MIT"
+    },
+    {
+      "path": "media/wallpapers/Indigo Stepped.bmp",
+      "from": "desktop/wallpapers/Indigo Stepped.bmp",
+      "sha256": "5db650e6649cc8e8ef043e8746ebf2aa5e6cfe26185eedda70ff707196b65a27",
+      "new": true,
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "Apache-2.0 OR MIT"
+    },
+    {
+      "path": "media/wallpapers/Indigo.bmp",
+      "from": "desktop/wallpapers/Indigo.bmp",
+      "sha256": "918cfc565213631687e93ce287935493ff648bc3a7a9156bb3169f9376a8ea29",
       "new": true,
       "licence": "Apache-2.0 OR MIT",
       "module_licence": "Apache-2.0 OR MIT"
