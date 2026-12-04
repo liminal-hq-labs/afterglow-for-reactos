@@ -157,6 +157,19 @@ class CheckTests(unittest.TestCase):
 		self.assertFalse(self.stage(self.evaluate(grey), "desk")["passed"])
 		self.assertTrue(self.stage(self.evaluate(Image.new("RGB", (1024, 768), (5, 5, 8))), "desk")["passed"])
 
+	def test_flat_works_with_the_older_pillow_api(self):
+		class Older:  # Pillow 10, as Ubuntu 24.04 ships it, has getdata and no get_flattened_data
+			def __init__(self, image):
+				self.image = image
+
+			def convert(self, mode):
+				return self
+
+			def getdata(self):
+				return self.image.getdata()
+
+		self.assertEqual(self.tool.flat(Older(Image.new("RGB", (2, 2), (1, 2, 3)))), [(1, 2, 3)] * 4)
+
 	def test_measure_edge_cases(self):
 		check = {"type": "extent", "region": [0, 0, 10, 10], "expect": [0, 0], "slack": 0}
 		self.assertIsNone(self.tool.measure(check, Image.new("RGB", (10, 10), (0, 0, 0))))

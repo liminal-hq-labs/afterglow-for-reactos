@@ -41,6 +41,12 @@ class InputError(Exception):
 	pass
 
 
+def flat(image):
+	"""The image's pixels as a list of tuples. Pillow 12 renamed getdata (which Pillow 14 removes); Ubuntu 24.04 still ships 10."""
+	image = image.convert("RGB")
+	return list(image.get_flattened_data() if hasattr(image, "get_flattened_data") else image.getdata())
+
+
 def near(pixel, colour, tolerance):
 	return all(abs(a - b) <= tolerance for a, b in zip(pixel, colour))
 
@@ -53,7 +59,7 @@ def pixels(image, region):
 	x, y, w, h = region
 	if x + w > image.width or y + h > image.height:
 		raise InputError(f"region {region} is outside the {image.width}x{image.height} frame")
-	return list(image.crop((x, y, x + w, y + h)).convert("RGB").get_flattened_data())
+	return flat(image.crop((x, y, x + w, y + h)))
 
 
 def measure(check, image):
@@ -121,7 +127,7 @@ def stock_blue(spec, frames):
 	for name, image in frames:
 		if image.width < 800:
 			continue
-		data = list(image.convert("RGB").get_flattened_data())
+		data = flat(image)
 		share = sum(1 for p in data if near(p, rule["colour"], rule["tolerance"])) / len(data)
 		if share > rule["max_fraction"]:
 			bad.append((name, share))
