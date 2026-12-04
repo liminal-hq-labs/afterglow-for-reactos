@@ -205,3 +205,11 @@ last = 31
 owner = "desktop-defaults-2"
 status = "in use"
 source = "docs/id-ranges.toml"
+
+[[block]]
+prefix = "SHELL"
+first = 32
+last = 35
+owner = "identity-bitmaps"
+status = "in use"
+source = "docs/id-ranges.toml"

@@ -24,6 +24,20 @@ Add a row in the same commit as any change to a ReactOS file.
 | `dll/win32/syssetup/resources/line.bmp` | Replaced with Afterglow's 413 x 5 rule (SETUP-10) | 2026-12-04 |
 | `base/system/userinit/res/rosbitmap.bmp` | Replaced with Afterglow's 320 x 159 live-disc logo (SETUP-10) | 2026-12-04 |
 | `base/system/userinit/res/rosbitmap_mask.bmp` | Replaced with the matching 320 x 159 alpha mask (SETUP-10) | 2026-12-04 |
+| `dll/win32/msgina/resources/reactos.bmp` | Replaced with Afterglow's 413 x 72 About banner, the logon and status box banner (SHELL-32) | 2026-12-04 |
+| `dll/win32/msgina/resources/line.bmp` | Replaced with Afterglow's 413 x 5 rule (SHELL-32) | 2026-12-04 |
+| `dll/win32/shell32/res/bitmaps/reactos.bmp` | Replaced with Afterglow's 413 x 72 About banner (SHELL-33) | 2026-12-04 |
+| `dll/win32/shell32/res/bitmaps/line.bmp` | Replaced with Afterglow's 413 x 5 rule (SHELL-33) | 2026-12-04 |
+| `dll/win32/msgina/resources/dlg_bg.bmp` | Replaced with Afterglow's 312 x 198 Shut Down background (SHELL-34) | 2026-12-04 |
+| `dll/win32/msgina/resources/reactos_flag.bmp` | Replaced with Afterglow's 48 x 40 Shut Down mark (SHELL-34) | 2026-12-04 |
+| `dll/win32/msgina/resources/image_strip.bmp` | Replaced with Afterglow's 33 x 330 Shut Down button strip (SHELL-34) | 2026-12-04 |
+| `dll/win32/msgina/resources/README.txt` | One line says Afterglow replaces the bitmaps listed there (SHELL-34) | 2026-12-04 |
+| `dll/win32/shell32/res/bitmaps/dlg_bg.bmp` | Replaced with Afterglow's 312 x 198 Shut Down background (SHELL-34) | 2026-12-04 |
+| `dll/win32/shell32/res/bitmaps/reactos_flag.bmp` | Replaced with Afterglow's 48 x 40 Shut Down mark (SHELL-34) | 2026-12-04 |
+| `dll/win32/shell32/res/bitmaps/image_strip.bmp` | Replaced with Afterglow's 33 x 231 Log Off strip (SHELL-34) | 2026-12-04 |
+| `dll/win32/shell32/res/bitmaps/Readme.txt` | One line says Afterglow replaces the bitmaps listed there (SHELL-34) | 2026-12-04 |
+| `dll/cpl/sysdm/resources/rosbitmap.bmp` | Replaced with Afterglow's 320 x 159 live-disc logo (SHELL-35) | 2026-12-04 |
+| `dll/cpl/sysdm/resources/rosbitmap_mask.bmp` | Replaced with the matching 320 x 159 alpha mask (SHELL-35) | 2026-12-04 |
 | `boot/boot_images.cmake` | `ISO_VOLNAME` is `Afterglow` and `ISO_MANUFACTURER` is `Liminal HQ Labs (unofficial ReactOS remaster)` (REL-1, REL-2) | 2026-12-04 |
 | `drivers/setup/blue/blue.c` | `DefaultPalette[]` holds Afterglow's 16 colours, and the attribute registers of `VidpMode3Regs` are the identity so each index reads its own DAC entry (SETUP-13, SETUP-14) | 2026-12-04 |
 | `base/shell/cmd/cmd.c` | The startup banner prints the Afterglow copyright line (`AFTERGLOW_STR_COPYRIGHT_A`) after ReactOS's, and a dated entry is added to the History block (REL-19, REL-21, REL-24) | 2026-12-04 |

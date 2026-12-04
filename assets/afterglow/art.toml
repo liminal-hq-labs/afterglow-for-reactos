@@ -77,3 +77,87 @@ to = "base/system/userinit/res/rosbitmap_mask.bmp"  # userinit.exe IDB_ROSMASK l
 upstream_sha256 = "b2962940ab2863cd63656a93e53192e855575ef800737b8d48d85e7c627023b1"
 licence = "Apache-2.0 OR MIT"
 module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/dialogs/about-banner.bmp"
+to = "dll/win32/msgina/resources/reactos.bmp"  # IDI_ROSLOGO 20000, msgina.rc:21
+upstream_sha256 = "1cacd3e29792a63ddc61f0d6a70ad874b195e07933cb338bbda1758bacc58cfe"
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"  # msgina.c header
+
+[[file]]
+from = "desktop/logon/afterglow-bar.bmp"
+to = "dll/win32/msgina/resources/line.bmp"  # IDI_BAR 20001, msgina.rc:23
+upstream_sha256 = "5f67b3f8626ec16c7de22a2c30757192cadc789d90cdd28c938167aceda22b3e"
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/dialogs/about-banner.bmp"
+to = "dll/win32/shell32/res/bitmaps/reactos.bmp"  # IDB_REACTOS 131, bitmap_res.rc:1
+upstream_sha256 = "1cacd3e29792a63ddc61f0d6a70ad874b195e07933cb338bbda1758bacc58cfe"
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"  # shell32.cpp header
+
+[[file]]
+from = "desktop/logon/afterglow-bar.bmp"
+to = "dll/win32/shell32/res/bitmaps/line.bmp"  # IDB_LINEBAR 138, bitmap_res.rc:2
+upstream_sha256 = "5f67b3f8626ec16c7de22a2c30757192cadc789d90cdd28c938167aceda22b3e"
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/dialogs/shutdown-bg.bmp"
+to = "dll/win32/msgina/resources/dlg_bg.bmp"  # IDI_DLG_BG 20003, msgina.rc:24
+upstream_sha256 = "1158f606c33a40435d5c3066666dd28c4b876cbf6eac6ab4dfb7980c35ad1de8"
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/dialogs/shutdown-mark.bmp"
+to = "dll/win32/msgina/resources/reactos_flag.bmp"  # IDI_ROSLOGO_FLAG 20002, msgina.rc:22
+upstream_sha256 = "8446d7bd86d4b9e79096db75d35fa34313f685365b03d3756f163c7c3f341bb5"
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/dialogs/shutdown-strip.bmp"
+to = "dll/win32/msgina/resources/image_strip.bmp"  # IDB_IMAGE_STRIP 20004, msgina.rc:25
+upstream_sha256 = "540a098315033e2cf00f5cb9c78aeca83212066e27490ec610aebe78a7c2e983"
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/dialogs/shutdown-bg.bmp"
+to = "dll/win32/shell32/res/bitmaps/dlg_bg.bmp"  # IDB_DLG_BG 500, bitmap_res.rc:4
+upstream_sha256 = "1158f606c33a40435d5c3066666dd28c4b876cbf6eac6ab4dfb7980c35ad1de8"
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/dialogs/shutdown-mark.bmp"
+to = "dll/win32/shell32/res/bitmaps/reactos_flag.bmp"  # IDB_REACTOS_FLAG 501, bitmap_res.rc:5
+upstream_sha256 = "8446d7bd86d4b9e79096db75d35fa34313f685365b03d3756f163c7c3f341bb5"
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/dialogs/logoff-strip.bmp"
+to = "dll/win32/shell32/res/bitmaps/image_strip.bmp"  # IDB_IMAGE_STRIP 502, bitmap_res.rc:6
+upstream_sha256 = "28174854c28f6040bd8496b05297dd5aa2917d769c88f6ba9c3ce1a386d98a92"
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/setup/live-logo.bmp"
+to = "dll/cpl/sysdm/resources/rosbitmap.bmp"  # IDB_ROSBMP 55, sysdm.rc:23
+upstream_sha256 = "171b95daa403478ae70dc312c3194c042a09eec89fd840fc18fd74bae1eef421"
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"  # general.c says "GPL - See COPYING" without a version
+
+[[file]]
+from = "desktop/setup/live-logo-mask.bmp"
+to = "dll/cpl/sysdm/resources/rosbitmap_mask.bmp"  # IDB_ROSMASK 56, sysdm.rc:24
+upstream_sha256 = "b2962940ab2863cd63656a93e53192e855575ef800737b8d48d85e7c627023b1"
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
