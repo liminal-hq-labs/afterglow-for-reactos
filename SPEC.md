@@ -86,6 +86,16 @@ The watermark is 24-bit and replaces the stock 8-bit file in place, with no extr
 
 Text-mode Setup and the full-screen console use Afterglow's 16 colours (SETUP-13): the navy `#121741` background, cream `#fff3de` text and bars, gold `#e89930` progress and bright gold `#ffaa40` highlight, with the rest from Afterglow's Ember console colours. They are the `DefaultPalette[]` table in `drivers/setup/blue/blue.c`, and the attribute registers send each index to its own DAC entry, so all 16 colours are the table's (SETUP-14). The same driver serves the live and installed systems' full-screen console, so those are tinted too; the bugcheck screen is bootvid's and is not. `scripts/tests/test_textmode_palette.py` reads both tables and checks the shown six-bit colours for 4.5:1 text contrast and 3:1 bar contrast (SETUP-15).
 
+### Copyright notices
+
+ReactOS's own copyright text is never removed or edited (REL-20). Where ReactOS shows a copyright line to a user, Afterglow's line follows it (REL-19): "Afterglow additions © 2026 Liminal HQ", or "Afterglow additions (C) 2026 Liminal HQ" in the console, which has no © in its code pages. The line is added in these places and no others (REL-21 to REL-23):
+
+- `cmd`'s startup banner, and `ver` with a switch, after "(C) Copyright 1996-2026 ReactOS Team." The line is English in every language.
+- The About box's Authors list, as a third entry after the WINE and ReactOS lines.
+- The System Properties credits (Ctrl or Shift and a double click on the logo), as a closing section "Afterglow for ReactOS (unofficial)" and "Liminal HQ".
+
+The holder, the year and both forms are defined in `sdk/include/reactos/afterglow.h`; the credits string in `dll/cpl/sysdm/sysdm.rc` repeats the holder and is changed by hand with it. A ReactOS file we change carries a dated notice and a row in `CHANGES-AFTERGLOW.md` (REL-24).
+
 ### Decision ids
 
 Decisions in `docs/decisions.md` are numbered by area prefix (`ART`, `BOOT`, `SETUP`, `IMG`, `CI`, `SHELL`, `REL`), with sub-decisions under a dot. The flat `AF-` series is closed: `AF-1` to `AF-10` are grandfathered and a new `AF-` id fails the check. `docs/id-ranges.toml` records each reserved block and its owner, and `docs/id-ranges.md` is generated from it. `scripts/next-id.sh PREFIX COUNT OWNER` reserves the next free block, and `scripts/check-ids.py` fails on an overlap, a duplicate, an id outside every block, a new `AF-` id or a stale `id-ranges.md`.

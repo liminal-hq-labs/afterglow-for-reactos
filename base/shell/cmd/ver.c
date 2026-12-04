@@ -19,11 +19,16 @@
  *
  *    26-Feb-1999 (Eric Kohl)
  *        New version info and some output changes.
+ *
+ *    04-Dec-2026 (Liminal HQ)
+ *        Afterglow for ReactOS: print the Afterglow copyright line after
+ *        ReactOS's own (see CHANGES-AFTERGLOW.md).
  */
 
 #include "precomp.h"
 #include <reactos/buildno.h>
 #include <reactos/version.h>
+#include <reactos/afterglow.h>
 
 OSVERSIONINFO osvi;
 TCHAR szOSName[50] = _T("");
@@ -146,6 +151,7 @@ INT cmd_ver (LPTSTR param)
         ConOutPuts(_T("\n\n"));
         ConOutPuts(_T("Copyright (C) 1994-1998 Tim Norman and others.\n"));
         ConOutResPrintf(STRING_CMD_COPYRIGHT, _T(COPYRIGHT_YEAR));
+        ConOutPuts(_T(AFTERGLOW_STR_COPYRIGHT_A) _T("\n"));
 
         for (i = 0; param[i]; i++)
         {

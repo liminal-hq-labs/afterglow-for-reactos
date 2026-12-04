@@ -139,11 +139,16 @@
  *        translate '%errorlevel%' to the internal value.
  *        Add proper memory alloc ProcessInput, the error
  *        handling for memory handling need to be improve
+ *
+ *    04-Dec-2026 (Liminal HQ)
+ *        Afterglow for ReactOS: print the Afterglow copyright line after
+ *        ReactOS's own (see CHANGES-AFTERGLOW.md).
  */
 
 #include "precomp.h"
 #include <reactos/buildno.h>
 #include <reactos/version.h>
+#include <reactos/afterglow.h>
 
 typedef NTSTATUS (WINAPI *NtQueryInformationProcessProc)(HANDLE, PROCESSINFOCLASS,
                                                           PVOID, ULONG, PULONG);
@@ -2324,6 +2329,7 @@ Initialize(VOID)
                         _T(KERNEL_VERSION_STR),
                         _T(KERNEL_VERSION_BUILD_STR));
         ConOutResPrintf(STRING_CMD_COPYRIGHT, _T(COPYRIGHT_YEAR));
+        ConOutPuts(_T(AFTERGLOW_STR_COPYRIGHT_A) _T("\n"));
     }
 
     if (AutoRun)
