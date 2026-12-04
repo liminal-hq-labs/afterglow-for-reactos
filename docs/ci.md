@@ -31,7 +31,7 @@ A new job must be added to `ci-result.needs`, and every job needs a step beyond 
 | `full` | Root `CMakeLists.txt`, root `*.cmake`, `configure.sh`, `configure.cmd`, `sdk/**`, `boot/bootdata/**`, `media/**`, `modules/CMakeLists.txt`, `dll/win32/dbghelp/**`, `scripts/ci-build.sh`, `docker/rosbe/IMAGE` |
 | `full` | `*.spec` and `*.def` anywhere (importers relink) |
 | `full` | `*.h`, `*.hpp`, `*.inc`, `*.idl`, `*.mc` and `*.rh` under an `include/` folder, or in a directory whose nearest `CMakeLists.txt` calls `add_subdirectory` |
-| `none` | `modules/rosapps/**`, `modules/rostests/**`, `modules/wallpapers/**` (not built, AF-6) |
+| `none` | `modules/rostests/**`, `modules/wallpapers/**` (not built, AF-6; rosapps is built since REL-26, so its files fall to `targets`) |
 | `none` | `docs/**`, `assets/**`, `docker/**`, `.github/**`, `scripts/**` (except `scripts/ci-build.sh` and `docker/rosbe/IMAGE` above), root `*.md`, licence and housekeeping files at the root |
 | `targets` | Any other file: the module directory is the nearest ancestor that has a `CMakeLists.txt` (a file at the root, or with none found, is `full`) |
 
