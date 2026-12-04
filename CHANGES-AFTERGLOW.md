@@ -16,6 +16,8 @@ Add a row in the same commit as any change to a ReactOS file.
 | `base/setup/lib/utils/bldrsup.c` | The `[Display]` section Setup writes gets the `ReactOS (Afterglow)` `TitleText` and `TimeText` and the `SelectedColor` and `SelectedTextColor` keys (BOOT-12) | 2026-12-04 |
 | `boot/bootdata/bootcd.ini` | The disc's boot menu gets the Afterglow colours, countdown and title, and the three main entries are named `ReactOS (Afterglow)` (BOOT-13) | 2026-12-04 |
 | `base/applications/screensavers/CMakeLists.txt` | `add_subdirectory(aglogon)` adds the Afterglow logon screen saver, a prebuilt `AGLOGON.SCR` that is installed in `reactos/system32` (SHELL-21, SHELL-23) | 2026-12-04 |
+| `media/inf/syssetup.inf` | A new `LogonScreenSaver` section, outside `RegistrationPhase2`, selects `AGLOGON.SCR` as the logon screen's saver in `.DEFAULT` (SHELL-25) | 2026-12-04 |
+| `dll/win32/syssetup/wizard.c` | `RegisterDlls` installs the `LogonScreenSaver` section after `RegistrationPhase2`, so only the installed system's Setup selects the saver and the live disc does not (SHELL-25) | 2026-12-04 |
 | `boot/bootdata/CMakeLists.txt` | The licence texts go on the disc in `LICENSES` and in the Windows folder, with `README-AFTERGLOW.txt`, and the live disc's desktop shortcut is "Afterglow Read Me" (REL-10, REL-11, REL-13) | 2026-12-04 |
 | `base/setup/reactos/res/watermark.bmp` | Replaced with Afterglow's 164 x 400 24-bit Setup watermark (SETUP-10, SETUP-11) | 2026-12-04 |
 | `base/setup/reactos/res/header.bmp` | Replaced with Afterglow's 49 x 49 Setup header mark (SETUP-10) | 2026-12-04 |

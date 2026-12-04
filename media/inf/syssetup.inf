@@ -44,6 +44,19 @@ RegisterDlls = EarlyRegisterDlls
 RegisterDlls = OleControlDlls
 AddReg=Classes
 
+; Afterglow: the logon screen's saver. This section is not part of RegistrationPhase2, which the live boot installs too
+; (InstallLiveCD): the live disc never selects the saver. Only the installed system's setup installs it, as SYSTEM after
+; SaveDefaultUserHive, so HKCU is HKU\.DEFAULT, the profile of the logon screen, and a new user does not inherit it
+; (RegisterDlls in dll/win32/syssetup/wizard.c). Flag 0 is REG_SZ and overwrites: winlogon rejects REG_EXPAND_SZ for
+; SCRNSAVE.EXE, and hivedef.inf's ScreenSave values are NOCLOBBER. ScreenSaveTimeOut stays 600 from hivedef.inf.
+[LogonScreenSaver]
+AddReg=LogonScreenSaverReg
+
+[LogonScreenSaverReg]
+HKCU,"Control Panel\Desktop","SCRNSAVE.EXE",0x00000000,"%11%\AGLOGON.SCR"
+HKCU,"Control Panel\Desktop","ScreenSaveActive",0x00000000,"1"
+HKCU,"Control Panel\Desktop","ScreenSaverIsSecure",0x00000000,"0"
+
 [OleControlDlls]
 11,,atl.dll,1
 11,,actxprxy.dll,1
