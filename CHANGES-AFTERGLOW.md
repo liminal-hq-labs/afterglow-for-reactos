@@ -191,3 +191,6 @@ Add a row in the same commit as any change to a ReactOS file.
 | `dll/win32/syssetup/syssetup.rc`, `dll/win32/syssetup/resource.h` | The ten palette previews are bitmap resources `IDB_DUSK` to `IDB_INDIGOLIGHT`, 109 to 118 (SETUP-31) | 2026-12-04 |
 | `dll/cpl/desk/desk.c`, `dll/cpl/desk/theme.c`, `dll/cpl/desk/appearance.h` | `ActivateMSTheme` takes `/color:` and `/size:` (SETUP-32) | 2026-12-04 |
 | `dll/win32/syssetup/wizard.c` | `EnableVisualTheme` reads the colour scheme, size and wallpaper of a `.theme` file (SETUP-33) | 2026-12-04 |
+| `dll/win32/syssetup/wizard.c` | The Appearance page is a list of palettes, a Dark and Light pair and one preview, applied on Next, with Classic last (SETUP-35 to SETUP-37) | 2026-12-04 |
+| `dll/win32/syssetup/resource.h` | `IDC_THEMELIST` to `IDC_THEMEMODEGROUP` and `IDS_DUSK` to `IDS_INDIGO` (SETUP-35, SETUP-38) | 2026-12-04 |
+| `dll/win32/syssetup/lang/*.rc` (34 files) | `IDD_THEMEPAGE` has the list, the mode pair and the preview, and the five palette names are strings (SETUP-35, SETUP-38) | 2026-12-04 |
