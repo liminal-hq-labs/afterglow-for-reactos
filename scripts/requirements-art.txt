@@ -1,0 +1,10 @@
+# The renderer's Python dependency for scripts/sync-art.py and the `Art` CI job: Pillow, pinned by hash.
+#
+# (c) Copyright 2026 Liminal HQ, Scott Morris
+# SPDX-License-Identifier: Apache-2.0 OR MIT
+#
+# The first hash is the cp312 manylinux x86_64 wheel (ubuntu-24.04's Python 3.12), the second the source archive.
+# Install with: pip install --require-hashes -r scripts/requirements-art.txt
+pillow==13.0.0 \
+    --hash=sha256:42d63be3af4f9b951b199b0a9d23365d37ab14687e6d77b74940432c8515c4ca \
+    --hash=sha256:cdcd1ba258178f7356d74170c9a81ba4eab6a5d55748bc402a5a2a6fe6be3510

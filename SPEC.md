@@ -22,8 +22,8 @@ Afterglow for ReactOS is an unofficial remaster of ReactOS. This repository hold
 |---|---|
 | The ReactOS tree | Everything at the repository root that is not listed below, as ReactOS ships it at `0.4.16-release`. |
 | The patch series | Commits on the default branch after the tag. Empty so far. |
-| House files | `README.md`, `SPEC.md`, `AGENTS.md`, `CLAUDE.md`, `assets/`, `docs/`, `scripts/` and `.github/`. |
-| CI | `.github/workflows/ci.yml`: checks, and the build of `bootcd.iso`. |
+| House files | `README.md`, `SPEC.md`, `AGENTS.md`, `CLAUDE.md`, `assets/` (including `assets/afterglow/`, the art manifest and provenance), `docs/`, `scripts/`, `docker/` and `.github/`. |
+| CI | `.github/workflows/ci.yml`: checks, and the build of `bootcd.iso`. `.github/workflows/rosbe-image.yml`: builds and publishes the RosBE toolchain image from `docker/rosbe/`. |
 
 ## Behaviour
 
@@ -41,12 +41,26 @@ Afterglow for ReactOS is an unofficial remaster of ReactOS. This repository hold
 2. Configure with `cmake -G Ninja -DCMAKE_TOOLCHAIN_FILE=toolchain-gcc.cmake -DARCH=i386 -DCMAKE_BUILD_TYPE=Release -DDLL_EXPORT_VERSION=0x502 -DENABLE_CCACHE=1`, build with `-k0`, then build the `bootcd` target.
 3. Upload `bootcd.iso`, `SHA256SUMS` and `BUILD-INFO.txt` as one artefact, kept seven days.
 
-CI runs on pull requests to `afterglow/**` and by manual dispatch. There is no schedule.
+CI runs on pull requests to `afterglow/**`, on pushes to `afterglow/**` and by manual dispatch. There is no schedule. The checks always run; the build job runs only when the `Changes` job (`scripts/ci-changes.py`) says the change touches the build, or on a push, a dispatch or the `full-build` label. See [docs/ci.md](docs/ci.md).
+
+### Art
+
+Afterglow art is rendered from the masters in [liminal-hq/afterglow-themes](https://github.com/liminal-hq/afterglow-themes) and committed over the ReactOS file it replaces (ART-1).
+
+- `assets/afterglow/art.toml` is the manifest, edited by hand: the pinned commit, the SHA-256 of its uncompressed tar, and one `[[file]]` entry for each replacement (`from` the art folder and render output, `to` the ReactOS file, `upstream_sha256` of that file at `0.4.16-release`, and the two licences).
+- `python3 scripts/sync-art.py` fetches and checks the pin, runs Afterglow's own `render.py` for each art folder, requires every output to equal the `SHA256SUMS` Afterglow records, writes the files and then `assets/afterglow/art-provenance.json`. A second run changes nothing. It refuses to overwrite a target that is neither the `0.4.16` file nor the last render, unless `--force` is given.
+- `python3 scripts/sync-art.py --check` writes nothing and exits 1 if any target or the provenance file differs from a fresh render. It exits 2 when the pin, the tarball or the renderer fails.
+- `art-provenance.json` is generated and never edited: the source pin, and for each file its path, hashes and licences. It has no dates or paths, so a re-run is byte-identical.
+- The manifest has no `[[file]]` entries yet, so nothing is replaced.
+
+### Decision ids
+
+Decisions in `docs/decisions.md` are numbered by area prefix (`ART`, `BOOT`, `SETUP`, `IMG`, `CI`, `SHELL`, `REL`), with sub-decisions under a dot. The flat `AF-` series is closed: `AF-1` to `AF-10` are grandfathered and a new `AF-` id fails the check. `docs/id-ranges.toml` records each reserved block and its owner, and `docs/id-ranges.md` is generated from it. `scripts/next-id.sh PREFIX COUNT OWNER` reserves the next free block, and `scripts/check-ids.py` fails on an overlap, a duplicate, an id outside every block, a new `AF-` id or a stale `id-ranges.md`.
 
 ## Interfaces
 
 - **Artefact:** `afterglow-bootcd-<commit>`, containing `bootcd.iso`, `SHA256SUMS` and `BUILD-INFO.txt`.
-- **Checks:** `Markdown lint`, `Licence headers`, `Hero banner`, `Shell scripts`, `Workflows` and `Build i386 (gcc, Release)`.
+- **Checks:** `Markdown lint`, `Licence headers`, `Hero banner`, `Decision ids`, `Art`, `Shell scripts`, `Workflows`, `Changes`, `CI scripts`, `Build i386 (gcc, Release)` and `CI result`, the one check a ruleset requires.
 
 ## Settings and defaults
 
@@ -56,6 +70,7 @@ CI runs on pull requests to `afterglow/**` and by manual dispatch. There is no s
 | Compiler and architecture | gcc, i386 | Matches the 0.4.16 release's primary build. |
 | DLL export version | `0x502` | Windows Server 2003 exports, as the release uses. |
 | Build type | Release | |
+| Afterglow commit | `fcf4a2e6e399e9b38b1c1547ec4607113d7bfb14` | The afterglow-themes commit the art is rendered from, set in `assets/afterglow/art.toml`. |
 
 ## Security and privacy
 

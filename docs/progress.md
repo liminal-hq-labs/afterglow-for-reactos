@@ -2,6 +2,85 @@
 
 A phase log, newest first. Each entry says what is done and what is next, so a fresh agent can resume from this file.
 
+## 2026-12-04 — RosBE image written
+
+### Done
+
+- `docker/rosbe/`: Dockerfile (two stages), `sources.lock` with every input hashed, `build-toolchain.sh`, `smoke-check.sh`, README and source offer. Decisions IMG-1 to IMG-5.
+- `.github/workflows/rosbe-image.yml`: lint, build, smoke check, then publish to `ghcr.io/liminal-hq-labs/afterglow-for-reactos/rosbe`. A `Dockerfile` job in CI runs hadolint, shellcheck covers `docker/rosbe/*.sh`, and actionlint is pinned.
+- `scripts/check-headers.sh` checks `docker/`, Dockerfiles and `.hadolint.yaml`.
+- Checked locally: hadolint, shellcheck, actionlint, `check-headers.sh`, and `build-toolchain.sh --fetch-only` (all nine tarballs and both Git pins match).
+
+### Not verified
+
+- The image has not been built. Timings, size, the library scan, the SEH assembly check and whether the toolchain builds on Ubuntu 22.04 with generic flags are all unproven until the first publish.
+- Whether `RosBE.sh` runs with `/opt/rosbe` read-only, and whether ReactOS's host tools compile with the 24.04 host compiler (gcc 13).
+
+### Next
+
+- Merge, let the workflow publish, then set the package to public and record the publish time and image size here.
+- Switch CI to the image by digest and retire `scripts/ci-rosbe.sh` (AF-6 and AF-10 are superseded then).
+
+## 2026-12-04 — art sync tool
+
+### Done
+
+- `scripts/sync-art.py`, its manifest `assets/afterglow/art.toml` (the pin, no files yet) and the generated `assets/afterglow/art-provenance.json`. Unit tests in `scripts/tests/`, Pillow pinned by hash in `scripts/requirements-art.txt`, and a CI job, `Art`, that runs the tests and `--check` on `ubuntu-24.04` (ART-1, ART-2, ART-3).
+- `AGENTS.md` and `CLAUDE.md` now say art is rendered and committed, not overlaid at build time.
+- Measured: the logo renders to the same bytes as Afterglow's `SHA256SUMS` on Arch (rsvg-convert 2.63.4) and in `ubuntu:24.04` (rsvg-convert 2.58.0), with Pillow 13.0.0, under a different `TZ` and `LANG`.
+
+### Not verified
+
+- The `Art` job on GitHub's runner image: the same steps ran in an `ubuntu:24.04` container, not on the runner.
+
+### Next
+
+- Add the logo entry to the manifest with the kernel change that uses it, and the shutdown-screen constants in `ntoskrnl/inbv/logo.h`.
+- A stock-logo kernel as a second target needs the stock bitmap kept somewhere once `logo.bmp` is replaced.
+
+## 2026-12-04 — CI changes gate
+
+### Done
+
+- A `Changes` job classifies a pull request's files with `scripts/ci-changes.py` (a rules table, none, targets or full) and gates `Build i386 (gcc, Release)`; documentation, scripts, art sources, Docker files and workflows skip the build (CI-1, CI-3, CI-4).
+- `CI scripts` runs the classifier's and the gate's unit tests. `CI result` (`scripts/ci-gate.py`) is the one check to require: it fails on any failed, cancelled or wrongly skipped job (CI-7).
+- Classified the real diffs: the art-sync, id-ranges and image branches all come out as no build.
+
+### Not verified
+
+- The gate and the `Changes` job on GitHub: they have not run yet. Whether a `labeled` re-run reads the new label is untested.
+- Targeted builds: every build that runs is still a full build.
+
+### Next
+
+- Create the `full-build` label and, once `CI result` has run green, a ruleset requiring it (the owner).
+- Per-module builds, then a boot smoke.
+
+## 2026-12-04 — CI triggers
+
+### Done
+
+- `ci.yml` also runs on every push to `afterglow/**`, so the default branch's cache scope is written and every pull request starts from it (CI-5). Pull requests keep the `afterglow/**` base filter, now with label and ready events (CI-2). Concurrency cancels a pull request's own stale run and queues pushes (CI-6). `docs/ci.md` started.
+
+### Not verified
+
+- That the push run writes caches the next pull request restores: it needs a merge to the default branch first.
+
+### Next
+
+- The `changes` job and the `CI result` gate, then per-module builds and a boot smoke.
+
+## 2026-12-04 — decision-id ranges
+
+### Done
+
+- Ported Quill's decision-id range registry: `docs/id-ranges.toml`, the generated `docs/id-ranges.md`, `scripts/check-ids.py`, `scripts/next-id.sh` and unit tests. Prefixes `ART`, `BOOT`, `SETUP`, `IMG`, `CI`, `SHELL` and `REL`; `AF-1` to `AF-10` are grandfathered and the `AF-` series is closed. Blocks 1 to 9 are reserved for `ART`, `BOOT`, `SETUP`, `IMG` and `CI`.
+- CI job `Decision ids` runs the tests and the check.
+
+### Next
+
+- Each plan reserves its block with `scripts/next-id.sh` before it is written.
+
 ## 2026-12-04 — repository created
 
 ### Done

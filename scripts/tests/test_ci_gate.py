@@ -1,0 +1,126 @@
+# Tests for scripts/ci-gate.py, and a guard that `CI result` needs every job in ci.yml.
+#
+# (c) Copyright 2026 Liminal HQ, Scott Morris
+# SPDX-License-Identifier: Apache-2.0 OR MIT
+#
+# Run: python3 -m unittest discover -s scripts/tests -p 'test_ci_*.py' -v
+
+import importlib.util
+import re
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent.parent
+spec = importlib.util.spec_from_file_location("ci_gate", ROOT / "scripts" / "ci-gate.py")
+ci_gate = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(ci_gate)
+
+WORKFLOW = ROOT / ".github" / "workflows" / "ci.yml"
+
+
+def needs(build, **results):
+	"""A `needs` context: `changes` succeeded with output `build`, and the other jobs have the given results."""
+	context = {"changes": {"result": "success", "outputs": {"build": build}}}
+	for name, result in results.items():
+		context[name.replace("_", "-")] = {"result": result, "outputs": {}}
+	return context
+
+
+class Gate(unittest.TestCase):
+	def test_all_success_passes(self):
+		self.assertEqual(ci_gate.evaluate(needs("full", markdown="success", build_i386="success")), [])
+
+	def test_a_skipped_build_passes_when_nothing_needs_building(self):
+		self.assertEqual(ci_gate.evaluate(needs("none", markdown="success", build_i386="skipped")), [])
+
+	def test_a_skipped_build_fails_when_it_should_have_run(self):
+		problems = ci_gate.evaluate(needs("full", markdown="success", build_i386="skipped"))
+		self.assertEqual(len(problems), 1)
+		self.assertIn("build-i386", problems[0])
+
+	def test_a_failed_or_cancelled_job_fails(self):
+		for result in ("failure", "cancelled"):
+			with self.subTest(result):
+				self.assertTrue(ci_gate.evaluate(needs("none", markdown=result, build_i386="skipped")))
+
+	def test_a_failed_changes_job_fails_even_though_the_build_is_skipped(self):
+		context = {"changes": {"result": "failure", "outputs": {}}, "build-i386": {"result": "skipped", "outputs": {}}}
+		problems = ci_gate.evaluate(context)
+		self.assertTrue(any("changes is failure" in problem for problem in problems))
+		self.assertTrue(any("build-i386" in problem for problem in problems))
+
+	def test_another_skipped_job_fails(self):
+		self.assertTrue(ci_gate.evaluate(needs("none", markdown="skipped", build_i386="skipped")))
+
+	def test_the_context_must_include_changes(self):
+		self.assertTrue(ci_gate.evaluate({"markdown": {"result": "success", "outputs": {}}}))
+
+
+def job_blocks(text):
+	"""{job id: its lines} for the top-level jobs of the workflow, read by indentation (no YAML library)."""
+	inside = False
+	current = None
+	blocks = {}
+	for line in text.splitlines():
+		if re.match(r"^jobs:\s*$", line):
+			inside = True
+			continue
+		if inside and re.match(r"^\S", line):
+			break
+		match = re.match(r"^  ([A-Za-z0-9_-]+):\s*$", line)
+		if inside and match:
+			current = match.group(1)
+			blocks[current] = []
+		elif inside and current:
+			blocks[current].append(line)
+	return blocks
+
+
+def needed_by(lines):
+	"""The names in a job's `needs:`, as a flow list, a single name or a block list."""
+	names = []
+	for index, line in enumerate(lines):
+		match = re.match(r"^    needs:\s*(.*)$", line)
+		if not match:
+			continue
+		rest = match.group(1).split("#")[0].strip()
+		if rest.startswith("["):
+			names += [name.strip() for name in rest.strip("[]").split(",") if name.strip()]
+		elif rest:
+			names.append(rest)
+		else:
+			for follower in lines[index + 1:]:
+				item = re.match(r"^      - ([A-Za-z0-9_-]+)\s*(#.*)?$", follower)
+				if not item:
+					break
+				names.append(item.group(1))
+	return names
+
+
+class WorkflowGuard(unittest.TestCase):
+	def setUp(self):
+		self.text = WORKFLOW.read_text(encoding="utf-8")
+		self.jobs = job_blocks(self.text)
+
+	def test_ci_result_needs_every_other_job(self):
+		self.assertIn("ci-result", self.jobs)
+		missing = sorted(set(self.jobs) - {"ci-result"} - set(needed_by(self.jobs["ci-result"])))
+		self.assertEqual(missing, [], "add these jobs to ci-result.needs")
+
+	def test_ci_result_always_runs(self):
+		self.assertIn("    if: always()", self.jobs["ci-result"])
+
+	def test_ci_result_is_named_for_the_ruleset(self):
+		self.assertIn("    name: CI result", self.jobs["ci-result"])
+
+	def test_the_build_waits_for_changes(self):
+		self.assertIn("changes", needed_by(self.jobs["build-i386"]))
+		self.assertTrue(any(line.startswith("    if: needs.changes.outputs.build != 'none'") for line in self.jobs["build-i386"]))
+
+	def test_no_workflow_level_paths_filter(self):
+		header = self.text.split("\njobs:")[0]
+		self.assertNotRegex(header, r"(?m)^\s+paths(-ignore)?:")
+
+
+if __name__ == "__main__":
+	unittest.main()

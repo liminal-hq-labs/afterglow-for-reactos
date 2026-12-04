@@ -1,0 +1,7 @@
+# Python packages for the art tools, installed with --require-hashes into /opt/venv.
+#
+# (c) Copyright 2026 Liminal HQ, Scott Morris
+# SPDX-License-Identifier: Apache-2.0 OR MIT
+#
+# The hash is the cp312 manylinux x86_64 wheel from PyPI's published digests for Pillow 13.0.0.
+pillow==13.0.0 --hash=sha256:42d63be3af4f9b951b199b0a9d23365d37ab14687e6d77b74940432c8515c4ca

@@ -5,9 +5,10 @@
 #
 # The build job follows ReactOS's own CI for gcc, i386, Release and DLL version 0x502 (the 0.4.16
 # release's configuration), with the toolchain pinned (scripts/ci-rosbe.sh) and ccache. It runs
-# on pull requests and by hand only: dispatch it on the default branch to warm the caches. A
-# release-sized build is slow when the toolchain cache is cold (RosBE compiles gcc 8.4) and
-# quick when it is warm.
+# on pull requests to afterglow/**, on every push to afterglow/** and by hand. The push build
+# exists to warm the caches: only push and dispatch runs write the default branch's cache scope,
+# the one scope every pull request can read. There is no schedule. A release-sized build is slow
+# when the toolchain cache is cold (RosBE compiles gcc 8.4) and quick when it is warm.
 
 name: CI
 
@@ -15,20 +16,89 @@ on:
   pull_request:
     branches:
       - 'afterglow/**'
+    # labeled and unlabeled re-run the whole workflow, so a label such as full-build takes effect at once.
+    types: [opened, synchronize, reopened, ready_for_review, labeled, unlabeled]
+  push:
+    branches:
+      - 'afterglow/**'
   workflow_dispatch:
 
 permissions:
   contents: read
 
+# github.ref is refs/pull/<n>/merge for a pull request, so each one cancels only its own stale run. Pushes
+# queue instead, so a trunk build is never cut off mid-save and a burst of merges ends in one build.
 concurrency:
   group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 defaults:
   run:
     shell: bash
 
 jobs:
+  # Decides whether the build job runs. Every other job starts at once and does not wait for it.
+  changes:
+    name: Changes
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      build: ${{ steps.classify.outputs.build }}
+      targets: ${{ steps.classify.outputs.targets }}
+      reason: ${{ steps.classify.outputs.reason }}
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+
+      # The checkout is whole because the classifier reads every CMakeLists.txt (`git grep` on a sparse, blob-filtered clone
+      # would fetch them one at a time). Only a pull request has a changed-file list. A push, a dispatch, an unreadable list or one that may be truncated
+      # builds everything. The pull request's labels are read now, not from the event, so a re-run sees the current ones.
+      - name: Collect the changed files
+        id: files
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          EVENT: ${{ github.event_name }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          CHANGED: ${{ github.event.pull_request.changed_files }}
+        run: |
+          : > "${RUNNER_TEMP}/files.txt"
+          : > "${RUNNER_TEMP}/names.txt"
+          : > "${RUNNER_TEMP}/labels.txt"
+          if [ "${EVENT}" != "pull_request" ]; then
+            echo "force=${EVENT} builds everything" >> "${GITHUB_OUTPUT}"
+            exit 0
+          fi
+          gh api --paginate "repos/${REPO}/pulls/${PR_NUMBER}/files" \
+            --jq '.[] | .filename, (.previous_filename // empty)' > "${RUNNER_TEMP}/files.txt"
+          gh api --paginate "repos/${REPO}/pulls/${PR_NUMBER}/files" --jq '.[].filename' > "${RUNNER_TEMP}/names.txt"
+          gh pr view "${PR_NUMBER}" --repo "${REPO}" --json labels --jq '.labels[].name' > "${RUNNER_TEMP}/labels.txt"
+          listed="$(wc -l < "${RUNNER_TEMP}/names.txt")"
+          if [ "${listed}" -lt "${CHANGED}" ]; then
+            echo "force=the API listed ${listed} of ${CHANGED} changed files" >> "${GITHUB_OUTPUT}"
+          fi
+
+      - name: Classify
+        id: classify
+        env:
+          FORCE: ${{ steps.files.outputs.force }}
+        run: |
+          git ls-files -- '*CMakeLists.txt' > "${RUNNER_TEMP}/cmake.txt"
+          git grep -l add_subdirectory HEAD -- '*CMakeLists.txt' | sed 's/^HEAD://' > "${RUNNER_TEMP}/parents.txt"
+          args=(--files "${RUNNER_TEMP}/files.txt" --cmake-list "${RUNNER_TEMP}/cmake.txt" --parent-cmake-list "${RUNNER_TEMP}/parents.txt" --github-output)
+          if [ -n "${FORCE}" ]; then
+            args+=(--force-full "${FORCE}")
+          fi
+          while IFS= read -r label; do
+            args+=(--label "${label}")
+          done < "${RUNNER_TEMP}/labels.txt"
+          python3 scripts/ci-changes.py "${args[@]}"
+
   markdown:
     name: Markdown lint
     runs-on: ubuntu-24.04
@@ -50,6 +120,7 @@ jobs:
             SPEC.md
             docs/*.md
             docs/licences/README.md
+            docker/rosbe/*.md
             !docs/README.reactos.md
             !docs/CONTRIBUTING.reactos.md
 
@@ -98,7 +169,7 @@ jobs:
           persist-credentials: false
 
       - name: Run shellcheck
-        run: docker run --rm -v "${GITHUB_WORKSPACE}:/mnt" -w /mnt koalaman/shellcheck:stable scripts/*.sh
+        run: docker run --rm -v "${GITHUB_WORKSPACE}:/mnt" -w /mnt koalaman/shellcheck:stable scripts/*.sh docker/rosbe/*.sh
 
   actionlint:
     name: Workflows
@@ -111,12 +182,54 @@ jobs:
           persist-credentials: false
 
       - name: Run actionlint
-        run: docker run --rm -v "${GITHUB_WORKSPACE}:/repo" -w /repo rhysd/actionlint:latest -color
+        run: docker run --rm -v "${GITHUB_WORKSPACE}:/repo" -w /repo rhysd/actionlint:1.7.7@sha256:887a259a5a534f3c4f36cb02dca341673c6089431057242cdc931e9f133147e9 -color
+
+  dockerfile:
+    name: Dockerfile
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+
+      - name: Run hadolint
+        run: docker run --rm -i -v "${GITHUB_WORKSPACE}:/repo" -w /repo hadolint/hadolint:v2.14.0@sha256:27086352fd5e1907ea2b934eb1023f217c5ae087992eb59fde121dce9c9ff21e hadolint --config .hadolint.yaml - < docker/rosbe/Dockerfile
+
+  ids:
+    name: Decision ids
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+
+      - name: Unit tests
+        run: python3 -I -m unittest discover -s scripts/tests -p 'test_check_ids.py' -v
+
+      - name: Check the decision-id registry
+        run: python3 -I scripts/check-ids.py
+
+  art:
+    name: Art
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+
 
   build-i386:
     name: Build i386 (gcc, Release)
     runs-on: ubuntu-22.04
     timeout-minutes: 300
+    needs: changes
+    if: needs.changes.outputs.build != 'none'
     env:
       ARCH: i386
       DLL_VERSION: '0x502'
@@ -232,3 +345,48 @@ jobs:
           if-no-files-found: error
           retention-days: 7
           compression-level: 0
+
+  # The scripts that decide what CI runs are tested here, so a mistake in them is caught before it skips a build.
+  ci-scripts:
+    name: CI scripts
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+
+      - name: Unit tests
+        run: python3 -I -m unittest discover -s scripts/tests -p 'test_ci_*.py' -v
+
+  # The one check a ruleset requires. A job skipped by its own `if:` counts as passing, so this fails on anything that is
+  # not a success, except a build `changes` rightly skipped. Every job above must be listed in `needs`; a test enforces it.
+  ci-result:
+    name: CI result
+    if: always()
+    needs:
+      - changes
+      - markdown
+      - headers
+      - banner
+      - shellcheck
+      - actionlint
+      - dockerfile
+      - ids
+      - art
+      - ci-scripts
+      - build-i386
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+          sparse-checkout: scripts
+
+      - name: Check the needed jobs
+        env:
+          NEEDS_JSON: ${{ toJSON(needs) }}
+        run: python3 -I scripts/ci-gate.py

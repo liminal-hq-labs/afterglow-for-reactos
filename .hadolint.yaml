@@ -1,0 +1,10 @@
+# hadolint settings for docker/rosbe/Dockerfile.
+#
+# (c) Copyright 2026 Liminal HQ, Scott Morris
+# SPDX-License-Identifier: Apache-2.0 OR MIT
+
+ignored:
+  # Pin versions in apt-get install. Both stages install from a fixed snapshot of the Ubuntu archive
+  # (see docker/rosbe/apt-snapshot.sh), which pins every package at once; a version on each name would
+  # only repeat that and break when the snapshot date moves.
+  - DL3008
