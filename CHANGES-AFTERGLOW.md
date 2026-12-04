@@ -154,3 +154,30 @@ Add a row in the same commit as any change to a ReactOS file.
 | `win32ss/user/ntuser/input.c` | `RawInputThreadMain` calls `IntAnimateCursor` after each timer tick, which steps an animated pointer (SHELL-67) | 2026-12-04 |
 | `win32ss/user/ntuser/cursoricon.c`, `win32ss/user/ntuser/cursoricon.h`, `win32ss/user/ntuser/msgqueue.c` | Every cursor object has room for an animated cursor, `NtUserSetSystemCursor` replaces a system cursor with an animated one (and back), and the pointer on screen steps through its frames (SHELL-67) | 2026-12-04 |
 | `win32ss/user/user32/windows/cursoricon.c` | `LoadImage` with `LR_LOADFROMFILE` loads an `.ani` file, where it logged "unimplemented" (SHELL-67) | 2026-12-04 |
+| `media/wallpapers/Dusk.bmp` and 19 more | New: Afterglow's twenty 1024 x 768 wallpapers, rendered from the pinned afterglow-themes commit; `Dusk.bmp` is the old `Afterglow.bmp` renamed (ART-24, REL-32) | 2026-12-04 |
+| `media/wallpapers/CMakeLists.txt` | Installs the twenty wallpapers, each as one quoted item because the names hold spaces (REL-32) | 2026-12-04 |
+| `boot/bootdata/hivedef.inf` | The default `Wallpaper` is `Dusk.bmp` (SHELL-45) | 2026-12-04 |
+| `win32ss/user/user32/resources/ocr_pen.cur` | Replaced with Afterglow's 32 x 32 32-bit `pen` pointer (ART-25) | 2026-12-04 |
+| `win32ss/user/user32/resources/ocr_icon.cur` | Replaced with Afterglow's 32 x 32 32-bit `icon` pointer (ART-25) | 2026-12-04 |
+| `win32ss/user/user32/resources/ocr_size.cur` | Replaced with Afterglow's 32 x 32 32-bit `move` pointer (ART-25) | 2026-12-04 |
+| `win32ss/user/user32/resources/ocr_cdautostart.cur` | Replaced with Afterglow's 32 x 32 32-bit `autostart` pointer (ART-25) | 2026-12-04 |
+| `dll/win32/ole32/drag_move.cur` | Replaced with Afterglow's 32 x 32 32-bit `drag-move` pointer (ART-25) | 2026-12-04 |
+| `dll/win32/ole32/drag_copy.cur` | Replaced with Afterglow's 32 x 32 32-bit `drag-copy` pointer (ART-25) | 2026-12-04 |
+| `dll/win32/ole32/drag_link.cur` | Replaced with Afterglow's 32 x 32 32-bit `drag-link` pointer (ART-25) | 2026-12-04 |
+| `dll/win32/ole32/nodrop.cur` | Replaced with Afterglow's 32 x 32 32-bit `no` pointer (ART-25) | 2026-12-04 |
+| `dll/win32/comctl32/idc_copy.cur` | Replaced with Afterglow's 32 x 32 32-bit `drag-copy` pointer (ART-25) | 2026-12-04 |
+| `dll/win32/comctl32/idc_movebutton.cur` | Replaced with Afterglow's 32 x 32 32-bit `move-button` pointer (ART-25) | 2026-12-04 |
+| `dll/win32/comctl32/idc_divider.cur` | Replaced with Afterglow's 32 x 32 32-bit `divider` pointer (ART-25) | 2026-12-04 |
+| `dll/win32/comctl32/idc_divideropen.cur` | Replaced with Afterglow's 32 x 32 32-bit `divider-open` pointer (ART-25) | 2026-12-04 |
+| `dll/win32/riched20/ocr_reverse.cur` | Replaced with Afterglow's 32 x 32 32-bit `arrow-reverse` pointer (ART-25) | 2026-12-04 |
+| `base/applications/mspaint/img/pen.cur` | Replaced with Afterglow's 32 x 32 32-bit `paint-pencil` pointer (ART-25) | 2026-12-04 |
+| `base/applications/mspaint/img/airbrush.cur` | Replaced with Afterglow's 32 x 32 32-bit `paint-airbrush` pointer (ART-25) | 2026-12-04 |
+| `base/applications/mspaint/img/fill.cur` | Replaced with Afterglow's 32 x 32 32-bit `paint-fill` pointer (ART-25) | 2026-12-04 |
+| `base/applications/mspaint/img/color.cur` | Replaced with Afterglow's 32 x 32 32-bit `paint-picker` pointer (ART-25) | 2026-12-04 |
+| `base/applications/mspaint/img/zoom.cur` | Replaced with Afterglow's 32 x 32 32-bit `zoom` pointer (ART-25) | 2026-12-04 |
+| `base/applications/mspaint/img/handdrag.cur` | Replaced with Afterglow's 32 x 32 32-bit `grab` pointer (ART-25) | 2026-12-04 |
+| `base/applications/wordpad/res/zoom.cur` | Replaced with Afterglow's 32 x 32 32-bit `zoom` pointer (ART-25) | 2026-12-04 |
+| `dll/win32/shimgvw/res/handdrag.cur` | Replaced with Afterglow's 32 x 32 32-bit `grab` pointer (ART-25) | 2026-12-04 |
+| `media/cursors/` (28 files) and `media/cursors/CMakeLists.txt` | New: the Outline and Large pointer files the two schemes name, rendered from the pinned afterglow-themes commit (ART-26, SHELL-69) | 2026-12-04 |
+| `media/CMakeLists.txt` | `add_subdirectory(cursors)` (SHELL-69) | 2026-12-04 |
+| `boot/bootdata/hivesft.inf` | The "Afterglow Outline" and "Afterglow Large" pointer schemes are added; "ReactOS Default" is not changed (SHELL-70) | 2026-12-04 |

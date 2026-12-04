@@ -235,7 +235,7 @@ def use_source(source, directory, checking):
 def read_sums(path):
 	sums = {}
 	for line in path.read_text(encoding="utf-8").splitlines():
-		fields = line.split()
+		fields = line.strip().split(None, 1)  # a name may hold spaces ("Dusk Light.bmp"), so only the first space splits
 		if len(fields) == 2:
 			sums[fields[1].lstrip("*")] = fields[0]
 	return sums

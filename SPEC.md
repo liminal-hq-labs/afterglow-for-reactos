@@ -149,7 +149,7 @@ The second-stage Setup wizard's Appearance page lists Classic, Lautus, Lunar, Mi
 
 ### Wallpaper and sounds
 
-The default wallpaper is Afterglow's Dusk, dark, smooth, 1024 x 768 BMP, installed as `Web\Wallpaper\Afterglow.bmp` and named by `Control Panel\Desktop` `Wallpaper`, with the existing Fill style (SHELL-45, ART-20). The stock wallpapers are not in the image: `ENABLE_WALLPAPERS` stays OFF. The sound scheme is 16 synthesized WAV files in `reactos\media` (ART-21, SHELL-46) and the "Afterglow" scheme, which `hivedef.inf` selects and maps to 28 events (SHELL-47); 27 of them play a sound where one did before (SHELL-48). "ReactOS Default" and "No sounds" stay in the list.
+Twenty Afterglow wallpapers, 1024 x 768 24-bit BMPs, are installed in `Web\Wallpaper`: five palettes (Dusk, Ember, Aurora, Graphite, Indigo), each dark and light, smooth and stepped, named as Display Properties shows them (`Dusk.bmp`, `Dusk Light.bmp`, `Dusk Stepped.bmp`, `Dusk Light Stepped.bmp`, and so on; ART-24, REL-32). The default is `Dusk.bmp`, named by `Control Panel\Desktop` `Wallpaper`, with the existing Fill style (SHELL-45). The stock wallpapers are not in the image: `ENABLE_WALLPAPERS` stays OFF. The sound scheme is 16 synthesized WAV files in `reactos\media` (ART-21, SHELL-46) and the "Afterglow" scheme, which `hivedef.inf` selects and maps to 28 events (SHELL-47); 27 of them play a sound where one did before (SHELL-48). "ReactOS Default" and "No sounds" stay in the list.
 
 ### Show Desktop icon
 
@@ -188,6 +188,8 @@ Decisions in `docs/decisions.md` are numbered by area prefix (`ART`, `BOOT`, `SE
 | Compiler and architecture | gcc, i386 | Matches the 0.4.16 release's primary build. |
 | DLL export version | `0x502` | Windows Server 2003 exports, as the release uses. |
 | Build type | Release | |
+| Pointers | Afterglow's, in every slot | The 14 standard pointers (SHELL-38) and 21 more files for the slots ReactOS draws from its own resources: Handwriting, icon, move, drag and drop, column dividers, the rich edit margin arrow, Paint's six tools, WordPad's zoom and the image viewer's pan (ART-25). |
+| Pointer schemes | Afterglow Outline, Afterglow Large | Added beside "ReactOS Default", which stays the default and means the built-in Afterglow pointers. Outline is white with a black edge; Large is 1.5 times the size (48 x 48). Applying one in Mouse Properties switches the pointers at once, the busy and working pointers animate (SHELL-69, SHELL-70, ART-26). |
 | Optional files | Wine Gecko 2.40, WineVDM, Droid Sans Fallback | Fetched in the build job by `scripts/fetch-optional.py` from `assets/afterglow/optional.toml` (size and SHA-256 checked) and put on the disc, so Setup's second stage installs Gecko and WineVDM and the live disc has the font (REL-31, CI-21). They are not Liminal HQ's and keep their licences (`docs/licences/README.md`). |
 | rosapps | On | `-DENABLE_ROSAPPS=1` in `scripts/ci-build.sh` (REL-26), as on the official disc, without its eight screen savers (REL-27). `ENABLE_ROSTESTS` and `ENABLE_ROSAPPS_TEMPLATES` stay off. |
 | Language and keyboard | English (Canada), US | Setup and the live session start there (SETUP-27, SETUP-29); the user interface stays English. 24-hour time and `yyyy-MM-dd` dates follow English (Canada) (SETUP-28). |

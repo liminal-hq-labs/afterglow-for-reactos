@@ -1,6 +1,7 @@
-# Modified 2026-12-04 for Afterglow for ReactOS (Liminal HQ): the Afterglow wallpaper is installed (ART-20, SHELL-45).
+# Modified 2026-12-04 for Afterglow for ReactOS (Liminal HQ): the Afterglow wallpapers and the Outline and Large pointer files are installed (ART-24, ART-26, SHELL-45, SHELL-69).
 
 
+add_subdirectory(cursors)
 add_subdirectory(fonts)
 add_subdirectory(inf)
 add_subdirectory(nls)

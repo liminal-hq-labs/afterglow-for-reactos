@@ -11,9 +11,9 @@
 
 [source]
 repo = "liminal-hq/afterglow-themes"
-commit = "09de123aefacfbc386892c415df2dec4f56a5929"
+commit = "c0dcdb3b28f2508e1fb44393e8f970b4112b69e9"
 # SHA-256 of the *uncompressed* tar GitHub serves for the commit (GitHub may recompress the .tar.gz).
-tar_sha256 = "0951519a18ec337098d28cc774c042124d58c4feac18e77f34beecd5fa781c53"
+tar_sha256 = "e4729767f6076cb51522b69a43a09540e182c3c94bcccf18b268f891331bc884"
 
 [[file]]
 from = "desktop/boot/afterglow-logo-rle4.bmp"    # <art folder>/<render output>; the folder holds render.py and SHA256SUMS
@@ -492,11 +492,144 @@ licence = "Apache-2.0 OR MIT"
 module_licence = "GPL-2.0-or-later"
 
 [[file]]
-from = "desktop/wallpapers/afterglow-dusk-dark-smooth-1024x768.bmp"
-to = "media/wallpapers/Afterglow.bmp"  # the default wallpaper: Dusk, dark, smooth, 1024 x 768 24-bit; installed in Web\Wallpaper, which desk.cpl lists
+from = "desktop/wallpapers/Dusk.bmp"
+to = "media/wallpapers/Dusk.bmp"  # the default wallpaper: Dusk, dark, smooth; installed in Web\Wallpaper, which desk.cpl lists
 new = true
 licence = "Apache-2.0 OR MIT"
-module_licence = "Apache-2.0 OR MIT"  # media/wallpapers holds only Liminal HQ's file; the stock wallpapers in modules/wallpapers stay out
+module_licence = "Apache-2.0 OR MIT"  # media/wallpapers holds only Liminal HQ's files; the stock wallpapers in modules/wallpapers stay out
+
+[[file]]
+from = "desktop/wallpapers/Dusk Stepped.bmp"
+to = "media/wallpapers/Dusk Stepped.bmp"
+new = true
+licence = "Apache-2.0 OR MIT"
+module_licence = "Apache-2.0 OR MIT"  # media/wallpapers holds only Liminal HQ's files; the stock wallpapers in modules/wallpapers stay out
+
+[[file]]
+from = "desktop/wallpapers/Dusk Light.bmp"
+to = "media/wallpapers/Dusk Light.bmp"
+new = true
+licence = "Apache-2.0 OR MIT"
+module_licence = "Apache-2.0 OR MIT"  # media/wallpapers holds only Liminal HQ's files; the stock wallpapers in modules/wallpapers stay out
+
+[[file]]
+from = "desktop/wallpapers/Dusk Light Stepped.bmp"
+to = "media/wallpapers/Dusk Light Stepped.bmp"
+new = true
+licence = "Apache-2.0 OR MIT"
+module_licence = "Apache-2.0 OR MIT"  # media/wallpapers holds only Liminal HQ's files; the stock wallpapers in modules/wallpapers stay out
+
+[[file]]
+from = "desktop/wallpapers/Ember.bmp"
+to = "media/wallpapers/Ember.bmp"
+new = true
+licence = "Apache-2.0 OR MIT"
+module_licence = "Apache-2.0 OR MIT"  # media/wallpapers holds only Liminal HQ's files; the stock wallpapers in modules/wallpapers stay out
+
+[[file]]
+from = "desktop/wallpapers/Ember Stepped.bmp"
+to = "media/wallpapers/Ember Stepped.bmp"
+new = true
+licence = "Apache-2.0 OR MIT"
+module_licence = "Apache-2.0 OR MIT"  # media/wallpapers holds only Liminal HQ's files; the stock wallpapers in modules/wallpapers stay out
+
+[[file]]
+from = "desktop/wallpapers/Ember Light.bmp"
+to = "media/wallpapers/Ember Light.bmp"
+new = true
+licence = "Apache-2.0 OR MIT"
+module_licence = "Apache-2.0 OR MIT"  # media/wallpapers holds only Liminal HQ's files; the stock wallpapers in modules/wallpapers stay out
+
+[[file]]
+from = "desktop/wallpapers/Ember Light Stepped.bmp"
+to = "media/wallpapers/Ember Light Stepped.bmp"
+new = true
+licence = "Apache-2.0 OR MIT"
+module_licence = "Apache-2.0 OR MIT"  # media/wallpapers holds only Liminal HQ's files; the stock wallpapers in modules/wallpapers stay out
+
+[[file]]
+from = "desktop/wallpapers/Aurora.bmp"
+to = "media/wallpapers/Aurora.bmp"
+new = true
+licence = "Apache-2.0 OR MIT"
+module_licence = "Apache-2.0 OR MIT"  # media/wallpapers holds only Liminal HQ's files; the stock wallpapers in modules/wallpapers stay out
+
+[[file]]
+from = "desktop/wallpapers/Aurora Stepped.bmp"
+to = "media/wallpapers/Aurora Stepped.bmp"
+new = true
+licence = "Apache-2.0 OR MIT"
+module_licence = "Apache-2.0 OR MIT"  # media/wallpapers holds only Liminal HQ's files; the stock wallpapers in modules/wallpapers stay out
+
+[[file]]
+from = "desktop/wallpapers/Aurora Light.bmp"
+to = "media/wallpapers/Aurora Light.bmp"
+new = true
+licence = "Apache-2.0 OR MIT"
+module_licence = "Apache-2.0 OR MIT"  # media/wallpapers holds only Liminal HQ's files; the stock wallpapers in modules/wallpapers stay out
+
+[[file]]
+from = "desktop/wallpapers/Aurora Light Stepped.bmp"
+to = "media/wallpapers/Aurora Light Stepped.bmp"
+new = true
+licence = "Apache-2.0 OR MIT"
+module_licence = "Apache-2.0 OR MIT"  # media/wallpapers holds only Liminal HQ's files; the stock wallpapers in modules/wallpapers stay out
+
+[[file]]
+from = "desktop/wallpapers/Graphite.bmp"
+to = "media/wallpapers/Graphite.bmp"
+new = true
+licence = "Apache-2.0 OR MIT"
+module_licence = "Apache-2.0 OR MIT"  # media/wallpapers holds only Liminal HQ's files; the stock wallpapers in modules/wallpapers stay out
+
+[[file]]
+from = "desktop/wallpapers/Graphite Stepped.bmp"
+to = "media/wallpapers/Graphite Stepped.bmp"
+new = true
+licence = "Apache-2.0 OR MIT"
+module_licence = "Apache-2.0 OR MIT"  # media/wallpapers holds only Liminal HQ's files; the stock wallpapers in modules/wallpapers stay out
+
+[[file]]
+from = "desktop/wallpapers/Graphite Light.bmp"
+to = "media/wallpapers/Graphite Light.bmp"
+new = true
+licence = "Apache-2.0 OR MIT"
+module_licence = "Apache-2.0 OR MIT"  # media/wallpapers holds only Liminal HQ's files; the stock wallpapers in modules/wallpapers stay out
+
+[[file]]
+from = "desktop/wallpapers/Graphite Light Stepped.bmp"
+to = "media/wallpapers/Graphite Light Stepped.bmp"
+new = true
+licence = "Apache-2.0 OR MIT"
+module_licence = "Apache-2.0 OR MIT"  # media/wallpapers holds only Liminal HQ's files; the stock wallpapers in modules/wallpapers stay out
+
+[[file]]
+from = "desktop/wallpapers/Indigo.bmp"
+to = "media/wallpapers/Indigo.bmp"
+new = true
+licence = "Apache-2.0 OR MIT"
+module_licence = "Apache-2.0 OR MIT"  # media/wallpapers holds only Liminal HQ's files; the stock wallpapers in modules/wallpapers stay out
+
+[[file]]
+from = "desktop/wallpapers/Indigo Stepped.bmp"
+to = "media/wallpapers/Indigo Stepped.bmp"
+new = true
+licence = "Apache-2.0 OR MIT"
+module_licence = "Apache-2.0 OR MIT"  # media/wallpapers holds only Liminal HQ's files; the stock wallpapers in modules/wallpapers stay out
+
+[[file]]
+from = "desktop/wallpapers/Indigo Light.bmp"
+to = "media/wallpapers/Indigo Light.bmp"
+new = true
+licence = "Apache-2.0 OR MIT"
+module_licence = "Apache-2.0 OR MIT"  # media/wallpapers holds only Liminal HQ's files; the stock wallpapers in modules/wallpapers stay out
+
+[[file]]
+from = "desktop/wallpapers/Indigo Light Stepped.bmp"
+to = "media/wallpapers/Indigo Light Stepped.bmp"
+new = true
+licence = "Apache-2.0 OR MIT"
+module_licence = "Apache-2.0 OR MIT"  # media/wallpapers holds only Liminal HQ's files; the stock wallpapers in modules/wallpapers stay out
 
 # The Afterglow sound scheme: 16 synthesized WAV files, each the output of afterglow-themes' desktop/sounds/render.py alone (no recording, no third-party audio).
 
@@ -1038,3 +1171,351 @@ to = "base/setup/welcome/res/welcome.ico"  # IDI_MAIN of the disc's setup.exe, t
 upstream_sha256 = "bfe2c30eb3c77aa4dd25eb10024276532ab2e54ca38b0d945b0e4c2405754b51"
 licence = "Apache-2.0 OR MIT"
 module_licence = "GPL-2.0-or-later"  # welcome.c: GPL-2.0-or-later
+
+# The pointers of the other slots (ART-25): the stock cursor files that ReactOS draws from its own resources, replaced with the Afterglow
+# set's pointer of the same job, each a single 32 x 32 32-bit frame whose hot spot is in the file.
+
+[[file]]
+from = "desktop/pointers/afterglow-pen.cur"
+to = "win32ss/user/user32/resources/ocr_pen.cur"  # IDC_PEN, Mouse Properties' Handwriting row
+upstream_sha256 = "e25c12cf39d2af0ca445a32e2b95c79f2114562ac7d7cdd478be325c5b78c70c"
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/pointers/afterglow-icon.cur"
+to = "win32ss/user/user32/resources/ocr_icon.cur"  # OCR_ICON
+upstream_sha256 = "239608bc5082376a002a95c0dda3fb24d71389912dbbc3d8ef26d2cb519640cb"
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/pointers/afterglow-move.cur"
+to = "win32ss/user/user32/resources/ocr_size.cur"  # OCR_SIZE, the same four-way arrow as ocr_sizeall.cur
+upstream_sha256 = "cd84d5336c286644ef576976898c8770d4c839c7475a60bf8c9d321509b841a4"
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/pointers/afterglow-autostart.cur"
+to = "win32ss/user/user32/resources/ocr_cdautostart.cur"  # CD autostart; nothing loads it
+upstream_sha256 = "713e0d9a5a4017481cd401ca15ff77f8f231a49ff8bffccfac8565e642b8aa85"
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/pointers/afterglow-drag-move.cur"
+to = "dll/win32/ole32/drag_move.cur"  # OLE drag and drop, move
+upstream_sha256 = "2533bf8594b062414473e155a0daf26c01197d525138db58be0738bb04735bc6"
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/pointers/afterglow-drag-copy.cur"
+to = "dll/win32/ole32/drag_copy.cur"  # OLE drag and drop, copy
+upstream_sha256 = "c448fa4055949ea03090190c67d1275053fe0b0f7367687f146a66f4b15c8770"
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/pointers/afterglow-drag-link.cur"
+to = "dll/win32/ole32/drag_link.cur"  # OLE drag and drop, link
+upstream_sha256 = "956adaf1f98d4b6d5a8ef27f74658c7b8724f5d94c6f30fa297b60dbdf66332a"
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/pointers/afterglow-no.cur"
+to = "dll/win32/ole32/nodrop.cur"  # OLE drag and drop, no drop: the unavailable pointer
+upstream_sha256 = "72b31aa72e650058a40dbf6bb8b6c1969d4748a0f7b7f4009fd48591d2b514c8"
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/pointers/afterglow-drag-copy.cur"
+to = "dll/win32/comctl32/idc_copy.cur"  # drag list copy
+upstream_sha256 = "3f728242aa07dda2cbd5360f80fcaac1f4b774a60cde4d66ef637dd01a364817"
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/pointers/afterglow-move-button.cur"
+to = "dll/win32/comctl32/idc_movebutton.cur"  # toolbar customize drag
+upstream_sha256 = "44255187b67984fccab58a78965d0655f2ff779af0daef6c7cd09d03f1c3b4b4"
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/pointers/afterglow-divider.cur"
+to = "dll/win32/comctl32/idc_divider.cur"  # header column resize
+upstream_sha256 = "2e3a2c34cc9728cb3c1915e1c778fd0d63d46ac8e238c90726c96e4a31042357"
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/pointers/afterglow-divider-open.cur"
+to = "dll/win32/comctl32/idc_divideropen.cur"  # header column resize of a hidden column
+upstream_sha256 = "6e6fcb1e75e13f76e8a4753a2b1b00a566cf28fe9f329c5a15ed803925391650"
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/pointers/afterglow-arrow-reverse.cur"
+to = "dll/win32/riched20/ocr_reverse.cur"  # rich edit selection margin
+upstream_sha256 = "d68446cc26b2d79409ab6114c75054e55bc6bc1a94ca90e64c65f68ad88e8433"
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/pointers/afterglow-paint-pencil.cur"
+to = "base/applications/mspaint/img/pen.cur"  # Paint pencil
+upstream_sha256 = "1ed1b096978f3cebb379ca074dd4c7ae5545b532d46382073b75928ff8e1cb68"
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.0-or-later"
+
+[[file]]
+from = "desktop/pointers/afterglow-paint-airbrush.cur"
+to = "base/applications/mspaint/img/airbrush.cur"  # Paint airbrush
+upstream_sha256 = "db5bb9713ae83613086abec9e654a8b6819c157d5e077e3c26e936247bffcd53"
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.0-or-later"
+
+[[file]]
+from = "desktop/pointers/afterglow-paint-fill.cur"
+to = "base/applications/mspaint/img/fill.cur"  # Paint fill
+upstream_sha256 = "d8aab094ee72057acee57f6831a010e3c51e3c9055af2ba4a5c53bfc7eeff6d2"
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.0-or-later"
+
+[[file]]
+from = "desktop/pointers/afterglow-paint-picker.cur"
+to = "base/applications/mspaint/img/color.cur"  # Paint colour picker
+upstream_sha256 = "d5cbf73fb3d32b54afe56297d0f481801783d5f0cf803d7ac33c90434b2429b5"
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.0-or-later"
+
+[[file]]
+from = "desktop/pointers/afterglow-zoom.cur"
+to = "base/applications/mspaint/img/zoom.cur"  # Paint zoom
+upstream_sha256 = "96f0a7971b53e91189ddb96aecfb306f5ac9c0b2865b369c18f27be7360ef663"
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.0-or-later"
+
+[[file]]
+from = "desktop/pointers/afterglow-grab.cur"
+to = "base/applications/mspaint/img/handdrag.cur"  # Paint hand drag
+upstream_sha256 = "48d35ba66a7abaa6454a743280bdffa7f5fc9df0e620e0136d8f428dc448f727"
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.0-or-later"
+
+[[file]]
+from = "desktop/pointers/afterglow-zoom.cur"
+to = "base/applications/wordpad/res/zoom.cur"  # WordPad print preview zoom
+upstream_sha256 = "56768531b1f35ff1bc4d4f82c269076f19f344b0ffc7307be58bd3bb62650de1"
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/pointers/afterglow-grab.cur"
+to = "dll/win32/shimgvw/res/handdrag.cur"  # image viewer pan
+upstream_sha256 = "48d35ba66a7abaa6454a743280bdffa7f5fc9df0e620e0136d8f428dc448f727"
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0"
+
+# The Outline and Large pointer sets (ART-26): the files the two schemes name, installed in Cursors. The other pointers of the sets stay in the art repository.
+
+[[file]]
+from = "desktop/pointers/outline/afterglow-outline-arrow.cur"
+to = "media/cursors/afterglow-outline-arrow.cur"
+new = true
+licence = "Apache-2.0 OR MIT"
+module_licence = "Apache-2.0 OR MIT"  # media/cursors holds only Liminal HQ's files
+
+[[file]]
+from = "desktop/pointers/outline/afterglow-outline-help.cur"
+to = "media/cursors/afterglow-outline-help.cur"
+new = true
+licence = "Apache-2.0 OR MIT"
+module_licence = "Apache-2.0 OR MIT"  # media/cursors holds only Liminal HQ's files
+
+[[file]]
+from = "desktop/pointers/outline/afterglow-outline-cross.cur"
+to = "media/cursors/afterglow-outline-cross.cur"
+new = true
+licence = "Apache-2.0 OR MIT"
+module_licence = "Apache-2.0 OR MIT"  # media/cursors holds only Liminal HQ's files
+
+[[file]]
+from = "desktop/pointers/outline/afterglow-outline-ibeam.cur"
+to = "media/cursors/afterglow-outline-ibeam.cur"
+new = true
+licence = "Apache-2.0 OR MIT"
+module_licence = "Apache-2.0 OR MIT"  # media/cursors holds only Liminal HQ's files
+
+[[file]]
+from = "desktop/pointers/outline/afterglow-outline-no.cur"
+to = "media/cursors/afterglow-outline-no.cur"
+new = true
+licence = "Apache-2.0 OR MIT"
+module_licence = "Apache-2.0 OR MIT"  # media/cursors holds only Liminal HQ's files
+
+[[file]]
+from = "desktop/pointers/outline/afterglow-outline-size-ns.cur"
+to = "media/cursors/afterglow-outline-size-ns.cur"
+new = true
+licence = "Apache-2.0 OR MIT"
+module_licence = "Apache-2.0 OR MIT"  # media/cursors holds only Liminal HQ's files
+
+[[file]]
+from = "desktop/pointers/outline/afterglow-outline-size-we.cur"
+to = "media/cursors/afterglow-outline-size-we.cur"
+new = true
+licence = "Apache-2.0 OR MIT"
+module_licence = "Apache-2.0 OR MIT"  # media/cursors holds only Liminal HQ's files
+
+[[file]]
+from = "desktop/pointers/outline/afterglow-outline-size-nwse.cur"
+to = "media/cursors/afterglow-outline-size-nwse.cur"
+new = true
+licence = "Apache-2.0 OR MIT"
+module_licence = "Apache-2.0 OR MIT"  # media/cursors holds only Liminal HQ's files
+
+[[file]]
+from = "desktop/pointers/outline/afterglow-outline-size-nesw.cur"
+to = "media/cursors/afterglow-outline-size-nesw.cur"
+new = true
+licence = "Apache-2.0 OR MIT"
+module_licence = "Apache-2.0 OR MIT"  # media/cursors holds only Liminal HQ's files
+
+[[file]]
+from = "desktop/pointers/outline/afterglow-outline-move.cur"
+to = "media/cursors/afterglow-outline-move.cur"
+new = true
+licence = "Apache-2.0 OR MIT"
+module_licence = "Apache-2.0 OR MIT"  # media/cursors holds only Liminal HQ's files
+
+[[file]]
+from = "desktop/pointers/outline/afterglow-outline-up.cur"
+to = "media/cursors/afterglow-outline-up.cur"
+new = true
+licence = "Apache-2.0 OR MIT"
+module_licence = "Apache-2.0 OR MIT"  # media/cursors holds only Liminal HQ's files
+
+[[file]]
+from = "desktop/pointers/outline/afterglow-outline-hand.cur"
+to = "media/cursors/afterglow-outline-hand.cur"
+new = true
+licence = "Apache-2.0 OR MIT"
+module_licence = "Apache-2.0 OR MIT"  # media/cursors holds only Liminal HQ's files
+
+[[file]]
+from = "desktop/pointers/outline/afterglow-outline-busy.ani"
+to = "media/cursors/afterglow-outline-busy.ani"
+new = true
+licence = "Apache-2.0 OR MIT"
+module_licence = "Apache-2.0 OR MIT"  # media/cursors holds only Liminal HQ's files
+
+[[file]]
+from = "desktop/pointers/outline/afterglow-outline-working.ani"
+to = "media/cursors/afterglow-outline-working.ani"
+new = true
+licence = "Apache-2.0 OR MIT"
+module_licence = "Apache-2.0 OR MIT"  # media/cursors holds only Liminal HQ's files
+
+[[file]]
+from = "desktop/pointers/large/afterglow-large-arrow.cur"
+to = "media/cursors/afterglow-large-arrow.cur"
+new = true
+licence = "Apache-2.0 OR MIT"
+module_licence = "Apache-2.0 OR MIT"  # media/cursors holds only Liminal HQ's files
+
+[[file]]
+from = "desktop/pointers/large/afterglow-large-help.cur"
+to = "media/cursors/afterglow-large-help.cur"
+new = true
+licence = "Apache-2.0 OR MIT"
+module_licence = "Apache-2.0 OR MIT"  # media/cursors holds only Liminal HQ's files
+
+[[file]]
+from = "desktop/pointers/large/afterglow-large-cross.cur"
+to = "media/cursors/afterglow-large-cross.cur"
+new = true
+licence = "Apache-2.0 OR MIT"
+module_licence = "Apache-2.0 OR MIT"  # media/cursors holds only Liminal HQ's files
+
+[[file]]
+from = "desktop/pointers/large/afterglow-large-ibeam.cur"
+to = "media/cursors/afterglow-large-ibeam.cur"
+new = true
+licence = "Apache-2.0 OR MIT"
+module_licence = "Apache-2.0 OR MIT"  # media/cursors holds only Liminal HQ's files
+
+[[file]]
+from = "desktop/pointers/large/afterglow-large-no.cur"
+to = "media/cursors/afterglow-large-no.cur"
+new = true
+licence = "Apache-2.0 OR MIT"
+module_licence = "Apache-2.0 OR MIT"  # media/cursors holds only Liminal HQ's files
+
+[[file]]
+from = "desktop/pointers/large/afterglow-large-size-ns.cur"
+to = "media/cursors/afterglow-large-size-ns.cur"
+new = true
+licence = "Apache-2.0 OR MIT"
+module_licence = "Apache-2.0 OR MIT"  # media/cursors holds only Liminal HQ's files
+
+[[file]]
+from = "desktop/pointers/large/afterglow-large-size-we.cur"
+to = "media/cursors/afterglow-large-size-we.cur"
+new = true
+licence = "Apache-2.0 OR MIT"
+module_licence = "Apache-2.0 OR MIT"  # media/cursors holds only Liminal HQ's files
+
+[[file]]
+from = "desktop/pointers/large/afterglow-large-size-nwse.cur"
+to = "media/cursors/afterglow-large-size-nwse.cur"
+new = true
+licence = "Apache-2.0 OR MIT"
+module_licence = "Apache-2.0 OR MIT"  # media/cursors holds only Liminal HQ's files
+
+[[file]]
+from = "desktop/pointers/large/afterglow-large-size-nesw.cur"
+to = "media/cursors/afterglow-large-size-nesw.cur"
+new = true
+licence = "Apache-2.0 OR MIT"
+module_licence = "Apache-2.0 OR MIT"  # media/cursors holds only Liminal HQ's files
+
+[[file]]
+from = "desktop/pointers/large/afterglow-large-move.cur"
+to = "media/cursors/afterglow-large-move.cur"
+new = true
+licence = "Apache-2.0 OR MIT"
+module_licence = "Apache-2.0 OR MIT"  # media/cursors holds only Liminal HQ's files
+
+[[file]]
+from = "desktop/pointers/large/afterglow-large-up.cur"
+to = "media/cursors/afterglow-large-up.cur"
+new = true
+licence = "Apache-2.0 OR MIT"
+module_licence = "Apache-2.0 OR MIT"  # media/cursors holds only Liminal HQ's files
+
+[[file]]
+from = "desktop/pointers/large/afterglow-large-hand.cur"
+to = "media/cursors/afterglow-large-hand.cur"
+new = true
+licence = "Apache-2.0 OR MIT"
+module_licence = "Apache-2.0 OR MIT"  # media/cursors holds only Liminal HQ's files
+
+[[file]]
+from = "desktop/pointers/large/afterglow-large-busy.ani"
+to = "media/cursors/afterglow-large-busy.ani"
+new = true
+licence = "Apache-2.0 OR MIT"
+module_licence = "Apache-2.0 OR MIT"  # media/cursors holds only Liminal HQ's files
+
+[[file]]
+from = "desktop/pointers/large/afterglow-large-working.ani"
+to = "media/cursors/afterglow-large-working.ani"
+new = true
+licence = "Apache-2.0 OR MIT"
+module_licence = "Apache-2.0 OR MIT"  # media/cursors holds only Liminal HQ's files

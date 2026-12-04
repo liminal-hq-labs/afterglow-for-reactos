@@ -68,7 +68,7 @@ HKCU,"Control Panel\Desktop","ScreenSaveTimeOut",2,"600"
 HKCU,"Control Panel\Desktop","WaitToKillAppTimeout",2,"20000"
 HKCU,"Control Panel\Desktop","Pattern",2,"(None)"
 ; Modified 2026-12-04 for Afterglow for ReactOS (Liminal HQ) (SHELL-45): the default wallpaper is Afterglow's Dusk BMP, which is installed; the stock Nebula.bmp is not (modules/wallpapers is off). WallpaperStyle 10 below is Fill.
-HKCU,"Control Panel\Desktop","Wallpaper",0x00000002,"%SystemRoot%\Web\Wallpaper\Afterglow.bmp"
+HKCU,"Control Panel\Desktop","Wallpaper",0x00000002,"%SystemRoot%\Web\Wallpaper\Dusk.bmp"
 HKCU,"Control Panel\Desktop","TileWallpaper",2,"0"
 HKCU,"Control Panel\Desktop","WallpaperStyle",2,"10"
 ; Modified 2026-12-04 for Afterglow for ReactOS (Liminal HQ) (SHELL-53): font smoothing is on, Standard type; the setting is honoured and ClearType is drawn as Standard (SHELL-52).
