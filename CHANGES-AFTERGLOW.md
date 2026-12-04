@@ -25,3 +25,4 @@ Add a row in the same commit as any change to a ReactOS file.
 | `base/system/userinit/res/rosbitmap.bmp` | Replaced with Afterglow's 320 x 159 live-disc logo (SETUP-10) | 2026-12-04 |
 | `base/system/userinit/res/rosbitmap_mask.bmp` | Replaced with the matching 320 x 159 alpha mask (SETUP-10) | 2026-12-04 |
 | `boot/boot_images.cmake` | `ISO_VOLNAME` is `Afterglow` and `ISO_MANUFACTURER` is `Liminal HQ Labs (unofficial ReactOS remaster)` (REL-1, REL-2) | 2026-12-04 |
+| `drivers/setup/blue/blue.c` | `DefaultPalette[]` holds Afterglow's 16 colours, and the attribute registers of `VidpMode3Regs` are the identity so each index reads its own DAC entry (SETUP-13, SETUP-14) | 2026-12-04 |

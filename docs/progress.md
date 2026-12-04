@@ -2,6 +2,21 @@
 
 A phase log, newest first. Each entry says what is done and what is next, so a fresh agent can resume from this file.
 
+## 2026-12-04 — Text-mode Setup palette
+
+### Done
+
+- `drivers/setup/blue/blue.c`: `DefaultPalette[]` is Afterglow's 16 colours and the 16 attribute registers are `0x00` to `0x0F`. Only the two tables changed. Decisions SETUP-13 to SETUP-15.
+- `scripts/tests/test_textmode_palette.py` reads both tables and checks the registers, the entry count and the contrast of the seven pairs Setup draws. It fails on the stock file (registers not the identity, reboot bar 1.8:1, red on cream 3.6:1) and passes now.
+
+### Not verified
+
+- The driver was not built or run. The palette on screen, and QEMU's six-bit expansion, are unproven until a boot of the CI artefact.
+
+### Next
+
+- With the ISO: boot "Setup (Text Mode)" and compare the background with index 1, the text with index 7 and a file-copy frame with index 14, within 3 per channel.
+
 ## 2026-12-04 — ISO label and publisher
 
 ### Done
