@@ -6,6 +6,9 @@
  * PROGRAMER:        Casper S. Hornstrup (chorns@users.sourceforge.net)
                      Alexandre Julliard
                      Maarten Lankhorst
+ * Afterglow for ReactOS: changed by Liminal HQ, 2026-12-04, so that an
+ * animated cursor draws its current frame and steps through its frames
+ * (see CHANGES-AFTERGLOW.md)
  */
 
 #include <win32k.h>
@@ -135,20 +138,7 @@ UserSetCursor(
         if (NewCursor)
         {
             /* Call GDI to set the new screen cursor */
-            PCURICON_OBJECT CursorFrame = NewCursor;
-            if(NewCursor->CURSORF_flags & CURSORF_ACON)
-            {
-                FIXME("Should animate the cursor, using only the first frame now.\n");
-                CursorFrame = ((PACON)NewCursor)->aspcur[0];
-            }
-            GreSetPointerShape(hdcScreen,
-                               CursorFrame->hbmAlpha ? NULL : NewCursor->hbmMask,
-                               CursorFrame->hbmAlpha ? NewCursor->hbmAlpha : NewCursor->hbmColor,
-                               CursorFrame->xHotspot,
-                               CursorFrame->yHotspot,
-                               gpsi->ptCursor.x,
-                               gpsi->ptCursor.y,
-                               CursorFrame->hbmAlpha ? SPS_ALPHA : 0);
+            IntSetPointerShape(hdcScreen, NewCursor, TRUE);
         }
         else /* Note: OldCursor != NewCursor so we have to hide cursor */
         {
@@ -671,16 +661,7 @@ co_MsqInsertMouseMessage(MSG* Msg, DWORD flags, ULONG_PTR dwExtraInfo, BOOL Hook
                if(CurInfo->CurrentCursorObject != MessageQueue->CursorObject)
                {
                    /* Call GDI to set the new screen cursor */
-                    GreSetPointerShape(hdcScreen,
-                                       MessageQueue->CursorObject->hbmAlpha ?
-                                           NULL : MessageQueue->CursorObject->hbmMask,
-                                       MessageQueue->CursorObject->hbmAlpha ?
-                                           MessageQueue->CursorObject->hbmAlpha : MessageQueue->CursorObject->hbmColor,
-                                       MessageQueue->CursorObject->xHotspot,
-                                       MessageQueue->CursorObject->yHotspot,
-                                       gpsi->ptCursor.x,
-                                       gpsi->ptCursor.y,
-                                       MessageQueue->CursorObject->hbmAlpha ? SPS_ALPHA : 0);
+                    IntSetPointerShape(hdcScreen, MessageQueue->CursorObject, TRUE);
 
                } else
                    GreMovePointer(hdcScreen, Msg->pt.x, Msg->pt.y);

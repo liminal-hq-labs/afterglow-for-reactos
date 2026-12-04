@@ -43,6 +43,7 @@ typedef struct tagACON
 } ACON, *PACON;
 
 C_ASSERT(FIELD_OFFSET(ACON, cpcur) == FIELD_OFFSET(CURICON_OBJECT, xHotspot));
+C_ASSERT(sizeof(ACON) <= sizeof(CURICON_OBJECT));
 
 BOOLEAN
 IntDestroyCurIconObject(
@@ -143,5 +144,8 @@ BOOL UserSetCursorPos( INT x, INT y, DWORD flags, ULONG_PTR dwExtraInfo, BOOL Ho
 BOOL APIENTRY UserClipCursor(RECTL *prcl);
 PSYSTEM_CURSORINFO IntGetSysCursorInfo(VOID);
 PCURICON_OBJECT IntSystemSetCursor(PCURICON_OBJECT);
+PCURICON_OBJECT FASTCALL IntGetCursorFrame(PCURICON_OBJECT pcur);
+VOID FASTCALL IntSetPointerShape(HDC hdc, PCURICON_OBJECT pcur, BOOL bRestart);
+VOID FASTCALL IntAnimateCursor(VOID);
 
 /* EOF */

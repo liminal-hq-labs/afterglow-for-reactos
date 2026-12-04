@@ -5,6 +5,8 @@
  * FILE:             win32ss/user/ntuser/input.c
  * PROGRAMERS:       Casper S. Hornstrup (chorns@users.sourceforge.net)
  *                   Rafal Harabien (rafalh@reactos.org)
+ * Afterglow for ReactOS: changed by Liminal HQ, 2026-12-04, so that the
+ * raw input thread steps an animated pointer (see CHANGES-AFTERGLOW.md)
  */
 
 #include <win32k.h>
@@ -302,6 +304,7 @@ RawInputThreadMain(VOID)
                 else if (pSignaledObject == MasterTimer)
                 {
                     ProcessTimers();
+                    IntAnimateCursor();
                 }
                 else if (pSignaledObject == ShutdownEvent)
                 {

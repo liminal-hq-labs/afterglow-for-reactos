@@ -8,7 +8,7 @@
  *
  * Afterglow for ReactOS: changed by Liminal HQ, 2026-12-04, to apply the
  * pointer scheme from the registry to the system cursors with
- * LoadUserCursorScheme (see CHANGES-AFTERGLOW.md)
+ * LoadUserCursorScheme, and to load .ani files (see CHANGES-AFTERGLOW.md)
  */
 
 #include <user32.h>
@@ -1723,7 +1723,9 @@ CURSORICON_LoadFromFileW(
     /* Check for .ani. */
     if (memcmp( bits, "RIFF", 4 ) == 0)
     {
-        UNIMPLEMENTED;
+        /* The parser of CreateIconFromResourceEx reads the RIFF data */
+        hCurIcon = CreateIconFromResourceEx(bits, filesize, bIcon, 0x00030000,
+                                            cxDesired, cyDesired, fuLoad & ~LR_SHARED);
         goto end;
     }
 
