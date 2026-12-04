@@ -53,7 +53,7 @@ Afterglow art is rendered from the masters in [liminal-hq/afterglow-themes](http
 - `scripts/requirements-art.txt` pins Pillow and numpy by hash (ART-14). numpy is used by the pointer and style renders.
 - `python3 scripts/sync-art.py --check` writes nothing and exits 1 if any target or the provenance file differs from a fresh render. It exits 2 when the pin, the tarball or the renderer fails.
 - `art-provenance.json` is generated and never edited: the source pin, and for each file its path, hashes and licences. It has no dates or paths, so a re-run is byte-identical.
-- The manifest has sixty-eight `[[file]]` entries: the boot logo over `ntoskrnl/inbv/resources/logo.bmp`, the eight Setup and live first-page bitmaps of [Setup art](#setup-art), the twelve logon, About, Shut Down and System Properties bitmaps of [Logon and dialog art](#logon-and-dialog-art), the Start orb, menu banner and Properties previews, fourteen pointers and five message-box icons of [Start menu and pointers](#start-menu-and-pointers) and the new Afterglow preview of the [Appearance page](#appearance-page).
+- The manifest has eighty-five `[[file]]` entries: the boot logo over `ntoskrnl/inbv/resources/logo.bmp`, the eight Setup and live first-page bitmaps of [Setup art](#setup-art), the twelve logon, About, Shut Down and System Properties bitmaps of [Logon and dialog art](#logon-and-dialog-art), the Start orb, menu banner and Properties previews, fourteen pointers and five message-box icons of [Start menu and pointers](#start-menu-and-pointers), the new Afterglow preview of the [Appearance page](#appearance-page), the style of the [Visual style](#visual-style), and the wallpaper and 16 sounds of [Wallpaper and sounds](#wallpaper-and-sounds).
 
 ### Boot screen
 
@@ -125,6 +125,10 @@ The Afterglow visual style is installed with the stock styles as `Resources\Them
 ### Appearance page
 
 The second-stage Setup wizard's Appearance page lists Classic, Lautus, Lunar, Mizu and Afterglow, each with a 180 x 163 preview (SETUP-20 to SETUP-23). The page selects and scrolls to the theme that `[Shell] CustomDefaultThemeFile` in the setup INF names (the classic theme when `DefaultThemesOff` is `yes` or no file is named, nothing when no entry matches), and does not apply it again, because it is already applied. Picking another entry applies it as before. The Afterglow entry is `themes\afterglow\afterglow.msstyles` under the Resources folder, its preview is `dll/win32/syssetup/resources/thmafterglow.bmp` (rendered from `desktop/appearance` at the pin) and its name is "Afterglow" in every language. The default theme in `unattend.inf` is Lautus, so Afterglow is listed but not selected until the style package changes that line.
+
+### Wallpaper and sounds
+
+The default wallpaper is Afterglow's Dusk, dark, smooth, 1024 x 768 BMP, installed as `Web\Wallpaper\Afterglow.bmp` and named by `Control Panel\Desktop` `Wallpaper`, with the existing Fill style (SHELL-45, ART-20). The stock wallpapers are not in the image: `ENABLE_WALLPAPERS` stays OFF. The sound scheme is 16 synthesized WAV files in `reactos\media` (ART-21, SHELL-46) and the "Afterglow" scheme, which `hivedef.inf` selects and maps to 28 events (SHELL-47); 27 of them play a sound where one did before (SHELL-48). "ReactOS Default" and "No sounds" stay in the list.
 
 ### Text-mode palette
 

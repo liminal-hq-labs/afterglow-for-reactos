@@ -490,3 +490,124 @@ to = "dll/win32/syssetup/resources/thmafterglow.bmp"  # syssetup.dll IDB_AFTERGL
 new = true
 licence = "Apache-2.0 OR MIT"
 module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/wallpapers/afterglow-dusk-dark-smooth-1024x768.bmp"
+to = "media/wallpapers/Afterglow.bmp"  # the default wallpaper: Dusk, dark, smooth, 1024 x 768 24-bit; installed in Web\Wallpaper, which desk.cpl lists
+new = true
+licence = "Apache-2.0 OR MIT"
+module_licence = "Apache-2.0 OR MIT"  # media/wallpapers holds only Liminal HQ's file; the stock wallpapers in modules/wallpapers stay out
+
+# The Afterglow sound scheme: 16 synthesized WAV files, each the output of afterglow-themes' desktop/sounds/render.py alone (no recording, no third-party audio).
+
+[[file]]
+from = "desktop/sounds/Afterglow_Asterisk.wav"
+to = "media/sounds/Afterglow_Asterisk.wav"
+new = true
+licence = "Apache-2.0 OR MIT"
+module_licence = "Apache-2.0 OR MIT"
+
+[[file]]
+from = "desktop/sounds/Afterglow_Close.wav"
+to = "media/sounds/Afterglow_Close.wav"
+new = true
+licence = "Apache-2.0 OR MIT"
+module_licence = "Apache-2.0 OR MIT"
+
+[[file]]
+from = "desktop/sounds/Afterglow_Critical_Stop.wav"
+to = "media/sounds/Afterglow_Critical_Stop.wav"
+new = true
+licence = "Apache-2.0 OR MIT"
+module_licence = "Apache-2.0 OR MIT"
+
+[[file]]
+from = "desktop/sounds/Afterglow_Default.wav"
+to = "media/sounds/Afterglow_Default.wav"
+new = true
+licence = "Apache-2.0 OR MIT"
+module_licence = "Apache-2.0 OR MIT"
+
+[[file]]
+from = "desktop/sounds/Afterglow_Exclamation.wav"
+to = "media/sounds/Afterglow_Exclamation.wav"
+new = true
+licence = "Apache-2.0 OR MIT"
+module_licence = "Apache-2.0 OR MIT"
+
+[[file]]
+from = "desktop/sounds/Afterglow_Logoff.wav"
+to = "media/sounds/Afterglow_Logoff.wav"
+new = true
+licence = "Apache-2.0 OR MIT"
+module_licence = "Apache-2.0 OR MIT"
+
+[[file]]
+from = "desktop/sounds/Afterglow_Logon.wav"
+to = "media/sounds/Afterglow_Logon.wav"
+new = true
+licence = "Apache-2.0 OR MIT"
+module_licence = "Apache-2.0 OR MIT"
+
+[[file]]
+from = "desktop/sounds/Afterglow_Maximize.wav"
+to = "media/sounds/Afterglow_Maximize.wav"
+new = true
+licence = "Apache-2.0 OR MIT"
+module_licence = "Apache-2.0 OR MIT"
+
+[[file]]
+from = "desktop/sounds/Afterglow_Menu_Command.wav"
+to = "media/sounds/Afterglow_Menu_Command.wav"
+new = true
+licence = "Apache-2.0 OR MIT"
+module_licence = "Apache-2.0 OR MIT"
+
+[[file]]
+from = "desktop/sounds/Afterglow_Minimize.wav"
+to = "media/sounds/Afterglow_Minimize.wav"
+new = true
+licence = "Apache-2.0 OR MIT"
+module_licence = "Apache-2.0 OR MIT"
+
+[[file]]
+from = "desktop/sounds/Afterglow_Open.wav"
+to = "media/sounds/Afterglow_Open.wav"
+new = true
+licence = "Apache-2.0 OR MIT"
+module_licence = "Apache-2.0 OR MIT"
+
+[[file]]
+from = "desktop/sounds/Afterglow_Question.wav"
+to = "media/sounds/Afterglow_Question.wav"
+new = true
+licence = "Apache-2.0 OR MIT"
+module_licence = "Apache-2.0 OR MIT"
+
+[[file]]
+from = "desktop/sounds/Afterglow_Recycle.wav"
+to = "media/sounds/Afterglow_Recycle.wav"
+new = true
+licence = "Apache-2.0 OR MIT"
+module_licence = "Apache-2.0 OR MIT"
+
+[[file]]
+from = "desktop/sounds/Afterglow_Shutdown.wav"
+to = "media/sounds/Afterglow_Shutdown.wav"
+new = true
+licence = "Apache-2.0 OR MIT"
+module_licence = "Apache-2.0 OR MIT"
+
+[[file]]
+from = "desktop/sounds/Afterglow_Start.wav"
+to = "media/sounds/Afterglow_Start.wav"
+new = true
+licence = "Apache-2.0 OR MIT"
+module_licence = "Apache-2.0 OR MIT"
+
+[[file]]
+from = "desktop/sounds/Afterglow_Startup.wav"
+to = "media/sounds/Afterglow_Startup.wav"
+new = true
+licence = "Apache-2.0 OR MIT"
+module_licence = "Apache-2.0 OR MIT"

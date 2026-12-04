@@ -237,3 +237,19 @@ last = 44
 owner = "afterglow-style"
 status = "in use"
 source = "docs/id-ranges.toml"
+
+[[block]]
+prefix = "ART"
+first = 20
+last = 21
+owner = "desktop-media"
+status = "in use"
+source = "docs/id-ranges.toml"
+
+[[block]]
+prefix = "SHELL"
+first = 45
+last = 48
+owner = "desktop-media"
+status = "in use"
+source = "docs/id-ranges.toml"
