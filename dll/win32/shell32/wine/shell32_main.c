@@ -5,6 +5,9 @@
  * Copyright 1998 Juergen Schmied (jsch)  *  <juergen.schmied@metronet.de>
  * Copyright 2017 Katayama Hirofumi MZ <katayama.hirofumi.mz@gmail.com>
  *
+ * Afterglow for ReactOS: changed by Liminal HQ, 2026-12-04, to add the
+ * Afterglow copyright line to the Authors list (see CHANGES-AFTERGLOW.md).
+ *
  * This library is free software; you can redistribute it and/or
  * modify it under the terms of the GNU Lesser General Public
  * License as published by the Free Software Foundation; either
@@ -44,10 +47,11 @@
 
 #include <reactos/version.h>
 #include <reactos/buildno.h>
+#include <reactos/afterglow.h>
 
 WINE_DEFAULT_DEBUG_CHANNEL(shell);
 
-const char * const SHELL_Authors[] = { "Copyright 1993-"COPYRIGHT_YEAR" WINE team", "Copyright 1998-"COPYRIGHT_YEAR" ReactOS Team", 0 };
+const char * const SHELL_Authors[] = { "Copyright 1993-"COPYRIGHT_YEAR" WINE team", "Copyright 1998-"COPYRIGHT_YEAR" ReactOS Team", AFTERGLOW_STR_COPYRIGHT_U8, 0 };
 
 /*************************************************************************
  * CommandLineToArgvW            [SHELL32.@]

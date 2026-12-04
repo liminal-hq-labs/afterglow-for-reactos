@@ -26,3 +26,7 @@ Add a row in the same commit as any change to a ReactOS file.
 | `base/system/userinit/res/rosbitmap_mask.bmp` | Replaced with the matching 320 x 159 alpha mask (SETUP-10) | 2026-12-04 |
 | `boot/boot_images.cmake` | `ISO_VOLNAME` is `Afterglow` and `ISO_MANUFACTURER` is `Liminal HQ Labs (unofficial ReactOS remaster)` (REL-1, REL-2) | 2026-12-04 |
 | `drivers/setup/blue/blue.c` | `DefaultPalette[]` holds Afterglow's 16 colours, and the attribute registers of `VidpMode3Regs` are the identity so each index reads its own DAC entry (SETUP-13, SETUP-14) | 2026-12-04 |
+| `base/shell/cmd/cmd.c` | The startup banner prints the Afterglow copyright line (`AFTERGLOW_STR_COPYRIGHT_A`) after ReactOS's, and a dated entry is added to the History block (REL-19, REL-21, REL-24) | 2026-12-04 |
+| `base/shell/cmd/ver.c` | `ver` with a switch prints the Afterglow copyright line after ReactOS's, and a dated entry is added to the History block (REL-19, REL-21, REL-24) | 2026-12-04 |
+| `dll/win32/shell32/wine/shell32_main.c` | `SHELL_Authors`, the About box Authors list, gets `AFTERGLOW_STR_COPYRIGHT_U8` as a third entry, and a dated notice is added under the copyright block (REL-19, REL-22, REL-24) | 2026-12-04 |
+| `dll/cpl/sysdm/sysdm.rc` | `IDS_DEVS`, the System Properties credits, ends with an "Afterglow for ReactOS (unofficial)" and "Liminal HQ" section after "Wine Team", and a dated notice is added (REL-23, REL-24) | 2026-12-04 |
