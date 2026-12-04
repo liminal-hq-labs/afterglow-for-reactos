@@ -361,6 +361,14 @@
       "module_licence": "GPL-2.0-or-later"
     },
     {
+      "path": "dll/win32/syssetup/resources/thmafterglow.bmp",
+      "from": "desktop/appearance/afterglow-preview.bmp",
+      "sha256": "8b18f3aedfcdf4014bd7b12cfc56fd07899607151397f4d561ec5008acf99f59",
+      "new": true,
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
       "path": "dll/win32/syssetup/resources/watermark.bmp",
       "from": "desktop/setup/setup-watermark.bmp",
       "sha256": "bcab4966a914bf152483ca3ac28cb674c7a9cccdffea733617138f9f84d9077d",

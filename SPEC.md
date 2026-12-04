@@ -53,7 +53,7 @@ Afterglow art is rendered from the masters in [liminal-hq/afterglow-themes](http
 - `scripts/requirements-art.txt` pins Pillow and numpy by hash (ART-14). numpy is used by the pointer and style renders.
 - `python3 scripts/sync-art.py --check` writes nothing and exits 1 if any target or the provenance file differs from a fresh render. It exits 2 when the pin, the tarball or the renderer fails.
 - `art-provenance.json` is generated and never edited: the source pin, and for each file its path, hashes and licences. It has no dates or paths, so a re-run is byte-identical.
-- The manifest has sixty-seven `[[file]]` entries: the boot logo over `ntoskrnl/inbv/resources/logo.bmp`, the eight Setup and live first-page bitmaps of [Setup art](#setup-art), the twelve logon, About, Shut Down and System Properties bitmaps of [Logon and dialog art](#logon-and-dialog-art), the Start orb, menu banner and Properties previews, fourteen pointers and five message-box icons of [Start menu and pointers](#start-menu-and-pointers).
+- The manifest has sixty-eight `[[file]]` entries: the boot logo over `ntoskrnl/inbv/resources/logo.bmp`, the eight Setup and live first-page bitmaps of [Setup art](#setup-art), the twelve logon, About, Shut Down and System Properties bitmaps of [Logon and dialog art](#logon-and-dialog-art), the Start orb, menu banner and Properties previews, fourteen pointers and five message-box icons of [Start menu and pointers](#start-menu-and-pointers) and the new Afterglow preview of the [Appearance page](#appearance-page).
 
 ### Boot screen
 
@@ -121,6 +121,10 @@ The Start button, the Start menu's side banner and the Taskbar and Start Menu Pr
 ### Visual style
 
 The Afterglow visual style is installed with the stock styles as `Resources\Themes\Afterglow\afterglow.msstyles` (SHELL-41). It is built by afterglow-themes (`desktop/style/render.py`: its generator, then `llvm-rc` and `lld-link /Brepro`) and committed as the built file `media/themes/Afterglow/afterglow.msstyles`, 654,848 bytes, SHA-256 `a6b5467cfb91c0d91e2482afe2aeb567ec5ae36dedcc49b2270ffd382f15cc1a` (ART-18). The `Art` job installs `llvm lld clang` to rebuild it and requires that sum. Afterglow is the default style (SHELL-42), with the caption sizes and title colours it needs in the user hive (SHELL-43); the four stock styles stay installed.
+
+### Appearance page
+
+The second-stage Setup wizard's Appearance page lists Classic, Lautus, Lunar, Mizu and Afterglow, each with a 180 x 163 preview (SETUP-20 to SETUP-23). The page selects and scrolls to the theme that `[Shell] CustomDefaultThemeFile` in the setup INF names (the classic theme when `DefaultThemesOff` is `yes` or no file is named, nothing when no entry matches), and does not apply it again, because it is already applied. Picking another entry applies it as before. The Afterglow entry is `themes\afterglow\afterglow.msstyles` under the Resources folder, its preview is `dll/win32/syssetup/resources/thmafterglow.bmp` (rendered from `desktop/appearance` at the pin) and its name is "Afterglow" in every language. The default theme in `unattend.inf` is Lautus, so Afterglow is listed but not selected until the style package changes that line.
 
 ### Text-mode palette
 

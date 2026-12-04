@@ -1,3 +1,5 @@
+/* Modified 2026-12-04 for Afterglow for ReactOS (Liminal HQ): the Appearance page's Afterglow preview bitmap (IDB_AFTERGLOW). */
+
 #include <windef.h>
 #include <winuser.h>
 #include <commctrl.h>
@@ -24,6 +26,7 @@ IDB_LUNAR BITMAP "resources/thmlunar.bmp"
 IDB_MIZU BITMAP "resources/thmmizu.bmp"
 IDB_REACTOS BITMAP "resources/reactos.bmp"
 IDB_LINE BITMAP "resources/line.bmp"
+IDB_AFTERGLOW BITMAP "resources/thmafterglow.bmp"
 
 IDI_ICON1 ICON "resources/1.ico"
 IDI_ICON2 ICON "resources/2.ico"

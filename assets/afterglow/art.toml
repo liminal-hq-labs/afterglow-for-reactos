@@ -483,3 +483,10 @@ to = "media/themes/Afterglow/afterglow.msstyles"  # the built style, a resource-
 new = true
 licence = "Apache-2.0 OR MIT"
 module_licence = "Apache-2.0 OR MIT"  # no ReactOS module: media/themes/Afterglow is Liminal HQ's own, and the other styles' resources are not in it
+
+[[file]]
+from = "desktop/appearance/afterglow-preview.bmp"
+to = "dll/win32/syssetup/resources/thmafterglow.bmp"  # syssetup.dll IDB_AFTERGLOW, the Appearance page's preview (180 x 163, 24-bit)
+new = true
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"

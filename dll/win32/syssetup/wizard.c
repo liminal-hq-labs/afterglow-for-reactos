@@ -12,7 +12,7 @@
  */
 
 /* Modified 2026-12-04 for Afterglow for ReactOS (Liminal HQ): new computers are named AFTERGLOW- plus five random characters. */
-/* Modified 2026-12-04 for Afterglow for ReactOS (Liminal HQ): the Appearance page selects and scrolls to the theme the setup INF names. */
+/* Modified 2026-12-04 for Afterglow for ReactOS (Liminal HQ): the Appearance page selects and scrolls to the theme the setup INF names, and lists Afterglow. */
 
 /* INCLUDES *****************************************************************/
 
@@ -2123,6 +2123,7 @@ static struct ThemeInfo
     { MAKEINTRESOURCE(IDB_LAUTUS), IDS_LAUTUS, L"themes\\lautus\\lautus.msstyles" },
     { MAKEINTRESOURCE(IDB_LUNAR), IDS_LUNAR, L"themes\\lunar\\lunar.msstyles" },
     { MAKEINTRESOURCE(IDB_MIZU), IDS_MIZU, L"themes\\mizu\\mizu.msstyles"},
+    { MAKEINTRESOURCE(IDB_AFTERGLOW), IDS_AFTERGLOW, L"themes\\afterglow\\afterglow.msstyles" },
 };
 
 /* Set while the page selects the default theme itself, so that the theme which is already applied is not applied again */

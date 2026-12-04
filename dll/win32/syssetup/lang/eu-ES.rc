@@ -254,6 +254,7 @@ BEGIN
     IDS_LAUTUS "Lautus-a"
     IDS_LUNAR "Lunar-a"
     IDS_MIZU "Mizu-a"
+    IDS_AFTERGLOW "Afterglow"
 END
 
 STRINGTABLE

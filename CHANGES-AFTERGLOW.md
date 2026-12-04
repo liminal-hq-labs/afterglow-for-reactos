@@ -62,6 +62,11 @@ Add a row in the same commit as any change to a ReactOS file.
 | `base/system/winlogon/screensaver.c` | `StartScreenSaver` runs the screen saver as SYSTEM on the logon desktop when nobody is logged on, and ignores a start request that queued before the last input (SHELL-19, SHELL-20) | 2026-12-04 |
 | `dll/win32/syssetup/wizard.c` | `GenerateComputerName` names a new computer `AFTERGLOW-` plus five random characters instead of `REACTOS-` plus seven (SHELL-29) | 2026-12-04 |
 | `dll/win32/syssetup/wizard.c` | The Appearance page selects and scrolls to the theme the setup INF names in `CustomDefaultThemeFile` (or the classic theme), without applying it again (SETUP-20) | 2026-12-04 |
+| `dll/win32/syssetup/wizard.c` | `Themes[]` gets Afterglow as the fifth entry, with the preview bitmap `IDB_AFTERGLOW` and the name `IDS_AFTERGLOW` (SETUP-21) | 2026-12-04 |
+| `dll/win32/syssetup/resource.h` | `IDB_AFTERGLOW` (108) and `IDS_AFTERGLOW` (3804) (SETUP-21) | 2026-12-04 |
+| `dll/win32/syssetup/syssetup.rc` | `IDB_AFTERGLOW` names `resources/thmafterglow.bmp` (SETUP-21) | 2026-12-04 |
+| `dll/win32/syssetup/resources/thmafterglow.bmp` | New: Afterglow's 180 x 163 24-bit preview for the Appearance page, the size and depth of the other four (SETUP-22) | 2026-12-04 |
+| `dll/win32/syssetup/lang/*.rc` (all 34 languages) | One line each, `IDS_AFTERGLOW "Afterglow"`, after `IDS_MIZU`; a proper name, so it is not translated (SETUP-23) | 2026-12-04 |
 | `dll/cpl/sysdm/advanced.c` | `BugLink` is this repository's issue tracker instead of `jira.reactos.org` (SHELL-30) | 2026-12-04 |
 | `media/inf/shortcuts.inf` | The installed desktop's Read Me shortcut opens `README-AFTERGLOW.txt` and is titled "Afterglow Read Me" (SHELL-31) | 2026-12-04 |
 | `base/shell/explorer/res/bmp/143.bmp` | Replaced with Afterglow's 25 x 20 32-bit Start button orb, which carries the ReactOS flag in stock (SHELL-36) | 2026-12-04 |
