@@ -51,3 +51,26 @@ Add a row in the same commit as any change to a ReactOS file.
 | `media/inf/shortcuts.inf` | The installed desktop's Read Me shortcut opens `README-AFTERGLOW.txt` and is titled "Afterglow Read Me" (SHELL-31) | 2026-12-04 |
 | `base/shell/explorer/res/bmp/143.bmp` | Replaced with Afterglow's 25 x 20 32-bit Start button orb, which carries the ReactOS flag in stock (SHELL-36) | 2026-12-04 |
 | `base/shell/explorer/res/bmp/158.bmp` | Replaced with Afterglow's 21 x 233 24-bit Start menu side banner, which reads "ReactOS" in stock (SHELL-36) | 2026-12-04 |
+| `base/shell/explorer/res/bmp/145.bmp` | Replaced with Afterglow's 336 x 35 24-bit preview for `IDB_TASKBARPROP_AUTOHIDE`, which shows the ReactOS Start flag in stock (SHELL-37) | 2026-12-04 |
+| `base/shell/explorer/res/bmp/146.bmp` | Replaced with Afterglow's 336 x 35 24-bit preview for `IDB_TASKBARPROP_LOCK_GROUP_QL`, which shows the ReactOS Start flag in stock (SHELL-37) | 2026-12-04 |
+| `base/shell/explorer/res/bmp/147.bmp` | Replaced with Afterglow's 336 x 35 24-bit preview for `IDB_TASKBARPROP_NOLOCK_GROUP_QL`, which shows the ReactOS Start flag in stock (SHELL-37) | 2026-12-04 |
+| `base/shell/explorer/res/bmp/148.bmp` | Replaced with Afterglow's 336 x 35 24-bit preview for `IDB_TASKBARPROP_LOCK_NOGROUP_QL`, which shows the ReactOS Start flag in stock (SHELL-37) | 2026-12-04 |
+| `base/shell/explorer/res/bmp/149.bmp` | Replaced with Afterglow's 336 x 35 24-bit preview for `IDB_TASKBARPROP_NOLOCK_NOGROUP_QL`, which shows the ReactOS Start flag in stock (SHELL-37) | 2026-12-04 |
+| `base/shell/explorer/res/bmp/150.bmp` | Replaced with Afterglow's 336 x 35 24-bit preview for `IDB_TASKBARPROP_LOCK_GROUP_NOQL`, which shows the ReactOS Start flag in stock (SHELL-37) | 2026-12-04 |
+| `base/shell/explorer/res/bmp/151.bmp` | Replaced with Afterglow's 336 x 35 24-bit preview for `IDB_TASKBARPROP_NOLOCK_GROUP_NOQL`, which shows the ReactOS Start flag in stock (SHELL-37) | 2026-12-04 |
+| `base/shell/explorer/res/bmp/152.bmp` | Replaced with Afterglow's 336 x 35 24-bit preview for `IDB_TASKBARPROP_LOCK_NOGROUP_NOQL`, which shows the ReactOS Start flag in stock (SHELL-37) | 2026-12-04 |
+| `base/shell/explorer/res/bmp/153.bmp` | Replaced with Afterglow's 336 x 35 24-bit preview for `IDB_TASKBARPROP_NOLOCK_NOGROUP_NOQL`, which shows the ReactOS Start flag in stock (SHELL-37) | 2026-12-04 |
+| `base/shell/explorer/res/bmp/154.bmp` | Replaced with Afterglow's 336 x 35 24-bit preview for `IDB_SYSTRAYPROP_SHOW_SECONDS_NODESK`, which shows the ReactOS Start flag in stock (SHELL-37) | 2026-12-04 |
+| `base/shell/explorer/res/bmp/155.bmp` | Replaced with Afterglow's 336 x 35 24-bit preview for `IDB_SYSTRAYPROP_HIDE_SECONDS_NODESK`, which shows the ReactOS Start flag in stock (SHELL-37) | 2026-12-04 |
+| `base/shell/explorer/res/bmp/170.bmp` | Replaced with Afterglow's 300 x 180 24-bit preview for `IDB_STARTPREVIEW`, which shows the ReactOS Start flag in stock (SHELL-37) | 2026-12-04 |
+| `base/shell/explorer/res/bmp/171.bmp` | Replaced with Afterglow's 300 x 180 24-bit preview for `IDB_STARTPREVIEW_CLASSIC`, which shows the ReactOS Start flag in stock (SHELL-37) | 2026-12-04 |
+| `base/shell/explorer/res/bmp/180.bmp` | Replaced with Afterglow's 336 x 35 24-bit preview for `IDB_SYSTRAYPROP_HIDE_CLOCK_NODESK`, which shows the ReactOS Start flag in stock (SHELL-37) | 2026-12-04 |
+| `base/shell/explorer/res/bmp/181.bmp` | Replaced with Afterglow's 336 x 35 24-bit preview for `IDB_SYSTRAYPROP_HIDE_NOCLOCK_NODESK`, which shows the ReactOS Start flag in stock (SHELL-37) | 2026-12-04 |
+| `base/shell/explorer/res/bmp/182.bmp` | Replaced with Afterglow's 336 x 35 24-bit preview for `IDB_SYSTRAYPROP_SHOW_CLOCK_NODESK`, which shows the ReactOS Start flag in stock (SHELL-37) | 2026-12-04 |
+| `base/shell/explorer/res/bmp/183.bmp` | Replaced with Afterglow's 336 x 35 24-bit preview for `IDB_SYSTRAYPROP_SHOW_NOCLOCK_NODESK`, which shows the ReactOS Start flag in stock (SHELL-37) | 2026-12-04 |
+| `base/shell/explorer/res/bmp/184.bmp` | Replaced with Afterglow's 336 x 35 24-bit preview for `IDB_SYSTRAYPROP_SHOW_SECONDS_DESK`, which shows the ReactOS Start flag in stock (SHELL-37) | 2026-12-04 |
+| `base/shell/explorer/res/bmp/185.bmp` | Replaced with Afterglow's 336 x 35 24-bit preview for `IDB_SYSTRAYPROP_HIDE_SECONDS_DESK`, which shows the ReactOS Start flag in stock (SHELL-37) | 2026-12-04 |
+| `base/shell/explorer/res/bmp/186.bmp` | Replaced with Afterglow's 336 x 35 24-bit preview for `IDB_SYSTRAYPROP_HIDE_CLOCK_DESK`, which shows the ReactOS Start flag in stock (SHELL-37) | 2026-12-04 |
+| `base/shell/explorer/res/bmp/187.bmp` | Replaced with Afterglow's 336 x 35 24-bit preview for `IDB_SYSTRAYPROP_HIDE_NOCLOCK_DESK`, which shows the ReactOS Start flag in stock (SHELL-37) | 2026-12-04 |
+| `base/shell/explorer/res/bmp/188.bmp` | Replaced with Afterglow's 336 x 35 24-bit preview for `IDB_SYSTRAYPROP_SHOW_CLOCK_DESK`, which shows the ReactOS Start flag in stock (SHELL-37) | 2026-12-04 |
+| `base/shell/explorer/res/bmp/189.bmp` | Replaced with Afterglow's 336 x 35 24-bit preview for `IDB_SYSTRAYPROP_SHOW_NOCLOCK_DESK`, which shows the ReactOS Start flag in stock (SHELL-37) | 2026-12-04 |

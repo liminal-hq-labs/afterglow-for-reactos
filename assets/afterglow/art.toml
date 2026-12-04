@@ -175,3 +175,164 @@ to = "base/shell/explorer/res/bmp/158.bmp"  # IDB_STARTMENU 158, explorer.rc:54
 upstream_sha256 = "889f02f60bc648d0b7b6b92de7c9ca9a9e48b294c955c2dadd5544666e86a4df"
 licence = "Apache-2.0 OR MIT"
 module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/icons/bmp/tb-autohide.bmp"
+to = "base/shell/explorer/res/bmp/145.bmp"  # IDB_TASKBARPROP_AUTOHIDE 145
+upstream_sha256 = "e99e6c21819a9faec00df5732292f9a7d0ae079be52977ec8af5925a66f8e21c"
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/icons/bmp/tb-lock-group-ql.bmp"
+to = "base/shell/explorer/res/bmp/146.bmp"  # IDB_TASKBARPROP_LOCK_GROUP_QL 146
+upstream_sha256 = "28f5fa1780929091b58acbda0c07bc842bba1d0d04345961f20e671e3d976bd7"
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/icons/bmp/tb-nolock-group-ql.bmp"
+to = "base/shell/explorer/res/bmp/147.bmp"  # IDB_TASKBARPROP_NOLOCK_GROUP_QL 147
+upstream_sha256 = "6bb325184425577610ba328c277b2a7077794f517a657ab55a271b3b63436514"
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/icons/bmp/tb-lock-nogroup-ql.bmp"
+to = "base/shell/explorer/res/bmp/148.bmp"  # IDB_TASKBARPROP_LOCK_NOGROUP_QL 148
+upstream_sha256 = "31a937110018c17e5c187586f791f5de6e386f040900cb8dec68c5b5ed80856a"
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/icons/bmp/tb-nolock-nogroup-ql.bmp"
+to = "base/shell/explorer/res/bmp/149.bmp"  # IDB_TASKBARPROP_NOLOCK_NOGROUP_QL 149
+upstream_sha256 = "cf8c43c20fdf365b1be6d246090c8acbadb50f16c5028b2eb3396334d9296204"
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/icons/bmp/tb-lock-group-noql.bmp"
+to = "base/shell/explorer/res/bmp/150.bmp"  # IDB_TASKBARPROP_LOCK_GROUP_NOQL 150
+upstream_sha256 = "5bc9b5ee894e7d6080a7bdc51b7344fc6ccb3351b0ef4aa6fb401430b149f045"
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/icons/bmp/tb-nolock-group-noql.bmp"
+to = "base/shell/explorer/res/bmp/151.bmp"  # IDB_TASKBARPROP_NOLOCK_GROUP_NOQL 151
+upstream_sha256 = "6632da06b09b3f88a73377760c11336327719b5457e9e608dae474699b59a77a"
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/icons/bmp/tb-lock-nogroup-noql.bmp"
+to = "base/shell/explorer/res/bmp/152.bmp"  # IDB_TASKBARPROP_LOCK_NOGROUP_NOQL 152
+upstream_sha256 = "f4b2ad79f678c46f44e0912a8c855a334e47ad46070910946781ffc9708378b8"
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/icons/bmp/tb-nolock-nogroup-noql.bmp"
+to = "base/shell/explorer/res/bmp/153.bmp"  # IDB_TASKBARPROP_NOLOCK_NOGROUP_NOQL 153
+upstream_sha256 = "8ab94b38c8a3e77eab802d80391413f6f35e2a95a2ab930c8cbe464467d0ba1a"
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/icons/bmp/tray-show-seconds-nodesk.bmp"
+to = "base/shell/explorer/res/bmp/154.bmp"  # IDB_SYSTRAYPROP_SHOW_SECONDS_NODESK 154
+upstream_sha256 = "a318fed4703e85cf3704dd84a21cb4c2c5d67dc6a513d7a8bda5be98aed83c33"
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/icons/bmp/tray-hide-seconds-nodesk.bmp"
+to = "base/shell/explorer/res/bmp/155.bmp"  # IDB_SYSTRAYPROP_HIDE_SECONDS_NODESK 155
+upstream_sha256 = "a0ba1a41ef33d3647ed3bd16b36f2ea030bde393f239f4da91a1ef680e1a7437"
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/icons/bmp/start-preview.bmp"
+to = "base/shell/explorer/res/bmp/170.bmp"  # IDB_STARTPREVIEW 170
+upstream_sha256 = "7dd603b96945d85d2cfdf23216d5603f5cdb4bd805912ebcbe4f438765e1edda"
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/icons/bmp/start-preview-classic.bmp"
+to = "base/shell/explorer/res/bmp/171.bmp"  # IDB_STARTPREVIEW_CLASSIC 171
+upstream_sha256 = "6cfceae63588c8098f607caa3d9c0441fb4bbde4575e66b733a07b1cf7b15583"
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/icons/bmp/tray-hide-clock-nodesk.bmp"
+to = "base/shell/explorer/res/bmp/180.bmp"  # IDB_SYSTRAYPROP_HIDE_CLOCK_NODESK 180
+upstream_sha256 = "3b2e8351a856bea9eb0d43763de57fcdb97abe2c8e3243085aa9188897a1c433"
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/icons/bmp/tray-hide-noclock-nodesk.bmp"
+to = "base/shell/explorer/res/bmp/181.bmp"  # IDB_SYSTRAYPROP_HIDE_NOCLOCK_NODESK 181
+upstream_sha256 = "9dc9cb7f533e8344c18570f0fbe190afc564f2da5a8b90af5a5572ff73fc8968"
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/icons/bmp/tray-show-clock-nodesk.bmp"
+to = "base/shell/explorer/res/bmp/182.bmp"  # IDB_SYSTRAYPROP_SHOW_CLOCK_NODESK 182
+upstream_sha256 = "534c20475007e26edd71b129b3e3f4a8062fa182253d932a74321d6a24751337"
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/icons/bmp/tray-show-noclock-nodesk.bmp"
+to = "base/shell/explorer/res/bmp/183.bmp"  # IDB_SYSTRAYPROP_SHOW_NOCLOCK_NODESK 183
+upstream_sha256 = "396ab315694225d3ab54e2a35c1e4fabd600bffd2bb8c564054395aaf3a0ede2"
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/icons/bmp/tray-show-seconds-desk.bmp"
+to = "base/shell/explorer/res/bmp/184.bmp"  # IDB_SYSTRAYPROP_SHOW_SECONDS_DESK 184
+upstream_sha256 = "8591ee93295008d6ac8d3405affde9350638b8721368c48a213b0ab17f2f3fcb"
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/icons/bmp/tray-hide-seconds-desk.bmp"
+to = "base/shell/explorer/res/bmp/185.bmp"  # IDB_SYSTRAYPROP_HIDE_SECONDS_DESK 185
+upstream_sha256 = "e82c46f4535d9e98a4880e9206ca32d9aaa2ea47abb5740ef10a705fe2c86085"
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/icons/bmp/tray-hide-clock-desk.bmp"
+to = "base/shell/explorer/res/bmp/186.bmp"  # IDB_SYSTRAYPROP_HIDE_CLOCK_DESK 186
+upstream_sha256 = "e30332ec173cd4b37081b5a30f51b737bcebe4a53106cfcfa9d0cedb9b6ff996"
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/icons/bmp/tray-hide-noclock-desk.bmp"
+to = "base/shell/explorer/res/bmp/187.bmp"  # IDB_SYSTRAYPROP_HIDE_NOCLOCK_DESK 187
+upstream_sha256 = "629b1d9f1f1126d538acade0ea2733774be090d9b300172cfbda9c08c4308e31"
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/icons/bmp/tray-show-clock-desk.bmp"
+to = "base/shell/explorer/res/bmp/188.bmp"  # IDB_SYSTRAYPROP_SHOW_CLOCK_DESK 188
+upstream_sha256 = "3c5be69e90da4db89fb41317bda5b2e7a24d0dfc89aaee72dfec1deeccc318a0"
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/icons/bmp/tray-show-noclock-desk.bmp"
+to = "base/shell/explorer/res/bmp/189.bmp"  # IDB_SYSTRAYPROP_SHOW_NOCLOCK_DESK 189
+upstream_sha256 = "ffa66b6831c99abdf7cab601c8987d364ecc9a42fdb9524ccf71b438ca15cb6a"
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"

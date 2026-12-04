@@ -53,7 +53,7 @@ Afterglow art is rendered from the masters in [liminal-hq/afterglow-themes](http
 - `scripts/requirements-art.txt` pins Pillow and numpy by hash (ART-14). numpy is used by the pointer and style renders.
 - `python3 scripts/sync-art.py --check` writes nothing and exits 1 if any target or the provenance file differs from a fresh render. It exits 2 when the pin, the tarball or the renderer fails.
 - `art-provenance.json` is generated and never edited: the source pin, and for each file its path, hashes and licences. It has no dates or paths, so a re-run is byte-identical.
-- The manifest has twenty-three `[[file]]` entries: the boot logo over `ntoskrnl/inbv/resources/logo.bmp`, the eight Setup and live first-page bitmaps of [Setup art](#setup-art), the twelve logon, About, Shut Down and System Properties bitmaps of [Logon and dialog art](#logon-and-dialog-art), and the Start orb and menu banner of [Start menu and pointers](#start-menu-and-pointers).
+- The manifest has forty-six `[[file]]` entries: the boot logo over `ntoskrnl/inbv/resources/logo.bmp`, the eight Setup and live first-page bitmaps of [Setup art](#setup-art), the twelve logon, About, Shut Down and System Properties bitmaps of [Logon and dialog art](#logon-and-dialog-art), the Start orb, menu banner and Properties previews of [Start menu and pointers](#start-menu-and-pointers).
 
 ### Boot screen
 
@@ -107,10 +107,11 @@ The text, links, licence and credits on these screens stay ReactOS's.
 
 ### Start menu and pointers
 
-The Start button and the Start menu's side banner use Afterglow's art (SHELL-36), rendered by `scripts/sync-art.py` from `desktop/start` at the pin. Each file has the stock size and bit depth, and no `.rc`, `.h` or C file changes:
+The Start button, the Start menu's side banner and the Taskbar and Start Menu Properties previews use Afterglow's art (SHELL-36, SHELL-37), rendered by `scripts/sync-art.py` from `desktop/start` and `desktop/icons` at the pin. Each file has the stock size, and no `.rc`, `.h` or C file changes:
 
 - `base/shell/explorer/res/bmp/143.bmp`: the 25 x 20 Start button orb, replacing the ReactOS flag.
 - `base/shell/explorer/res/bmp/158.bmp`: the 21 x 233 Start menu side banner, replacing the "ReactOS" wordmark.
+- `base/shell/explorer/res/bmp/145.bmp` to `155.bmp`, `170.bmp`, `171.bmp` and `180.bmp` to `189.bmp`: the 23 previews on the pages of Taskbar and Start Menu Properties. They are 24-bit, where stock has 4-bit and 8-bit files; the dialog loads them at the screen's depth.
 
 ### Text-mode palette
 
