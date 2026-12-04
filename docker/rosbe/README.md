@@ -5,7 +5,7 @@ The container image CI builds Afterglow for ReactOS in: the ReactOS Build Enviro
 ## What is in it
 
 - **Toolchain** in `/opt/rosbe`: gcc 8.4.0 and binutils 2.36 (with ReactOS's SEH patch) for i386 and amd64, mingw-w64 v6.0.0, ReactOS's CMake 3.17.2, ninja 1.10.0, bison 3.5.4 and flex 2.6.4. Enter it as CI does, with `echo "COMMAND" | /opt/rosbe/RosBE.sh . 0 i386`.
-- **Host tools** from Ubuntu 24.04: gcc 11.4.0 and g++ 11.4.0 as the host compiler (`CC` and `CXX`; ReactOS builds its own tools for the host first, and gcc 11 is what the Ubuntu 22.04 runner it was first built on uses), `ccache`, `git`, `zstd`, `make`, `rsvg-convert`, `xmllint` and two fonts, and Python 3.12 with Pillow 13.0.0 in `/opt/venv`.
+- **Host tools** from Ubuntu 24.04: gcc 11 and g++ 11 (11.5.0 on Ubuntu 24.04) as the host compiler (`CC` and `CXX`; ReactOS builds its own tools for the host first, and gcc 11 is what the Ubuntu 22.04 runner it was first built on uses, at 11.4.0), `ccache`, `git`, `zstd`, `make`, `rsvg-convert`, `xmllint` and two fonts, and Python 3.12 with Pillow 13.0.0 in `/opt/venv`.
 - **User**: `builder`, uid and gid 1001, the same as GitHub's hosted runners. `/opt/rosbe` is read-only to it and the working directory is `/work`.
 - **Source** in `/usr/src/rosbe`, with `SOURCE-OFFER.md`: see [Source and licences](#source-and-licences).
 
