@@ -25,6 +25,14 @@
       "module_licence": "GPL-2.0-or-later"
     },
     {
+      "path": "base/setup/welcome/res/welcome.ico",
+      "from": "desktop/icons/ico/cd-disc.ico",
+      "sha256": "f9e10abe2f0020de082eb138a16dd020d1206f54e353ecdf11ffe8fb35c4dbad",
+      "upstream_sha256": "bfe2c30eb3c77aa4dd25eb10024276532ab2e54ca38b0d945b0e4c2405754b51",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
       "path": "base/shell/explorer/res/bmp/143.bmp",
       "from": "desktop/start/start-orb.bmp",
       "sha256": "ccbb344299cc4724ec3aa69be149a92ce2f3ff25763710df8a7d33fc3596fd7a",
@@ -237,6 +245,14 @@
       "from": "desktop/setup/live-logo-mask.bmp",
       "sha256": "403406c61f771ab9aab0a8c502c481bcf5b8323dd06c9c8cd9d77ff8795f61c1",
       "upstream_sha256": "b2962940ab2863cd63656a93e53192e855575ef800737b8d48d85e7c627023b1",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
+      "path": "boot/bootdata/icon.ico",
+      "from": "desktop/icons/ico/cd-disc.ico",
+      "sha256": "f9e10abe2f0020de082eb138a16dd020d1206f54e353ecdf11ffe8fb35c4dbad",
+      "upstream_sha256": "6e3270c3f8be1f7318bc7f3d3d31627255fbd6f41ee0f799ce2cbf2b86032991",
       "licence": "Apache-2.0 OR MIT",
       "module_licence": "GPL-2.0-or-later"
     },

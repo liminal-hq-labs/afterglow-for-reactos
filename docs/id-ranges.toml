@@ -357,3 +357,11 @@ last = 64
 owner = "cards-felt"
 status = "in use"
 source = "docs/id-ranges.toml"
+
+[[block]]
+prefix = "REL"
+first = 30
+last = 30
+owner = "disc-icon"
+status = "in use"
+source = "docs/id-ranges.toml"
