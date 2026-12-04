@@ -126,6 +126,7 @@ Decisions in `docs/decisions.md` are numbered by area prefix (`ART`, `BOOT`, `SE
 | ISO publisher and preparer | `Liminal HQ Labs (unofficial ReactOS remaster)` | Says who built the disc and that it is not ReactOS's own (REL-2). |
 | Text-mode palette | Afterglow | The 16 colours in `DefaultPalette[]` of `drivers/setup/blue/blue.c`. |
 | Setup art | Afterglow (Dusk) | The Setup and live first-page bitmaps are Afterglow's renders, not ReactOS's. |
+| Desktop and console colours | Dusk | Background `9 14 42`, selection `66 57 108`, and the console colour table, written to `HKCU` by `hivedef.inf` (SHELL-28). |
 
 ## Security and privacy
 

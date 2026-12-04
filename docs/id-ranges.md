@@ -57,6 +57,7 @@ Status: **reserved** (no rows in `decisions.md` yet), **in use** (some rows are 
 | SHELL-1 to SHELL-3 | volume-control | in use | [id-ranges.toml](id-ranges.toml) |
 | SHELL-10 to SHELL-18 | desktop-defaults | in use | [id-ranges.toml](id-ranges.toml) |
 | SHELL-19 to SHELL-27 | logon-saver | in use | [id-ranges.toml](id-ranges.toml) |
+| SHELL-28 to SHELL-31 | desktop-defaults-2 | in use | [id-ranges.toml](id-ranges.toml) |
 
 ## REL
 

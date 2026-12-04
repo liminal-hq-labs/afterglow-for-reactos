@@ -11,7 +11,7 @@ Add a row in the same commit as any change to a ReactOS file.
 | `base/applications/sndvol32/dialog.c` | `EnumConnectionsCallback` shows only the destination (master) line in the window when no choice is saved, deciding by `Line->dwLineID == LineID` (SHELL-1, CORE-18285) | 2026-12-04 |
 | `base/applications/sndvol32/sndvol32.c` | `PrefDlgAddConnection` ticks the same line in Properties when no choice is saved, so the window and Properties agree (SHELL-1) | 2026-12-04 |
 | `boot/bootdata/hivesft.inf` | `DisplayVersion` is `0`, so the desktop paints no version text, and `ProductName` is "ReactOS (Afterglow)" (SHELL-10, SHELL-11) | 2026-12-04 |
-| `boot/bootdata/hivedef.inf` | The 3D Text screen saver's `DisplayString` is "Afterglow" (SHELL-12) | 2026-12-04 |
+| `boot/bootdata/hivedef.inf` | The 3D Text screen saver's `DisplayString` is "Afterglow" (SHELL-12); the desktop background, selection colours and the console's sixteen-colour table and default colours are Afterglow's Dusk values (SHELL-28) | 2026-12-04 |
 | `base/setup/lib/bootsup.c` | The default boot entry's friendly name is `ReactOS (Afterglow)`, and the default entry and timeout rules are replaced: 10 s in a non-debug build, unattended or not (BOOT-10, BOOT-11) | 2026-12-04 |
 | `base/setup/lib/utils/bldrsup.c` | The `[Display]` section Setup writes gets the `ReactOS (Afterglow)` `TitleText` and `TimeText` and the `SelectedColor` and `SelectedTextColor` keys (BOOT-12) | 2026-12-04 |
 | `boot/bootdata/bootcd.ini` | The disc's boot menu gets the Afterglow colours, countdown and title, and the three main entries are named `ReactOS (Afterglow)` (BOOT-13) | 2026-12-04 |
