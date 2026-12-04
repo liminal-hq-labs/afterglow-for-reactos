@@ -5,7 +5,7 @@ The container image CI builds Afterglow for ReactOS in: the ReactOS Build Enviro
 ## What is in it
 
 - **Toolchain** in `/opt/rosbe`: gcc 8.4.0 and binutils 2.36 (with ReactOS's SEH patch) for i386 and amd64, mingw-w64 v6.0.0, ReactOS's CMake 3.17.2, ninja 1.10.0, bison 3.5.4 and flex 2.6.4. Enter it as CI does, with `echo "COMMAND" | /opt/rosbe/RosBE.sh . 0 i386`.
-- **Host tools** from Ubuntu 24.04: gcc 11 and g++ 11 (11.5.0 on Ubuntu 24.04) as the host compiler (`CC` and `CXX`; ReactOS builds its own tools for the host first, and gcc 11 is what the Ubuntu 22.04 runner it was first built on uses, at 11.4.0), `ccache`, `git`, `zstd`, `make`, `rsvg-convert`, `xmllint` and two fonts, and Python 3.12 with Pillow 13.0.0 in `/opt/venv`.
+- **Host tools** from Ubuntu 24.04: gcc 11 and g++ 11 (11.5.0 on Ubuntu 24.04) as the host compiler (`CC` and `CXX`; ReactOS builds its own tools for the host first, and gcc 11 is what the Ubuntu 22.04 runner it was first built on uses, at 11.4.0), `ccache`, `git`, `m4`, `zstd`, `make`, `rsvg-convert`, `xmllint` and two fonts, and Python 3.12 with Pillow 13.0.0 in `/opt/venv`.
 - **User**: `builder`, uid and gid 1001, the same as GitHub's hosted runners. `/opt/rosbe` is read-only to it and the working directory is `/work`.
 - **Source** in `/usr/src/rosbe`, with `SOURCE-OFFER.md`: see [Source and licences](#source-and-licences).
 
@@ -20,7 +20,7 @@ Chromium is not in the image. Ubuntu's Chromium is a snap and does not run in a 
 | `build-toolchain.sh` | Fetches and checks the inputs, applies the two patches and runs `RosBE-Builder.sh`. `--fetch-only DIRECTORY` stops after the checks. |
 | `apt-snapshot.sh` | Points apt at a dated snapshot of the Ubuntu archive. |
 | `requirements.txt` | Pillow, installed with `--require-hashes`. |
-| `smoke-check.sh` | Runs a built image through tool versions, a library scan and test compiles. `smoke-check.sh IMAGE` |
+| `smoke-check.sh` | Runs a built image through tool versions, a library scan, test compiles, and a bison and a flex run (both need `m4`). `smoke-check.sh IMAGE` |
 | `SOURCE-OFFER.md` | Where the source for the binaries is. It is copied into the image. |
 
 ## What is pinned
@@ -35,7 +35,7 @@ The aim is a toolchain that can be rebuilt to the same specification from the sa
 
 ## Publishing
 
-`.github/workflows/rosbe-image.yml` runs on a push to an `afterglow/**` branch that changes anything under `docker/rosbe/`, and by hand. It lints the Dockerfile, builds the image, runs `smoke-check.sh` on it, and only then pushes. The job summary ends with the line to put in `docker/rosbe/IMAGE` once CI uses the image.
+`.github/workflows/rosbe-image.yml` runs on a push to an `afterglow/**` branch that changes anything under `docker/rosbe/`, and by hand. It lints the Dockerfile, builds the image, runs `smoke-check.sh` on it, builds ReactOS's host tools (`host-tools` target, i386 Release) from the checkout inside it as uid 1001, and only then pushes. That last step is what catches a host dependency the image lacks (IMG-10, IMG-11). The job summary ends with the line to put in `docker/rosbe/IMAGE` once CI uses the image.
 
 Tags are for people: `rosbe-2.2.1-gcc8.4.0-<date>-<short sha>`, `sha-<short sha>`, `latest` (from the default branch only) and `candidate` (from a manual run on another branch). Machines use the digest.
 

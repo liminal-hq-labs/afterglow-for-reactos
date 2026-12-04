@@ -32,6 +32,7 @@ Status: **reserved** (no rows in `decisions.md` yet), **in use** (some rows are 
 | Range | Owner | Status | Source |
 |---|---|---|---|
 | IMG-1 to IMG-9 | CI image plan | in use | [decisions.md](decisions.md#numbering) |
+| IMG-10 to IMG-11 | image-host-tools | in use | [id-ranges.toml](id-ranges.toml) |
 
 ## CI
 

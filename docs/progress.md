@@ -2,6 +2,23 @@
 
 A phase log, newest first. Each entry says what is done and what is next, so a fresh agent can resume from this file.
 
+## 2026-12-04 — image gets m4, and a host-tools check
+
+### Done
+
+- `docker/rosbe/Dockerfile`: `m4` added to the runtime stage (IMG-10). The first CI build in the image (PR #19, run 47279035927) failed because bison and flex could not run it.
+- `docker/rosbe/smoke-check.sh`: `m4 --version`, and bison and flex each generate code from a tiny grammar that is compiled with `$CC` and run (IMG-11). The test text was run in a plain `ubuntu:24.04` container with bison, flex, m4 and gcc: both pass, and flex fails with "exec of /usr/bin/m4 failed" when `m4` is removed.
+- `.github/workflows/rosbe-image.yml`: a step before the push configures the checkout for i386 Release in the new image and builds `host-tools` only, printing the first failing command.
+
+### Not verified
+
+- The image has not been rebuilt, and the new workflow step has never run. Whether `host-tools` builds in the time expected, and whether a read-write mount of the checkout is all it needs, shows on the first run.
+- `m4` is in the pinned snapshot (candidate 1.4.19-4build1); the image itself was not built with it.
+
+### Next
+
+- Merge, let the workflow publish a new image, put its digest in `docker/rosbe/IMAGE` on PR #19 and rerun its CI.
+
 ## 2026-12-04 — installed boot menu
 
 ### Done

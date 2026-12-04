@@ -93,3 +93,11 @@ last = 18
 owner = "boot-menu-stack"
 status = "in use"
 source = "docs/id-ranges.toml"
+
+[[block]]
+prefix = "IMG"
+first = 10
+last = 11
+owner = "image-host-tools"
+status = "in use"
+source = "docs/id-ranges.toml"

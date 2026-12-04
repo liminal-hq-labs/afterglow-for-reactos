@@ -111,6 +111,27 @@ jobs:
       - name: Check the image
         run: bash docker/rosbe/smoke-check.sh rosbe-local:check
 
+      # The smoke check proves each tool on its own. This proves the pieces work together on ReactOS:
+      # it configures the tree for i386 Release and builds only the host tools (widl, wpp's bison and
+      # flex parsers, spec2def, mkhive and the rest), a few minutes of work that needs none of the
+      # cross compiler. A host dependency missing from the image, like m4 once was, fails here and not
+      # in the first real build. The checkout is mounted as the image's own user (uid 1001, the runner's).
+      - name: Build the ReactOS host tools in the image
+        run: |
+          # Single-quoted on purpose: it runs in the container. The exit status is printed because
+          # RosBE.sh does not hand it back.
+          steps='cmake -S /work/src -B /work/build -G Ninja -DCMAKE_TOOLCHAIN_FILE:FILEPATH=toolchain-gcc.cmake -DARCH:STRING=i386 -DCMAKE_BUILD_TYPE=Release -DDLL_EXPORT_VERSION=0x502 && cmake --build /work/build --target host-tools -- -k1; echo "host-tools-exit=$?"'
+          log="${RUNNER_TEMP}/host-tools.log"
+          docker run --rm --user 1001:1001 --env HOME=/tmp \
+            --volume "${GITHUB_WORKSPACE}:/work/src" --workdir /work \
+            rosbe-local:check \
+            bash -c 'echo "$1" | /opt/rosbe/RosBE.sh . 0 i386' _ "${steps}" 2>&1 | tee "${log}" || true
+          if ! grep -qx 'host-tools-exit=0' "${log}"; then
+            echo "::error::The ReactOS host tools did not build in the image. The first failure:"
+            grep -m1 -B2 -A12 -E 'FAILED:|CMake Error|fatal error|No such file' "${log}" || tail -n 40 "${log}"
+            exit 1
+          fi
+
       - name: Report the size
         run: |
           {
