@@ -1,0 +1,211 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+	Afterglow for ReactOS hero banner: a patch series ticks through the boot loader, Setup and theme, and a window's dusk sun sets over the hills.
+
+	(c) Copyright 2026 Liminal HQ, Scott Morris
+	SPDX-License-Identifier: Apache-2.0 OR MIT
+
+	Palette (midnight and ember, apart from the install-media repository's aubergine):
+	  Midnight   #0a1022 #16204a   the banner background (darker in dark mode)
+	  Indigo     #26338a           the card and window edges
+	  Cobalt     #2a3f9e           the middle of the window's sky
+	  Ember      #ff7a45           the horizon and the title gradient
+	  Gold       #ffc857 #ffb347   the sun, the Start pill, the highlight
+	  Sea glass  #7fe3c9           the applied ticks, the one cool accent
+	  Mist       #e8ecf8           text on the dark ground
+
+	Scene: a card lists four patches (the text-mode installer, the boot loader, graphical Setup
+	and the theme). Each lights in turn and earns a sea-glass tick; a gold packet then crosses to a
+	window in GNOME-style chrome whose sun settles behind the hills. No ReactOS logo or orb
+	appears. The reduced-motion view shows the finished state. Keep the 1200 x 320 viewBox, SMIL
+	only, the .motion and .static pairs for reduced motion, data-loop on the root and animations
+	whose dur divides it. Check every change with scripts/check-banner.sh and its shots option,
+	and look at the frames.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" role="img" aria-labelledby="hero-title hero-desc" data-loop="12">
+	<title id="hero-title">Afterglow for ReactOS</title>
+	<desc id="hero-desc">Afterglow for ReactOS: an unofficial remaster of ReactOS, built from the source with a patch series. A Liminal HQ Labs experiment, not affiliated with the ReactOS project. An animated banner shows four patches ticking through, then a window whose sun sets over dusk hills.</desc>
+
+	<style>
+		.ui { font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', 'Adwaita Sans', Inter, sans-serif; }
+		.mono { font-family: ui-monospace, 'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace; }
+		.bg-a { stop-color: #0a1022; }
+		.bg-b { stop-color: #16204a; }
+		.edge { fill: none; stroke: #26338a; }
+		.static { display: none; }
+		@media (prefers-color-scheme: dark) {
+			.bg-a { stop-color: #050813; }
+			.bg-b { stop-color: #0d1432; }
+			.edge { stroke: #1a2466; }
+		}
+		@media (prefers-reduced-motion: reduce) {
+			.motion { display: none; }
+			.static { display: inline; }
+		}
+	</style>
+
+	<defs>
+		<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+			<stop class="bg-a" offset="0"/>
+			<stop class="bg-b" offset="1"/>
+		</linearGradient>
+		<linearGradient id="ember-title" x1="0" y1="0" x2="1" y2="0">
+			<stop offset="0" stop-color="#ffe08a"/>
+			<stop offset="0.5" stop-color="#ffb347"/>
+			<stop offset="1" stop-color="#ff7a45"/>
+		</linearGradient>
+		<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+			<stop offset="0" stop-color="#141a4a"/>
+			<stop offset="0.45" stop-color="#2a3f9e"/>
+			<stop offset="0.8" stop-color="#ff7a45"/>
+			<stop offset="1" stop-color="#ffc857"/>
+		</linearGradient>
+		<linearGradient id="sun" x1="0" y1="0" x2="0" y2="1">
+			<stop offset="0" stop-color="#ffe08a"/>
+			<stop offset="1" stop-color="#ffb347"/>
+		</linearGradient>
+		<radialGradient id="wash-ember">
+			<stop offset="0" stop-color="#ff7a45" stop-opacity="0.16"/>
+			<stop offset="1" stop-color="#ff7a45" stop-opacity="0"/>
+		</radialGradient>
+		<radialGradient id="wash-indigo">
+			<stop offset="0" stop-color="#4a63e8" stop-opacity="0.16"/>
+			<stop offset="1" stop-color="#4a63e8" stop-opacity="0"/>
+		</radialGradient>
+		<g id="tick-mark">
+			<circle r="9" fill="#7fe3c9"/>
+			<path d="M-4.2 0.2L-1.2 3.2L4.4 -3" fill="none" stroke="#0e3a30" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+		</g>
+		<clipPath id="frame"><rect width="1200" height="320" rx="18"/></clipPath>
+		<clipPath id="desktop"><path d="M830 76H1160V264A12 12 0 0 1 1148 276H842A12 12 0 0 1 830 264Z"/></clipPath>
+	</defs>
+
+	<g clip-path="url(#frame)">
+		<rect data-bg="" width="1200" height="320" fill="url(#bg)"/>
+		<circle cx="1010" cy="350" r="300" fill="url(#wash-ember)"/>
+		<circle cx="60" cy="-20" r="260" fill="url(#wash-indigo)"/>
+
+		<!-- Left: title, description, chips -->
+		<!-- hero-text:start (system font; outline it for the final wordmark) -->
+		<text class="ui" x="54" y="110" font-size="62" font-weight="800" letter-spacing="-1" fill="url(#ember-title)">Afterglow</text>
+		<text class="ui" x="57" y="162" font-size="32" font-weight="700" fill="#e8ecf8">for ReactOS</text>
+		<!-- hero-text:end -->
+		<text class="ui" x="56" y="194" font-size="15" font-weight="500" fill="#e8ecf8">An unofficial remaster, built from the</text>
+		<text class="ui" x="56" y="214" font-size="15" font-weight="500" fill="#e8ecf8">ReactOS source with a patch series</text>
+		<g class="ui" font-size="13" font-weight="600" fill="#e8ecf8">
+			<rect id="chip-status" data-box="" x="56" y="228" width="134" height="28" rx="14" fill="#ffc857" fill-opacity="0.1" stroke="#ffc857" stroke-opacity="0.55"/>
+			<circle class="motion" cx="74" cy="242" r="4" fill="#ffc857">
+				<animate attributeName="opacity" dur="3s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.5;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1" values="1;0.35;1"/>
+			</circle>
+			<circle class="static" cx="74" cy="242" r="4" fill="#ffc857"/>
+			<text data-for="chip-status" x="86" y="247">experimental</text>
+			<rect id="chip-unofficial" data-box="" x="200" y="228" width="104" height="28" rx="14" fill="#4a63e8" fill-opacity="0.14" stroke="#7d8fe6" stroke-opacity="0.7"/>
+			<text data-for="chip-unofficial" x="216" y="247">unofficial</text>
+		</g>
+		<text class="mono" x="56" y="290" font-size="12" fill="#a9b4d6">Liminal HQ Labs</text>
+
+		<!-- The patch series card -->
+		<rect id="series" data-box="" x="500" y="40" width="250" height="240" rx="12" fill="#0f1838" stroke="#26338a" stroke-width="1.5"/>
+		<text data-for="series" class="mono" x="516" y="64" font-size="12" font-weight="700" fill="#ffc857">patch series</text>
+		<g class="mono" font-size="13" font-weight="600" fill="#e8ecf8">
+			<rect id="row-setup" data-box="" x="514" y="78" width="222" height="34" rx="8" fill="#1a2656"/>
+			<rect id="row-boot" data-box="" x="514" y="122" width="222" height="34" rx="8" fill="#1a2656"/>
+			<rect id="row-sys" data-box="" x="514" y="166" width="222" height="34" rx="8" fill="#1a2656"/>
+			<rect id="row-theme" data-box="" x="514" y="210" width="222" height="34" rx="8" fill="#1a2656"/>
+			<g class="motion" fill="#ffc857">
+				<rect x="514" y="78" width="222" height="34" rx="8" opacity="0">
+					<animate attributeName="opacity" dur="12s" repeatCount="indefinite" keyTimes="0;0.083;0.1;0.167;0.183;1" values="0;0;0.3;0.3;0;0"/>
+				</rect>
+				<rect x="514" y="122" width="222" height="34" rx="8" opacity="0">
+					<animate attributeName="opacity" dur="12s" repeatCount="indefinite" keyTimes="0;0.183;0.2;0.267;0.283;1" values="0;0;0.3;0.3;0;0"/>
+				</rect>
+				<rect x="514" y="166" width="222" height="34" rx="8" opacity="0">
+					<animate attributeName="opacity" dur="12s" repeatCount="indefinite" keyTimes="0;0.283;0.3;0.367;0.383;1" values="0;0;0.3;0.3;0;0"/>
+				</rect>
+				<rect x="514" y="210" width="222" height="34" rx="8" opacity="0">
+					<animate attributeName="opacity" dur="12s" repeatCount="indefinite" keyTimes="0;0.383;0.4;0.467;0.483;1" values="0;0;0.3;0.3;0;0"/>
+				</rect>
+			</g>
+			<text data-for="row-setup" x="528" y="100">usetup</text>
+			<text data-for="row-boot" x="528" y="144">freeldr</text>
+			<text data-for="row-sys" x="528" y="188">syssetup</text>
+			<text data-for="row-theme" x="528" y="232">theme</text>
+		</g>
+		<g class="motion">
+			<use href="#tick-mark" x="714" y="95" opacity="0">
+				<animate attributeName="opacity" dur="12s" repeatCount="indefinite" keyTimes="0;0.175;0.19;0.95;0.98;1" values="0;0;1;1;0;0"/>
+			</use>
+			<use href="#tick-mark" x="714" y="139" opacity="0">
+				<animate attributeName="opacity" dur="12s" repeatCount="indefinite" keyTimes="0;0.275;0.29;0.95;0.98;1" values="0;0;1;1;0;0"/>
+			</use>
+			<use href="#tick-mark" x="714" y="183" opacity="0">
+				<animate attributeName="opacity" dur="12s" repeatCount="indefinite" keyTimes="0;0.375;0.39;0.95;0.98;1" values="0;0;1;1;0;0"/>
+			</use>
+			<use href="#tick-mark" x="714" y="227" opacity="0">
+				<animate attributeName="opacity" dur="12s" repeatCount="indefinite" keyTimes="0;0.475;0.49;0.95;0.98;1" values="0;0;1;1;0;0"/>
+			</use>
+		</g>
+		<text data-for="series" class="mono" x="516" y="268" font-size="11" fill="#a9b4d6">on 0.4.16-release</text>
+		<g class="static">
+			<use href="#tick-mark" x="714" y="95"/>
+			<use href="#tick-mark" x="714" y="139"/>
+			<use href="#tick-mark" x="714" y="183"/>
+			<use href="#tick-mark" x="714" y="227"/>
+		</g>
+
+		<!-- The packet crosses to the window -->
+		<path data-line="" d="M754 160H818" stroke="#a9b4d6" stroke-opacity="0.6" stroke-width="2" stroke-dasharray="4 4"/>
+		<path d="M814 155L822 160L814 165Z" fill="#a9b4d6" fill-opacity="0.8"/>
+		<circle class="motion" cx="754" cy="160" r="5" fill="#ffc857" opacity="0">
+			<animate attributeName="cx" dur="12s" repeatCount="indefinite" keyTimes="0;0.54;0.6;1" values="754;754;812;812"/>
+			<animate attributeName="opacity" dur="12s" repeatCount="indefinite" keyTimes="0;0.54;0.56;0.6;0.62;1" values="0;0;1;1;0;0"/>
+		</circle>
+
+		<!-- A window in GNOME-style chrome, its sun settling behind the hills -->
+		<rect x="830" y="44" width="330" height="232" rx="12" fill="#0a1022" stroke="#26338a" stroke-width="1.5"/>
+		<g clip-path="url(#desktop)">
+			<rect x="830" y="76" width="330" height="200" fill="url(#sky)"/>
+			<g class="motion" fill="#ffffff">
+				<circle cx="866" cy="96" r="1.4" opacity="0.4">
+					<animate attributeName="opacity" dur="3s" repeatCount="indefinite" keyTimes="0;0.5;1" values="0.15;0.8;0.15"/>
+				</circle>
+				<circle cx="1052" cy="90" r="1.2" opacity="0.4">
+					<animate attributeName="opacity" dur="4s" repeatCount="indefinite" keyTimes="0;0.5;1" values="0.8;0.15;0.8"/>
+				</circle>
+				<circle cx="1124" cy="112" r="1.4" opacity="0.4">
+					<animate attributeName="opacity" dur="6s" repeatCount="indefinite" keyTimes="0;0.5;1" values="0.15;0.8;0.15"/>
+				</circle>
+			</g>
+			<g class="static" fill="#ffffff" opacity="0.5">
+				<circle cx="866" cy="96" r="1.4"/>
+				<circle cx="1052" cy="90" r="1.2"/>
+				<circle cx="1124" cy="112" r="1.4"/>
+			</g>
+			<g class="motion">
+				<circle cx="990" cy="198" r="26" fill="url(#sun)">
+					<animateTransform data-cyclic="" attributeName="transform" type="translate" dur="12s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.5;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1" values="0 -14;0 14;0 -14"/>
+				</circle>
+			</g>
+			<circle class="static" cx="990" cy="208" r="26" fill="url(#sun)"/>
+			<path d="M830 226C880 206 930 214 980 224C1030 234 1090 210 1160 220V276H830Z" fill="#14194a"/>
+			<path d="M830 242C890 228 960 238 1030 246C1090 252 1130 238 1160 240V276H830Z" fill="#0a0f2a"/>
+			<path d="M830 226C880 206 930 214 980 224C1030 234 1090 210 1160 220" fill="none" stroke="#ffb347" stroke-opacity="0.5" stroke-width="1.5"/>
+			<rect x="830" y="258" width="330" height="18" fill="#060a1c"/>
+			<rect x="840" y="261" width="42" height="12" rx="6" fill="#ffc857"/>
+		</g>
+		<path d="M830 76V56A12 12 0 0 1 842 44H1148A12 12 0 0 1 1160 56V76Z" fill="#1b2550"/>
+		<rect id="win-title" data-box="" x="842" y="46" width="120" height="28" rx="4" fill="none"/>
+		<text data-for="win-title" class="ui" x="850" y="64" font-size="12" font-weight="600" fill="#e8ecf8">Afterglow</text>
+		<g fill="#ffffff" fill-opacity="0.1">
+			<circle cx="1086" cy="60" r="10"/>
+			<circle cx="1114" cy="60" r="10"/>
+			<circle cx="1142" cy="60" r="10" fill="#ff7a45" fill-opacity="0.35"/>
+		</g>
+		<g fill="none" stroke="#e8ecf8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+			<path d="M1081 63H1091"/>
+			<rect x="1109.5" y="55.5" width="9" height="9" rx="1.5"/>
+			<path d="M1138 56L1146 64M1146 56L1138 64"/>
+		</g>
+	</g>
+	<rect class="edge" x="0.5" y="0.5" width="1199" height="319" rx="18"/>
+</svg>

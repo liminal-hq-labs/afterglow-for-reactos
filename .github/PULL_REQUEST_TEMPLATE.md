@@ -1,24 +1,9 @@
-## Purpose
+## Summary
 
-_Do a quick recap of your work here._
+- **What changed:** …
 
-JIRA issue: [CORE-XXXX](https://jira.reactos.org/browse/CORE-XXXX)
+## Test plan
 
-## Proposed changes
-
-_Describe what you propose to change/add/fix with this pull request._
-
-- 
-- 
-
-## TODO
-
-_Use a TODO when your pull request is Work in Progress._
-
-- [ ] 
-- [ ] 
-
-## Testbot runs (Filled in by Devs)
-
-- [ ] KVM x86:
-- [ ] KVM x64:
+- [ ] `bash scripts/check-headers.sh`
+- [ ] The CI build produced `bootcd.iso`
+- [ ] Not verified: …
