@@ -17,6 +17,7 @@ Status: **reserved** (no rows in `decisions.md` yet), **in use** (some rows are 
 | ART-13 to ART-15 | art-subdir | in use | [id-ranges.toml](id-ranges.toml) |
 | ART-16 to ART-17 | copyright-art | in use | [id-ranges.toml](id-ranges.toml) |
 | ART-18 to ART-19 | afterglow-style | in use | [id-ranges.toml](id-ranges.toml) |
+| ART-20 to ART-21 | desktop-media | in use | [id-ranges.toml](id-ranges.toml) |
 
 ## BOOT
 
@@ -62,6 +63,7 @@ Status: **reserved** (no rows in `decisions.md` yet), **in use** (some rows are 
 | SHELL-32 to SHELL-35 | identity-bitmaps | in use | [id-ranges.toml](id-ranges.toml) |
 | SHELL-36 to SHELL-40 | start-and-pointers | in use | [id-ranges.toml](id-ranges.toml) |
 | SHELL-41 to SHELL-44 | afterglow-style | in use | [id-ranges.toml](id-ranges.toml) |
+| SHELL-45 to SHELL-48 | desktop-media | in use | [id-ranges.toml](id-ranges.toml) |
 
 ## REL
 

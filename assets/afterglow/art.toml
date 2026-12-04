@@ -490,3 +490,10 @@ to = "dll/win32/syssetup/resources/thmafterglow.bmp"  # syssetup.dll IDB_AFTERGL
 new = true
 licence = "Apache-2.0 OR MIT"
 module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/wallpapers/afterglow-dusk-dark-smooth-1024x768.bmp"
+to = "media/wallpapers/Afterglow.bmp"  # the default wallpaper: Dusk, dark, smooth, 1024 x 768 24-bit; installed in Web\Wallpaper, which desk.cpl lists
+new = true
+licence = "Apache-2.0 OR MIT"
+module_licence = "Apache-2.0 OR MIT"  # media/wallpapers holds only Liminal HQ's file; the stock wallpapers in modules/wallpapers stay out

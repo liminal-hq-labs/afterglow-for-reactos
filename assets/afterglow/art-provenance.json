@@ -385,6 +385,14 @@
       "module_licence": "Apache-2.0 OR MIT"
     },
     {
+      "path": "media/wallpapers/Afterglow.bmp",
+      "from": "desktop/wallpapers/afterglow-dusk-dark-smooth-1024x768.bmp",
+      "sha256": "71cdfd787f10cc1e1dbf361920857073914769899ba6b6c1a569909a063c825d",
+      "new": true,
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "Apache-2.0 OR MIT"
+    },
+    {
       "path": "ntoskrnl/inbv/resources/afterglow_copyright.bmp",
       "from": "desktop/boot/afterglow-copyright-rle4.bmp",
       "sha256": "4578b27445edf3e3114aa2b012dd5feec80cfe3dc69d236c0cf1a189105e3969",
