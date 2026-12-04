@@ -45,6 +45,7 @@ Status: **reserved** (no rows in `decisions.md` yet), **in use** (some rows are 
 | Range | Owner | Status | Source |
 |---|---|---|---|
 | SHELL-1 to SHELL-3 | volume-control | in use | [id-ranges.toml](id-ranges.toml) |
+| SHELL-10 to SHELL-18 | desktop-defaults | in use | [id-ranges.toml](id-ranges.toml) |
 
 ## Grandfathered ids
 
