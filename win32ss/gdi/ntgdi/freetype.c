@@ -2599,11 +2599,13 @@ IntGetFontRenderMode(LOGFONTW *logfont)
     case DRAFT_QUALITY:
         return FT_RENDER_MODE_LIGHT;
     case CLEARTYPE_QUALITY:
+        /* Modified 2026-12-04 for Afterglow for ReactOS (Liminal HQ): there is
+         * no LCD blending, so ClearType is drawn as standard (greyscale)
+         * smoothing, and the smoothing setting turns it off (SHELL-52). */
+    default:
         if (!gspv.bFontSmoothing)
-            break;
-        if (!gspv.uiFontSmoothingType)
-            break;
-        return FT_RENDER_MODE_LCD;
+            return FT_RENDER_MODE_MONO;
+        break;
     }
     return FT_RENDER_MODE_NORMAL;
 }

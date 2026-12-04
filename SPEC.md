@@ -118,6 +118,14 @@ The Start button, the Start menu's side banner and the Taskbar and Start Menu Pr
 - `win32ss/user/user32/resources/ocr_*.cur`: the arrow, text cursor, busy, crosshair, up arrow, four resize pointers, move, unavailable, working, help and link hand (14 files). Each is one 32 x 32 32-bit frame; the busy and working pointers are the static images, not animated. The `pen`, `icon`, `size`, `cdautostart` and `dragobject` pointers and the pointer scheme names stay stock (SHELL-39).
 - `win32ss/user/user32/resources/oic_{sample,bang,ques,hand,note}.ico`: the default program icon and the warning, question, error and information icons of message boxes. Each has 16, 32 and 48 px 32-bit frames. The title-bar logo icon `oic_reactos.ico` stays ReactOS's (SHELL-40).
 
+### Pointer shadow
+
+When the pointer shadow setting is on (SHELL-51), `GreSetPointerShape` in `win32ss/gdi/eng/mouse.c` lays a soft black shadow under every 32-bit pointer before the display driver sees it (SHELL-49). The shadow is the pointer's own alpha shifted 3 px right and down, blurred with two 3 x 3 box passes (radius 2) and drawn at 45% opacity; the bitmap grows by 5 px each way, right and below, so the hot spot does not move (SHELL-50). It is done once per shape change, for screens deeper than 8 bits. Pointers that are not 32-bit (monochrome or 16-colour AND/XOR shapes: the stock `pen`, `icon`, `size`, `cdautostart` and `dragobject` pointers, and many applications') get no shadow. The text cursor is shadowed like the rest. The Mouse control panel's "Enable pointer shadow" box works at once: `SPI_SETCURSORSHADOW` makes the next mouse move send the shape again.
+
+### Font smoothing
+
+The "Smooth edges of screen fonts" box and the Effects page's method work (SHELL-52). `IntGetFontRenderMode` in `win32ss/gdi/ntgdi/freetype.c` draws text with greyscale anti-aliasing when `FontSmoothing` is on and with hard mono edges when it is off; `ANTIALIASED_QUALITY` and `NONANTIALIASED_QUALITY` fonts keep their own choice and `DRAFT_QUALITY` stays light. ClearType is not implemented: the "ClearType" entry stays in the list and renders as Standard, and a font that asks for `CLEARTYPE_QUALITY` gets greyscale, where it used to get a smeared glyph. New users start with smoothing on and the Standard type (SHELL-53), which is the look text has always had here. Open windows pick a change up when they repaint.
+
 ### Visual style
 
 The Afterglow visual style is installed with the stock styles as `Resources\Themes\Afterglow\afterglow.msstyles` (SHELL-41). It is built by afterglow-themes (`desktop/style/render.py`: its generator, then `llvm-rc` and `lld-link /Brepro`) and committed as the built file `media/themes/Afterglow/afterglow.msstyles`, 654,848 bytes, SHA-256 `a6b5467cfb91c0d91e2482afe2aeb567ec5ae36dedcc49b2270ffd382f15cc1a` (ART-18). The `Art` job installs `llvm lld clang` to rebuild it and requires that sum. Afterglow is the default style (SHELL-42), with the caption sizes and title colours it needs in the user hive (SHELL-43); the four stock styles stay installed.
@@ -175,6 +183,8 @@ Decisions in `docs/decisions.md` are numbered by area prefix (`ART`, `BOOT`, `SE
 | Desktop and console colours | Dusk | Background `9 14 42`, selection `66 57 108`, and the console colour table, written to `HKCU` by `hivedef.inf` (SHELL-28). |
 | Computer name | `AFTERGLOW-` + 5 characters | The name Setup suggests, from `GenerateComputerName` in `syssetup/wizard.c` (SHELL-29). |
 | Bug report link | `https://github.com/liminal-hq-labs/afterglow-for-reactos/issues` | System Properties > Advanced; `BugLink` in `sysdm/advanced.c` (SHELL-30). |
+| Pointer shadow | On | `UserPreferencesMask` is `10,20,00,80` in `hivedef.inf` (`UPM_CURSORSHADOW`, `0x2000`); offset 3 px, blur 2, opacity 45% are constants at the top of `mouse.c` (SHELL-50, SHELL-51). |
+| Font smoothing | On, Standard | `FontSmoothing` is `"2"` and `FontSmoothingType` is `1` in `hivedef.inf` (SHELL-53). ClearType renders as Standard (SHELL-52). |
 | Installed Read Me | `README-AFTERGLOW.txt` | The desktop shortcut on an installed system, "Afterglow Read Me", in `media/inf/shortcuts.inf` (SHELL-31). |
 
 ## Security and privacy
