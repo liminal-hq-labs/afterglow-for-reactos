@@ -218,6 +218,38 @@ class RunTests(unittest.TestCase):
 		self.assertEqual(code, 0)
 		return [json.loads(line) for line in events.read_text().splitlines()]
 
+	def test_boot_defaults_to_the_cd_and_disk_boots_the_disk(self):
+		def command(*argv):
+			return shots.qemu_command(shots.build_parser().parse_args(argv), "/q")
+
+		cd = command("--iso", "a.iso", "--disk", "d.img")
+		self.assertEqual(cd[cd.index("-boot") + 1], "d")
+		self.assertEqual(cd[cd.index("-cdrom") + 1], "a.iso")
+		self.assertIn("file=d.img,format=raw,if=ide,index=0", cd)
+		disk = command("--boot", "disk", "--disk", "d.img")
+		self.assertEqual(disk[disk.index("-boot") + 1], "c")
+		self.assertNotIn("-cdrom", disk)
+		both = command("--boot", "disk", "--disk", "d.img", "--iso", "a.iso")
+		self.assertEqual((both[both.index("-boot") + 1], both[both.index("-cdrom") + 1]), ("c", "a.iso"))
+
+	def test_boot_disk_without_a_disk_or_iso_is_refused(self):
+		with redirect_stderr(io.StringIO()) as err:
+			self.assertEqual(shots.main(["--boot", "disk", "--out", str(self.out)]), shots.EXIT_USAGE)
+		self.assertIn("--boot disk needs --disk", err.getvalue())
+		with redirect_stderr(io.StringIO()) as err:
+			self.assertEqual(shots.main(["--out", str(self.out)]), shots.EXIT_USAGE)
+		self.assertIn("--iso is required", err.getvalue())
+
+	def test_boot_disk_runs_with_no_iso(self):
+		disk = Path(self.tmp.name) / "d.img"
+		disk.write_bytes(b"x")
+		argv = ["--boot", "disk", "--disk", str(disk), "--out", str(self.out), "--qemu", str(self.fake), "--lock", str(self.lock),
+			"--at", "0.3", "--until", "0.8"]
+		with redirect_stdout(io.StringIO()), redirect_stderr(io.StringIO()):
+			self.assertEqual(shots.main(argv), 0)
+		self.assertEqual(self.manifest()["boot"], "disk")
+		self.assertIsNone(self.manifest()["iso"])
+
 	def test_mouse_absolute_click(self):
 		sent = self.sent_events("--pointer", "abs", "--mouse", "0.8:click@7,3")
 		# The fake screen is 8x4, so (7, 3) is the bottom-right corner of the absolute range.

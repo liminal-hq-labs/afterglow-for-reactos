@@ -10,7 +10,7 @@
     python3 scripts/qemu-shots.py --iso bootcd.iso --out frames --keys '10:ret,40:ret' --at 20,50
     python3 scripts/qemu-shots.py --compare ref.png --frame frames/frame-001.png --region 100,80,200,120 --max-diff 50
 
-Capture mode starts `qemu-system-i386` (KVM when the host has it, else TCG) with a CD-ROM boot, no network and no display,
+Capture mode starts `qemu-system-i386` (KVM when the host has it, else TCG) with a CD-ROM boot (or `--boot disk` for the attached `--disk`), no network and no display,
 under the shared lock `~/.cache/reactos-liminal/qemu.lock`, a wall-clock timeout and an address-space cap. It talks to
 QEMU over a QMP socket kept in a private temporary directory:
 
@@ -312,8 +312,10 @@ def kvm_usable():
 
 def qemu_command(args, qmp_path):
 	cmd = [args.qemu, "-machine", "pc,accel=kvm:tcg", "-cpu", "qemu32", "-m", str(args.memory), "-vga", "std",
-		"-display", "none", "-boot", "d", "-cdrom", str(args.iso), "-qmp", f"unix:{qmp_path},server=on,wait=off",
-		"-no-reboot", "-nic", "none"]
+		"-display", "none", "-boot", "d" if args.boot == "cd" else "c"]
+	if args.iso:
+		cmd += ["-cdrom", str(args.iso)]
+	cmd += ["-qmp", f"unix:{qmp_path},server=on,wait=off", "-no-reboot", "-nic", "none"]
 	if args.pointer == "abs":
 		cmd += ["-device", "qemu-xhci", "-device", "usb-tablet"]
 	if args.disk:
@@ -370,7 +372,7 @@ class Capture:
 
 
 def write_manifest(args, info, frames):
-	manifest = {"iso": str(args.iso), "disk": str(args.disk) if args.disk else None, **info, "frames": frames}
+	manifest = {"iso": str(args.iso) if args.iso else None, "boot": args.boot, "disk": str(args.disk) if args.disk else None, **info, "frames": frames}
 	(args.out / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
 
 
@@ -380,7 +382,7 @@ def capture(args):
 	if not times and not args.change:
 		raise ShotsError("nothing to capture: give --at and/or --change")
 	until = args.until if args.until is not None else max(times + [step[0] for step in keys] + [step[0] for step in mouse] + [0]) + 1
-	if not args.iso.is_file():
+	if args.iso and not args.iso.is_file():
 		raise ShotsError(f"no such ISO: {args.iso}")
 	if shutil.which(args.qemu) is None:
 		raise ShotsError(f"{args.qemu} not found")
@@ -483,6 +485,8 @@ def build_parser():
 	p = argparse.ArgumentParser(description="Capture frames from an ISO booted headless in QEMU, or compare two images.")
 	p.add_argument("--iso", type=Path, help="the ISO to boot (CD-ROM boot)")
 	p.add_argument("--disk", type=Path, help="a raw disk image to attach (none by default)")
+	p.add_argument("--boot", choices=("cd", "disk"), default="cd",
+		help="what to boot: the CD-ROM (default; --iso is required) or the --disk image (--iso is then optional and stays attached)")
 	p.add_argument("--out", type=Path, default=Path("qemu-shots"), help="where frames and manifest.json go")
 	p.add_argument("--at", help="seconds after launch to take a frame, e.g. 5,15,30,60")
 	p.add_argument("--change", type=int, default=0, metavar="PIXELS", help="also save a frame when this many pixels changed")
@@ -512,7 +516,9 @@ def main(argv=None):
 	try:
 		if args.compare:
 			return compare(args)
-		if not args.iso:
+		if args.boot == "disk" and not args.disk:
+			raise ShotsError("--boot disk needs --disk")
+		if args.boot == "cd" and not args.iso:
 			raise ShotsError("--iso is required (or use --compare)")
 		return capture(args)
 	except ShotsError as err:
