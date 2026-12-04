@@ -128,7 +128,7 @@ The "Smooth edges of screen fonts" box and the Effects page's method work (SHELL
 
 ### Visual style
 
-The Afterglow visual style is installed with the stock styles as `Resources\Themes\Afterglow\afterglow.msstyles` (SHELL-41). It is built by afterglow-themes (`desktop/style/render.py`: its generator, then `llvm-rc` and `lld-link /Brepro`) and committed as the built file `media/themes/Afterglow/afterglow.msstyles`, 654,848 bytes, SHA-256 `a6b5467cfb91c0d91e2482afe2aeb567ec5ae36dedcc49b2270ffd382f15cc1a` (ART-18). The `Art` job installs `llvm lld clang` to rebuild it and requires that sum. Afterglow is the default style (SHELL-42), with the caption sizes and title colours it needs in the user hive (SHELL-43); the four stock styles stay installed.
+The Afterglow visual style is installed with the stock styles as `Resources\Themes\Afterglow\afterglow.msstyles` (SHELL-41). It is built by afterglow-themes (`desktop/style/render.py`: its generator, then `llvm-rc` and `lld-link /Brepro`) and committed as the built file `media/themes/Afterglow/afterglow.msstyles`, 834,560 bytes, SHA-256 `b260b43b6828a7935546b3a69a61e8b6f33102bb9702573052cd601195413362` (ART-18). The `Art` job installs `llvm lld clang` to rebuild it and requires that sum. Afterglow is the default style (SHELL-42), with the caption sizes and title colours it needs in the user hive (SHELL-43); the four stock styles stay installed.
 
 ### Appearance page
 
