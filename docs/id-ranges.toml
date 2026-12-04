@@ -77,3 +77,11 @@ last = 3
 owner = "volume-control"
 status = "in use"
 source = "docs/id-ranges.toml"
+
+[[block]]
+prefix = "SHELL"
+first = 10
+last = 18
+owner = "desktop-defaults"
+status = "in use"
+source = "docs/id-ranges.toml"

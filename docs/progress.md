@@ -2,6 +2,25 @@
 
 A phase log, newest first. Each entry says what is done and what is next, so a fresh agent can resume from this file.
 
+## 2026-12-04 — desktop defaults, config only
+
+### Done
+
+- `boot/bootdata/hivesft.inf`: `DisplayVersion` 1 to 0 (SHELL-10) and `ProductName` "ReactOS (Afterglow)" (SHELL-11). `boot/bootdata/hivedef.inf`: `Text3D` `DisplayString` "Afterglow" (SHELL-12). Ids SHELL-10 to SHELL-18 are reserved; SHELL-13 to SHELL-18 are free.
+- Checked against the tree: `ntuser.c` reads `DisplayVersion`; no code parses `ProductName`.
+
+### Not verified
+
+- Nothing was built or booted: that the desktop corner is clear, that `winver` and `ver` read "ReactOS (Afterglow)" and that the INFs still compile into the hives are for the CI build and a boot to show.
+
+### Not done
+
+- Wallpaper, sound scheme, desktop and console colours and scheme names need art or the style stack. They stay with the stack E plan (E2, E4 to E6).
+
+### Next
+
+- Boot the CI ISO and look at the first desktop, `winver` and `ver`.
+
 ## 2026-12-04 — Volume Control shows the master line
 
 ### Done
