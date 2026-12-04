@@ -26,12 +26,13 @@ Status: **reserved** (no rows in `decisions.md` yet), **in use** (some rows are 
 | BOOT-1 to BOOT-9 | Boot menu and logo stack | in use | [decisions.md](decisions.md#numbering) |
 | BOOT-10 to BOOT-18 | boot-menu-stack | in use | [id-ranges.toml](id-ranges.toml) |
 | BOOT-19 to BOOT-21 | copyright-art | in use | [id-ranges.toml](id-ranges.toml) |
+| BOOT-22 to BOOT-23 | menu-debug | in use | [id-ranges.toml](id-ranges.toml) |
 
 ## SETUP
 
 | Range | Owner | Status | Source |
 |---|---|---|---|
-| SETUP-1 to SETUP-9 | Setup stack | reserved | [decisions.md](decisions.md#numbering) |
+| SETUP-1 to SETUP-9 | Setup stack | in use | [decisions.md](decisions.md#numbering) |
 | SETUP-10 to SETUP-19 | setup-dress | in use | [id-ranges.toml](id-ranges.toml) |
 | SETUP-20 to SETUP-24 | appearance-page | in use | [id-ranges.toml](id-ranges.toml) |
 

@@ -67,9 +67,9 @@ With no saved choice for a mixer, `sndvol32` shows the destination (master) line
 
 ### Boot menu
 
-Setup writes the installed `freeldr.ini` with the default entry (key `ReactOS`) renamed `ReactOS (Afterglow)` and the debug entries as upstream names them (BOOT-10), the minimal menu in a brown selection bar with black text, and a countdown of 10 s reading "Starting ReactOS (Afterglow) in N s" (BOOT-11, BOOT-12). A DBG build keeps upstream's 0 s and `ReactOS_KdSerial` for unattended installs. Text-mode and graphical Setup share the code. `UpdateFreeLoaderIni` is unchanged, so an install onto a disk that already has a `freeldr.ini` adds a plain `ReactOS` entry and keeps the old look (BOOT-14).
+Setup writes the installed `freeldr.ini` with the default entry (key `ReactOS`) renamed `ReactOS (Afterglow)` and the debug entries named `ReactOS (Afterglow) (Debug)` and so on (BOOT-10, BOOT-22), the minimal menu in a brown selection bar with black text, and a countdown of 10 s reading "Starting ReactOS (Afterglow) in N s" (BOOT-11, BOOT-12). A DBG build keeps upstream's 0 s and `ReactOS_KdSerial` for unattended installs. Text-mode and graphical Setup share the code. `UpdateFreeLoaderIni` is unchanged, so an install onto a disk that already has a `freeldr.ini` adds a plain `ReactOS` entry and keeps the old look (BOOT-14).
 
-The boot CD's `freeldr.ini` (`boot/bootdata/bootcd.ini`) has the same colours, a 3 s countdown reading "Starting the selected entry in N s", and the three main entries named `ReactOS (Afterglow) …`; the debug entries below the separator are as upstream ships them (BOOT-13).
+The boot CD's `freeldr.ini` (`boot/bootdata/bootcd.ini`) has the same colours, a 3 s countdown reading "Starting the selected entry in N s", and the three main entries named `ReactOS (Afterglow) …`; the debug entries below the separator are named `ReactOS (Afterglow) Setup (Debug)`, `Live (Debug)` and so on, with upstream's options (BOOT-13, BOOT-22). A blank-disk install can also list upstream's `Unknown Operating System` entry for the saved boot sector (BOOT-23).
 
 ### Logon screen saver
 
