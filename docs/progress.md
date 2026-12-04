@@ -2,6 +2,21 @@
 
 A phase log, newest first. Each entry says what is done and what is next, so a fresh agent can resume from this file.
 
+## 2026-12-04 — Setup and live first-page art
+
+### Done
+
+- Eight `[[file]]` rows in `assets/afterglow/art.toml` and the renders committed over the Setup, `syssetup` and `userinit` bitmaps, each equal to Afterglow's `SHA256SUMS`; `art-provenance.json` regenerated. No resource script, header or C file changed. Decisions SETUP-10 to SETUP-12.
+- Sizes as planned: watermarks 196,854 bytes (164 x 400, 24-bit), headers 7,306, status banner 89,334, rule 6,254, live logo 152,694 and mask 51,958.
+
+### Not verified
+
+- Nothing was built or booted. The resources in `reactos.exe`, `syssetup.dll` and `userinit.exe` are unchecked until CI builds the branch, and the second-stage pages need an install to be seen.
+
+### Next
+
+- With the ISO: read RT_BITMAP 100, 101, 106 and 107 of `syssetup.dll`, 100 and 101 of `reactos.exe` and `userinit.exe`'s two, and boot the live disc to see the language and start pages.
+
 ## 2026-12-04 — art tool places new files
 
 ### Done

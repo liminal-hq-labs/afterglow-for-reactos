@@ -21,3 +21,59 @@ to = "ntoskrnl/inbv/resources/logo.bmp"           # the ReactOS file it replaces
 upstream_sha256 = "693d9aa06d1ffe53d587e83c2d4cff7b0c07548f7a63057f9bd949d7763cac06"  # that file at 0.4.16-release
 licence = "Apache-2.0 OR MIT"                     # the art's own licence
 module_licence = "GPL-2.0-or-later"               # the ReactOS module it now ships in (bootanim.c:3)
+
+[[file]]
+from = "desktop/setup/setup-watermark.bmp"
+to = "base/setup/reactos/res/watermark.bmp"  # reactos.exe IDB_WATERMARK 100
+upstream_sha256 = "2d34792e1c8fc873694697db38284238c6330fbeb5f832c885b88368cf38cbcb"
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"  # the program is GPL-3.0-or-later as a whole through treelist.c, which the MIT option also covers
+
+[[file]]
+from = "desktop/setup/setup-header.bmp"
+to = "base/setup/reactos/res/header.bmp"  # reactos.exe IDB_HEADER 101
+upstream_sha256 = "ae6a05f8f60b6d880f97c46740d78db9270d7bfe8f023f6fba1ad7e71b2864fa"
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/setup/setup-watermark.bmp"
+to = "dll/win32/syssetup/resources/watermark.bmp"  # syssetup.dll IDB_WATERMARK
+upstream_sha256 = "2d34792e1c8fc873694697db38284238c6330fbeb5f832c885b88368cf38cbcb"
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/setup/setup-header.bmp"
+to = "dll/win32/syssetup/resources/header.bmp"  # syssetup.dll IDB_HEADER
+upstream_sha256 = "ae6a05f8f60b6d880f97c46740d78db9270d7bfe8f023f6fba1ad7e71b2864fa"
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/dialogs/about-banner.bmp"
+to = "dll/win32/syssetup/resources/reactos.bmp"  # syssetup.dll IDB_REACTOS status banner
+upstream_sha256 = "1cacd3e29792a63ddc61f0d6a70ad874b195e07933cb338bbda1758bacc58cfe"
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/logon/afterglow-bar.bmp"
+to = "dll/win32/syssetup/resources/line.bmp"  # syssetup.dll IDB_LINE status line
+upstream_sha256 = "5f67b3f8626ec16c7de22a2c30757192cadc789d90cdd28c938167aceda22b3e"
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/setup/live-logo.bmp"
+to = "base/system/userinit/res/rosbitmap.bmp"  # userinit.exe IDB_ROSLOGO live logo
+upstream_sha256 = "171b95daa403478ae70dc312c3194c042a09eec89fd840fc18fd74bae1eef421"
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"  # userinit.c header
+
+[[file]]
+from = "desktop/setup/live-logo-mask.bmp"
+to = "base/system/userinit/res/rosbitmap_mask.bmp"  # userinit.exe IDB_ROSMASK live logo mask
+upstream_sha256 = "b2962940ab2863cd63656a93e53192e855575ef800737b8d48d85e7c627023b1"
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"

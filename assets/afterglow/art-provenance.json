@@ -9,6 +9,70 @@
   },
   "files": [
     {
+      "path": "base/setup/reactos/res/header.bmp",
+      "from": "desktop/setup/setup-header.bmp",
+      "sha256": "26f274fd4138563f09818a27e7085072ad5791ed3bb43d441f80291df6ec9000",
+      "upstream_sha256": "ae6a05f8f60b6d880f97c46740d78db9270d7bfe8f023f6fba1ad7e71b2864fa",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
+      "path": "base/setup/reactos/res/watermark.bmp",
+      "from": "desktop/setup/setup-watermark.bmp",
+      "sha256": "bcab4966a914bf152483ca3ac28cb674c7a9cccdffea733617138f9f84d9077d",
+      "upstream_sha256": "2d34792e1c8fc873694697db38284238c6330fbeb5f832c885b88368cf38cbcb",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
+      "path": "base/system/userinit/res/rosbitmap.bmp",
+      "from": "desktop/setup/live-logo.bmp",
+      "sha256": "b7bb79664611efa99054a8898170f83cfc9b380add68468f7d723a56e39fad0b",
+      "upstream_sha256": "171b95daa403478ae70dc312c3194c042a09eec89fd840fc18fd74bae1eef421",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
+      "path": "base/system/userinit/res/rosbitmap_mask.bmp",
+      "from": "desktop/setup/live-logo-mask.bmp",
+      "sha256": "403406c61f771ab9aab0a8c502c481bcf5b8323dd06c9c8cd9d77ff8795f61c1",
+      "upstream_sha256": "b2962940ab2863cd63656a93e53192e855575ef800737b8d48d85e7c627023b1",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
+      "path": "dll/win32/syssetup/resources/header.bmp",
+      "from": "desktop/setup/setup-header.bmp",
+      "sha256": "26f274fd4138563f09818a27e7085072ad5791ed3bb43d441f80291df6ec9000",
+      "upstream_sha256": "ae6a05f8f60b6d880f97c46740d78db9270d7bfe8f023f6fba1ad7e71b2864fa",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
+      "path": "dll/win32/syssetup/resources/line.bmp",
+      "from": "desktop/logon/afterglow-bar.bmp",
+      "sha256": "d539cdb5829126f518abbafa6622e8c0be699a29f203e91e21d52840e75c2545",
+      "upstream_sha256": "5f67b3f8626ec16c7de22a2c30757192cadc789d90cdd28c938167aceda22b3e",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
+      "path": "dll/win32/syssetup/resources/reactos.bmp",
+      "from": "desktop/dialogs/about-banner.bmp",
+      "sha256": "ba8c1357b28ff5d92c6b5f7b3f5f8335faa31a845e3fc47cb68417cf9a8092ed",
+      "upstream_sha256": "1cacd3e29792a63ddc61f0d6a70ad874b195e07933cb338bbda1758bacc58cfe",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
+      "path": "dll/win32/syssetup/resources/watermark.bmp",
+      "from": "desktop/setup/setup-watermark.bmp",
+      "sha256": "bcab4966a914bf152483ca3ac28cb674c7a9cccdffea733617138f9f84d9077d",
+      "upstream_sha256": "2d34792e1c8fc873694697db38284238c6330fbeb5f832c885b88368cf38cbcb",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
       "path": "ntoskrnl/inbv/resources/logo.bmp",
       "from": "desktop/boot/afterglow-logo-rle4.bmp",
       "sha256": "1180132b2d01cf984f5d18f8672fa3dcf34aa3c64dae8e1773b0f61c1254c43a",
