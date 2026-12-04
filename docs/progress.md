@@ -2,6 +2,12 @@
 
 A phase log, newest first. Each entry says what is done and what is next, so a fresh agent can resume from this file.
 
+## 2026-12-04 — CI empty-job guard
+
+### Done
+
+- `scripts/tests/test_ci_gate.py` fails when a job in `ci.yml` has no step beyond `actions/checkout` (CI-8). `AFTERGLOW_CI_WORKFLOW` runs the tests against another copy of the workflow. It fails on the default branch's `art` job and passes with the restored steps.
+
 ## 2026-12-04 — licences and readme on the disc
 
 ### Done

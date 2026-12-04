@@ -1,11 +1,14 @@
-# Tests for scripts/ci-gate.py, and a guard that `CI result` needs every job in ci.yml.
+# Tests for scripts/ci-gate.py, and guards that `CI result` needs every job in ci.yml and that no job is an empty shell.
 #
 # (c) Copyright 2026 Liminal HQ, Scott Morris
 # SPDX-License-Identifier: Apache-2.0 OR MIT
 #
+# AFTERGLOW_CI_WORKFLOW names another workflow file to check, to prove the guards against a given revision of ci.yml.
+#
 # Run: python3 -m unittest discover -s scripts/tests -p 'test_ci_*.py' -v
 
 import importlib.util
+import os
 import re
 import unittest
 from pathlib import Path
@@ -15,7 +18,7 @@ spec = importlib.util.spec_from_file_location("ci_gate", ROOT / "scripts" / "ci-
 ci_gate = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(ci_gate)
 
-WORKFLOW = ROOT / ".github" / "workflows" / "ci.yml"
+WORKFLOW = Path(os.environ.get("AFTERGLOW_CI_WORKFLOW") or ROOT / ".github" / "workflows" / "ci.yml")
 
 
 def needs(build, **results):
@@ -97,6 +100,28 @@ def needed_by(lines):
 	return names
 
 
+def steps_of(lines):
+	"""The steps of a job, each as its lines, read from the `steps:` list (items start with `      - `)."""
+	steps = []
+	inside = False
+	for line in lines:
+		if re.match(r"^    steps:\s*$", line):
+			inside = True
+		elif inside and re.match(r"^    \S", line):
+			break
+		elif inside and re.match(r"^      - ", line):
+			steps.append([line])
+		elif inside and steps:
+			steps[-1].append(line)
+	return steps
+
+
+def is_checkout(step):
+	"""True when the step only checks the code out (a step that runs a command or another action is not)."""
+	text = "\n".join(step)
+	return bool(re.search(r"uses:\s*actions/checkout@", text)) and not re.search(r"^\s+(- )?run:", text, re.M)
+
+
 class WorkflowGuard(unittest.TestCase):
 	def setUp(self):
 		self.text = WORKFLOW.read_text(encoding="utf-8")
@@ -113,6 +138,15 @@ class WorkflowGuard(unittest.TestCase):
 		job = self.jobs["ci-result"]
 		self.assertIn("    if: ${{ !cancelled() }}", job)
 		self.assertNotIn("    if: always()", job)
+
+	def test_every_job_does_something_beyond_checkout(self):
+		empty = []
+		for name, lines in self.jobs.items():
+			steps = steps_of(lines)
+			reusable = any(re.match(r"^    uses:", line) for line in lines)
+			if not reusable and all(is_checkout(step) for step in steps):
+				empty.append(name)
+		self.assertEqual(empty, [], "these jobs have no step beyond checkout, so they pass while checking nothing")
 
 	def test_ci_result_is_named_for_the_ruleset(self):
 		self.assertIn("    name: CI result", self.jobs["ci-result"])
