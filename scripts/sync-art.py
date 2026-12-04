@@ -11,6 +11,10 @@
 # fails when the tree differs from a fresh render. It needs Python 3.11 or later and the standard library; the
 # renderer it runs (Pillow, rsvg-convert) is the environment's. Exit codes: 0 ok, 1 a difference or a refusal,
 # 2 a usage, manifest, fetch or render failure.
+#
+# A row either replaces a tracked ReactOS file (it gives that file's upstream_sha256) or, with `new = true`, creates
+# a file the tree does not have yet (it gives no upstream_sha256). `--pin COMMIT` prints the tar SHA-256 to put in the
+# manifest for a commit, computed the same way the check is.
 
 import argparse
 import gzip
@@ -31,6 +35,8 @@ MANIFEST = "assets/afterglow/art.toml"
 PROVENANCE = "assets/afterglow/art-provenance.json"
 # Targets must be ReactOS files, never our own.
 FORBIDDEN_TARGETS = ("assets/", "scripts/", "docs/", ".github/")
+# A new file may only be created inside one of ReactOS's own module folders.
+NEW_FILE_ROOTS = ("base/", "boot/", "dll/", "drivers/", "hal/", "media/", "modules/", "ntoskrnl/", "sdk/", "subsystems/", "win32ss/")
 
 HEX40 = re.compile(r"^[0-9a-f]{40}$")
 HEX64 = re.compile(r"^[0-9a-f]{64}$")
@@ -62,6 +68,11 @@ def safe_relative(value):
 	return all(part not in ("", "..") for part in value.split("/"))
 
 
+def is_tracked(root, target):
+	tracked = subprocess.run(["git", "-C", str(root), "ls-files", "--error-unmatch", "--", target], capture_output=True, check=False)
+	return tracked.returncode == 0
+
+
 def load_manifest(root):
 	path = root / MANIFEST
 	try:
@@ -77,6 +88,7 @@ def load_manifest(root):
 	if not HEX64.match(str(source.get("tar_sha256", ""))):
 		raise ToolError(2, f"{MANIFEST}: source.tar_sha256 must be 64 lower-case hex characters")
 	files = data.get("file", [])
+	recorded = recorded_entries(root)
 	seen = set()
 	for entry in files:
 		source_path = entry.get("from")
@@ -90,15 +102,30 @@ def load_manifest(root):
 		if target in seen:
 			raise ToolError(2, f"{MANIFEST}: to = {target!r} appears twice")
 		seen.add(target)
-		tracked = subprocess.run(
-			["git", "-C", str(root), "ls-files", "--error-unmatch", "--", target],
-			capture_output=True,
-			check=False,
-		)
-		if tracked.returncode != 0:
-			raise ToolError(2, f"{MANIFEST}: to = {target!r} is not a tracked file")
-		if not HEX64.match(str(entry.get("upstream_sha256", ""))):
-			raise ToolError(2, f"{MANIFEST}: {target}: upstream_sha256 must be 64 lower-case hex characters")
+		is_new = entry.get("new", False)
+		if not isinstance(is_new, bool):
+			raise ToolError(2, f"{MANIFEST}: {target}: new must be true or false")
+		if is_new:
+			if "upstream_sha256" in entry:
+				raise ToolError(2, f"{MANIFEST}: {target}: a `new = true` row has no upstream_sha256; there is no upstream file")
+			if not target.startswith(NEW_FILE_ROOTS):
+				raise ToolError(2, f"{MANIFEST}: {target}: a new file must go under one of {', '.join(NEW_FILE_ROOTS)}")
+			ignored = subprocess.run(["git", "-C", str(root), "check-ignore", "-q", "--", target], check=False)
+			if ignored.returncode == 0:
+				raise ToolError(2, f"{MANIFEST}: {target}: git ignores this path, so the new file would never be committed")
+			earlier = recorded.get(target)
+			if earlier is None:
+				if (root / target).exists() or is_tracked(root, target):
+					raise ToolError(2, f"{MANIFEST}: {target}: `new = true` but the file already exists; drop `new` to replace it")
+			elif not earlier.get("new"):
+				raise ToolError(2, f"{MANIFEST}: {target}: the provenance records this as a replaced file, not a new one")
+		else:
+			if not is_tracked(root, target):
+				raise ToolError(2, f"{MANIFEST}: to = {target!r} is not a tracked file; add `new = true` to create it")
+			if not (root / target).is_file():
+				raise ToolError(2, f"{MANIFEST}: to = {target!r} is tracked but missing from the working tree")
+			if not HEX64.match(str(entry.get("upstream_sha256", ""))):
+				raise ToolError(2, f"{MANIFEST}: {target}: upstream_sha256 must be 64 lower-case hex characters")
 		for key in ("licence", "module_licence"):
 			if not str(entry.get(key, "")).strip():
 				raise ToolError(2, f"{MANIFEST}: {target}: {key} is required")
@@ -114,6 +141,47 @@ def check_members(archive):
 			raise ToolError(2, f"the Afterglow archive holds a link or device: {member.name!r}")
 
 
+def fetch_compressed(source, compressed, tarball):
+	"""The pinned commit's .tar.gz, from a local file or the download."""
+	if tarball is not None:
+		shutil.copyfile(tarball, compressed)
+		return
+	url = f"https://codeload.github.com/{source['repo']}/tar.gz/{source['commit']}"
+	print(f"sync-art: downloading {url}", file=sys.stderr)
+	try:
+		with urllib.request.urlopen(url, timeout=120) as response, open(compressed, "wb") as target:
+			shutil.copyfileobj(response, target, 1 << 20)
+	except OSError as error:
+		raise ToolError(2, f"cannot download {url}: {error}")
+
+
+def gunzip(compressed, raw):
+	try:
+		with gzip.open(compressed, "rb") as reader, open(raw, "wb") as writer:
+			shutil.copyfileobj(reader, writer, 1 << 20)
+	except (OSError, EOFError) as error:
+		raise ToolError(2, f"the Afterglow download is not a gzip file: {error}")
+
+
+def print_pin(root, commit, tarball):
+	"""Print the tar SHA-256 of a commit, the value to put in the manifest's tar_sha256."""
+	if not HEX40.match(commit):
+		raise ToolError(2, "--pin needs a 40 character lower-case commit id")
+	repo = "liminal-hq/afterglow-themes"
+	try:
+		repo = load_manifest(root)["source"]["repo"]
+	except ToolError:
+		pass
+	scratch = Path(tempfile.mkdtemp(prefix="sync-art-pin-"))
+	try:
+		fetch_compressed({"repo": repo, "commit": commit}, scratch / "source.tar.gz", Path(tarball) if tarball else None)
+		gunzip(scratch / "source.tar.gz", scratch / "source.tar")
+		print(sha256_file(scratch / "source.tar"))
+	finally:
+		shutil.rmtree(scratch, ignore_errors=True)
+	return 0
+
+
 def fetch_tree(source, cache, tarball):
 	"""The pinned tree under cache/<commit>, fetched and checked unless a checked copy is already there."""
 	destination = cache / source["commit"]
@@ -126,22 +194,9 @@ def fetch_tree(source, cache, tarball):
 	scratch.mkdir()
 	try:
 		compressed = scratch / "source.tar.gz"
-		if tarball is not None:
-			shutil.copyfile(tarball, compressed)
-		else:
-			url = f"https://codeload.github.com/{source['repo']}/tar.gz/{source['commit']}"
-			print(f"sync-art: downloading {url}")
-			try:
-				with urllib.request.urlopen(url, timeout=120) as response, open(compressed, "wb") as target:
-					shutil.copyfileobj(response, target, 1 << 20)
-			except OSError as error:
-				raise ToolError(2, f"cannot download {url}: {error}")
+		fetch_compressed(source, compressed, tarball)
 		raw = scratch / "source.tar"
-		try:
-			with gzip.open(compressed, "rb") as reader, open(raw, "wb") as writer:
-				shutil.copyfileobj(reader, writer, 1 << 20)
-		except (OSError, EOFError) as error:
-			raise ToolError(2, f"the Afterglow download is not a gzip file: {error}")
+		gunzip(compressed, raw)
 		actual = sha256_file(raw)
 		if actual != source["tar_sha256"]:
 			raise ToolError(
@@ -236,17 +291,16 @@ def render_folder(tree, folder, names, scratch):
 
 def provenance_text(manifest, sums):
 	source = manifest["source"]
-	files = [
-		{
-			"path": entry["to"],
-			"from": entry["from"],
-			"sha256": sums[entry["to"]],
-			"upstream_sha256": entry["upstream_sha256"],
-			"licence": entry["licence"],
-			"module_licence": entry["module_licence"],
-		}
-		for entry in sorted(manifest["files"], key=lambda item: item["to"])
-	]
+	files = []
+	for entry in sorted(manifest["files"], key=lambda item: item["to"]):
+		record = {"path": entry["to"], "from": entry["from"], "sha256": sums[entry["to"]]}
+		if entry.get("new"):
+			record["new"] = True
+		else:
+			record["upstream_sha256"] = entry["upstream_sha256"]
+		record["licence"] = entry["licence"]
+		record["module_licence"] = entry["module_licence"]
+		files.append(record)
 	document = {
 		"generator": "scripts/sync-art.py",
 		"note": "Generated; do not edit. Each file below is Afterglow art rendered from the masters at this commit and committed over the ReactOS file at path.",
@@ -275,17 +329,24 @@ def write_atomic(path, data):
 		raise
 
 
-def recorded_hashes(root):
-	"""{path: sha256} from the committed provenance file, empty when it is missing or unreadable."""
+def recorded_entries(root):
+	"""{path: record} from the committed provenance file, empty when it is missing or unreadable."""
 	try:
 		document = json.loads((root / PROVENANCE).read_text(encoding="utf-8"))
-		return {item["path"]: item["sha256"] for item in document.get("files", [])}
-	except (OSError, ValueError, KeyError, TypeError):
+		return {item["path"]: item for item in document.get("files", [])}
+	except (OSError, ValueError, KeyError, TypeError, AttributeError):
 		return {}
+
+
+def recorded_hashes(root):
+	"""{path: sha256} from the committed provenance file."""
+	return {path: item.get("sha256") for path, item in recorded_entries(root).items()}
 
 
 def run(args):
 	root = Path(args.root).resolve()
+	if args.pin:
+		return print_pin(root, args.pin, args.tarball)
 	manifest = load_manifest(root)
 	source = manifest["source"]
 	checking = args.check
@@ -351,6 +412,14 @@ def sync(root, manifest, contents, sums, expected_provenance, current_provenance
 		actual = sha256_file(target) if target.is_file() else None
 		if actual == sums[path]:
 			print(f"sync-art: unchanged {path}")
+		elif entry.get("new"):
+			# A new file may be absent or be the last render; anything else was put there by hand.
+			if force or actual is None or actual == last.get(path):
+				write_atomic(target, contents[path])
+				print(f"sync-art: written {path} ({sums[path]}), a new file")
+			else:
+				refused = True
+				print(f"sync-art: refused {path} is {actual}, not the last render ({last.get(path, 'none')}); it was edited by hand. Pass --force")
 		elif force or actual in (entry["upstream_sha256"], last.get(path)):
 			write_atomic(target, contents[path])
 			print(f"sync-art: written {path} ({sums[path]})")
@@ -382,6 +451,7 @@ def main(argv=None):
 	parser.add_argument("--tarball", metavar="FILE", help="a local .tar.gz used instead of the download, checked the same way")
 	parser.add_argument("--source", metavar="DIR", help="an already-extracted tree whose .verified holds the pinned tar hash")
 	parser.add_argument("--cache", metavar="DIR", default=str(default_cache), help="where fetched trees are kept (default: %(default)s)")
+	parser.add_argument("--pin", metavar="COMMIT", help="print the tar SHA-256 for COMMIT (for tar_sha256 in the manifest) and exit")
 	parser.add_argument("--keep-render", metavar="DIR", help="copy the raw render outputs, previews included, to DIR")
 	parser.add_argument("--force", action="store_true", help="overwrite a target whose current hash is unexpected")
 	parser.add_argument("--root", metavar="DIR", default=str(default_root), help="the repository to work on (default: this one)")
