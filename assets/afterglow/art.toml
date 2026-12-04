@@ -611,3 +611,10 @@ to = "media/sounds/Afterglow_Startup.wav"
 new = true
 licence = "Apache-2.0 OR MIT"
 module_licence = "Apache-2.0 OR MIT"
+
+[[file]]
+from = "desktop/icons/ico/showdesktop.ico"
+to = "dll/win32/imageres/res/showdesktop.ico"  # imageres.dll icon group 110, the Show Desktop button's icon (SHELL-55)
+new = true
+licence = "Apache-2.0 OR MIT"
+module_licence = "Apache-2.0 OR MIT"  # no ReactOS code: imageres.dll is a new resource-only module of ours

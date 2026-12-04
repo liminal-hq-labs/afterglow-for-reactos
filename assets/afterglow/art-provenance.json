@@ -257,6 +257,14 @@
       "module_licence": "GPL-2.0-or-later"
     },
     {
+      "path": "dll/win32/imageres/res/showdesktop.ico",
+      "from": "desktop/icons/ico/showdesktop.ico",
+      "sha256": "405660030fe6218e638c3d05c0bb2e464e669f764571b8a8d2ec4900062b74e5",
+      "new": true,
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "Apache-2.0 OR MIT"
+    },
+    {
       "path": "dll/win32/msgina/resources/dlg_bg.bmp",
       "from": "desktop/dialogs/shutdown-bg.bmp",
       "sha256": "49179401b16ebe9309482b398fa4be5494d16664c81445707b12628649b09cde",

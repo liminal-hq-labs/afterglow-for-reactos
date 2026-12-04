@@ -53,7 +53,7 @@ Afterglow art is rendered from the masters in [liminal-hq/afterglow-themes](http
 - `scripts/requirements-art.txt` pins Pillow and numpy by hash (ART-14). numpy is used by the pointer and style renders.
 - `python3 scripts/sync-art.py --check` writes nothing and exits 1 if any target or the provenance file differs from a fresh render. It exits 2 when the pin, the tarball or the renderer fails.
 - `art-provenance.json` is generated and never edited: the source pin, and for each file its path, hashes and licences. It has no dates or paths, so a re-run is byte-identical.
-- The manifest has eighty-five `[[file]]` entries: the boot logo over `ntoskrnl/inbv/resources/logo.bmp`, the eight Setup and live first-page bitmaps of [Setup art](#setup-art), the twelve logon, About, Shut Down and System Properties bitmaps of [Logon and dialog art](#logon-and-dialog-art), the Start orb, menu banner and Properties previews, fourteen pointers and five message-box icons of [Start menu and pointers](#start-menu-and-pointers), the new Afterglow preview of the [Appearance page](#appearance-page), the style of the [Visual style](#visual-style), and the wallpaper and 16 sounds of [Wallpaper and sounds](#wallpaper-and-sounds).
+- The manifest has eighty-six `[[file]]` entries: the boot logo over `ntoskrnl/inbv/resources/logo.bmp`, the eight Setup and live first-page bitmaps of [Setup art](#setup-art), the twelve logon, About, Shut Down and System Properties bitmaps of [Logon and dialog art](#logon-and-dialog-art), the Start orb, menu banner and Properties previews, fourteen pointers and five message-box icons of [Start menu and pointers](#start-menu-and-pointers), the new Afterglow preview of the [Appearance page](#appearance-page), the style of the [Visual style](#visual-style), the wallpaper and 16 sounds of [Wallpaper and sounds](#wallpaper-and-sounds), and the Show Desktop icon of [Show Desktop icon](#show-desktop-icon).
 
 ### Boot screen
 
@@ -138,6 +138,10 @@ The second-stage Setup wizard's Appearance page lists Classic, Lautus, Lunar, Mi
 ### Wallpaper and sounds
 
 The default wallpaper is Afterglow's Dusk, dark, smooth, 1024 x 768 BMP, installed as `Web\Wallpaper\Afterglow.bmp` and named by `Control Panel\Desktop` `Wallpaper`, with the existing Fill style (SHELL-45, ART-20). The stock wallpapers are not in the image: `ENABLE_WALLPAPERS` stays OFF. The sound scheme is 16 synthesized WAV files in `reactos\media` (ART-21, SHELL-46) and the "Afterglow" scheme, which `hivedef.inf` selects and maps to 28 events (SHELL-47); 27 of them play a sound where one did before (SHELL-48). "ReactOS Default" and "No sounds" stay in the list.
+
+### Show Desktop icon
+
+The taskbar's Show Desktop button asks for icon 110 in `imageres.dll` and falls back to the Desktop folder's icon in `shell32.dll`. 0.4.16 has no `imageres.dll`, so Afterglow adds one: `dll/win32/imageres` builds a resource-only module (no code, no exports) with one icon group, 110, which is Afterglow's `showdesktop.ico` at 16, 32 and 48 px (SHELL-55, SHELL-56). The disc installs it as `reactos\system32\imageres.dll`, live and installed, and nothing in Explorer or the registry changes.
 
 ### Text-mode palette
 
