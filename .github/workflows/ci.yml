@@ -120,6 +120,7 @@ jobs:
             SPEC.md
             docs/*.md
             docs/licences/README.md
+            docker/rosbe/*.md
             !docs/README.reactos.md
             !docs/CONTRIBUTING.reactos.md
 
@@ -168,7 +169,7 @@ jobs:
           persist-credentials: false
 
       - name: Run shellcheck
-        run: docker run --rm -v "${GITHUB_WORKSPACE}:/mnt" -w /mnt koalaman/shellcheck:stable scripts/*.sh
+        run: docker run --rm -v "${GITHUB_WORKSPACE}:/mnt" -w /mnt koalaman/shellcheck:stable scripts/*.sh docker/rosbe/*.sh
 
   actionlint:
     name: Workflows
@@ -181,7 +182,20 @@ jobs:
           persist-credentials: false
 
       - name: Run actionlint
-        run: docker run --rm -v "${GITHUB_WORKSPACE}:/repo" -w /repo rhysd/actionlint:latest -color
+        run: docker run --rm -v "${GITHUB_WORKSPACE}:/repo" -w /repo rhysd/actionlint:1.7.7@sha256:887a259a5a534f3c4f36cb02dca341673c6089431057242cdc931e9f133147e9 -color
+
+  dockerfile:
+    name: Dockerfile
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+
+      - name: Run hadolint
+        run: docker run --rm -i -v "${GITHUB_WORKSPACE}:/repo" -w /repo hadolint/hadolint:v2.14.0@sha256:27086352fd5e1907ea2b934eb1023f217c5ae087992eb59fde121dce9c9ff21e hadolint --config .hadolint.yaml - < docker/rosbe/Dockerfile
 
   ids:
     name: Decision ids
@@ -358,6 +372,7 @@ jobs:
       - banner
       - shellcheck
       - actionlint
+      - dockerfile
       - ids
       - art
       - ci-scripts
