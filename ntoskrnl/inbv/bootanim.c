@@ -9,6 +9,8 @@
  *              Copyright 2019-2020 Yaroslav Kibysh
  */
 
+/* Modified 2026-12-04 for Afterglow for ReactOS (Liminal HQ): the boot screen draws Afterglow's own copyright bitmap at the bottom right, beside ReactOS's. */
+
 /* INCLUDES ******************************************************************/
 
 #include <ntoskrnl.h>
@@ -508,6 +510,7 @@ DisplayBootBitmap(
     _In_ BOOLEAN TextMode)
 {
     PVOID BootCopy = NULL, BootProgress = NULL, BootLogo = NULL, Header = NULL, Footer = NULL;
+    PVOID BootAfterglowCopy = NULL;
 
 #ifdef INBV_ROTBAR_IMPLEMENTED
     UCHAR Buffer[RTL_NUMBER_OF(RotBarBuffer)];
@@ -708,6 +711,22 @@ DisplayBootBitmap(
                       AL_HORIZONTAL_LEFT,
                       AL_VERTICAL_BOTTOM,
                       22, 0, 0, 20);
+
+        /*
+         * Afterglow: its own copyright bitmap, mirrored at the bottom right
+         * with the same baseline and the same 22-pixel margin. It must be
+         * drawn before the resource section is made read-only again below,
+         * as BitBltPalette() edits the bitmap's palette in place.
+         */
+        BootAfterglowCopy = InbvGetResourceAddress(IDB_AFTERGLOW_COPYRIGHT);
+        if (BootAfterglowCopy)
+        {
+            BitBltAligned(BootAfterglowCopy,
+                          TRUE,
+                          AL_HORIZONTAL_RIGHT,
+                          AL_VERTICAL_BOTTOM,
+                          0, 0, 22, 20);
+        }
 
 #ifdef REACTOS_SKUS
         /* Draw the SKU text if it exits */

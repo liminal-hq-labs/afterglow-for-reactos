@@ -7,6 +7,10 @@ Add a row in the same commit as any change to a ReactOS file.
 | Path | What changed | Date |
 |---|---|---|
 | `ntoskrnl/inbv/resources/logo.bmp` | Replaced with Afterglow's 414 x 366 boot logo, rendered from the pinned afterglow-themes commit (BOOT-1) | 2026-12-04 |
+| `ntoskrnl/inbv/resources/afterglow_copyright.bmp` | New: Afterglow's 153 x 26 copyright bitmap for the bottom right of the boot screen, beside ReactOS's own `copyright.bmp`, which is not changed (BOOT-19, ART-17) | 2026-12-04 |
+| `ntoskrnl/inbv/bootanim.c` | `DisplayBootBitmap` draws the new copyright bitmap at the bottom right, right after ReactOS's own (BOOT-19) | 2026-12-04 |
+| `ntoskrnl/inbv/bootanim.rc` | `IDB_AFTERGLOW_COPYRIGHT` names the new bitmap (BOOT-19) | 2026-12-04 |
+| `ntoskrnl/include/resource.h` | `IDB_AFTERGLOW_COPYRIGHT` (23) is added and `IDB_MAX_RESOURCES` counts it (BOOT-19) | 2026-12-04 |
 | `ntoskrnl/inbv/logo.h` | The shutdown-screen constants `VID_SHUTDOWN_LOGO_LEFT`, `VID_SHUTDOWN_LOGO_TOP` and `VID_SHUTDOWN_MSG_TOP` now place the new logo where the boot screen does, with the message below it (BOOT-1) | 2026-12-04 |
 | `base/applications/sndvol32/dialog.c` | `EnumConnectionsCallback` shows only the destination (master) line in the window when no choice is saved, deciding by `Line->dwLineID == LineID` (SHELL-1, CORE-18285) | 2026-12-04 |
 | `base/applications/sndvol32/sndvol32.c` | `PrefDlgAddConnection` ticks the same line in Properties when no choice is saved, so the window and Properties agree (SHELL-1) | 2026-12-04 |
