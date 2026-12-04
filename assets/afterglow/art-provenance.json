@@ -41,6 +41,22 @@
       "module_licence": "GPL-2.0-or-later"
     },
     {
+      "path": "dll/cpl/sysdm/resources/rosbitmap.bmp",
+      "from": "desktop/setup/live-logo.bmp",
+      "sha256": "b7bb79664611efa99054a8898170f83cfc9b380add68468f7d723a56e39fad0b",
+      "upstream_sha256": "171b95daa403478ae70dc312c3194c042a09eec89fd840fc18fd74bae1eef421",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
+      "path": "dll/cpl/sysdm/resources/rosbitmap_mask.bmp",
+      "from": "desktop/setup/live-logo-mask.bmp",
+      "sha256": "403406c61f771ab9aab0a8c502c481bcf5b8323dd06c9c8cd9d77ff8795f61c1",
+      "upstream_sha256": "b2962940ab2863cd63656a93e53192e855575ef800737b8d48d85e7c627023b1",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
       "path": "dll/win32/msgina/resources/dlg_bg.bmp",
       "from": "desktop/dialogs/shutdown-bg.bmp",
       "sha256": "49179401b16ebe9309482b398fa4be5494d16664c81445707b12628649b09cde",

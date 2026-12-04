@@ -53,7 +53,7 @@ Afterglow art is rendered from the masters in [liminal-hq/afterglow-themes](http
 - `scripts/requirements-art.txt` pins Pillow and numpy by hash (ART-14). numpy is used by the pointer and style renders.
 - `python3 scripts/sync-art.py --check` writes nothing and exits 1 if any target or the provenance file differs from a fresh render. It exits 2 when the pin, the tarball or the renderer fails.
 - `art-provenance.json` is generated and never edited: the source pin, and for each file its path, hashes and licences. It has no dates or paths, so a re-run is byte-identical.
-- The manifest has nine `[[file]]` entries: the boot logo over `ntoskrnl/inbv/resources/logo.bmp`, and the eight Setup and live first-page bitmaps of [Setup art](#setup-art).
+- The manifest has twenty-one `[[file]]` entries: the boot logo over `ntoskrnl/inbv/resources/logo.bmp`, the eight Setup and live first-page bitmaps of [Setup art](#setup-art), and the twelve logon, About, Shut Down and System Properties bitmaps of [Logon and dialog art](#logon-and-dialog-art).
 
 ### Boot screen
 
@@ -87,6 +87,16 @@ Setup and the live disc's first page use Afterglow's Dusk art (SETUP-10), all re
 - `base/system/userinit/res/rosbitmap.bmp` and `rosbitmap_mask.bmp`: the 320 x 159 live-disc logo and its alpha mask.
 
 The watermark is 24-bit and replaces the stock 8-bit file in place, with no extra section (SETUP-11). The watermark shows only its first 314 or so rows at 96 DPI, and the art keeps its text above row 300. On a 16-colour VGA fallback the 24-bit watermark bands.
+
+### Logon and dialog art
+
+The logon and status box, the About ReactOS box, the Shut Down and Log Off dialogs and System Properties use Afterglow's art (SHELL-32 to SHELL-35), rendered by `scripts/sync-art.py` from `desktop/dialogs`, `desktop/logon` and `desktop/setup` at the pin. Each file has the stock size and bit depth, and no `.rc`, `.h` or C file changes:
+
+- `dll/win32/msgina/resources/`: `reactos.bmp` and `line.bmp` (the About banner and rule, which keep ReactOS's copyright line), and `dlg_bg.bmp`, `reactos_flag.bmp` and `image_strip.bmp` for Shut Down.
+- `dll/win32/shell32/res/bitmaps/`: the same banner and rule for the About box, and `dlg_bg.bmp`, `reactos_flag.bmp` and `image_strip.bmp` for Shut Down and Log Off.
+- `dll/cpl/sysdm/resources/rosbitmap.bmp` and `rosbitmap_mask.bmp`: the live-disc logo on System Properties.
+
+The text, links, licence and credits on these screens stay ReactOS's.
 
 ### Text-mode palette
 

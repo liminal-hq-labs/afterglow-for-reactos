@@ -147,3 +147,17 @@ to = "dll/win32/shell32/res/bitmaps/image_strip.bmp"  # IDB_IMAGE_STRIP 502, bit
 upstream_sha256 = "28174854c28f6040bd8496b05297dd5aa2917d769c88f6ba9c3ce1a386d98a92"
 licence = "Apache-2.0 OR MIT"
 module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/setup/live-logo.bmp"
+to = "dll/cpl/sysdm/resources/rosbitmap.bmp"  # IDB_ROSBMP 55, sysdm.rc:23
+upstream_sha256 = "171b95daa403478ae70dc312c3194c042a09eec89fd840fc18fd74bae1eef421"
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"  # general.c says "GPL - See COPYING" without a version
+
+[[file]]
+from = "desktop/setup/live-logo-mask.bmp"
+to = "dll/cpl/sysdm/resources/rosbitmap_mask.bmp"  # IDB_ROSMASK 56, sysdm.rc:24
+upstream_sha256 = "b2962940ab2863cd63656a93e53192e855575ef800737b8d48d85e7c627023b1"
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
