@@ -16,8 +16,9 @@ on:
   pull_request:
     branches:
       - 'afterglow/**'
-    # labeled and unlabeled re-run the whole workflow, so a label such as full-build takes effect at once.
-    types: [opened, synchronize, reopened, ready_for_review, labeled, unlabeled]
+    # Label events are left out on purpose (CI-13): each one cancelled the run in progress and restarted a build that
+    # takes an hour. The full-build label is read when a run starts, so apply it and re-run the workflow.
+    types: [opened, synchronize, reopened, ready_for_review]
   push:
     branches:
       - 'afterglow/**'
@@ -364,7 +365,9 @@ jobs:
   # not a success, except a build `changes` rightly skipped. Every job above must be listed in `needs`; a test enforces it.
   ci-result:
     name: CI result
-    if: always()
+    # Not always(): a run cancelled by a newer push must leave no failed check behind (CI-13). A failed check on a commit
+    # blocks the merge even when a later run on the same commit passes.
+    if: ${{ !cancelled() }}
     needs:
       - changes
       - markdown

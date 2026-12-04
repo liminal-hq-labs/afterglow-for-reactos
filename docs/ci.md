@@ -4,7 +4,7 @@ How `.github/workflows/ci.yml` decides what to run. Decisions are in [decisions.
 
 ## Triggers
 
-- **Pull requests** whose base is `afterglow/**`. The types are `opened`, `synchronize`, `reopened`, `ready_for_review`, `labeled` and `unlabeled`, so a label takes effect at once. In a stack only the bottom pull request targets the trunk; the upper ones target the branch below them and still ran CI when this was observed (CI-2).
+- **Pull requests** whose base is `afterglow/**`. The types are `opened`, `synchronize`, `reopened` and `ready_for_review`. Label events are left out (CI-13). In a stack only the bottom pull request targets the trunk; the upper ones target the branch below them and still ran CI when this was observed (CI-2).
 - **Pushes** to `afterglow/**`. A push to the default branch is the only run that can write the cache scope every pull request reads, so it warms the caches for the next pull request and checks the trunk after each merge (CI-5).
 - **Manual dispatch.**
 - No schedule.
@@ -39,7 +39,7 @@ More than 8 module directories is `full`. Run `python3 scripts/ci-changes.py --f
 
 ## Forcing a full build
 
-Apply the `full-build` label to the pull request. A re-run reads the label when it starts. A push to `afterglow/**` and a manual dispatch always build.
+Apply the `full-build` label to the pull request, then re-run the workflow (`gh run rerun RUN_ID`). A run reads the label when it starts; a label change alone does not start one (CI-13). A push to `afterglow/**` and a manual dispatch always build.
 
 ## What this does not catch
 
