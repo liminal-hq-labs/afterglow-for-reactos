@@ -2126,6 +2126,9 @@ static struct ThemeInfo
     { MAKEINTRESOURCE(IDB_AFTERGLOW), IDS_AFTERGLOW, L"themes\\afterglow\\afterglow.msstyles" },
 };
 
+/* Timer that scrolls the selected theme into view a moment after the page is shown */
+#define IDT_THEMEPAGE_SCROLL 1
+
 /* Set while the page selects the default theme itself, so that the theme which is already applied is not applied again */
 static BOOL bPreselectingTheme = FALSE;
 
@@ -2240,15 +2243,15 @@ ThemePageDlgProc(HWND hwndDlg,
             /* Reduce the size between the items */
             ListView_SetIconSpacing(hListView, 190, 173);
 
-            /* Select the default theme and scroll it into view. It is
-             * already applied, so do not apply it again on selection. */
+            /* Select the default theme. It is already applied, so do not
+             * apply it again on selection. It is scrolled into view when the
+             * page is activated, once the list has its final size. */
             iDefault = GetDefaultThemeIndex();
             if (iDefault >= 0)
             {
                 bPreselectingTheme = TRUE;
                 ListView_SetItemState(hListView, iDefault, LVIS_SELECTED | LVIS_FOCUSED,
                                       LVIS_SELECTED | LVIS_FOCUSED);
-                ListView_EnsureVisible(hListView, iDefault, FALSE);
                 bPreselectingTheme = FALSE;
             }
             break;
@@ -2283,6 +2286,10 @@ ThemePageDlgProc(HWND hwndDlg,
                 case PSN_SETACTIVE:
                     /* Enable the Back and Next buttons */
                     PropSheet_SetWizButtons(GetParent(hwndDlg), PSWIZB_BACK | PSWIZB_NEXT);
+                    /* Scroll the selected theme into view once the page is shown.
+                     * This comes first: the unattended path below leaves early
+                     * and the page can still be shown. */
+                    SetTimer(hwndDlg, IDT_THEMEPAGE_SCROLL, 100, NULL);
                     if (SetupData->UnattendSetup)
                     {
                         SetWindowLongPtr(hwndDlg, DWLP_MSGRESULT, SetupData->uFirstNetworkWizardPage);
@@ -2301,6 +2308,35 @@ ThemePageDlgProc(HWND hwndDlg,
                     break;
             }
             break;
+
+        case WM_TIMER:
+        {
+            HWND hListView = GetDlgItem(hwndDlg, IDC_THEMEPICKER);
+            INT iSelected;
+
+            if (wParam != IDT_THEMEPAGE_SCROLL)
+                break;
+            KillTimer(hwndDlg, IDT_THEMEPAGE_SCROLL);
+            iSelected = ListView_GetNextItem(hListView, -1, LVNI_SELECTED);
+            if (iSelected >= 0)
+            {
+                RECT rcItem, rcView;
+
+                ListView_EnsureVisible(hListView, iSelected, FALSE);
+
+                /* Scroll the remaining distance if the item is still cut off */
+                rcItem.left = LVIR_BOUNDS;
+                GetClientRect(hListView, &rcView);
+                if (ListView_GetItemRect(hListView, iSelected, &rcItem, LVIR_BOUNDS))
+                {
+                    if (rcItem.right > rcView.right)
+                        ListView_Scroll(hListView, rcItem.right - rcView.right, 0);
+                    else if (rcItem.left < rcView.left)
+                        ListView_Scroll(hListView, rcItem.left - rcView.left, 0);
+                }
+            }
+            break;
+        }
 
         default:
             break;

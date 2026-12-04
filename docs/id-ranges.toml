@@ -261,3 +261,11 @@ last = 23
 owner = "menu-debug"
 status = "in use"
 source = "docs/id-ranges.toml"
+
+[[block]]
+prefix = "SETUP"
+first = 25
+last = 26
+owner = "appearance-fix"
+status = "in use"
+source = "docs/id-ranges.toml"
