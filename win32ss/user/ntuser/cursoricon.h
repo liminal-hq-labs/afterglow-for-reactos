@@ -143,5 +143,6 @@ BOOL UserSetCursorPos( INT x, INT y, DWORD flags, ULONG_PTR dwExtraInfo, BOOL Ho
 BOOL APIENTRY UserClipCursor(RECTL *prcl);
 PSYSTEM_CURSORINFO IntGetSysCursorInfo(VOID);
 PCURICON_OBJECT IntSystemSetCursor(PCURICON_OBJECT);
+PCURICON_OBJECT FASTCALL IntGetCursorFrame(PCURICON_OBJECT pcur);
 
 /* EOF */

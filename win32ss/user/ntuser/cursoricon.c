@@ -5,7 +5,8 @@
  * FILE:             win32ss/user/ntuser/cursoricon.c
  * PROGRAMER:        ReactOS Team
  * Afterglow for ReactOS: changed by Liminal HQ, 2026-12-04, so that
- * NtUserSetSystemCursor replaces a loaded system cursor in place
+ * NtUserSetSystemCursor replaces a loaded system cursor in place, and
+ * IntGetCursorFrame returns the image to draw for an animated cursor
  * (see CHANGES-AFTERGLOW.md)
  */
 /*
@@ -227,6 +228,26 @@ PCURICON_OBJECT FASTCALL UserGetCurIconObject(HCURSOR hCurIcon)
 
     ASSERT(CurIcon->head.cLockObj >= 1);
     return CurIcon;
+}
+
+/*
+ * The image to draw for a cursor: the current step of an animated cursor
+ * (an ACON holds no bitmaps of its own), otherwise the cursor itself.
+ */
+PCURICON_OBJECT FASTCALL
+IntGetCursorFrame(PCURICON_OBJECT pcur)
+{
+    PACON pacon;
+
+    if (!pcur || !(pcur->CURSORF_flags & CURSORF_ACON))
+        return pcur;
+
+    pacon = (PACON)pcur;
+    if (!pacon->aspcur)
+        return pcur;
+    if (pacon->iicur < pacon->cicur)
+        return pacon->aspcur[pacon->aicur[pacon->iicur]];
+    return pacon->aspcur[0];
 }
 
 PCURICON_OBJECT
