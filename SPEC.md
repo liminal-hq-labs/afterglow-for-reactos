@@ -127,6 +127,7 @@ Decisions in `docs/decisions.md` are numbered by area prefix (`ART`, `BOOT`, `SE
 | Text-mode palette | Afterglow | The 16 colours in `DefaultPalette[]` of `drivers/setup/blue/blue.c`. |
 | Setup art | Afterglow (Dusk) | The Setup and live first-page bitmaps are Afterglow's renders, not ReactOS's. |
 | Desktop and console colours | Dusk | Background `9 14 42`, selection `66 57 108`, and the console colour table, written to `HKCU` by `hivedef.inf` (SHELL-28). |
+| Computer name | `AFTERGLOW-` + 5 characters | The name Setup suggests, from `GenerateComputerName` in `syssetup/wizard.c` (SHELL-29). |
 
 ## Security and privacy
 

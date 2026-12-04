@@ -11,6 +11,8 @@
  *                  Whindmar Saksit <whindsaks@proton.me>
  */
 
+/* Modified 2026-12-04 for Afterglow for ReactOS (Liminal HQ): new computers are named AFTERGLOW- plus five random characters. */
+
 /* INCLUDES *****************************************************************/
 
 #include "precomp.h"
@@ -1114,12 +1116,12 @@ GenerateComputerName(LPWSTR lpBuffer)
     static const unsigned cChars = sizeof(Chars) / sizeof(WCHAR) - 1;
     unsigned i;
 
-    wcscpy(lpBuffer, L"REACTOS-");
+    wcscpy(lpBuffer, L"AFTERGLOW-");
 
     srand(GetTickCount());
 
-    /* fill in 7 characters */
-    for (i = 8; i < 15; i++)
+    /* fill in 5 characters */
+    for (i = 10; i < 15; i++)
         lpBuffer[i] = Chars[rand() % cChars];
 
     lpBuffer[15] = UNICODE_NULL; /* NULL-terminate */
