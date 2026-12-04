@@ -151,8 +151,7 @@ jobs:
 
       - name: Install SVG tools
         run: |
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends libxml2-utils librsvg2-bin fonts-dejavu-core fonts-liberation
+          sudo bash scripts/apt-retry.sh libxml2-utils librsvg2-bin fonts-dejavu-core fonts-liberation
 
       # The runner image ships Google Chrome, which the text-fit pass drives headless.
       - name: Check the banner
@@ -227,8 +226,7 @@ jobs:
 
       - name: Install the renderer
         run: |
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends librsvg2-bin
+          sudo bash scripts/apt-retry.sh librsvg2-bin
           python3 -m venv "${RUNNER_TEMP}/art"
           "${RUNNER_TEMP}/art/bin/pip" install --require-hashes -r scripts/requirements-art.txt
           rsvg-convert --version

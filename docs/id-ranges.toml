@@ -221,3 +221,11 @@ last = 40
 owner = "start-and-pointers"
 status = "in use"
 source = "docs/id-ranges.toml"
+
+[[block]]
+prefix = "CI"
+first = 17
+last = 17
+owner = "apt-retry"
+status = "in use"
+source = "docs/id-ranges.toml"
