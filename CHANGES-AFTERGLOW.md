@@ -11,6 +11,8 @@ Add a row in the same commit as any change to a ReactOS file.
 | `media/themes/Afterglow/afterglow.msstyles` | New: the Afterglow visual style, the built resource-only DLL rendered from the pinned afterglow-themes commit (ART-18, SHELL-41) | 2026-12-04 |
 | `media/themes/Afterglow/CMakeLists.txt` | New: installs the style into `reactos/Resources/Themes/Afterglow` (SHELL-41) | 2026-12-04 |
 | `media/themes/CMakeLists.txt` | `add_subdirectory(Afterglow)` (SHELL-41) | 2026-12-04 |
+| `boot/bootdata/bootcd/unattend.inf` | `CustomDefaultThemeFile` names the Afterglow style, not Lautus (SHELL-42) | 2026-12-04 |
+| `boot/bootdata/livecd/unattend.inf` | `CustomDefaultThemeFile` names the Afterglow style, not Lautus (SHELL-42) | 2026-12-04 |
 | `ntoskrnl/inbv/bootanim.c` | `DisplayBootBitmap` draws the new copyright bitmap at the bottom right, right after ReactOS's own (BOOT-19) | 2026-12-04 |
 | `ntoskrnl/inbv/bootanim.rc` | `IDB_AFTERGLOW_COPYRIGHT` names the new bitmap (BOOT-19) | 2026-12-04 |
 | `ntoskrnl/include/resource.h` | `IDB_AFTERGLOW_COPYRIGHT` (23) is added and `IDB_MAX_RESOURCES` counts it (BOOT-19) | 2026-12-04 |

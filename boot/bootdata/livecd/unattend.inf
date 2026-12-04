@@ -10,7 +10,8 @@ UnattendSetupEnabled = no
 ; See hivesys.inf for available languages.
 LocaleID = 409
 
-; Enable this section to enable the default ReactOS theme.
+; Enable this section to enable the default theme: Afterglow. Modified 2026-12-04 for Afterglow for ReactOS (Liminal HQ): the default style is Afterglow, not Lautus (SHELL-42).
+; Other styles: "%WINDIR%\Resources\Themes\Lautus\lautus.msstyles", Lunar\lunar.msstyles, Mizu\mizu.msstyles.
 [Shell]
 DefaultThemesOff = no
-CustomDefaultThemeFile = "%WINDIR%\Resources\Themes\Lautus\lautus.msstyles"
+CustomDefaultThemeFile = "%WINDIR%\Resources\Themes\Afterglow\afterglow.msstyles"
