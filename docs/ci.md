@@ -20,7 +20,7 @@ The group is `ci-<ref>`. A pull request's ref is its own merge ref, so a new pus
 - **`Build i386 (gcc, Release)`:** runs when `build` is not `none`. Every build is a full build for now; the `targets` list is kept for a later partial build.
 - **`CI result`:** the one check a ruleset should require. It needs every other job and fails on any that is not a success, except a build that `Changes` rightly skipped (CI-7). A job skipped by its own `if:` counts as passing to GitHub, so without it a failed `Changes` would look green.
 
-A new job must be added to `ci-result.needs`; `scripts/tests/test_ci_gate.py` fails until it is.
+A new job must be added to `ci-result.needs`, and every job needs a step beyond checkout (CI-8); `scripts/tests/test_ci_gate.py` fails until both hold.
 
 ## What counts as touching the build
 
