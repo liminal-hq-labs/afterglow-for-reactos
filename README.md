@@ -1,130 +1,58 @@
-<p align=center>
-  <a href="https://reactos.org/">
-    <img alt="ReactOS" src="https://reactos.org/wiki/images/0/02/ReactOS_logo.png">
-  </a>
+# Afterglow for ReactOS
+
+<p align="center"><img src="assets/hero.svg" alt="Afterglow for ReactOS — an unofficial remaster of ReactOS, built from the source with a patch series" width="100%"></p>
+
+<p align="center">
+  <a href="https://github.com/liminal-hq-labs/afterglow-for-reactos/actions/workflows/ci.yml"><img src="https://github.com/liminal-hq-labs/afterglow-for-reactos/actions/workflows/ci.yml/badge.svg" alt="CI status"></a>
+  <img src="https://img.shields.io/badge/status-experimental-a3e635" alt="Status: experimental">
+  <img src="https://img.shields.io/badge/ReactOS-0.4.16-ff7a45" alt="Built on ReactOS 0.4.16">
 </p>
 
----
+> **Unofficial.** Afterglow for ReactOS™ is a remaster by Liminal HQ Labs, built from the ReactOS source. It is not made, endorsed or supported by the ReactOS project, and ReactOS is a trademark of the ReactOS Project. Report problems here, not to the ReactOS project, unless they also happen on the official ReactOS.
 
-<p align=center>
-  <a href="https://reactos.org/project-news/reactos-0415-released/">
-    <img alt="ReactOS 0.4.15 Release" src="https://img.shields.io/badge/release-0.4.15-0688CB.svg"></a>
-  <a href="https://reactos.org/download/">
-    <img alt="Download ReactOS" src="https://img.shields.io/badge/download-latest-0688CB.svg"></a>
-  <a href="https://sourceforge.net/projects/reactos/">
-    <img alt="SourceForge Download" src="https://img.shields.io/sourceforge/dm/reactos.svg?colorB=0688CB"></a>
-  <a href="https://github.com/reactos/reactos/blob/master/COPYING">
-    <img alt="License" src="https://img.shields.io/badge/license-GNU_GPL_2.0-0688CB.svg"></a>
-  <a href="https://reactos.org/donate/">
-    <img alt="Donate" src="https://img.shields.io/badge/%24-donate-E44E4A.svg"></a>
-  <a href="https://twitter.com/reactos">
-    <img alt="Follow on Twitter" src="https://img.shields.io/twitter/follow/reactos.svg?style=social&label=Follow%20%40reactos"></a>
-</p>
+The [ReactOS](https://reactos.org/) source tree at the `0.4.16-release` tag, with a series of patches that turn it into Afterglow for ReactOS: a boot loader, Setup and desktop that look and start the way Liminal HQ's [Afterglow](https://github.com/liminal-hq/afterglow-themes) theme does from the first screen, not after a restart. Today the patch series is empty and this repository builds the stock 0.4.16 boot CD, so there is a way to build it before anything changes.
 
-## Quick Links
-[Website](https://reactos.org/) &bull;
-[Official chat](https://chat.reactos.org/) &bull;
-[Wiki](https://reactos.org/wiki/) &bull;
-[Forum](https://reactos.org/forum/) &bull;
-[Community Discord](https://discord.gg/7knjvhT) &bull;
-[JIRA Bug Tracker](https://jira.reactos.org/issues/) &bull;
-[ReactOS Git mirror](https://git.reactos.org/) &bull;
-[Testman](https://reactos.org/testman/)
+> **Status:** experimental. The default branch is the ReactOS 0.4.16 release plus house files, and CI builds `bootcd.iso`. There are no patches and no releases yet. The ISO that people install today comes from [reactos-liminal](https://github.com/liminal-hq-labs/reactos-liminal), which patches the official ISO after the fact; this repository is where that work is meant to move to.
 
-## What is ReactOS?
+## What it's for
 
-ReactOS™ is an Open Source effort to develop a quality operating system that is compatible with applications and drivers written for the Microsoft® Windows™ NT family of operating systems (NT4, 2000, XP, 2003, Vista, 7).
+- Making Setup, the boot menu and the first boot Afterglow from the start, which a patch to the finished ISO cannot do.
+- One source of truth for the remaster: the patch series is the diff from the ReactOS release, and the repository is the corresponding source for the ISO.
+- A build anyone can reproduce in CI, with the toolchain pinned.
 
-The ReactOS project, although currently focused on Windows Server 2003 compatibility, is always keeping an eye toward compatibility with Windows Vista and future Windows NT releases.
+## Get a build
 
-The code of ReactOS is licensed under [GNU GPL 2.0](https://github.com/reactos/reactos/blob/master/COPYING).
+The CI workflow builds the boot CD with the same gcc 8.4 toolchain ReactOS's own CI uses:
 
-### Product quality warning
+1. Open **Actions → CI** and run it on the default branch, or look at any pull request's checks.
+2. Download the `afterglow-bootcd-<commit>` artefact from the run. It holds `bootcd.iso`, `SHA256SUMS` and `BUILD-INFO.txt`, and is kept for seven days.
 
-**ReactOS is currently an Alpha quality operating system.** This means that ReactOS is under heavy development and you have to be ready to encounter some problems. Different things may not work well and it can corrupt the data present on your hard disk. It is HIGHLY recommended to test ReactOS on a virtual machine or on a computer with no sensitive or critical data!
+The first run on a cold cache compiles the toolchain and takes a long time. Later runs reuse it. To build on your own machine, follow ReactOS's [INSTALL](INSTALL) and the building section of [ReactOS's README](docs/README.reactos.md): RosBE, then `ninja bootcd` from a build directory.
 
-## Building
+## Branches
 
-![Build](https://github.com/reactos/reactos/workflows/Build/badge.svg) [![rosbewin.badge]][rosbewin.link] [![rosbeunix.badge]][rosbeunix.link] [![coverity.badge]][coverity.link]
+| Branch | What it is |
+|---|---|
+| `afterglow/0.4.16` | The default branch: the `0.4.16-release` tag plus our commits. Work goes through pull requests. |
+| `upstream/0.4.16` | A mirror of the `0.4.16-release` tag. Nobody writes to it. |
 
-To build the system it is strongly advised to use the _ReactOS Build Environment (RosBE)._
-Up-to-date versions for Windows and for Unix/GNU-Linux are available from our download page at: ["Build Environment"](https://reactos.org/wiki/Build_Environment).
+## Documentation
 
-Alternatively one can use Microsoft Visual C++ (MSVC) version 2019+. Building with MSVC is covered here: ["Visual Studio or Microsoft Visual C++"](https://reactos.org/wiki/CMake#Visual_Studio_or_Microsoft_Visual_C.2B.2B).
+- [SPEC.md](SPEC.md) — what this repository is and how it is built
+- [docs/decisions.md](docs/decisions.md) — decisions and why (`AF-n`)
+- [docs/progress.md](docs/progress.md) — what is done and what is next
+- [docs/licences/README.md](docs/licences/README.md) — which licence covers what
+- [AGENTS.md](AGENTS.md) — contributor and agent rules
+- [docs/README.reactos.md](docs/README.reactos.md) — ReactOS's own README, unchanged
 
-See ["Building ReactOS"](https://reactos.org/wiki/Building_ReactOS) article for more details.
+## Contributing
 
-### Binaries
+Issues and pull requests are welcome. The house rules are in [AGENTS.md](AGENTS.md). ReactOS's own contribution guide is kept as [docs/CONTRIBUTING.reactos.md](docs/CONTRIBUTING.reactos.md); it describes the ReactOS project's process and does not apply here.
 
-To build ReactOS you must run the `configure` script in the directory you want to have your build files. Choose `configure.cmd` or `configure.sh` depending on your system. Then run `ninja <modulename>` to build a module you want or just `ninja` to build all modules.
+## Part of Liminal HQ Labs
 
-### Bootable images
+Afterglow for ReactOS is a [Liminal HQ Labs](https://github.com/liminal-hq-labs) experiment. Experiments from Liminal HQ — early, rough and open. If it proves itself, it [graduates](https://github.com/liminal-hq-labs/.github/blob/main/docs/labs-charter.md#graduation).
 
-To build a bootable CD image run `ninja bootcd` from the build directory. This will create a CD image with a filename `bootcd.iso`.
+## Licence
 
-You can always download fresh binary builds of bootable images from the ["Daily builds"](https://reactos.org/getbuilds/) page.
-
-## Installing
-
-By default, ReactOS currently can only be installed on a machine that has a FAT16 or FAT32 partition as the active (bootable) partition.
-The partition on which ReactOS is to be installed (which may or may not be the bootable partition) must also be formatted as FAT16 or FAT32.
-ReactOS Setup can format the partitions if needed.
-
-Starting with 0.4.10, ReactOS can be installed using the BtrFS file system. But consider this as an experimental feature and thus regressions not triggered on FAT setup may be observed.
-
-To install ReactOS from the bootable CD distribution, extract the archive contents. Then burn the CD image, boot from it, and follow the instructions.
-
-See ["Installing ReactOS"](https://reactos.org/wiki/Installing_ReactOS) Wiki page or [INSTALL](INSTALL) for more details.
-
-## Testing
-
-If you discover a bug in ReactOS search on JIRA first - it might be reported already. If not report the bug providing logs and as much information as possible.
-
-See ["File Bugs"](https://reactos.org/wiki/File_Bugs) for a guide.
-
-__NOTE:__ The bug tracker is _not_ for discussions. Please use our [official chat](https://chat.reactos.org/) or our [forum](https://reactos.org/forum/).
-
-## Contributing  [![prwelcome.badge]](https://reactos.org/wiki/Commiting_Changes)
-
-We are always looking for developers! Check [how to contribute](CONTRIBUTING.md) if you are willing to participate.
-
-__Legal notice__: If you have seen proprietary Microsoft Windows source code (including but not limited to the leaked Windows NT 3.5, NT 4, 2000 source code and the Windows Research Kernel), your contribution won't be accepted because of potential copyright violation.
-
-Try out cloud-based ReactOS development using Gitpod and Docker:
-
-[![Open in Gitpod](https://gitpod.io/button/open-in-gitpod.svg)](https://gitpod.io/#https://github.com/reactos/reactos)
-
-You can also support ReactOS by [donating](https://reactos.org/donate/)! We rely on our backers to maintain our servers and accelerate development by [hiring full-time devs](https://reactos.org/contributing/#paid-jobs).
-
-## More information
-
-ReactOS is a Free and Open Source operating system based on the Windows architecture,
-providing support for existing applications and drivers, and an alternative to the current dominant consumer operating system.
-
-It is not another wrapper built on Linux, like WINE. It does not attempt or plan to compete with WINE; in fact, the user-mode part of ReactOS is almost entirely WINE-based and our two teams have cooperated closely in the past.
-
-ReactOS is also not "yet another OS". It does not attempt to be a third player like any other alternative OS out there. People are not meant to uninstall Linux and use ReactOS instead; ReactOS is a replacement for Windows users who want a Windows replacement that behaves just like Windows.
-
-More information is available at: [reactos.org](https://reactos.org/).
-
-Also see the [media/doc](/media/doc/) subdirectory for some sparse notes.
-
-## Who is responsible
-
-Active devs are listed as members of [GitHub organization](https://github.com/orgs/reactos/people).
-See also the [CREDITS](CREDITS) file for others.
-
-## Code mirrors
-
-The main development is done on [GitHub](https://github.com/reactos/reactos). We have an [alternative mirror](https://git.reactos.org/?p=reactos.git) in case GitHub is down.
-
-There is also an obsolete [SVN archive repository](https://svn.reactos.org/reactos/) that is kept for historical purposes.
-
-[coverity.badge]:   https://scan.coverity.com/projects/205/badge.svg?flat=1
-[rosbewin.badge]:   https://img.shields.io/badge/RosBE_Windows-2.2.1-0688CB.svg
-[rosbeunix.badge]:  https://img.shields.io/badge/RosBE_Unix-2.2.1-0688CB.svg
-[prwelcome.badge]:  https://img.shields.io/badge/PR-welcome-0688CB.svg
-
-[coverity.link]:    https://scan.coverity.com/projects/205
-[rosbewin.link]:    https://sourceforge.net/projects/reactos/files/RosBE-Windows/i386/2.2.1/
-[rosbeunix.link]:   https://sourceforge.net/projects/reactos/files/RosBE-Unix/2.2.1/
+ReactOS is licensed under the GNU General Public License and other licences, module by module; see [COPYING](COPYING) and each module's own notices, and [CREDITS](CREDITS) for the people who wrote it. Nothing here changes that. Files Liminal HQ added that are not part of ReactOS (this documentation, the scripts, the CI workflows and the art) are licensed under either of the [Apache License, Version 2.0](docs/licences/LICENSE-APACHE) or the [MIT licence](docs/licences/LICENSE-MIT), at your option. A change to a ReactOS file takes that file's licence.
