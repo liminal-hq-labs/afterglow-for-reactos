@@ -77,7 +77,8 @@ CardWindow::CardWindow() : m_hWnd(0)
 
     //All colours (buttons, highlights, decks)
     //are calculated off this single base colour
-    crBackgnd = PALETTERGB(0,80,0);//PALETTERGB(0,64,100);
+    // Afterglow for ReactOS: changed by Liminal HQ, 2026-12-04, so that the table is the dusk felt (#1f2554).
+    crBackgnd = PALETTERGB(0x1F,0x25,0x54);//PALETTERGB(0,80,0);
 
     // If uCardBitmapRef was previously zero, then
     // load the card bitmaps
