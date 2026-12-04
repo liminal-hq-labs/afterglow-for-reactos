@@ -114,6 +114,8 @@ VOID FASTCALL FreeFontSupport(VOID);
 BOOL FASTCALL IntIsFontRenderingEnabled(VOID);
 BOOL FASTCALL IntIsFontRenderingEnabled(VOID);
 VOID FASTCALL IntEnableFontRendering(BOOL Enable);
+/* Modified 2026-12-04 for Afterglow for ReactOS (Liminal HQ): hands the user's stem darkening choice to FreeType (SHELL-75) */
+VOID FASTCALL IntApplyFontProperties(VOID);
 ULONG FASTCALL FontGetObject(PTEXTOBJ TextObj, ULONG Count, PVOID Buffer);
 VOID FASTCALL IntLoadSystemFonts(VOID);
 BOOL FASTCALL IntLoadFontsInRegistry(VOID);

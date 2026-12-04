@@ -132,6 +132,10 @@ The table is the dusk felt `#1f2554`, the deepest tone of the card back's sky. `
 
 When the pointer shadow setting is on (SHELL-51), `GreSetPointerShape` in `win32ss/gdi/eng/mouse.c` lays a soft black shadow under every 32-bit pointer before the display driver sees it (SHELL-49). The shadow is the pointer's own alpha shifted 3 px right and down, blurred with two 3 x 3 box passes (radius 2) and drawn at 45% opacity; the bitmap grows by 5 px each way, right and below, so the hot spot does not move (SHELL-50). It is done once per shape change, for screens deeper than 8 bits. Pointers that are not 32-bit (monochrome or 16-colour AND/XOR shapes: the stock `pen`, `icon`, `size`, `cdautostart` and `dragobject` pointers, and many applications') get no shadow. The text cursor is shadowed like the rest. The Mouse control panel's "Enable pointer shadow" box works at once: `SPI_SETCURSORSHADOW` makes the next mouse move send the shape again.
 
+### Font hinting
+
+Text is hinted lightly by default (SHELL-75 to SHELL-77). `HKCU\Control Panel\Desktop` `AfterglowFontHinting` (`REG_DWORD`: 0 none, 1 light, 2 full) and `AfterglowStemDarkening` (0 or 1) are read when a user logs on; both default to 1. Light hinting snaps glyphs to the pixel grid vertically only (`FT_LOAD_TARGET_LIGHT`), which keeps the widths of an unhinted font, such as the UI font that follows, close to its design; stem darkening thickens thin stems at small sizes. Every glyph load uses one target (`IntGetLoadTarget` in `win32ss/gdi/ntgdi/freetype.c`: text, `GetGlyphOutline` and the character widths), so the extents a program measures equal the glyphs it draws, and the hinting is part of the glyph cache key. Text drawn without smoothing keeps full hinting. A hinted TrueType font such as Tahoma looks as before.
+
 ### Font smoothing
 
 The "Smooth edges of screen fonts" box and the Effects page's method work (SHELL-52). `IntGetFontRenderMode` in `win32ss/gdi/ntgdi/freetype.c` draws text with greyscale anti-aliasing when `FontSmoothing` is on and with hard mono edges when it is off; `ANTIALIASED_QUALITY` and `NONANTIALIASED_QUALITY` fonts keep their own choice and `DRAFT_QUALITY` stays light. ClearType is not implemented: the "ClearType" entry stays in the list and renders as Standard, and a font that asks for `CLEARTYPE_QUALITY` gets greyscale, where it used to get a smeared glyph. New users start with smoothing on and the Standard type (SHELL-53), which is the look text has always had here. Open windows pick a change up when they repaint.
@@ -220,6 +224,7 @@ Decisions in `docs/decisions.md` are numbered by area prefix (`ART`, `BOOT`, `SE
 | Computer name | `AFTERGLOW-` + 5 characters | The name Setup suggests, from `GenerateComputerName` in `syssetup/wizard.c` (SHELL-29). |
 | Bug report link | `https://github.com/liminal-hq-labs/afterglow-for-reactos/issues` | System Properties > Advanced; `BugLink` in `sysdm/advanced.c` (SHELL-30). |
 | Pointer shadow | On | `UserPreferencesMask` is `10,20,00,80` in `hivedef.inf` (`UPM_CURSORSHADOW`, `0x2000`); offset 3 px, blur 2, opacity 45% are constants at the top of `mouse.c` (SHELL-50, SHELL-51). |
+| Font hinting | Light, stem darkening on | `AfterglowFontHinting` and `AfterglowStemDarkening` in `HKCU\Control Panel\Desktop`, absent from the hive so the defaults of `sysparams.c` apply (SHELL-75, SHELL-77). Read at logon. |
 | Font smoothing | On, Standard | `FontSmoothing` is `"2"` and `FontSmoothingType` is `1` in `hivedef.inf` (SHELL-53). ClearType renders as Standard (SHELL-52). |
 | Installed Read Me | `README-AFTERGLOW.txt` | The desktop shortcut on an installed system, "Afterglow Read Me", in `media/inf/shortcuts.inf` (SHELL-31). |
 

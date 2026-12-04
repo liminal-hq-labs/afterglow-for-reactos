@@ -70,6 +70,9 @@ static const WCHAR* VAL_FONTSMOOTHING = L"FontSmoothing";
 static const WCHAR* VAL_FONTSMOOTHINGTYPE = L"FontSmoothingType";
 static const WCHAR* VAL_FONTSMOOTHINGCONTRAST = L"FontSmoothingGamma";
 static const WCHAR* VAL_FONTSMOOTHINGORIENTATION = L"FontSmoothingOrientation";
+/* Modified 2026-12-04 for Afterglow for ReactOS (Liminal HQ): no Windows name exists for these two (SHELL-75) */
+static const WCHAR* VAL_FONTHINTING = L"AfterglowFontHinting";
+static const WCHAR* VAL_STEMDARKENING = L"AfterglowStemDarkening";
 static const WCHAR* VAL_SCRLLLINES = L"WheelScrollLines";
 static const WCHAR* VAL_CLICKLOCKTIME = L"ClickLockTime";
 static const WCHAR* VAL_PAINTDESKVER = L"PaintDesktopVersion";
@@ -307,6 +310,12 @@ SpiUpdatePerUserSystemParameters(VOID)
     gspv.uiFontSmoothingType = SpiLoadDWord(KEY_DESKTOP, VAL_FONTSMOOTHINGTYPE, 1);
     gspv.uiFontSmoothingContrast = SpiLoadDWord(KEY_DESKTOP, VAL_FONTSMOOTHINGCONTRAST, 1400);
     gspv.uiFontSmoothingOrientation = SpiLoadDWord(KEY_DESKTOP, VAL_FONTSMOOTHINGORIENTATION, 1);
+    /* Modified 2026-12-04 for Afterglow for ReactOS (Liminal HQ): light hinting and stem darkening by default (SHELL-75, SHELL-77) */
+    gspv.uiFontHinting = SpiLoadDWord(KEY_DESKTOP, VAL_FONTHINTING, 1);
+    if (gspv.uiFontHinting > 2)
+        gspv.uiFontHinting = 1;
+    gspv.bFontStemDarkening = SpiLoadDWord(KEY_DESKTOP, VAL_STEMDARKENING, 1) != 0;
+    IntApplyFontProperties();
 #if (_WIN32_WINNT >= 0x0600)
     gspv.uiWheelScrollChars = SpiLoadInt(KEY_DESKTOP, VAL_SCRLLCHARS, 3);
 #endif

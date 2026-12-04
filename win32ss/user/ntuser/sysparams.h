@@ -126,6 +126,9 @@ typedef struct _SPIVALUES
     UINT uiFontSmoothingType;
     UINT uiFontSmoothingContrast;
     UINT uiFontSmoothingOrientation;
+    /* Modified 2026-12-04 for Afterglow for ReactOS (Liminal HQ): hinting of text (0 none, 1 light, 2 full) and stem darkening (SHELL-75) */
+    UINT uiFontHinting;
+    BOOL bFontStemDarkening;
     BOOL bDragFullWindows;
     BOOL bMenuDropAlign;
     DWORD dwMenuShowDelay;
