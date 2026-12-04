@@ -1,0 +1,234 @@
+# One job per check, so a pull request's checks list names exactly what passed or failed.
+#
+# (c) Copyright 2026 Liminal HQ, Scott Morris
+# SPDX-License-Identifier: Apache-2.0 OR MIT
+#
+# The build job follows ReactOS's own CI for gcc, i386, Release and DLL version 0x502 (the 0.4.16
+# release's configuration), with the toolchain pinned (scripts/ci-rosbe.sh) and ccache. It runs
+# on pull requests and by hand only: dispatch it on the default branch to warm the caches. A
+# release-sized build is slow when the toolchain cache is cold (RosBE compiles gcc 8.4) and
+# quick when it is warm.
+
+name: CI
+
+on:
+  pull_request:
+    branches:
+      - 'afterglow/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  markdown:
+    name: Markdown lint
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+
+      # Only our own documents: ReactOS's markdown keeps its own style.
+      - name: Run markdownlint-cli2
+        uses: DavidAnson/markdownlint-cli2-action@v24
+        with:
+          globs: |
+            README.md
+            AGENTS.md
+            CLAUDE.md
+            SPEC.md
+            docs/*.md
+            docs/licences/README.md
+            !docs/README.reactos.md
+            !docs/CONTRIBUTING.reactos.md
+
+  headers:
+    name: Licence headers
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+
+      - name: Check SPDX headers
+        run: bash scripts/check-headers.sh
+
+  banner:
+    name: Hero banner
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+
+      - name: Install SVG tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libxml2-utils librsvg2-bin fonts-dejavu-core fonts-liberation
+
+      # The runner image ships Google Chrome, which the text-fit pass drives headless.
+      - name: Check the banner
+        env:
+          BANNER_REQUIRE_RENDER: '1'
+        run: bash scripts/check-banner.sh
+
+  shellcheck:
+    name: Shell scripts
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+
+      - name: Run shellcheck
+        run: docker run --rm -v "${GITHUB_WORKSPACE}:/mnt" -w /mnt koalaman/shellcheck:stable scripts/*.sh
+
+  actionlint:
+    name: Workflows
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+
+      - name: Run actionlint
+        run: docker run --rm -v "${GITHUB_WORKSPACE}:/repo" -w /repo rhysd/actionlint:latest -color
+
+  build-i386:
+    name: Build i386 (gcc, Release)
+    runs-on: ubuntu-22.04
+    timeout-minutes: 300
+    env:
+      ARCH: i386
+      DLL_VERSION: '0x502'
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          path: src
+          persist-credentials: false
+
+      # RosBE is compiled with -march=native, so a toolchain is only good on the CPU family that made it.
+      - name: Describe the build host
+        id: host
+        run: |
+          {
+            echo "march-sha=$(gcc -march=native -Q --help=target | sha1sum | awk '{print $1}')"
+            echo "march=$(gcc -march=native -Q --help=target | grep -- '-march=  ' | awk '{print $NF}')"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Restore the RosBE toolchain
+        id: rosbe
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: RosBE-CI
+          key: rosbe-${{ runner.os }}-${{ steps.host.outputs.march-sha }}-${{ hashFiles('src/scripts/ci-rosbe.sh') }}
+
+      - name: Build the RosBE toolchain
+        if: steps.rosbe.outputs.cache-hit != 'true'
+        run: bash src/scripts/ci-rosbe.sh "${GITHUB_WORKSPACE}/RosBE-CI"
+
+      # Saved straight away, so a later failure in the build does not throw the toolchain away.
+      - name: Save the RosBE toolchain
+        if: steps.rosbe.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: RosBE-CI
+          key: ${{ steps.rosbe.outputs.cache-primary-key }}
+
+      - name: Install ccache
+        run: sudo apt-get install -y --no-install-recommends ccache
+
+      - name: Restore ccache
+        id: ccache
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ccache
+          key: ccache-gcc-i386-Release-0x502-${{ github.sha }}
+          restore-keys: |
+            ccache-gcc-i386-Release-0x502-
+
+      - name: Set ccache settings
+        env:
+          TOOLCHAIN_HASH: ${{ hashFiles('src/scripts/ci-rosbe.sh') }}
+        run: |
+          {
+            echo "CCACHE_BASEDIR=${GITHUB_WORKSPACE}"
+            echo "CCACHE_DIR=${GITHUB_WORKSPACE}/ccache"
+            echo "CCACHE_MAXSIZE=1G"
+            echo "CCACHE_SLOPPINESS=time_macros"
+            echo "CCACHE_COMPILERCHECK=string:${TOOLCHAIN_HASH}"
+          } >> "$GITHUB_ENV"
+
+      - name: Configure
+        run: |
+          echo "cmake -S ${GITHUB_WORKSPACE}/src -B ${GITHUB_WORKSPACE}/build -G Ninja -DCMAKE_TOOLCHAIN_FILE:FILEPATH=toolchain-gcc.cmake -DARCH:STRING=${ARCH} -DCMAKE_BUILD_TYPE=Release -DDLL_EXPORT_VERSION=${DLL_VERSION} -DENABLE_CCACHE=1" | "${GITHUB_WORKSPACE}/RosBE-CI/RosBE.sh" . 0 "${ARCH}"
+
+      - name: Build
+        run: echo "cmake --build ${GITHUB_WORKSPACE}/build -- -k0" | "${GITHUB_WORKSPACE}/RosBE-CI/RosBE.sh" . 0 "${ARCH}"
+
+      - name: Generate the boot CD
+        run: echo "cmake --build ${GITHUB_WORKSPACE}/build --target bootcd" | "${GITHUB_WORKSPACE}/RosBE-CI/RosBE.sh" . 0 "${ARCH}"
+
+      - name: Print ccache statistics
+        if: always()
+        run: ccache -s
+
+      # Saved even when the build failed, so a retry starts warm.
+      - name: Save ccache
+        if: always()
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ccache
+          key: ccache-gcc-i386-Release-0x502-${{ github.sha }}
+
+      - name: Describe the build
+        env:
+          HOST_MARCH: ${{ steps.host.outputs.march }}
+        run: |
+          mkdir -p artefacts
+          cp build/bootcd.iso artefacts/bootcd.iso
+          (cd artefacts && sha256sum bootcd.iso > SHA256SUMS)
+          {
+            echo "source: ${GITHUB_REPOSITORY}@${GITHUB_SHA}"
+            echo "configuration: gcc, ${ARCH}, Release, DLL version ${DLL_VERSION}"
+            echo "host cpu family: ${HOST_MARCH}"
+            echo "gcc: $(echo 'gcc --version | head -n 1' | "${GITHUB_WORKSPACE}/RosBE-CI/RosBE.sh" . 0 "${ARCH}" | tail -n 1)"
+          } > artefacts/BUILD-INFO.txt
+          {
+            echo "### Boot CD"
+            echo
+            echo '```'
+            cat artefacts/SHA256SUMS
+            ls -l artefacts/bootcd.iso
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      # ReactOS binaries stay short-lived: a pull request's artefact is for testing, not for release.
+      - name: Upload the boot CD
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: afterglow-bootcd-${{ github.sha }}
+          path: artefacts
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0
