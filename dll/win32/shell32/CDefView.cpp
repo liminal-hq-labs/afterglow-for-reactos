@@ -4,6 +4,9 @@
  *    Copyright 1998,1999    <juergen.schmied@debitel.net>
  *    Copyright 2022         Russell Johnson <russell.johnson@superdark.net>
  *
+ * Afterglow for ReactOS: changed by Liminal HQ, 2026-12-04, so that the view
+ * answers LVN_GETINFOTIP with an info tip (see CHANGES-AFTERGLOW.md)
+ *
  * This is the view visualizing the data provided by the shellfolder.
  * No direct access to data from pidls should be done from here.
  *
@@ -328,6 +331,7 @@ public:
     SFGAOF GetItemAttributes(PCUITEMID_CHILD pidl, UINT Query);
     SFGAOF GetItemAttributes(int i, UINT Query);
     void RefreshGhostedState();
+    HRESULT GetItemInfoTip(PCUITEMID_CHILD pidl, LPWSTR pszText, UINT cchText);
     PCUITEMID_CHILD _PidlByItem(int i);
     PCUITEMID_CHILD _PidlByItem(LVITEM& lvItem);
     int LV_FindItemByPidl(PCUITEMID_CHILD pidl);
@@ -2655,6 +2659,84 @@ SelectExtOnRename(void)
     return !!dwValue;
 }
 
+/*
+ * The text of an item's info tip: what its folder says through IQueryInfo if it implements it, else
+ * the comment column (which is the registered info tip of a virtual folder's items), else for files
+ * and folders the type, the date modified and the size, each under the column's own heading.
+ */
+HRESULT CDefView::GetItemInfoTip(PCUITEMID_CHILD pidl, LPWSTR pszText, UINT cchText)
+{
+    PCUITEMID_CHILD apidl[1] = { pidl };
+    CComPtr<IQueryInfo> pQueryInfo;
+    HRESULT hr = m_pSFParent->GetUIObjectOf(m_hWnd, 1, apidl, IID_NULL_PPV_ARG(IQueryInfo, &pQueryInfo));
+    if (SUCCEEDED(hr))
+    {
+        LPWSTR pszTip = NULL;
+        hr = pQueryInfo->GetInfoTip(0 /* QITIPF_DEFAULT */, &pszTip);
+        if (SUCCEEDED(hr) && pszTip)
+        {
+            hr = *pszTip ? StringCchCopyW(pszText, cchText, pszTip) : E_FAIL;
+            SHFree(pszTip);
+            if (SUCCEEDED(hr))
+                return hr;
+        }
+    }
+
+    if (!m_pSF2Parent)
+        return E_FAIL;
+
+    // The columns that make a file's tip, in the order they are shown
+    static const PROPID s_Order[] = { PID_STG_STORAGETYPE, PID_STG_WRITETIME, PID_STG_SIZE };
+    CStringW strLines[_countof(s_Order)];
+    for (UINT iColumn = 0; iColumn < 32; ++iColumn)
+    {
+        SHCOLUMNID scid;
+        if (FAILED(m_pSF2Parent->MapColumnToSCID(iColumn, &scid)))
+            break;
+
+        BOOL bComment = IsEqualGUID(scid.fmtid, FMTID_SummaryInformation) && scid.pid == PIDSI_COMMENTS;
+        UINT iLine = _countof(s_Order);
+        if (IsEqualGUID(scid.fmtid, FMTID_Storage))
+        {
+            for (UINT i = 0; i < _countof(s_Order); ++i)
+            {
+                if (s_Order[i] == scid.pid)
+                    iLine = i;
+            }
+        }
+        if (!bComment && iLine == _countof(s_Order))
+            continue;
+
+        SHELLDETAILS sdValue = { 0 }, sdHeading = { 0 };
+        WCHAR szValue[MAX_PATH] = L"", szHeading[MAX_PATH] = L"";
+        if (FAILED(m_pSF2Parent->GetDetailsOf(pidl, iColumn, &sdValue)) ||
+            FAILED(StrRetToBufW(&sdValue.str, pidl, szValue, _countof(szValue))) || !*szValue)
+        {
+            continue;
+        }
+
+        if (bComment)
+            return StringCchCopyW(pszText, cchText, szValue);
+
+        if (SUCCEEDED(m_pSF2Parent->GetDetailsOf(NULL, iColumn, &sdHeading)))
+            StrRetToBufW(&sdHeading.str, NULL, szHeading, _countof(szHeading));
+        strLines[iLine].Format(L"%s: %s", szHeading, szValue);
+    }
+
+    CStringW strTip;
+    for (UINT i = 0; i < _countof(s_Order); ++i)
+    {
+        if (strLines[i].IsEmpty())
+            continue;
+        if (!strTip.IsEmpty())
+            strTip += L"\n";
+        strTip += strLines[i];
+    }
+    if (strTip.IsEmpty())
+        return E_FAIL;
+    return StringCchCopyW(pszText, cchText, strTip);
+}
+
 LRESULT CDefView::OnNotify(UINT uMsg, WPARAM wParam, LPARAM lParam, BOOL &bHandled)
 {
     UINT             CtlID;
@@ -2731,6 +2813,25 @@ LRESULT CDefView::OnNotify(UINT uMsg, WPARAM wParam, LPARAM lParam, BOOL &bHandl
                 hr = _DoFolderViewCB(SFVM_COLUMNCLICK, foldercol, 0);
             if (hr != S_OK)
                 _Sort(lpnmlv->iSubItem);
+            break;
+        }
+        case LVN_GETINFOTIPW:
+        {
+            // An info tip for the item under the pointer, unless Folder Options turned info tips off, when the text is
+            // emptied so that no tip shows.
+            NMLVGETINFOTIPW *pInfoTip = (NMLVGETINFOTIPW *)lpnmh;
+            SHELLSTATE ss = { 0 };
+            SHGetSetSettings(&ss, SSF_SHOWINFOTIP, FALSE);
+            if (ss.fShowInfoTip)
+            {
+                pidl = _PidlByItem(pInfoTip->iItem);
+                if (pidl)
+                    GetItemInfoTip(pidl, pInfoTip->pszText, pInfoTip->cchTextMax);
+            }
+            else
+            {
+                pInfoTip->pszText[0] = UNICODE_NULL;
+            }
             break;
         }
         case LVN_GETDISPINFOA:

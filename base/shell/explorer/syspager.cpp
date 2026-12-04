@@ -4,6 +4,10 @@
  * Copyright 2006 - 2007 Thomas Weidenmueller <w3seek@reactos.org>
  * Copyright 2018 Ged Murphy <gedmurphy@reactos.org>
  *
+ * Afterglow for ReactOS: changed by Liminal HQ, 2026-12-04, so that balloon tips
+ * honour the EnableBalloonTips setting and the policy that turns them off
+ * (see CHANGES-AFTERGLOW.md)
+ *
  * This library is free software; you can redistribute it and/or
  * modify it under the terms of the GNU Lesser General Public
  * License as published by the Free Software Foundation; either
@@ -556,12 +560,35 @@ bool CBalloonQueue::OnTimer(int timerId)
     return true;
 }
 
+/*
+ * Balloon tips are on unless the user turned them off (EnableBalloonTips = 0 under
+ * HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced) or a policy did
+ * (TaskbarNoNotification = 1 under HKCU\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer).
+ * A missing value means on. It is read each time, so a change takes effect at once.
+ */
+static BOOL AreBalloonTipsEnabled()
+{
+    DWORD dwData = 0, cbData = sizeof(dwData);
+
+    if (SHGetValueW(HKEY_CURRENT_USER, L"Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer",
+                    L"TaskbarNoNotification", NULL, &dwData, &cbData) == ERROR_SUCCESS && dwData != 0)
+    {
+        return FALSE;
+    }
+
+    return SHRegGetBoolUSValueW(L"Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+                                L"EnableBalloonTips", FALSE, TRUE);
+}
+
 void CBalloonQueue::UpdateInfo(InternalIconData * notifyItem)
 {
     size_t len = 0;
     HRESULT hr = StringCchLength(notifyItem->szInfo, _countof(notifyItem->szInfo), &len);
     if (SUCCEEDED(hr) && len > 0)
     {
+        if (!AreBalloonTipsEnabled())
+            return;
+
         Info info(notifyItem);
 
         // If m_current == notifyItem, we want to replace the previous balloon even if there is a queue.
