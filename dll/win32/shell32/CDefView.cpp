@@ -2817,8 +2817,8 @@ LRESULT CDefView::OnNotify(UINT uMsg, WPARAM wParam, LPARAM lParam, BOOL &bHandl
         }
         case LVN_GETINFOTIPW:
         {
-            // An info tip for the item under the pointer, unless Folder Options turned info tips off. With them off, the
-            // list view's own tip for a name that does not fit stays, and a name that fits gets none.
+            // An info tip for the item under the pointer, unless Folder Options turned info tips off, when the text is
+            // emptied so that no tip shows.
             NMLVGETINFOTIPW *pInfoTip = (NMLVGETINFOTIPW *)lpnmh;
             SHELLSTATE ss = { 0 };
             SHGetSetSettings(&ss, SSF_SHOWINFOTIP, FALSE);
@@ -2828,7 +2828,7 @@ LRESULT CDefView::OnNotify(UINT uMsg, WPARAM wParam, LPARAM lParam, BOOL &bHandl
                 if (pidl)
                     GetItemInfoTip(pidl, pInfoTip->pszText, pInfoTip->cchTextMax);
             }
-            else if (pInfoTip->dwFlags & LVGIT_UNFOLDED)
+            else
             {
                 pInfoTip->pszText[0] = UNICODE_NULL;
             }
