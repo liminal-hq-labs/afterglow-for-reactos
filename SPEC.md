@@ -75,6 +75,9 @@ Decisions in `docs/decisions.md` are numbered by area prefix (`ART`, `BOOT`, `SE
 | DLL export version | `0x502` | Windows Server 2003 exports, as the release uses. |
 | Build type | Release | |
 | Afterglow commit | `fcf4a2e6e399e9b38b1c1547ec4607113d7bfb14` | The afterglow-themes commit the art is rendered from, set in `assets/afterglow/art.toml`. |
+| Desktop version text | Off | `DisplayVersion` is `0` in `hivesft.inf` (SHELL-10). Safe mode still shows it. |
+| Product name | `ReactOS (Afterglow)` | `ProductName` in `hivesft.inf` (SHELL-11); `winver` and `ver` read it. |
+| 3D Text saver text | `Afterglow` | `Text3D` `DisplayString` in `hivedef.inf` (SHELL-12). |
 
 ## Security and privacy
 
