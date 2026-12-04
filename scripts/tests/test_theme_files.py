@@ -97,5 +97,35 @@ class PreviewTests(unittest.TestCase):
 		self.assertEqual(len(set(ids)), 10)
 
 
+class PickerTests(unittest.TestCase):
+	"""The Themes[] table of Setup's Appearance page names files and resources that exist."""
+
+	def setUp(self):
+		self.wizard = (ROOT / "dll" / "win32" / "syssetup" / "wizard.c").read_text(encoding="utf-8")
+		self.rc = (ROOT / "dll" / "win32" / "syssetup" / "lang" / "en-US.rc").read_text(encoding="utf-8")
+
+	def test_every_theme_file_in_the_table_exists(self):
+		files = re.findall(r'L"themes\\\\afterglow\\\\([\w-]+\.theme)"', self.wizard)
+		self.assertEqual(sorted(files), sorted(f.name for f in THEMES.glob("*.theme")))
+
+	def test_the_palettes_come_in_the_owners_order_and_classic_is_last(self):
+		names = re.findall(r"^    \{ (IDS_\w+), \{$", self.wizard, re.M)
+		self.assertEqual(names, ["IDS_DUSK", "IDS_EMBER", "IDS_AURORA", "IDS_GRAPHITE", "IDS_INDIGO", "IDS_CLASSIC"])
+		self.assertRegex(self.wizard, r"\{ IDS_CLASSIC, \{\n\s+\{ MAKEINTRESOURCE\(IDB_CLASSIC\), NULL \},")
+
+	def test_every_name_is_a_string_in_every_language(self):
+		for path in (ROOT / "dll" / "win32" / "syssetup" / "lang").glob("*.rc"):
+			text = path.read_text(encoding="utf-8-sig")
+			for name in ["Dusk", "Ember", "Aurora", "Graphite", "Indigo"]:
+				self.assertIn(f'IDS_{name.upper()} "{name}"', text, path.name)
+			for control in ["IDC_THEMELIST", "IDC_THEMEDARK", "IDC_THEMELIGHT", "IDC_THEMEPREVIEW"]:
+				self.assertIn(control, text, path.name)
+
+	def test_the_previews_the_table_uses_are_resources(self):
+		rc = (ROOT / "dll" / "win32" / "syssetup" / "syssetup.rc").read_text(encoding="utf-8")
+		for resource in set(re.findall(r"MAKEINTRESOURCE\((IDB_\w+)\)", self.wizard)):
+			self.assertIsNotNone(re.search(rf"^{resource} BITMAP ", rc, re.M), resource)
+
+
 if __name__ == "__main__":
 	unittest.main()
