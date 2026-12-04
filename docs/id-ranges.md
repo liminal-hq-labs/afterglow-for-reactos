@@ -40,6 +40,12 @@ Status: **reserved** (no rows in `decisions.md` yet), **in use** (some rows are 
 | CI-10 to CI-12 | qemu-evidence | in use | [decisions.md](decisions.md) |
 | CI-13 | ci-gate-fix | in use | [id-ranges.toml](id-ranges.toml) |
 
+## SHELL
+
+| Range | Owner | Status | Source |
+|---|---|---|---|
+| SHELL-1 to SHELL-3 | volume-control | in use | [id-ranges.toml](id-ranges.toml) |
+
 ## Grandfathered ids
 
 Ids that `decisions.md` already used outside every block when the registry began. They stay as they are; a new id outside a block is an error.

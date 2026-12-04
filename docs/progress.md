@@ -2,6 +2,22 @@
 
 A phase log, newest first. Each entry says what is done and what is next, so a fresh agent can resume from this file.
 
+## 2026-12-04 — Volume Control shows the master line
+
+### Done
+
+- `base/applications/sndvol32/dialog.c` and `sndvol32.c`: with no saved line choice, the destination (master) line is shown in the window and ticked in Properties (SHELL-1, CORE-18285). The `else` of `ReadLineConfig` now decides by `Line->dwLineID == LineID`; a saved choice is untouched.
+
+### Not verified
+
+- Not compiled or run here. Whether the live environment loads the AC'97 driver is unknown.
+- `CHANGES-AFTERGLOW.md` does not exist on this branch (PR #9 creates it), so no row was added.
+
+### Next
+
+- Add the two `CHANGES-AFTERGLOW.md` rows (`dialog.c`, `sndvol32.c`) once PR #9 has merged.
+- QEMU with `-device AC97`: Start, Run, `sndvol32`, expect one "Master Volume" line.
+
 ## 2026-12-04 — frame capture tool
 
 ### Done
