@@ -9,6 +9,62 @@
   },
   "files": [
     {
+      "path": "base/applications/mspaint/img/airbrush.cur",
+      "from": "desktop/pointers/afterglow-paint-airbrush.cur",
+      "sha256": "d152892d67f1e3f40d06fa2675cda896c613cebc6a42b229fdfe48ca723d96b7",
+      "upstream_sha256": "db5bb9713ae83613086abec9e654a8b6819c157d5e077e3c26e936247bffcd53",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "LGPL-2.0-or-later"
+    },
+    {
+      "path": "base/applications/mspaint/img/color.cur",
+      "from": "desktop/pointers/afterglow-paint-picker.cur",
+      "sha256": "69078a41f6f40976dc383042a8cd9c81ba1552d65fe37c63de28c133a22342be",
+      "upstream_sha256": "d5cbf73fb3d32b54afe56297d0f481801783d5f0cf803d7ac33c90434b2429b5",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "LGPL-2.0-or-later"
+    },
+    {
+      "path": "base/applications/mspaint/img/fill.cur",
+      "from": "desktop/pointers/afterglow-paint-fill.cur",
+      "sha256": "0ae1863d85f28125112b8e215efb268b48afa5449e7c4cd40abca51cbd3ec80c",
+      "upstream_sha256": "d8aab094ee72057acee57f6831a010e3c51e3c9055af2ba4a5c53bfc7eeff6d2",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "LGPL-2.0-or-later"
+    },
+    {
+      "path": "base/applications/mspaint/img/handdrag.cur",
+      "from": "desktop/pointers/afterglow-grab.cur",
+      "sha256": "aeecca7ae871b62edebeb412fd7a72699dcbfb132e7ffc48ad049a83d38a0cff",
+      "upstream_sha256": "48d35ba66a7abaa6454a743280bdffa7f5fc9df0e620e0136d8f428dc448f727",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "LGPL-2.0-or-later"
+    },
+    {
+      "path": "base/applications/mspaint/img/pen.cur",
+      "from": "desktop/pointers/afterglow-paint-pencil.cur",
+      "sha256": "a7cfa2b0671945f6a182f0376d93711355f3a9d78b011cec987e4c4fa5239f00",
+      "upstream_sha256": "1ed1b096978f3cebb379ca074dd4c7ae5545b532d46382073b75928ff8e1cb68",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "LGPL-2.0-or-later"
+    },
+    {
+      "path": "base/applications/mspaint/img/zoom.cur",
+      "from": "desktop/pointers/afterglow-zoom.cur",
+      "sha256": "14a351ff9f978086ccd91e815d8cd860da184b38b3c723c0f7328556ad645984",
+      "upstream_sha256": "96f0a7971b53e91189ddb96aecfb306f5ac9c0b2865b369c18f27be7360ef663",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "LGPL-2.0-or-later"
+    },
+    {
+      "path": "base/applications/wordpad/res/zoom.cur",
+      "from": "desktop/pointers/afterglow-zoom.cur",
+      "sha256": "14a351ff9f978086ccd91e815d8cd860da184b38b3c723c0f7328556ad645984",
+      "upstream_sha256": "56768531b1f35ff1bc4d4f82c269076f19f344b0ffc7307be58bd3bb62650de1",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "LGPL-2.1-or-later"
+    },
+    {
       "path": "base/setup/reactos/res/header.bmp",
       "from": "desktop/setup/setup-header.bmp",
       "sha256": "26f274fd4138563f09818a27e7085072ad5791ed3bb43d441f80291df6ec9000",
@@ -729,6 +785,38 @@
       "module_licence": "LGPL-2.1-or-later"
     },
     {
+      "path": "dll/win32/comctl32/idc_copy.cur",
+      "from": "desktop/pointers/afterglow-drag-copy.cur",
+      "sha256": "fa23853fc675a967b92a3e3161893bdc9d392a64cc87ab9f0fa9bb5ef5230a77",
+      "upstream_sha256": "3f728242aa07dda2cbd5360f80fcaac1f4b774a60cde4d66ef637dd01a364817",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "LGPL-2.1-or-later"
+    },
+    {
+      "path": "dll/win32/comctl32/idc_divider.cur",
+      "from": "desktop/pointers/afterglow-divider.cur",
+      "sha256": "c898e235eb67ffe81993a08f94b3e2c09f14431e3b018caffe8cc36281da355f",
+      "upstream_sha256": "2e3a2c34cc9728cb3c1915e1c778fd0d63d46ac8e238c90726c96e4a31042357",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "LGPL-2.1-or-later"
+    },
+    {
+      "path": "dll/win32/comctl32/idc_divideropen.cur",
+      "from": "desktop/pointers/afterglow-divider-open.cur",
+      "sha256": "901260cc2b7a20117a6c8f431d6c2242aba354e0e68cf8c5658032158b5fc05b",
+      "upstream_sha256": "6e6fcb1e75e13f76e8a4753a2b1b00a566cf28fe9f329c5a15ed803925391650",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "LGPL-2.1-or-later"
+    },
+    {
+      "path": "dll/win32/comctl32/idc_movebutton.cur",
+      "from": "desktop/pointers/afterglow-move-button.cur",
+      "sha256": "19b67108baf916c1f6b311722ee711e22fa2c8e4bac88245034634ad8b03b213",
+      "upstream_sha256": "44255187b67984fccab58a78965d0655f2ff779af0daef6c7cd09d03f1c3b4b4",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "LGPL-2.1-or-later"
+    },
+    {
       "path": "dll/win32/imageres/res/showdesktop.ico",
       "from": "desktop/icons/ico/showdesktop.ico",
       "sha256": "405660030fe6218e638c3d05c0bb2e464e669f764571b8a8d2ec4900062b74e5",
@@ -777,6 +865,46 @@
       "module_licence": "GPL-2.0-or-later"
     },
     {
+      "path": "dll/win32/ole32/drag_copy.cur",
+      "from": "desktop/pointers/afterglow-drag-copy.cur",
+      "sha256": "fa23853fc675a967b92a3e3161893bdc9d392a64cc87ab9f0fa9bb5ef5230a77",
+      "upstream_sha256": "c448fa4055949ea03090190c67d1275053fe0b0f7367687f146a66f4b15c8770",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "LGPL-2.1-or-later"
+    },
+    {
+      "path": "dll/win32/ole32/drag_link.cur",
+      "from": "desktop/pointers/afterglow-drag-link.cur",
+      "sha256": "dcd81949992f5ce45cab1bf94ce9859f5dc35a14588a6381dddd3dd854344e56",
+      "upstream_sha256": "956adaf1f98d4b6d5a8ef27f74658c7b8724f5d94c6f30fa297b60dbdf66332a",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "LGPL-2.1-or-later"
+    },
+    {
+      "path": "dll/win32/ole32/drag_move.cur",
+      "from": "desktop/pointers/afterglow-drag-move.cur",
+      "sha256": "41efcd05a52c9a527fd8f49449824a16a63457a00fb8207465422177cca30948",
+      "upstream_sha256": "2533bf8594b062414473e155a0daf26c01197d525138db58be0738bb04735bc6",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "LGPL-2.1-or-later"
+    },
+    {
+      "path": "dll/win32/ole32/nodrop.cur",
+      "from": "desktop/pointers/afterglow-no.cur",
+      "sha256": "5ec512c6d07e70253cf4b2dfbc6d761ea2f2765f73bcd27664df881a801bdf9c",
+      "upstream_sha256": "72b31aa72e650058a40dbf6bb8b6c1969d4748a0f7b7f4009fd48591d2b514c8",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "LGPL-2.1-or-later"
+    },
+    {
+      "path": "dll/win32/riched20/ocr_reverse.cur",
+      "from": "desktop/pointers/afterglow-arrow-reverse.cur",
+      "sha256": "610bfddba18de732430c5338891aedbc5d3f8a38837c9960d1d71fdc0c47d752",
+      "upstream_sha256": "d68446cc26b2d79409ab6114c75054e55bc6bc1a94ca90e64c65f68ad88e8433",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "LGPL-2.1-or-later"
+    },
+    {
       "path": "dll/win32/shell32/res/bitmaps/dlg_bg.bmp",
       "from": "desktop/dialogs/shutdown-bg.bmp",
       "sha256": "49179401b16ebe9309482b398fa4be5494d16664c81445707b12628649b09cde",
@@ -823,6 +951,14 @@
       "upstream_sha256": "6ed41de156838be7de4e63d057ac12e545bd035621d72a8b82c63e1f5629129a",
       "licence": "Apache-2.0 OR MIT",
       "module_licence": "GPL-2.0-or-later"
+    },
+    {
+      "path": "dll/win32/shimgvw/res/handdrag.cur",
+      "from": "desktop/pointers/afterglow-grab.cur",
+      "sha256": "aeecca7ae871b62edebeb412fd7a72699dcbfb132e7ffc48ad049a83d38a0cff",
+      "upstream_sha256": "48d35ba66a7abaa6454a743280bdffa7f5fc9df0e620e0136d8f428dc448f727",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0"
     },
     {
       "path": "dll/win32/syssetup/resources/header.bmp",
@@ -1185,6 +1321,14 @@
       "module_licence": "GPL-2.0-or-later"
     },
     {
+      "path": "win32ss/user/user32/resources/ocr_cdautostart.cur",
+      "from": "desktop/pointers/afterglow-autostart.cur",
+      "sha256": "a9b3879ad4c510fa12123d9a92973b393ee871792e8d693942d7d06b06522a3e",
+      "upstream_sha256": "713e0d9a5a4017481cd401ca15ff77f8f231a49ff8bffccfac8565e642b8aa85",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
       "path": "win32ss/user/user32/resources/ocr_cross.cur",
       "from": "desktop/pointers/afterglow-cross.cur",
       "sha256": "34ce701b74a9997c03de0ca6762314f8288f7d6452120ea02c39c9d4ec32b4a3",
@@ -1217,6 +1361,14 @@
       "module_licence": "GPL-2.0-or-later"
     },
     {
+      "path": "win32ss/user/user32/resources/ocr_icon.cur",
+      "from": "desktop/pointers/afterglow-icon.cur",
+      "sha256": "b3a83a837c9d01bbb3184aac123792da885a858fb4465300e7e2cda115f44dbf",
+      "upstream_sha256": "239608bc5082376a002a95c0dda3fb24d71389912dbbc3d8ef26d2cb519640cb",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
       "path": "win32ss/user/user32/resources/ocr_no.cur",
       "from": "desktop/pointers/afterglow-no.cur",
       "sha256": "5ec512c6d07e70253cf4b2dfbc6d761ea2f2765f73bcd27664df881a801bdf9c",
@@ -1229,6 +1381,22 @@
       "from": "desktop/pointers/afterglow-arrow.cur",
       "sha256": "48f928da85720ed10c014cb645818b3d76f6dd26c7db7d8f401d5643087fcd65",
       "upstream_sha256": "49c37ccd94cf9b23bc354221fc76735798ab3200ec9371ecdc7dc57b4d3a7cc2",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
+      "path": "win32ss/user/user32/resources/ocr_pen.cur",
+      "from": "desktop/pointers/afterglow-pen.cur",
+      "sha256": "729f8a106a7b521fd1a3db1396166b033028581cc0a60c1b5945c17078e39bd2",
+      "upstream_sha256": "e25c12cf39d2af0ca445a32e2b95c79f2114562ac7d7cdd478be325c5b78c70c",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
+      "path": "win32ss/user/user32/resources/ocr_size.cur",
+      "from": "desktop/pointers/afterglow-move.cur",
+      "sha256": "d52d8e8d2eb9ba3f1f330196128d4f2d8a9b14ebfbcd8b998c68150824a767e7",
+      "upstream_sha256": "cd84d5336c286644ef576976898c8770d4c839c7475a60bf8c9d321509b841a4",
       "licence": "Apache-2.0 OR MIT",
       "module_licence": "GPL-2.0-or-later"
     },

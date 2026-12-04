@@ -188,6 +188,7 @@ Decisions in `docs/decisions.md` are numbered by area prefix (`ART`, `BOOT`, `SE
 | Compiler and architecture | gcc, i386 | Matches the 0.4.16 release's primary build. |
 | DLL export version | `0x502` | Windows Server 2003 exports, as the release uses. |
 | Build type | Release | |
+| Pointers | Afterglow's, in every slot | The 14 standard pointers (SHELL-38) and 21 more files for the slots ReactOS draws from its own resources: Handwriting, icon, move, drag and drop, column dividers, the rich edit margin arrow, Paint's six tools, WordPad's zoom and the image viewer's pan (ART-25). |
 | Optional files | Wine Gecko 2.40, WineVDM, Droid Sans Fallback | Fetched in the build job by `scripts/fetch-optional.py` from `assets/afterglow/optional.toml` (size and SHA-256 checked) and put on the disc, so Setup's second stage installs Gecko and WineVDM and the live disc has the font (REL-31, CI-21). They are not Liminal HQ's and keep their licences (`docs/licences/README.md`). |
 | rosapps | On | `-DENABLE_ROSAPPS=1` in `scripts/ci-build.sh` (REL-26), as on the official disc, without its eight screen savers (REL-27). `ENABLE_ROSTESTS` and `ENABLE_ROSAPPS_TEMPLATES` stay off. |
 | Language and keyboard | English (Canada), US | Setup and the live session start there (SETUP-27, SETUP-29); the user interface stays English. 24-hour time and `yyyy-MM-dd` dates follow English (Canada) (SETUP-28). |
