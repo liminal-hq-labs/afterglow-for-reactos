@@ -23,6 +23,8 @@
  * PROGRAMMERS: Thomas Weidenmueller <w3seek@reactos.com>
  */
 
+/* Modified 2026-12-04 for Afterglow for ReactOS (Liminal HQ): Properties ticks the same line as the window when no choice is saved. */
+
 #include "sndvol32.h"
 
 #include <shellapi.h>

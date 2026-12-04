@@ -5,6 +5,8 @@
  * PROGRAMMERS: Johannes Anderwald
  */
 
+/* Modified 2026-12-04 for Afterglow for ReactOS (Liminal HQ): the window shows only the master line when no choice is saved. */
+
 #include "sndvol32.h"
 
 
