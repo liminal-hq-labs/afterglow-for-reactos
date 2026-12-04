@@ -29,7 +29,7 @@ prefix = "SETUP"
 first = 1
 last = 9
 owner = "Setup stack"
-status = "reserved"
+status = "in use"
 source = "docs/decisions.md#numbering"
 
 [[block]]
@@ -251,5 +251,13 @@ prefix = "SHELL"
 first = 45
 last = 48
 owner = "desktop-media"
+status = "in use"
+source = "docs/id-ranges.toml"
+
+[[block]]
+prefix = "BOOT"
+first = 22
+last = 23
+owner = "menu-debug"
 status = "in use"
 source = "docs/id-ranges.toml"
