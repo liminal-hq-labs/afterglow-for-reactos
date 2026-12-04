@@ -12,6 +12,7 @@
  */
 
 /* Modified 2026-12-04 for Afterglow for ReactOS (Liminal HQ): new computers are named AFTERGLOW- plus five random characters. */
+/* Modified 2026-12-04 for Afterglow for ReactOS (Liminal HQ): EnableVisualTheme reads the colour scheme, the size and the wallpaper of a .theme file (SETUP-32, SETUP-33). */
 /* Modified 2026-12-04 for Afterglow for ReactOS (Liminal HQ): the Appearance page selects and scrolls to the theme the setup INF names, and lists Afterglow. */
 
 /* INCLUDES *****************************************************************/
@@ -1459,6 +1460,45 @@ RunControlPanelApplet(HWND hwnd, PCWSTR pwszCPLParameters)
 }
 
 
+/*
+ * Writes the [Control Panel\Desktop] values of a .theme file (Wallpaper,
+ * TileWallpaper, WallpaperStyle) to the current user's desktop settings.
+ * A value the file does not have is left as it is.
+ */
+static VOID
+ApplyThemeWallpaper(
+    _In_ PCWSTR ThemeFile)
+{
+    static const struct { PCWSTR Name; DWORD Type; } Values[] =
+    {
+        { L"Wallpaper", REG_SZ }, /* userinit reads only REG_SZ and expands the variables itself */
+        { L"TileWallpaper", REG_SZ },
+        { L"WallpaperStyle", REG_SZ },
+    };
+    WCHAR szValue[MAX_PATH];
+    HKEY hKey;
+    UINT i;
+
+    if (RegCreateKeyExW(HKEY_CURRENT_USER, L"Control Panel\\Desktop", 0, NULL, 0,
+                        KEY_SET_VALUE, NULL, &hKey, NULL) != ERROR_SUCCESS)
+    {
+        return;
+    }
+
+    for (i = 0; i < _countof(Values); i++)
+    {
+        if (!GetPrivateProfileStringW(L"Control Panel\\Desktop", Values[i].Name, NULL,
+                                      szValue, _countof(szValue), ThemeFile) || !*szValue)
+        {
+            continue;
+        }
+        RegSetValueExW(hKey, Values[i].Name, 0, Values[i].Type, (const BYTE *)szValue,
+                       (wcslen(szValue) + 1) * sizeof(WCHAR));
+    }
+
+    RegCloseKey(hKey);
+}
+
 VOID
 EnableVisualTheme(
     _In_opt_ HWND hwndParent,
@@ -1467,6 +1507,11 @@ EnableVisualTheme(
     enum { THEME_FILE, STYLE_FILE, UNKNOWN } fType;
     WCHAR szPath[MAX_PATH]; // Expanded path of the file to use.
     WCHAR szStyleFile[MAX_PATH];
+    WCHAR szThemeFile[MAX_PATH]; // The .theme file itself, when one is given.
+    WCHAR szColor[MAX_PATH];
+    WCHAR szSize[MAX_PATH];
+
+    szThemeFile[0] = szColor[0] = szSize[0] = UNICODE_NULL;
 
     fType = THEME_FILE; // Default to Classic theme.
     if (ThemeFile)
@@ -1507,11 +1552,19 @@ EnableVisualTheme(
 
     if (ThemeFile && (fType == THEME_FILE))
     {
+        StringCchCopyW(szThemeFile, _countof(szThemeFile), ThemeFile);
+
         /* Retrieve the visual style specified in the theme file.
          * If none, fall back to the classic theme. */
         if (GetPrivateProfileStringW(L"VisualStyles", L"Path", NULL,
                                      szStyleFile, _countof(szStyleFile), ThemeFile) && *szStyleFile)
         {
+            /* The colour scheme and the size inside the style, if the file names them */
+            GetPrivateProfileStringW(L"VisualStyles", L"ColorStyle", NULL,
+                                     szColor, _countof(szColor), szThemeFile);
+            GetPrivateProfileStringW(L"VisualStyles", L"Size", NULL,
+                                     szSize, _countof(szSize), szThemeFile);
+
             /* Expand the path if possible */
             ThemeFile = szStyleFile;
             if (ExpandEnvironmentStringsW(ThemeFile, szPath, _countof(szPath)) != 0)
@@ -1533,12 +1586,28 @@ EnableVisualTheme(
         PCWSTR format = L"desk.cpl,,2 /Action:ActivateMSTheme /file:\"%s\"";
 
         StringCchPrintfW(wszParams, _countof(wszParams), format, ThemeFile);
+        if (*szColor)
+        {
+            StringCchCatW(wszParams, _countof(wszParams), L" /color:\"");
+            StringCchCatW(wszParams, _countof(wszParams), szColor);
+            StringCchCatW(wszParams, _countof(wszParams), L"\"");
+        }
+        if (*szSize)
+        {
+            StringCchCatW(wszParams, _countof(wszParams), L" /size:\"");
+            StringCchCatW(wszParams, _countof(wszParams), szSize);
+            StringCchCatW(wszParams, _countof(wszParams), L"\"");
+        }
         RunControlPanelApplet(hwndParent, wszParams);
     }
     else
     {
         RunControlPanelApplet(hwndParent, L"desk.cpl,,2 /Action:ActivateMSTheme");
     }
+
+    /* The wallpaper of the theme file, for the user's desktop. It is read when the user logs on. */
+    if (*szThemeFile)
+        ApplyThemeWallpaper(szThemeFile);
 }
 
 
