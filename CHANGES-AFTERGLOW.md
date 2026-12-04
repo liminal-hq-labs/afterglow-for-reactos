@@ -21,13 +21,13 @@ Add a row in the same commit as any change to a ReactOS file.
 | `base/setup/reactos/res/header.bmp` | Replaced with Afterglow's 49 x 49 Setup header mark (SETUP-10) | 2026-12-04 |
 | `dll/win32/syssetup/resources/watermark.bmp` | Replaced with Afterglow's 164 x 400 24-bit Setup watermark (SETUP-10, SETUP-11) | 2026-12-04 |
 | `dll/win32/syssetup/resources/header.bmp` | Replaced with Afterglow's 49 x 49 Setup header mark (SETUP-10) | 2026-12-04 |
-| `dll/win32/syssetup/resources/reactos.bmp` | Replaced with Afterglow's 413 x 72 status banner (SETUP-10) | 2026-12-04 |
+| `dll/win32/syssetup/resources/reactos.bmp` | Replaced with Afterglow's 413 x 72 status banner, with Afterglow's copyright line beside ReactOS's at the right of the dark band (SETUP-10, ART-16) | 2026-12-04 |
 | `dll/win32/syssetup/resources/line.bmp` | Replaced with Afterglow's 413 x 5 rule (SETUP-10) | 2026-12-04 |
 | `base/system/userinit/res/rosbitmap.bmp` | Replaced with Afterglow's 320 x 159 live-disc logo (SETUP-10) | 2026-12-04 |
 | `base/system/userinit/res/rosbitmap_mask.bmp` | Replaced with the matching 320 x 159 alpha mask (SETUP-10) | 2026-12-04 |
-| `dll/win32/msgina/resources/reactos.bmp` | Replaced with Afterglow's 413 x 72 About banner, the logon and status box banner (SHELL-32) | 2026-12-04 |
+| `dll/win32/msgina/resources/reactos.bmp` | Replaced with Afterglow's 413 x 72 About banner, the logon and status box banner, with Afterglow's copyright line beside ReactOS's (SHELL-32, ART-16) | 2026-12-04 |
 | `dll/win32/msgina/resources/line.bmp` | Replaced with Afterglow's 413 x 5 rule (SHELL-32) | 2026-12-04 |
-| `dll/win32/shell32/res/bitmaps/reactos.bmp` | Replaced with Afterglow's 413 x 72 About banner (SHELL-33) | 2026-12-04 |
+| `dll/win32/shell32/res/bitmaps/reactos.bmp` | Replaced with Afterglow's 413 x 72 About banner, with Afterglow's copyright line beside ReactOS's (SHELL-33, ART-16) | 2026-12-04 |
 | `dll/win32/shell32/res/bitmaps/line.bmp` | Replaced with Afterglow's 413 x 5 rule (SHELL-33) | 2026-12-04 |
 | `dll/win32/msgina/resources/dlg_bg.bmp` | Replaced with Afterglow's 312 x 198 Shut Down background (SHELL-34) | 2026-12-04 |
 | `dll/win32/msgina/resources/reactos_flag.bmp` | Replaced with Afterglow's 48 x 40 Shut Down mark (SHELL-34) | 2026-12-04 |
