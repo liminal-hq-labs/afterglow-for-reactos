@@ -2,6 +2,20 @@
 
 A phase log, newest first. Each entry says what is done and what is next, so a fresh agent can resume from this file.
 
+## 2026-12-04 — ISO label and publisher
+
+### Done
+
+- `boot/boot_images.cmake`: the volume ID and set ID are `Afterglow`, and the publisher and preparer are `Liminal HQ Labs (unofficial ReactOS remaster)`, for `bootcd`, `bootcdregtest` and `livecd`. Decisions REL-1 and REL-2.
+
+### Not verified
+
+- No ISO was built. The strings reach `mkisofs` through a `VERBATIM` command and the stock publisher already had a space, but the parentheses are unproven until CI builds.
+
+### Next
+
+- With the ISO: `isoinfo -d -i bootcd.iso` for the four fields, a live boot and a text-mode Setup start.
+
 ## 2026-12-04 — Setup and live first-page art
 
 ### Done

@@ -104,6 +104,8 @@ Decisions in `docs/decisions.md` are numbered by area prefix (`ART`, `BOOT`, `SE
 | Desktop version text | Off | `DisplayVersion` is `0` in `hivesft.inf` (SHELL-10). Safe mode still shows it. |
 | Product name | `ReactOS (Afterglow)` | `ProductName` in `hivesft.inf` (SHELL-11); `winver` and `ver` read it. |
 | 3D Text saver text | `Afterglow` | `Text3D` `DisplayString` in `hivedef.inf` (SHELL-12). |
+| ISO volume ID and set ID | `Afterglow` | The disc's label, set in `boot/boot_images.cmake` (REL-1). |
+| ISO publisher and preparer | `Liminal HQ Labs (unofficial ReactOS remaster)` | Says who built the disc and that it is not ReactOS's own (REL-2). |
 | Setup art | Afterglow (Dusk) | The Setup and live first-page bitmaps are Afterglow's renders, not ReactOS's. |
 
 ## Security and privacy

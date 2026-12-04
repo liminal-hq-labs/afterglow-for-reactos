@@ -115,7 +115,7 @@ prefix = "REL"
 first = 1
 last = 4
 owner = "setup-dress"
-status = "reserved"
+status = "in use"
 source = "docs/id-ranges.toml"
 
 [[block]]

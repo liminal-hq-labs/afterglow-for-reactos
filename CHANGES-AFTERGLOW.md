@@ -24,3 +24,4 @@ Add a row in the same commit as any change to a ReactOS file.
 | `dll/win32/syssetup/resources/line.bmp` | Replaced with Afterglow's 413 x 5 rule (SETUP-10) | 2026-12-04 |
 | `base/system/userinit/res/rosbitmap.bmp` | Replaced with Afterglow's 320 x 159 live-disc logo (SETUP-10) | 2026-12-04 |
 | `base/system/userinit/res/rosbitmap_mask.bmp` | Replaced with the matching 320 x 159 alpha mask (SETUP-10) | 2026-12-04 |
+| `boot/boot_images.cmake` | `ISO_VOLNAME` is `Afterglow` and `ISO_MANUFACTURER` is `Liminal HQ Labs (unofficial ReactOS remaster)` (REL-1, REL-2) | 2026-12-04 |
