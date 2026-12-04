@@ -37,7 +37,7 @@ prefix = "IMG"
 first = 1
 last = 9
 owner = "CI image plan"
-status = "reserved"
+status = "in use"
 source = "docs/decisions.md#numbering"
 
 [[block]]

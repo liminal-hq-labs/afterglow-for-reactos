@@ -30,7 +30,7 @@ Status: **reserved** (no rows in `decisions.md` yet), **in use** (some rows are 
 
 | Range | Owner | Status | Source |
 |---|---|---|---|
-| IMG-1 to IMG-9 | CI image plan | reserved | [decisions.md](decisions.md#numbering) |
+| IMG-1 to IMG-9 | CI image plan | in use | [decisions.md](decisions.md#numbering) |
 
 ## CI
 

@@ -20,6 +20,7 @@ A phase log, newest first. Each entry says what is done and what is next, so a f
 
 - Merge, let the workflow publish, then set the package to public and record the publish time and image size here.
 - Switch CI to the image by digest and retire `scripts/ci-rosbe.sh` (AF-6 and AF-10 are superseded then).
+
 ## 2026-12-04 — art sync tool
 
 ### Done
