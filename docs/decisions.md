@@ -18,6 +18,7 @@ Ids are `PREFIX-n`, by the area the decision belongs to. `AF-1` to `AF-10` are t
 
 - A sub-decision takes a dot under its parent: `ART-2.1` refines `ART-2`.
 - Ids are reserved in blocks. Reserve one **before writing a plan** with `scripts/next-id.sh PREFIX COUNT OWNER`, which records it in [id-ranges.toml](id-ranges.toml) and regenerates [id-ranges.md](id-ranges.md). The plan and its package take their ids from inside that block.
+- A pull request takes its decision ids from its own package's block in [id-ranges.md](id-ranges.md), named for the package, and does not reserve a new block when the roadmap has already reserved one. Set the block to "in use" when the first row is written.
 - CI's `Decision ids` job fails on two overlapping blocks, an id used twice and an id outside every block.
 
 ## Decisions
