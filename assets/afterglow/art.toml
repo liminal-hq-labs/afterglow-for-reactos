@@ -77,3 +77,17 @@ to = "base/system/userinit/res/rosbitmap_mask.bmp"  # userinit.exe IDB_ROSMASK l
 upstream_sha256 = "b2962940ab2863cd63656a93e53192e855575ef800737b8d48d85e7c627023b1"
 licence = "Apache-2.0 OR MIT"
 module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/dialogs/about-banner.bmp"
+to = "dll/win32/msgina/resources/reactos.bmp"  # IDI_ROSLOGO 20000, msgina.rc:21
+upstream_sha256 = "1cacd3e29792a63ddc61f0d6a70ad874b195e07933cb338bbda1758bacc58cfe"
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"  # msgina.c header
+
+[[file]]
+from = "desktop/logon/afterglow-bar.bmp"
+to = "dll/win32/msgina/resources/line.bmp"  # IDI_BAR 20001, msgina.rc:23
+upstream_sha256 = "5f67b3f8626ec16c7de22a2c30757192cadc789d90cdd28c938167aceda22b3e"
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"

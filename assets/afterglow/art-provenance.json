@@ -41,6 +41,22 @@
       "module_licence": "GPL-2.0-or-later"
     },
     {
+      "path": "dll/win32/msgina/resources/line.bmp",
+      "from": "desktop/logon/afterglow-bar.bmp",
+      "sha256": "d539cdb5829126f518abbafa6622e8c0be699a29f203e91e21d52840e75c2545",
+      "upstream_sha256": "5f67b3f8626ec16c7de22a2c30757192cadc789d90cdd28c938167aceda22b3e",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
+      "path": "dll/win32/msgina/resources/reactos.bmp",
+      "from": "desktop/dialogs/about-banner.bmp",
+      "sha256": "ba8c1357b28ff5d92c6b5f7b3f5f8335faa31a845e3fc47cb68417cf9a8092ed",
+      "upstream_sha256": "1cacd3e29792a63ddc61f0d6a70ad874b195e07933cb338bbda1758bacc58cfe",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
       "path": "dll/win32/syssetup/resources/header.bmp",
       "from": "desktop/setup/setup-header.bmp",
       "sha256": "26f274fd4138563f09818a27e7085072ad5791ed3bb43d441f80291df6ec9000",
