@@ -103,6 +103,22 @@ status = "in use"
 source = "docs/id-ranges.toml"
 
 [[block]]
+prefix = "SETUP"
+first = 10
+last = 19
+owner = "setup-dress"
+status = "in use"
+source = "docs/id-ranges.toml"
+
+[[block]]
+prefix = "REL"
+first = 1
+last = 4
+owner = "setup-dress"
+status = "in use"
+source = "docs/id-ranges.toml"
+
+[[block]]
 prefix = "REL"
 first = 10
 last = 18

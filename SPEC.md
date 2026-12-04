@@ -51,7 +51,7 @@ Afterglow art is rendered from the masters in [liminal-hq/afterglow-themes](http
 - `python3 scripts/sync-art.py` fetches and checks the pin, runs Afterglow's own `render.py` for each art folder, requires every output to equal the `SHA256SUMS` Afterglow records, writes the files and then `assets/afterglow/art-provenance.json`. A second run changes nothing. It refuses to overwrite a target that is neither the `0.4.16` file nor the last render, unless `--force` is given.
 - `python3 scripts/sync-art.py --check` writes nothing and exits 1 if any target or the provenance file differs from a fresh render. It exits 2 when the pin, the tarball or the renderer fails.
 - `art-provenance.json` is generated and never edited: the source pin, and for each file its path, hashes and licences. It has no dates or paths, so a re-run is byte-identical.
-- The manifest has one `[[file]]` entry so far: the boot logo over `ntoskrnl/inbv/resources/logo.bmp`.
+- The manifest has nine `[[file]]` entries: the boot logo over `ntoskrnl/inbv/resources/logo.bmp`, and the eight Setup and live first-page bitmaps of [Setup art](#setup-art).
 
 ### Boot screen
 
@@ -70,6 +70,21 @@ The boot CD's `freeldr.ini` (`boot/bootdata/bootcd.ini`) has the same colours, a
 ### Licences on the disc
 
 The boot CD carries the licence and credit texts and an Afterglow readme (REL-10 to REL-13). `LICENSES\` at the disc root holds ReactOS's `COPYING`, `COPYING.LIB`, `COPYING3`, `COPYING3.LIB`, `COPYING.ARM` and `CREDITS`, the third-party list as `THIRD-PARTY.txt`, and Liminal HQ's `LICENSE-APACHE` and `LICENSE-MIT`. `README-AFTERGLOW.txt` sits at the disc root next to ReactOS's `readme.txt`. The same files are installed in the Windows folder. The live disc's desktop has an "Afterglow Read Me" shortcut. The readme states that the build is unofficial, where to report bugs and where the corresponding source is, with a written offer.
+
+### Setup art
+
+Setup and the live disc's first page use Afterglow's Dusk art (SETUP-10), all rendered by `scripts/sync-art.py` from `desktop/setup`, `desktop/dialogs` and `desktop/logon` at the pin:
+
+- `base/setup/reactos/res/watermark.bmp` and `header.bmp`: the Welcome page's 164 x 400 watermark and the 49 x 49 header mark of `reactos.exe`, the program the live disc's language and start pages belong to.
+- `dll/win32/syssetup/resources/watermark.bmp` and `header.bmp`: the same two renders for the second-stage wizard (one render feeds both targets).
+- `dll/win32/syssetup/resources/reactos.bmp` (413 x 72 status banner) and `line.bmp` (413 x 5 rule), the second-stage status box and Finish page.
+- `base/system/userinit/res/rosbitmap.bmp` and `rosbitmap_mask.bmp`: the 320 x 159 live-disc logo and its alpha mask.
+
+The watermark is 24-bit and replaces the stock 8-bit file in place, with no extra section (SETUP-11). The watermark shows only its first 314 or so rows at 96 DPI, and the art keeps its text above row 300. On a 16-colour VGA fallback the 24-bit watermark bands.
+
+### Text-mode palette
+
+Text-mode Setup and the full-screen console use Afterglow's 16 colours (SETUP-13): the navy `#121741` background, cream `#fff3de` text and bars, gold `#e89930` progress and bright gold `#ffaa40` highlight, with the rest from Afterglow's Ember console colours. They are the `DefaultPalette[]` table in `drivers/setup/blue/blue.c`, and the attribute registers send each index to its own DAC entry, so all 16 colours are the table's (SETUP-14). The same driver serves the live and installed systems' full-screen console, so those are tinted too; the bugcheck screen is bootvid's and is not. `scripts/tests/test_textmode_palette.py` reads both tables and checks the shown six-bit colours for 4.5:1 text contrast and 3:1 bar contrast (SETUP-15).
 
 ### Decision ids
 
@@ -93,6 +108,10 @@ Decisions in `docs/decisions.md` are numbered by area prefix (`ART`, `BOOT`, `SE
 | Desktop version text | Off | `DisplayVersion` is `0` in `hivesft.inf` (SHELL-10). Safe mode still shows it. |
 | Product name | `ReactOS (Afterglow)` | `ProductName` in `hivesft.inf` (SHELL-11); `winver` and `ver` read it. |
 | 3D Text saver text | `Afterglow` | `Text3D` `DisplayString` in `hivedef.inf` (SHELL-12). |
+| ISO volume ID and set ID | `Afterglow` | The disc's label, set in `boot/boot_images.cmake` (REL-1). |
+| ISO publisher and preparer | `Liminal HQ Labs (unofficial ReactOS remaster)` | Says who built the disc and that it is not ReactOS's own (REL-2). |
+| Text-mode palette | Afterglow | The 16 colours in `DefaultPalette[]` of `drivers/setup/blue/blue.c`. |
+| Setup art | Afterglow (Dusk) | The Setup and live first-page bitmaps are Afterglow's renders, not ReactOS's. |
 
 ## Security and privacy
 
@@ -104,3 +123,4 @@ Decisions in `docs/decisions.md` are numbered by area prefix (`ART`, `BOOT`, `SE
 
 - A cold-ccache build compiles all of ReactOS and is slow; a warm one is much shorter. The toolchain is pulled, not compiled. Changing `docker/rosbe/IMAGE` makes the ccache start cold.
 - GitHub keeps 10 GB of caches per repository; the toolchain and ccache stay well inside it.
+- Other ReactOS identity stays in wave 1: the same stock bitmaps copied into `appwiz` (`watermark.bmp`), `sysdm` (`rosbitmap.bmp`, `rosbitmap_mask.bmp`), `msgina` and `shell32` (`reactos.bmp`, `line.bmp`), the Setup window icons, `welcome.exe` and the "ReactOS Setup" page strings (SETUP-12).

@@ -16,3 +16,13 @@ Add a row in the same commit as any change to a ReactOS file.
 | `base/setup/lib/utils/bldrsup.c` | The `[Display]` section Setup writes gets the `ReactOS (Afterglow)` `TitleText` and `TimeText` and the `SelectedColor` and `SelectedTextColor` keys (BOOT-12) | 2026-12-04 |
 | `boot/bootdata/bootcd.ini` | The disc's boot menu gets the Afterglow colours, countdown and title, and the three main entries are named `ReactOS (Afterglow)` (BOOT-13) | 2026-12-04 |
 | `boot/bootdata/CMakeLists.txt` | The licence texts go on the disc in `LICENSES` and in the Windows folder, with `README-AFTERGLOW.txt`, and the live disc's desktop shortcut is "Afterglow Read Me" (REL-10, REL-11, REL-13) | 2026-12-04 |
+| `base/setup/reactos/res/watermark.bmp` | Replaced with Afterglow's 164 x 400 24-bit Setup watermark (SETUP-10, SETUP-11) | 2026-12-04 |
+| `base/setup/reactos/res/header.bmp` | Replaced with Afterglow's 49 x 49 Setup header mark (SETUP-10) | 2026-12-04 |
+| `dll/win32/syssetup/resources/watermark.bmp` | Replaced with Afterglow's 164 x 400 24-bit Setup watermark (SETUP-10, SETUP-11) | 2026-12-04 |
+| `dll/win32/syssetup/resources/header.bmp` | Replaced with Afterglow's 49 x 49 Setup header mark (SETUP-10) | 2026-12-04 |
+| `dll/win32/syssetup/resources/reactos.bmp` | Replaced with Afterglow's 413 x 72 status banner (SETUP-10) | 2026-12-04 |
+| `dll/win32/syssetup/resources/line.bmp` | Replaced with Afterglow's 413 x 5 rule (SETUP-10) | 2026-12-04 |
+| `base/system/userinit/res/rosbitmap.bmp` | Replaced with Afterglow's 320 x 159 live-disc logo (SETUP-10) | 2026-12-04 |
+| `base/system/userinit/res/rosbitmap_mask.bmp` | Replaced with the matching 320 x 159 alpha mask (SETUP-10) | 2026-12-04 |
+| `boot/boot_images.cmake` | `ISO_VOLNAME` is `Afterglow` and `ISO_MANUFACTURER` is `Liminal HQ Labs (unofficial ReactOS remaster)` (REL-1, REL-2) | 2026-12-04 |
+| `drivers/setup/blue/blue.c` | `DefaultPalette[]` holds Afterglow's 16 colours, and the attribute registers of `VidpMode3Regs` are the identity so each index reads its own DAC entry (SETUP-13, SETUP-14) | 2026-12-04 |

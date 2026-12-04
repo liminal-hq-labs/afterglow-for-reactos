@@ -27,6 +27,7 @@ Status: **reserved** (no rows in `decisions.md` yet), **in use** (some rows are 
 | Range | Owner | Status | Source |
 |---|---|---|---|
 | SETUP-1 to SETUP-9 | Setup stack | reserved | [decisions.md](decisions.md#numbering) |
+| SETUP-10 to SETUP-19 | setup-dress | in use | [id-ranges.toml](id-ranges.toml) |
 
 ## IMG
 
@@ -55,6 +56,7 @@ Status: **reserved** (no rows in `decisions.md` yet), **in use** (some rows are 
 
 | Range | Owner | Status | Source |
 |---|---|---|---|
+| REL-1 to REL-4 | setup-dress | in use | [id-ranges.toml](id-ranges.toml) |
 | REL-10 to REL-18 | disc-documents | in use | [decisions.md](decisions.md#numbering) |
 
 ## Grandfathered ids

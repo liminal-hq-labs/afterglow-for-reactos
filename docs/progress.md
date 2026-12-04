@@ -2,6 +2,50 @@
 
 A phase log, newest first. Each entry says what is done and what is next, so a fresh agent can resume from this file.
 
+## 2026-12-04 — Text-mode Setup palette
+
+### Done
+
+- `drivers/setup/blue/blue.c`: `DefaultPalette[]` is Afterglow's 16 colours and the 16 attribute registers are `0x00` to `0x0F`. Only the two tables changed. Decisions SETUP-13 to SETUP-15.
+- `scripts/tests/test_textmode_palette.py` reads both tables and checks the registers, the entry count and the contrast of the seven pairs Setup draws. It fails on the stock file (registers not the identity, reboot bar 1.8:1, red on cream 3.6:1) and passes now.
+
+### Not verified
+
+- The driver was not built or run. The palette on screen, and QEMU's six-bit expansion, are unproven until a boot of the CI artefact.
+
+### Next
+
+- With the ISO: boot "Setup (Text Mode)" and compare the background with index 1, the text with index 7 and a file-copy frame with index 14, within 3 per channel.
+
+## 2026-12-04 — ISO label and publisher
+
+### Done
+
+- `boot/boot_images.cmake`: the volume ID and set ID are `Afterglow`, and the publisher and preparer are `Liminal HQ Labs (unofficial ReactOS remaster)`, for `bootcd`, `bootcdregtest` and `livecd`. Decisions REL-1 and REL-2.
+
+### Not verified
+
+- No ISO was built. The strings reach `mkisofs` through a `VERBATIM` command and the stock publisher already had a space, but the parentheses are unproven until CI builds.
+
+### Next
+
+- With the ISO: `isoinfo -d -i bootcd.iso` for the four fields, a live boot and a text-mode Setup start.
+
+## 2026-12-04 — Setup and live first-page art
+
+### Done
+
+- Eight `[[file]]` rows in `assets/afterglow/art.toml` and the renders committed over the Setup, `syssetup` and `userinit` bitmaps, each equal to Afterglow's `SHA256SUMS`; `art-provenance.json` regenerated. No resource script, header or C file changed. Decisions SETUP-10 to SETUP-12.
+- Sizes as planned: watermarks 196,854 bytes (164 x 400, 24-bit), headers 7,306, status banner 89,334, rule 6,254, live logo 152,694 and mask 51,958.
+
+### Not verified
+
+- Nothing was built or booted. The resources in `reactos.exe`, `syssetup.dll` and `userinit.exe` are unchecked until CI builds the branch, and the second-stage pages need an install to be seen.
+
+### Next
+
+- With the ISO: read RT_BITMAP 100, 101, 106 and 107 of `syssetup.dll`, 100 and 101 of `reactos.exe` and `userinit.exe`'s two, and boot the live disc to see the language and start pages.
+
 ## 2026-12-04 — art tool places new files
 
 ### Done
