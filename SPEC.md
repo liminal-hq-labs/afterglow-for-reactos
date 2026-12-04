@@ -37,9 +37,9 @@ Afterglow for ReactOS is an unofficial remaster of ReactOS. This repository hold
 
 `Build i386 (gcc, Release)` follows ReactOS's own CI configuration for gcc, i386, Release and DLL version `0x502`:
 
-1. Build the RosBE toolchain (gcc 8.4.0, binutils 2.36, cmake 3.17.2, ninja 1.10.0) with `scripts/ci-rosbe.sh`, from pinned inputs, and cache it.
+1. Pull the RosBE toolchain image (gcc 8.4.0, binutils 2.36, cmake 3.17.2, ninja 1.10.0) named by digest in `docker/rosbe/IMAGE`, and run the steps below inside it with `scripts/ci-build.sh`.
 2. Configure with `cmake -G Ninja -DCMAKE_TOOLCHAIN_FILE=toolchain-gcc.cmake -DARCH=i386 -DCMAKE_BUILD_TYPE=Release -DDLL_EXPORT_VERSION=0x502 -DENABLE_CCACHE=1`, build with `-k0`, then build the `bootcd` target.
-3. Upload `bootcd.iso`, `SHA256SUMS` and `BUILD-INFO.txt` as one artefact, kept seven days.
+3. Compress the disc with `xz -9e` and upload `bootcd.iso.xz` as one artefact, and `SHA256SUMS` (for `bootcd.iso` and `bootcd.iso.xz`) with `BUILD-INFO.txt` as another, each kept seven days.
 
 CI runs on pull requests to `afterglow/**`, on pushes to `afterglow/**` and by manual dispatch. There is no schedule. The checks always run; the build job runs only when the `Changes` job (`scripts/ci-changes.py`) says the change touches the build, or on a push, a dispatch or the `full-build` label. See [docs/ci.md](docs/ci.md).
 
@@ -77,7 +77,7 @@ Decisions in `docs/decisions.md` are numbered by area prefix (`ART`, `BOOT`, `SE
 
 ## Interfaces
 
-- **Artefact:** `afterglow-bootcd-<commit>`, containing `bootcd.iso`, `SHA256SUMS` and `BUILD-INFO.txt`.
+- **Artefacts:** `bootcd.iso.xz` (the disc, xz-compressed, not zipped) and `afterglow-bootcd-info-<commit>`, containing `SHA256SUMS` and `BUILD-INFO.txt`.
 - **Checks:** `Markdown lint`, `Licence headers`, `Hero banner`, `Decision ids`, `Art` (unit tests, the art re-render and the boot screen layout), `Shell scripts`, `Workflows`, `Changes`, `CI scripts`, `Build i386 (gcc, Release)` and `CI result`, the one check a ruleset requires.
 
 ## Settings and defaults
@@ -96,11 +96,11 @@ Decisions in `docs/decisions.md` are numbered by area prefix (`ART`, `BOOT`, `SE
 
 ## Security and privacy
 
-- The build downloads GNU, mingw-w64, flex and ninja sources without checking their hashes (AF-10). The RosBE build script and the two Git clones it makes are pinned.
+- The toolchain is a prebuilt image pulled by digest, and every source it was built from is checked by hash (IMG-1). This closes the unchecked-download gap AF-10 recorded. The build job has `packages: read` and nothing else added.
 - Artefacts contain ReactOS binaries and are kept for seven days, not published.
 - Workflows run with a read-only token. Secret scanning and push protection are on.
 
 ## Limits
 
-- A cold-cache build compiles the toolchain and can take most of the three hours the job allows; a warm one is much shorter.
+- A cold-ccache build compiles all of ReactOS and is slow; a warm one is much shorter. The toolchain is pulled, not compiled. Changing `docker/rosbe/IMAGE` makes the ccache start cold.
 - GitHub keeps 10 GB of caches per repository; the toolchain and ccache stay well inside it.

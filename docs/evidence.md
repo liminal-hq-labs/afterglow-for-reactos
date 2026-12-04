@@ -4,14 +4,18 @@ How to look at a CI-built ISO without a window. Decisions are CI-10 to CI-12 in 
 
 ## Get the ISO
 
-Download the build's artefact with `gh` (the run id is in the pull request's checks, or `gh run list --branch BRANCH`):
+The build uploads the disc as one xz-compressed file, `bootcd.iso.xz`, and the sums and build info as a second artefact (CI-15). Download both with `gh` (the run id is in the pull request's checks, or `gh run list --branch BRANCH`):
 
 ```sh
 export GH_REPO=liminal-hq-labs/afterglow-for-reactos
-gh run download RUN_ID --name NAME --dir /tmp/iso   # `gh run view RUN_ID` lists the artefact names
+mkdir /tmp/iso && cd /tmp/iso     # an empty directory of your own
+gh run download RUN_ID --name bootcd.iso.xz
+gh run download RUN_ID --name afterglow-bootcd-info-COMMIT   # `gh run view RUN_ID` lists the artefact names
+xz -d bootcd.iso.xz               # makes bootcd.iso and removes the .xz; use `xz -dk` to keep both
+sha256sum -c SHA256SUMS --ignore-missing
 ```
 
-Put the download in its own empty directory; it is about 330 MB.
+`--ignore-missing` checks whichever of the two files is there, so run the sum check before `xz -d` (for the `.xz`) and again after (for the disc). The download is about 105 MB, and the disc about 330 MB once decompressed.
 
 ## Capture
 
