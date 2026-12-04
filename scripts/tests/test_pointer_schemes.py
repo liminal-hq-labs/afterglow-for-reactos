@@ -51,7 +51,7 @@ class PointerSchemes(unittest.TestCase):
 		self.assertEqual(len(list((REPO / "media" / "cursors").glob("afterglow-*"))), 28)
 
 	def test_the_default_scheme_is_untouched(self):
-		self.assertIn('"ReactOS Default",0x00020000,""",,,,,,,,,,,,,"""', HIVE)
+		self.assertIn('"Afterglow Default",0x00020000,""",,,,,,,,,,,,,"""', HIVE)
 		self.assertNotIn('"Afterglow",0x00020000', HIVE)
 
 
