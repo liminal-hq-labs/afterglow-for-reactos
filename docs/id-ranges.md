@@ -32,7 +32,7 @@ Status: **reserved** (no rows in `decisions.md` yet), **in use** (some rows are 
 |---|---|---|---|
 | SETUP-1 to SETUP-9 | Setup stack | reserved | [decisions.md](decisions.md#numbering) |
 | SETUP-10 to SETUP-19 | setup-dress | in use | [id-ranges.toml](id-ranges.toml) |
-| SETUP-20 to SETUP-24 | appearance-page | reserved | [id-ranges.toml](id-ranges.toml) |
+| SETUP-20 to SETUP-24 | appearance-page | in use | [id-ranges.toml](id-ranges.toml) |
 
 ## IMG
 

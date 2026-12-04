@@ -12,6 +12,7 @@
  */
 
 /* Modified 2026-12-04 for Afterglow for ReactOS (Liminal HQ): new computers are named AFTERGLOW- plus five random characters. */
+/* Modified 2026-12-04 for Afterglow for ReactOS (Liminal HQ): the Appearance page selects and scrolls to the theme the setup INF names, and lists Afterglow. */
 
 /* INCLUDES *****************************************************************/
 
@@ -2122,7 +2123,64 @@ static struct ThemeInfo
     { MAKEINTRESOURCE(IDB_LAUTUS), IDS_LAUTUS, L"themes\\lautus\\lautus.msstyles" },
     { MAKEINTRESOURCE(IDB_LUNAR), IDS_LUNAR, L"themes\\lunar\\lunar.msstyles" },
     { MAKEINTRESOURCE(IDB_MIZU), IDS_MIZU, L"themes\\mizu\\mizu.msstyles"},
+    { MAKEINTRESOURCE(IDB_AFTERGLOW), IDS_AFTERGLOW, L"themes\\afterglow\\afterglow.msstyles" },
 };
+
+/* Set while the page selects the default theme itself, so that the theme which is already applied is not applied again */
+static BOOL bPreselectingTheme = FALSE;
+
+/*
+ * Returns the index in Themes[] of the theme that the setup INF selects as the
+ * default one, or -1 if it names none of them. The classic theme (index 0) is
+ * the default when the default themes are off or no file is specified.
+ * See also PreprocessUnattend() in install.c.
+ */
+static INT
+GetDefaultThemeIndex(VOID)
+{
+    WCHAR szInf[MAX_PATH];
+    WCHAR szValue[MAX_PATH];
+    WCHAR szDefault[MAX_PATH];
+    WCHAR szTheme[MAX_PATH];
+    DWORD dwLength;
+    UINT n;
+
+    GetSetupInfPath(szInf, _countof(szInf));
+
+    if (GetPrivateProfileStringW(L"Shell", L"DefaultThemesOff", L"no",
+                                 szValue, _countof(szValue), szInf) &&
+        (_wcsicmp(szValue, L"yes") == 0))
+    {
+        return 0;
+    }
+
+    if (!GetPrivateProfileStringW(L"Shell", L"CustomDefaultThemeFile", NULL,
+                                  szValue, _countof(szValue), szInf) || !*szValue)
+    {
+        return 0;
+    }
+
+    dwLength = ExpandEnvironmentStringsW(szValue, szDefault, _countof(szDefault));
+    if ((dwLength == 0) || (dwLength > _countof(szDefault)))
+        return -1;
+
+    for (n = 0; n < ARRAYSIZE(Themes); ++n)
+    {
+        if (!Themes[n].ThemeFile)
+            continue;
+
+        if (FAILED(SHGetFolderPathAndSubDirW(0, CSIDL_RESOURCES, NULL, SHGFP_TYPE_DEFAULT,
+                                             Themes[n].ThemeFile, szTheme)))
+        {
+            continue;
+        }
+
+        if (_wcsicmp(szDefault, szTheme) == 0)
+            return n;
+    }
+
+    return -1;
+}
 
 static INT_PTR CALLBACK
 ThemePageDlgProc(HWND hwndDlg,
@@ -2143,6 +2201,7 @@ ThemePageDlgProc(HWND hwndDlg,
             HWND hListView;
             HIMAGELIST himl;
             DWORD n;
+            INT iDefault;
             LVITEM lvi = {0};
 
             /* Save pointer to the global setup data */
@@ -2180,6 +2239,18 @@ ThemePageDlgProc(HWND hwndDlg,
             ListView_SetTextBkColor(hListView, CLR_NONE);
             /* Reduce the size between the items */
             ListView_SetIconSpacing(hListView, 190, 173);
+
+            /* Select the default theme and scroll it into view. It is
+             * already applied, so do not apply it again on selection. */
+            iDefault = GetDefaultThemeIndex();
+            if (iDefault >= 0)
+            {
+                bPreselectingTheme = TRUE;
+                ListView_SetItemState(hListView, iDefault, LVIS_SELECTED | LVIS_FOCUSED,
+                                      LVIS_SELECTED | LVIS_FOCUSED);
+                ListView_EnsureVisible(hListView, iDefault, FALSE);
+                bPreselectingTheme = FALSE;
+            }
             break;
         }
 
@@ -2188,6 +2259,9 @@ ThemePageDlgProc(HWND hwndDlg,
             {
                 //case LVN_ITEMCHANGING:
                 case LVN_ITEMCHANGED:
+                    if (bPreselectingTheme)
+                        break;
+
                     pnmv = (LPNMLISTVIEW)lParam;
                     if ((pnmv->uChanged & LVIF_STATE) && (pnmv->uNewState & LVIS_SELECTED))
                     {
