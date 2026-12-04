@@ -149,3 +149,5 @@ Add a row in the same commit as any change to a ReactOS file.
 | `boot/bootdata/icon.ico` | Replaced with Afterglow's disc icon (16, 32 and 48 px, 32-bit), rendered from the pinned afterglow-themes commit (REL-30) | 2026-12-04 |
 | `base/setup/welcome/res/welcome.ico` | Replaced with Afterglow's disc icon (16, 32 and 48 px, 32-bit) (REL-30) | 2026-12-04 |
 | `.gitattributes` | `docs/decisions.md` and `CHANGES-AFTERGLOW.md` merge as unions, so two branches that each append a row do not conflict (CI-19) | 2026-12-04 |
+| `win32ss/user/ntuser/msgqueue.c` | `UserSetCursor` and `co_MsqInsertMouseMessage` draw the current frame of an animated cursor, where they passed the ACON's own empty bitmaps to `GreSetPointerShape` (SHELL-66) | 2026-12-04 |
+| `win32ss/user/ntuser/cursoricon.c`, `win32ss/user/ntuser/cursoricon.h` | `IntGetCursorFrame` returns the frame an animated cursor shows now (SHELL-66) | 2026-12-04 |
