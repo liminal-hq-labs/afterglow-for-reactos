@@ -475,193 +475,198 @@ EnumConnectionsCallback(
     if (pVolumeDetails == NULL)
         goto done;
 
-    /* check if line is found in registry settings */
-    if (ReadLineConfig(PrefContext->DeviceName,
-                       LineName,
-                       Line->szName,
-                       &Flags))
+    /*
+     * Check if the line is found in registry settings. With no saved choice,
+     * show the destination (master) line only, so that the window is not empty.
+     */
+    if (!ReadLineConfig(PrefContext->DeviceName,
+                        LineName,
+                        Line->szName,
+                        &Flags))
     {
-          /* is it selected */
-          if (Flags != 0x4)
-          {
-              int dlgId;
+        Flags = (Line->dwLineID == LineID) ? 0 : 0x4;
+    }
 
-              if ((Line->dwComponentType == MIXERLINE_COMPONENTTYPE_DST_SPEAKERS) ||
-                  (Line->dwComponentType == MIXERLINE_COMPONENTTYPE_DST_HEADPHONES))
-                  dlgId = (PrefContext->MixerWindow->Mode == SMALL_MODE) ? IDD_SMALL_MASTER : IDD_NORMAL_MASTER;
-              else
-                  dlgId = (PrefContext->MixerWindow->Mode == SMALL_MODE) ? IDD_SMALL_LINE : IDD_NORMAL_LINE;
+    /* is it selected */
+    if (Flags != 0x4)
+    {
+        int dlgId;
 
-              /* load dialog resource */
-              LoadDialog(hAppInstance, PrefContext->MixerWindow, MAKEINTRESOURCE(dlgId), PrefContext->MixerWindow->DialogCount);
+        if ((Line->dwComponentType == MIXERLINE_COMPONENTTYPE_DST_SPEAKERS) ||
+            (Line->dwComponentType == MIXERLINE_COMPONENTTYPE_DST_HEADPHONES))
+            dlgId = (PrefContext->MixerWindow->Mode == SMALL_MODE) ? IDD_SMALL_MASTER : IDD_NORMAL_MASTER;
+        else
+            dlgId = (PrefContext->MixerWindow->Mode == SMALL_MODE) ? IDD_SMALL_LINE : IDD_NORMAL_LINE;
 
-              /* get id */
-              wID = (PrefContext->MixerWindow->DialogCount + 1) * IDC_LINE_NAME;
+        /* load dialog resource */
+        LoadDialog(hAppInstance, PrefContext->MixerWindow, MAKEINTRESOURCE(dlgId), PrefContext->MixerWindow->DialogCount);
 
-              /* set line name */
-              SetDlgItemTextW(PrefContext->MixerWindow->hWnd, wID, Line->szName);
+        /* get id */
+        wID = (PrefContext->MixerWindow->DialogCount + 1) * IDC_LINE_NAME;
 
-              /* query controls */
-              if (SndMixerQueryControls(Mixer, &ControlCount, Line, &Control) != FALSE)
-              {
-                  /* now go through all controls and update their states */
-                  for (Index = 0; Index < Line->cControls; Index++)
-                  {
-                      if (Control[Index].dwControlType == MIXERCONTROL_CONTROLTYPE_MUTE)
-                      {
-                          MIXERCONTROLDETAILS_BOOLEAN Details;
+        /* set line name */
+        SetDlgItemTextW(PrefContext->MixerWindow->hWnd, wID, Line->szName);
 
-                          /* get volume control details */
-                          if (SndMixerGetVolumeControlDetails(Mixer, Control[Index].dwControlID, 1, sizeof(MIXERCONTROLDETAILS_BOOLEAN), (LPVOID)&Details) != -1)
-                          {
-                              /* update dialog control */
-                              wID = (PrefContext->MixerWindow->DialogCount + 1) * IDC_LINE_SWITCH;
+        /* query controls */
+        if (SndMixerQueryControls(Mixer, &ControlCount, Line, &Control) != FALSE)
+        {
+            /* now go through all controls and update their states */
+            for (Index = 0; Index < Line->cControls; Index++)
+            {
+                if (Control[Index].dwControlType == MIXERCONTROL_CONTROLTYPE_MUTE)
+                {
+                    MIXERCONTROLDETAILS_BOOLEAN Details;
 
-                              /* get dialog control */
-                              hDlgCtrl = GetDlgItem(PrefContext->MixerWindow->hWnd, wID);
+                    /* get volume control details */
+                    if (SndMixerGetVolumeControlDetails(Mixer, Control[Index].dwControlID, 1, sizeof(MIXERCONTROLDETAILS_BOOLEAN), (LPVOID)&Details) != -1)
+                    {
+                        /* update dialog control */
+                        wID = (PrefContext->MixerWindow->DialogCount + 1) * IDC_LINE_SWITCH;
 
-                              if (hDlgCtrl != NULL)
-                              {
-                                  /* Enable the 'Mute' checkbox, if we are in play mode */
-                                  if (Mixer->MixerId == PLAY_MIXER)
-                                      EnableWindow(hDlgCtrl, TRUE);
+                        /* get dialog control */
+                        hDlgCtrl = GetDlgItem(PrefContext->MixerWindow->hWnd, wID);
 
-                                  /* check state */
-                                  if (SendMessageW(hDlgCtrl, BM_GETCHECK, 0, 0) != Details.fValue)
-                                  {
-                                      /* update control state */
-                                      SendMessageW(hDlgCtrl, BM_SETCHECK, (WPARAM)Details.fValue, 0);
-                                  }
-                              }
-                          }
-                      }
-                      else if (Control[Index].dwControlType == MIXERCONTROL_CONTROLTYPE_VOLUME)
-                      {
-                          /* get volume control details */
-                          if (SndMixerGetVolumeControlDetails(Mixer, Control[Index].dwControlID, Line->cChannels, sizeof(MIXERCONTROLDETAILS_UNSIGNED), (LPVOID)pVolumeDetails) != -1)
-                          {
-                              /* update dialog control */
-                              DWORD volumePosition, volumeStep, maxVolume, i;
-                              DWORD balancePosition, balanceStep;
+                        if (hDlgCtrl != NULL)
+                        {
+                            /* Enable the 'Mute' checkbox, if we are in play mode */
+                            if (Mixer->MixerId == PLAY_MIXER)
+                                EnableWindow(hDlgCtrl, TRUE);
 
-                              volumeStep = (Control[Index].Bounds.dwMaximum - Control[Index].Bounds.dwMinimum) / (VOLUME_MAX - VOLUME_MIN);
+                            /* check state */
+                            if (SendMessageW(hDlgCtrl, BM_GETCHECK, 0, 0) != Details.fValue)
+                            {
+                                /* update control state */
+                                SendMessageW(hDlgCtrl, BM_SETCHECK, (WPARAM)Details.fValue, 0);
+                            }
+                        }
+                    }
+                }
+                else if (Control[Index].dwControlType == MIXERCONTROL_CONTROLTYPE_VOLUME)
+                {
+                    /* get volume control details */
+                    if (SndMixerGetVolumeControlDetails(Mixer, Control[Index].dwControlID, Line->cChannels, sizeof(MIXERCONTROLDETAILS_UNSIGNED), (LPVOID)pVolumeDetails) != -1)
+                    {
+                        /* update dialog control */
+                        DWORD volumePosition, volumeStep, maxVolume, i;
+                        DWORD balancePosition, balanceStep;
 
-                              maxVolume = 0;
-                              for (i = 0; i < Line->cChannels; i++)
-                              {
-                                  if (pVolumeDetails[i].dwValue > maxVolume)
-                                      maxVolume = pVolumeDetails[i].dwValue;
-                              }
+                        volumeStep = (Control[Index].Bounds.dwMaximum - Control[Index].Bounds.dwMinimum) / (VOLUME_MAX - VOLUME_MIN);
 
-                              volumePosition = (maxVolume - Control[Index].Bounds.dwMinimum) / volumeStep;
+                        maxVolume = 0;
+                        for (i = 0; i < Line->cChannels; i++)
+                        {
+                            if (pVolumeDetails[i].dwValue > maxVolume)
+                                maxVolume = pVolumeDetails[i].dwValue;
+                        }
 
-                              if (Line->cChannels == 1)
-                              {
-                                  balancePosition = BALANCE_CENTER;
-                              }
-                              else if (Line->cChannels == 2)
-                              {
-                                  if (pVolumeDetails[0].dwValue == pVolumeDetails[1].dwValue)
-                                  {
-                                      balancePosition = BALANCE_CENTER;
-                                  }
-                                  else if (pVolumeDetails[0].dwValue == Control[Index].Bounds.dwMinimum)
-                                  {
-                                      balancePosition = BALANCE_RIGHT;
-                                  }
-                                  else if (pVolumeDetails[1].dwValue == Control[Index].Bounds.dwMinimum)
-                                  {
-                                      balancePosition = BALANCE_LEFT;
-                                  }
-                                  else
-                                  {
-                                      balanceStep = (maxVolume - Control[Index].Bounds.dwMinimum) / (BALANCE_STEPS / 2);
+                        volumePosition = (maxVolume - Control[Index].Bounds.dwMinimum) / volumeStep;
 
-                                      if (pVolumeDetails[0].dwValue < pVolumeDetails[1].dwValue)
-                                      {
-                                          balancePosition = (pVolumeDetails[0].dwValue - Control[Index].Bounds.dwMinimum) / balanceStep;
-                                          balancePosition = BALANCE_RIGHT - balancePosition;
-                                      }
-                                      else if (pVolumeDetails[1].dwValue < pVolumeDetails[0].dwValue)
-                                      {
-                                          balancePosition = (pVolumeDetails[1].dwValue - Control[Index].Bounds.dwMinimum) / balanceStep;
-                                          balancePosition = BALANCE_LEFT + balancePosition;
-                                      }
-                                  }
-                              }
+                        if (Line->cChannels == 1)
+                        {
+                            balancePosition = BALANCE_CENTER;
+                        }
+                        else if (Line->cChannels == 2)
+                        {
+                            if (pVolumeDetails[0].dwValue == pVolumeDetails[1].dwValue)
+                            {
+                                balancePosition = BALANCE_CENTER;
+                            }
+                            else if (pVolumeDetails[0].dwValue == Control[Index].Bounds.dwMinimum)
+                            {
+                                balancePosition = BALANCE_RIGHT;
+                            }
+                            else if (pVolumeDetails[1].dwValue == Control[Index].Bounds.dwMinimum)
+                            {
+                                balancePosition = BALANCE_LEFT;
+                            }
+                            else
+                            {
+                                balanceStep = (maxVolume - Control[Index].Bounds.dwMinimum) / (BALANCE_STEPS / 2);
 
-                              /* Set the volume trackbar */
-                              wID = (PrefContext->MixerWindow->DialogCount + 1) * IDC_LINE_SLIDER_VERT;
+                                if (pVolumeDetails[0].dwValue < pVolumeDetails[1].dwValue)
+                                {
+                                    balancePosition = (pVolumeDetails[0].dwValue - Control[Index].Bounds.dwMinimum) / balanceStep;
+                                    balancePosition = BALANCE_RIGHT - balancePosition;
+                                }
+                                else if (pVolumeDetails[1].dwValue < pVolumeDetails[0].dwValue)
+                                {
+                                    balancePosition = (pVolumeDetails[1].dwValue - Control[Index].Bounds.dwMinimum) / balanceStep;
+                                    balancePosition = BALANCE_LEFT + balancePosition;
+                                }
+                            }
+                        }
 
-                              /* get dialog control */
-                              hDlgCtrl = GetDlgItem(PrefContext->MixerWindow->hWnd, wID);
+                        /* Set the volume trackbar */
+                        wID = (PrefContext->MixerWindow->DialogCount + 1) * IDC_LINE_SLIDER_VERT;
 
-                              if (hDlgCtrl != NULL)
-                              {
-                                  /* check state */
-                                  LRESULT OldPosition = SendMessageW(hDlgCtrl, TBM_GETPOS, 0, 0);
+                        /* get dialog control */
+                        hDlgCtrl = GetDlgItem(PrefContext->MixerWindow->hWnd, wID);
 
-                                  /* Enable the volume trackbar */
-                                  EnableWindow(hDlgCtrl, TRUE);
+                        if (hDlgCtrl != NULL)
+                        {
+                            /* check state */
+                            LRESULT OldPosition = SendMessageW(hDlgCtrl, TBM_GETPOS, 0, 0);
 
-                                  if (OldPosition != (VOLUME_MAX - volumePosition))
-                                  {
-                                      /* update control state */
-                                      SendMessageW(hDlgCtrl, TBM_SETPOS, (WPARAM)TRUE, VOLUME_MAX - volumePosition);
-                                  }
-                              }
+                            /* Enable the volume trackbar */
+                            EnableWindow(hDlgCtrl, TRUE);
 
-                              if (Line->cChannels == 2)
-                              {
-                                  /* Set the balance trackbar */
-                                  wID = (PrefContext->MixerWindow->DialogCount + 1) * IDC_LINE_SLIDER_HORZ;
+                            if (OldPosition != (VOLUME_MAX - volumePosition))
+                            {
+                                /* update control state */
+                                SendMessageW(hDlgCtrl, TBM_SETPOS, (WPARAM)TRUE, VOLUME_MAX - volumePosition);
+                            }
+                        }
 
-                                  /* get dialog control */
-                                  hDlgCtrl = GetDlgItem(PrefContext->MixerWindow->hWnd, wID);
+                        if (Line->cChannels == 2)
+                        {
+                            /* Set the balance trackbar */
+                            wID = (PrefContext->MixerWindow->DialogCount + 1) * IDC_LINE_SLIDER_HORZ;
 
-                                  if (hDlgCtrl != NULL)
-                                  {
-                                      /* check state */
-                                      LRESULT OldPosition = SendMessageW(hDlgCtrl, TBM_GETPOS, 0, 0);
+                            /* get dialog control */
+                            hDlgCtrl = GetDlgItem(PrefContext->MixerWindow->hWnd, wID);
 
-                                      /* Enable the balance trackbar */
-                                      EnableWindow(hDlgCtrl, TRUE);
+                            if (hDlgCtrl != NULL)
+                            {
+                                /* check state */
+                                LRESULT OldPosition = SendMessageW(hDlgCtrl, TBM_GETPOS, 0, 0);
 
-                                      if (OldPosition != balancePosition)
-                                      {
-                                          /* update control state */
-                                          SendMessageW(hDlgCtrl, TBM_SETPOS, (WPARAM)TRUE, balancePosition);
-                                      }
-                                  }
-                              }
-                          }
-                      }
-                      else
-                      {
-                          if (PrefContext->MixerWindow->Mode == NORMAL_MODE)
-                          {
-                              PrefContext->MixerWindow->bHasExtendedControls = TRUE;
+                                /* Enable the balance trackbar */
+                                EnableWindow(hDlgCtrl, TRUE);
 
-                              wID = (PrefContext->MixerWindow->DialogCount + 1) * IDC_LINE_ADVANCED;
+                                if (OldPosition != balancePosition)
+                                {
+                                    /* update control state */
+                                    SendMessageW(hDlgCtrl, TBM_SETPOS, (WPARAM)TRUE, balancePosition);
+                                }
+                            }
+                        }
+                    }
+                }
+                else
+                {
+                    if (PrefContext->MixerWindow->Mode == NORMAL_MODE)
+                    {
+                        PrefContext->MixerWindow->bHasExtendedControls = TRUE;
 
-                              /* get dialog control */
-                              hDlgCtrl = GetDlgItem(PrefContext->MixerWindow->hWnd, wID);
-                              if (hDlgCtrl != NULL)
-                              {
-                                  ShowWindow(hDlgCtrl,
-                                             PrefContext->MixerWindow->bShowExtendedControls ? SW_SHOWNORMAL : SW_HIDE);
-                              }
-                          }
-                      }
-                  }
+                        wID = (PrefContext->MixerWindow->DialogCount + 1) * IDC_LINE_ADVANCED;
 
-                  /* free controls */
-                  HeapFree(GetProcessHeap(), 0, Control);
-              }
+                        /* get dialog control */
+                        hDlgCtrl = GetDlgItem(PrefContext->MixerWindow->hWnd, wID);
+                        if (hDlgCtrl != NULL)
+                        {
+                            ShowWindow(hDlgCtrl,
+                                       PrefContext->MixerWindow->bShowExtendedControls ? SW_SHOWNORMAL : SW_HIDE);
+                        }
+                    }
+                }
+            }
 
-              /* increment dialog count */
-              PrefContext->MixerWindow->DialogCount++;
-          }
+            /* free controls */
+            HeapFree(GetProcessHeap(), 0, Control);
+        }
+
+        /* increment dialog count */
+        PrefContext->MixerWindow->DialogCount++;
     }
 
 done:

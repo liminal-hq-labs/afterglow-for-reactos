@@ -174,7 +174,6 @@ PrefDlgAddConnection(PSND_MIXER Mixer,
     UINT i;
 
     UNREFERENCED_PARAMETER(Mixer);
-    UNREFERENCED_PARAMETER(LineID);
 
     if (Line->cControls != 0)
     {
@@ -215,6 +214,11 @@ PrefDlgAddConnection(PSND_MIXER Mixer,
                 {
                     SelLine = TRUE;
                 }
+            }
+            else
+            {
+                /* No saved choice: only the destination (master) line is shown */
+                SelLine = (Line->dwLineID == LineID);
             }
 
             ListView_SetCheckState(hwndControls,

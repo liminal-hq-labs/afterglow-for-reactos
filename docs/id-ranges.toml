@@ -69,3 +69,11 @@ last = 13
 owner = "ci-gate-fix"
 status = "in use"
 source = "docs/id-ranges.toml"
+
+[[block]]
+prefix = "SHELL"
+first = 1
+last = 3
+owner = "volume-control"
+status = "in use"
+source = "docs/id-ranges.toml"

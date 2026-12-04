@@ -53,6 +53,10 @@ Afterglow art is rendered from the masters in [liminal-hq/afterglow-themes](http
 - `art-provenance.json` is generated and never edited: the source pin, and for each file its path, hashes and licences. It has no dates or paths, so a re-run is byte-identical.
 - The manifest has no `[[file]]` entries yet, so nothing is replaced.
 
+### Volume Control
+
+With no saved choice for a mixer, `sndvol32` shows the destination (master) line, and the Properties dialog ticks the same line. A saved choice always wins (SHELL-1). The change sits in `base/applications/sndvol32` and carries no Afterglow names, so it can be offered upstream.
+
 ### Decision ids
 
 Decisions in `docs/decisions.md` are numbered by area prefix (`ART`, `BOOT`, `SETUP`, `IMG`, `CI`, `SHELL`, `REL`), with sub-decisions under a dot. The flat `AF-` series is closed: `AF-1` to `AF-10` are grandfathered and a new `AF-` id fails the check. `docs/id-ranges.toml` records each reserved block and its owner, and `docs/id-ranges.md` is generated from it. `scripts/next-id.sh PREFIX COUNT OWNER` reserves the next free block, and `scripts/check-ids.py` fails on an overlap, a duplicate, an id outside every block, a new `AF-` id or a stale `id-ranges.md`.
