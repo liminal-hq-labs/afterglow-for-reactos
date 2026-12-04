@@ -189,3 +189,5 @@ Add a row in the same commit as any change to a ReactOS file.
 | `media/themes/Afterglow/CMakeLists.txt` | The ten Afterglow `.theme` files are installed beside the style (SETUP-30) | 2026-12-04 |
 | `.gitattributes` | `media/themes/Afterglow/*.theme` are checked out with CRLF line ends (SETUP-30) | 2026-12-04 |
 | `dll/win32/syssetup/syssetup.rc`, `dll/win32/syssetup/resource.h` | The ten palette previews are bitmap resources `IDB_DUSK` to `IDB_INDIGOLIGHT`, 109 to 118 (SETUP-31) | 2026-12-04 |
+| `dll/cpl/desk/desk.c`, `dll/cpl/desk/theme.c`, `dll/cpl/desk/appearance.h` | `ActivateMSTheme` takes `/color:` and `/size:` (SETUP-32) | 2026-12-04 |
+| `dll/win32/syssetup/wizard.c` | `EnableVisualTheme` reads the colour scheme, size and wallpaper of a `.theme` file (SETUP-33) | 2026-12-04 |
