@@ -285,3 +285,19 @@ last = 61
 owner = "pointer-switch"
 status = "in use"
 source = "docs/id-ranges.toml"
+
+[[block]]
+prefix = "SHELL"
+first = 62
+last = 62
+owner = "quiet-defaults"
+status = "in use"
+source = "docs/id-ranges.toml"
+
+[[block]]
+prefix = "REL"
+first = 25
+last = 25
+owner = "disc-copyright"
+status = "in use"
+source = "docs/id-ranges.toml"

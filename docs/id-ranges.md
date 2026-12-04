@@ -68,6 +68,7 @@ Status: **reserved** (no rows in `decisions.md` yet), **in use** (some rows are 
 | SHELL-45 to SHELL-48 | desktop-media | in use | [id-ranges.toml](id-ranges.toml) |
 | SHELL-49 to SHELL-54 | cursor-and-fonts | in use | [id-ranges.toml](id-ranges.toml) |
 | SHELL-59 to SHELL-61 | pointer-switch | in use | [id-ranges.toml](id-ranges.toml) |
+| SHELL-62 | quiet-defaults | in use | [id-ranges.toml](id-ranges.toml) |
 
 ## REL
 
@@ -76,6 +77,7 @@ Status: **reserved** (no rows in `decisions.md` yet), **in use** (some rows are 
 | REL-1 to REL-4 | setup-dress | in use | [id-ranges.toml](id-ranges.toml) |
 | REL-10 to REL-18 | disc-documents | in use | [decisions.md](decisions.md#numbering) |
 | REL-19 to REL-24 | afterglow-copyright | in use | [id-ranges.toml](id-ranges.toml) |
+| REL-25 | disc-copyright | in use | [id-ranges.toml](id-ranges.toml) |
 
 ## Grandfathered ids
 
