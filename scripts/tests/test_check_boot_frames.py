@@ -42,6 +42,7 @@ poll = 0.2
 min_gap = 0
 
 [stock_blue]
+from_stage = "desk"
 colour = [58, 110, 165]
 tolerance = 6
 max_fraction = 0.01
@@ -151,6 +152,16 @@ class CheckTests(unittest.TestCase):
 		# small frames (the text-mode menu, the logo) are not looked at for it
 		small = Image.new("RGB", (640, 480), (58, 110, 165))
 		self.assertEqual(self.evaluate(small)["stock_blue"], [])
+
+	def test_the_cold_start_before_the_welcome_page_is_not_looked_at(self):
+		desktop = Image.new("RGB", (1024, 768), (58, 110, 165))
+		quiet = Image.new("RGB", (1024, 768), (5, 5, 8))
+		spec = dict(self.spec, stock_blue=dict(self.spec["stock_blue"], from_stage="menu"))
+		frames = [("cold", desktop), ("menu", menu_frame()), ("calm", quiet), ("late", desktop)]
+		report = self.tool.evaluate(spec, frames)
+		self.assertEqual([item["frame"] for item in report["stock_blue"]], ["late"], "only frames from the stage's own frame on")
+		self.assertEqual(self.tool.stock_blue(spec, frames, None)[0][0], "cold", "with no start frame every large frame counts")
+		self.assertEqual(self.tool.stock_blue(spec, frames, "calm")[0][0], "late")
 
 	def test_a_dialog_grey_desktop_fails_the_absence_check(self):
 		grey = Image.new("RGB", (1024, 768), (212, 208, 200))

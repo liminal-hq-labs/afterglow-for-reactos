@@ -120,11 +120,14 @@ def run_stage(stage, frames):
 	return False, best[1], best[2]
 
 
-def stock_blue(spec, frames):
-	"""The frames after the logo with too much stock blue: [(name, fraction)]."""
+def stock_blue(spec, frames, start=None):
+	"""The graphical frames from `start` (a frame name) on with too much stock blue: [(name, fraction)]. The desktop shows ReactOS's own
+	blue for a moment while it starts, before the LiveCD page (the cold colours of CI-28); no frame of that first moment is looked at."""
 	rule = spec["stock_blue"]
 	bad = []
-	for name, image in frames:
+	names = [name for name, _ in frames]
+	first = names.index(start) if start in names else 0
+	for name, image in frames[first:]:
 		if image.width < 800:
 			continue
 		data = flat(image)
@@ -141,7 +144,8 @@ def evaluate(spec, frames):
 		report["stages"].append({"id": stage["id"], "what": stage["what"], "passed": passed, "frame": name,
 			"checks": [{"what": what, "ok": ok, "text": text} for what, ok, text in results]})
 		report["passed"] &= passed
-	report["stock_blue"] = [{"frame": name, "fraction": round(share, 4)} for name, share in stock_blue(spec, frames)]
+	start = next((stage["frame"] for stage in report["stages"] if stage["id"] == spec["stock_blue"].get("from_stage")), None)
+	report["stock_blue"] = [{"frame": name, "fraction": round(share, 4)} for name, share in stock_blue(spec, frames, start)]
 	report["passed"] &= not report["stock_blue"]
 	return report
 
