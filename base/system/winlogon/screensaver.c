@@ -4,6 +4,11 @@
  * FILE:            base/system/winlogon/screensaver.c
  * PURPOSE:         Screen saver management
  * PROGRAMMERS:     Hervé Poussineau (hpoussin@reactos.org)
+ *
+ *    04-Dec-2026 (Liminal HQ)
+ *        Afterglow for ReactOS: StartScreenSaver also runs a screen saver on
+ *        the logon desktop when nobody is logged on, and ignores a start that
+ *        queued before the last input (see CHANGES-AFTERGLOW.md).
  */
 
 /* INCLUDES *****************************************************************/
@@ -269,8 +274,46 @@ StartScreenSaver(
     LONG rc;
     DWORD Status;
     BOOL ret = FALSE;
+    /* Afterglow: with nobody logged on, run as SYSTEM, whose HKCU is .DEFAULT, on the logon desktop */
+    BOOL bLoggedOff = (Session->UserToken == NULL);
+    BOOL bOwnEvents = FALSE;
+    LASTINPUTINFO lastInputInfo;
+    DWORD Timeout;
 
-    if (!ImpersonateLoggedOnUser(Session->UserToken))
+    /*
+     * Afterglow: win32k posts one start request a second while the system is
+     * idle, and one can queue while a saver ends. Without this check it would
+     * start the saver again at once, after the person had dismissed it.
+     */
+    lastInputInfo.cbSize = sizeof(LASTINPUTINFO);
+    if (SystemParametersInfoW(SPI_GETSCREENSAVETIMEOUT, 0, &Timeout, 0) &&
+        Timeout != 0 &&
+        GetLastInputInfo(&lastInputInfo) &&
+        GetTickCount() - lastInputInfo.dwTime < Timeout * 1000)
+    {
+        TRACE("WL: Input since the screen saver request, not starting\n");
+        if (Session->hEndOfScreenSaver)
+            SetEvent(Session->hEndOfScreenSaver);
+        goto cleanup;
+    }
+
+    if (bLoggedOff)
+    {
+        /* The idle thread makes these events, and it starts only after a logon */
+        if (!Session->hUserActivity)
+        {
+            Session->hUserActivity = CreateEventW(NULL, FALSE, FALSE, NULL);
+            Session->hEndOfScreenSaver = CreateEventW(NULL, FALSE, FALSE, NULL);
+            bOwnEvents = TRUE;
+        }
+
+        if (!Session->hUserActivity || !Session->hEndOfScreenSaver)
+        {
+            ERR("WL: Unable to create screen saver events (error %lu)\n", GetLastError());
+            goto cleanup;
+        }
+    }
+    else if (!ImpersonateLoggedOnUser(Session->UserToken))
     {
         ERR("WL: ImpersonateLoggedOnUser() failed with error %lu\n", GetLastError());
         goto cleanup;
@@ -331,19 +374,35 @@ StartScreenSaver(
     StartupInfo.dwFlags = STARTF_SCREENSAVER;
 
     /* FIXME: Run the screen saver on the secure screen saver desktop if required */
-    StartupInfo.lpDesktop = L"WinSta0\\Default";
+    StartupInfo.lpDesktop = bLoggedOff ? L"WinSta0\\Winlogon" : L"WinSta0\\Default";
 
-    ret = CreateProcessAsUserW(Session->UserToken,
-                               szApplicationName,
-                               szCommandLine,
-                               NULL,
-                               NULL,
-                               FALSE,
-                               IDLE_PRIORITY_CLASS,
-                               NULL,
-                               NULL,
-                               &StartupInfo,
-                               &ProcessInformation);
+    if (bLoggedOff)
+    {
+        ret = CreateProcessW(szApplicationName,
+                             szCommandLine,
+                             NULL,
+                             NULL,
+                             FALSE,
+                             IDLE_PRIORITY_CLASS,
+                             NULL,
+                             NULL,
+                             &StartupInfo,
+                             &ProcessInformation);
+    }
+    else
+    {
+        ret = CreateProcessAsUserW(Session->UserToken,
+                                   szApplicationName,
+                                   szCommandLine,
+                                   NULL,
+                                   NULL,
+                                   FALSE,
+                                   IDLE_PRIORITY_CLASS,
+                                   NULL,
+                                   NULL,
+                                   &StartupInfo,
+                                   &ProcessInformation);
+    }
     if (!ret)
     {
         ERR("WL: Unable to start %S, error %lu\n", szApplicationName, GetLastError());
@@ -380,7 +439,19 @@ cleanup:
     if (hCurrentUser)
         RegCloseKey(hCurrentUser);
 
-    RevertToSelf();
+    if (!bLoggedOff)
+        RevertToSelf();
+
+    if (bOwnEvents)
+    {
+        if (Session->hUserActivity)
+            CloseHandle(Session->hUserActivity);
+        Session->hUserActivity = NULL;
+
+        if (Session->hEndOfScreenSaver)
+            CloseHandle(Session->hEndOfScreenSaver);
+        Session->hEndOfScreenSaver = NULL;
+    }
 
     if (!ret)
     {
