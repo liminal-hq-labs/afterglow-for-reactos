@@ -45,7 +45,9 @@ set(_afterglow_licence_files
     ${REACTOS_SOURCE_DIR}/CREDITS
     ${CMAKE_CURRENT_BINARY_DIR}/THIRD-PARTY.txt
     ${REACTOS_SOURCE_DIR}/docs/licences/LICENSE-APACHE
-    ${REACTOS_SOURCE_DIR}/docs/licences/LICENSE-MIT)
+    ${REACTOS_SOURCE_DIR}/docs/licences/LICENSE-MIT
+    # the UI font's licence, SIL Open Font License 1.1 (SHELL-80)
+    ${REACTOS_SOURCE_DIR}/media/fonts/doc/AfterglowUI/OFL.txt)
 add_cd_file(FILE ${_afterglow_licence_files} DESTINATION LICENSES NO_CAB FOR bootcd)
 add_cd_file(FILE ${_afterglow_licence_files} DESTINATION reactos FOR bootcd livecd)
 

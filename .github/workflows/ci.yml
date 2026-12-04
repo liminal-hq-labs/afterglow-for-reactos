@@ -263,6 +263,28 @@ jobs:
       - name: Check the committed files against the manifest
         run: python3 -I scripts/check-savers.py --check
 
+  # The UI font files are what the pinned Selawik release gives under scripts/build-ui-font.py (SHELL-80): the committed files
+  # equal their pins, and a rebuild from the downloaded, hash-checked release is the same bytes.
+  fonts:
+    name: Fonts
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+
+      - name: Check the committed files against their pins
+        run: python3 -I scripts/build-ui-font.py --check
+
+      - name: Rebuild them from the pinned release
+        run: |
+          python3 -I scripts/build-ui-font.py --fetch "${RUNNER_TEMP}/selawik"
+          python3 -m venv "${RUNNER_TEMP}/fonts"
+          "${RUNNER_TEMP}/fonts/bin/pip" install --require-hashes -r scripts/requirements-fonts.txt
+          "${RUNNER_TEMP}/fonts/bin/python" scripts/build-ui-font.py --zip "${RUNNER_TEMP}/selawik/Selawik_Release.zip" --check
+
   build-i386:
     name: Build i386 (gcc, Release)
     runs-on: ubuntu-24.04
@@ -528,6 +550,7 @@ jobs:
       - ids
       - art
       - savers
+      - fonts
       - ci-scripts
       - build-i386
       - boot-frames
