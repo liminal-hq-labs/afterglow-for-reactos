@@ -20,12 +20,14 @@ is_candidate() {
 	case "$1" in
 	*.lock | *.json | *.jsonc | *.md) return 1 ;;
 	*.sh | *.py | *.js | *.mjs | *.yml | *.yaml | *.toml | *.svg) return 0 ;;
+	Dockerfile | */Dockerfile) return 0 ;;
 	*) return 1 ;;
 	esac
 }
 
-# The Liminal HQ folders. Add a folder here when the project grows one.
-owned=(assets scripts docs .github)
+# The Liminal HQ folders, and the files at the top level that are ours (the rest of the top level is
+# ReactOS's). Add one here when the project grows one.
+owned=(assets scripts docs docker .github .hadolint.yaml)
 
 list="$(git ls-files --cached --others --exclude-standard -- "${owned[@]}")"
 
