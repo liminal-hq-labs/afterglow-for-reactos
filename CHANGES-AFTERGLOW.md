@@ -143,3 +143,4 @@ Add a row in the same commit as any change to a ReactOS file.
 | `win32ss/drivers/miniport/bochs/bochsmp_reg.inf` | The default mode is 1024 x 768 x 32 (SHELL-65) | 2026-12-04 |
 | `win32ss/drivers/miniport/vbe/vbemp_reg.inf` | The default mode is 1024 x 768 (SHELL-65) | 2026-12-04 |
 | `boot/bootdata/CMakeLists.txt` | `AFTERGLOW-CHANGES.txt` goes on the disc beside `README-AFTERGLOW.txt` (REL-29) | 2026-12-04 |
+| `.gitattributes` | `docs/disc/AFTERGLOW-CHANGES.txt` is checked out with CRLF line ends, so the disc document reads in Notepad (REL-29) | 2026-12-04 |
