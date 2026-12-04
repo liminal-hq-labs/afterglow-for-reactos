@@ -5,6 +5,9 @@
  * PURPOSE:         ReactOS Display Control Panel
  *
  * PROGRAMMERS:     Trevor McCort (lycan359@gmail.com)
+ *
+ * Afterglow for ReactOS: changed by Liminal HQ, 2026-12-04, so that
+ * ActivateMSTheme takes /color: and /size: (see CHANGES-AFTERGLOW.md)
  */
 
 #include "desk.h"
@@ -159,6 +162,8 @@ DisplayApplet(HWND hwnd, UINT uMsg, LPARAM wParam, LPARAM lParam)
     LPWSTR *argv = NULL;
     LPCWSTR pwszSelectedTab = NULL;
     LPCWSTR pwszFile = NULL;
+    LPCWSTR pwszColor = NULL;
+    LPCWSTR pwszSize = NULL;
     LPCWSTR pwszAction = NULL;
     INT nPage = 0;
     BITMAP bitmap;
@@ -186,13 +191,17 @@ DisplayApplet(HWND hwnd, UINT uMsg, LPARAM wParam, LPARAM lParam)
                     pwszAction = &argv[i][8];
                 else if (wcsncmp(argv[i], L"/file:", 6) == 0)
                     pwszFile = &argv[i][6];
+                else if (wcsncmp(argv[i], L"/color:", 7) == 0)
+                    pwszColor = &argv[i][7];
+                else if (wcsncmp(argv[i], L"/size:", 6) == 0)
+                    pwszSize = &argv[i][6];
             }
         }
     }
 
     if(pwszAction && wcsncmp(pwszAction, L"ActivateMSTheme", 15) == 0)
     {
-        ActivateThemeFile(pwszFile);
+        ActivateThemeFile(pwszFile, pwszColor, pwszSize);
         goto cleanup;
     }
 

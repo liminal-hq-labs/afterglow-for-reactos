@@ -16,7 +16,7 @@
  * 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
  */
 
-/* Modified 2026-12-04 for Afterglow for ReactOS (Liminal HQ): IDB_AFTERGLOW and IDS_AFTERGLOW for the Appearance page. */
+/* Modified 2026-12-04 for Afterglow for ReactOS (Liminal HQ): IDB_AFTERGLOW and IDS_AFTERGLOW for the Appearance page, and the ten palette previews IDB_DUSK to IDB_INDIGOLIGHT (SETUP-31), and the Appearance page controls and palette names (SETUP-35, SETUP-38). */
 
 #pragma once
 
@@ -29,6 +29,16 @@
 #define IDB_REACTOS   106
 #define IDB_LINE      107
 #define IDB_AFTERGLOW 108
+#define IDB_DUSK 109
+#define IDB_DUSKLIGHT 110
+#define IDB_EMBER 111
+#define IDB_EMBERLIGHT 112
+#define IDB_AURORA 113
+#define IDB_AURORALIGHT 114
+#define IDB_GRAPHITE 115
+#define IDB_GRAPHITELIGHT 116
+#define IDB_INDIGO 117
+#define IDB_INDIGOLIGHT 118
 
 #define IDI_ICON1 10
 #define IDI_ICON2 11
@@ -94,6 +104,12 @@
 
 #define IDD_THEMEPAGE         1090
 #define IDC_THEMEPICKER       1091
+#define IDC_THEMELIST         1092
+#define IDC_THEMEDARK         1093
+#define IDC_THEMELIGHT        1094
+#define IDC_THEMEPREVIEW      1095
+#define IDC_THEMELABEL        1096
+#define IDC_THEMEMODEGROUP    1097
 
 #define IDD_GPL      2100
 #define IDC_GPL_TEXT 2101
@@ -176,6 +192,11 @@
 #define IDS_LUNAR   3802
 #define IDS_MIZU    3803
 #define IDS_AFTERGLOW 3804
+#define IDS_DUSK     3805
+#define IDS_EMBER    3806
+#define IDS_AURORA   3807
+#define IDS_GRAPHITE 3808
+#define IDS_INDIGO   3809
 
 #define IDS_INSTALLATIONTITLE           3900
 #define IDS_INSTALLATIONSUBTITLE        3901

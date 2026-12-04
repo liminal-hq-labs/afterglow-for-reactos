@@ -196,7 +196,8 @@ HKCU,"Control Panel\International","Locale",0x00000000,"00001009"
 HKCU,"Control Panel\International\Geo",,0x00000012
 
 ; Cursors Schemes
-HKCU,"Control Panel\Cursors",,,"ReactOS Default"
+; Modified 2026-12-04 for Afterglow for ReactOS (Liminal HQ) (SHELL-74): the default pointer scheme is "Afterglow Default"
+HKCU,"Control Panel\Cursors",,,"Afterglow Default"
 HKCU,"Control Panel\Cursors","Scheme Source",0x00010001,0x00000002
 
 ; 3D Text screen saver default text (SHELL-12)
