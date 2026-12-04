@@ -4,11 +4,11 @@
 # SPDX-License-Identifier: Apache-2.0 OR MIT
 #
 # The build job follows ReactOS's own CI for gcc, i386, Release and DLL version 0x502 (the 0.4.16
-# release's configuration), with the toolchain pinned (scripts/ci-rosbe.sh) and ccache. It runs
+# release's configuration), inside the toolchain image pinned in docker/rosbe/IMAGE, with ccache. It runs
 # on pull requests to afterglow/**, on every push to afterglow/** and by hand. The push build
 # exists to warm the caches: only push and dispatch runs write the default branch's cache scope,
 # the one scope every pull request can read. There is no schedule. A release-sized build is slow
-# when the toolchain cache is cold (RosBE compiles gcc 8.4) and quick when it is warm.
+# when the ccache is cold and quick when it is warm; the toolchain is pulled as an image, not compiled.
 
 name: CI
 
@@ -244,10 +244,13 @@ jobs:
 
   build-i386:
     name: Build i386 (gcc, Release)
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-24.04
     timeout-minutes: 300
     needs: changes
     if: needs.changes.outputs.build != 'none'
+    permissions:
+      contents: read
+      packages: read
     env:
       ARCH: i386
       DLL_VERSION: '0x502'
@@ -258,74 +261,63 @@ jobs:
           path: src
           persist-credentials: false
 
-      # RosBE is compiled with -march=native, so a toolchain is only good on the CPU family that made it.
-      - name: Describe the build host
-        id: host
+      # The toolchain is the pinned image in docker/rosbe/IMAGE (CI-16), so nothing is compiled here but ReactOS.
+      - name: Read the image pin
+        id: image
         run: |
+          image="$(head -n 1 src/docker/rosbe/IMAGE)"
           {
-            echo "march-sha=$(gcc -march=native -Q --help=target | sha1sum | awk '{print $1}')"
-            echo "march=$(gcc -march=native -Q --help=target | grep -- '-march=  ' | awk '{print $NF}')"
+            echo "image=${image}"
+            echo "digest=${image##*@sha256:}"
           } >> "$GITHUB_OUTPUT"
 
-      - name: Restore the RosBE toolchain
-        id: rosbe
-        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: RosBE-CI
-          key: rosbe-${{ runner.os }}-${{ steps.host.outputs.march-sha }}-${{ hashFiles('src/scripts/ci-rosbe.sh') }}
+      # The login is for the days the package is private; a public package pulls without it, and a pull request from
+      # a fork has no package access, so a failed login is only a warning.
+      - name: Pull the build image
+        env:
+          ACTOR: ${{ github.actor }}
+          TOKEN: ${{ github.token }}
+        run: |
+          echo "${TOKEN}" | docker login ghcr.io --username "${ACTOR}" --password-stdin || echo "::warning::ghcr.io login failed; pulling anonymously"
+          bash src/scripts/ci-build.sh pull
 
-      - name: Build the RosBE toolchain
-        if: steps.rosbe.outputs.cache-hit != 'true'
-        run: bash src/scripts/ci-rosbe.sh "${GITHUB_WORKSPACE}/RosBE-CI"
-
-      # Saved straight away, so a later failure in the build does not throw the toolchain away.
-      - name: Save the RosBE toolchain
-        if: steps.rosbe.outputs.cache-hit != 'true'
-        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: RosBE-CI
-          key: ${{ steps.rosbe.outputs.cache-primary-key }}
-
-      - name: Install ccache
-        run: sudo apt-get install -y --no-install-recommends ccache
-
+      # The key holds the image digest, so a new toolchain starts cold instead of mixing objects from two compilers.
       - name: Restore ccache
         id: ccache
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ccache
-          key: ccache-gcc-i386-Release-0x502-${{ github.sha }}
+          key: ccache-img-${{ steps.image.outputs.digest }}-gcc-i386-Release-0x502-${{ github.sha }}
           restore-keys: |
-            ccache-gcc-i386-Release-0x502-
+            ccache-img-${{ steps.image.outputs.digest }}-gcc-i386-Release-0x502-
 
+      # ccache's default compiler check hashes the compiler's size and time; the image's digest names it exactly.
       - name: Set ccache settings
         env:
-          TOOLCHAIN_HASH: ${{ hashFiles('src/scripts/ci-rosbe.sh') }}
+          IMAGE_DIGEST: ${{ steps.image.outputs.digest }}
         run: |
           {
-            echo "CCACHE_BASEDIR=${GITHUB_WORKSPACE}"
-            echo "CCACHE_DIR=${GITHUB_WORKSPACE}/ccache"
+            echo "WORKSPACE=${GITHUB_WORKSPACE}"
             echo "CCACHE_MAXSIZE=1G"
             echo "CCACHE_SLOPPINESS=time_macros"
-            echo "CCACHE_COMPILERCHECK=string:${TOOLCHAIN_HASH}"
+            echo "CCACHE_COMPILERCHECK=string:${IMAGE_DIGEST}"
           } >> "$GITHUB_ENV"
 
       - name: Configure
-        run: |
-          echo "cmake -S ${GITHUB_WORKSPACE}/src -B ${GITHUB_WORKSPACE}/build -G Ninja -DCMAKE_TOOLCHAIN_FILE:FILEPATH=toolchain-gcc.cmake -DARCH:STRING=${ARCH} -DCMAKE_BUILD_TYPE=Release -DDLL_EXPORT_VERSION=${DLL_VERSION} -DENABLE_CCACHE=1" | "${GITHUB_WORKSPACE}/RosBE-CI/RosBE.sh" . 0 "${ARCH}"
+        run: bash src/scripts/ci-build.sh configure
 
       - name: Build
-        run: echo "cmake --build ${GITHUB_WORKSPACE}/build -- -k0" | "${GITHUB_WORKSPACE}/RosBE-CI/RosBE.sh" . 0 "${ARCH}"
+        run: bash src/scripts/ci-build.sh build
 
       - name: Check the boot logo in the kernel
         run: python3 -I src/scripts/check-boot-screen.py --root src --kernel build/ntoskrnl/ntoskrnl.exe
 
       - name: Generate the boot CD
-        run: echo "cmake --build ${GITHUB_WORKSPACE}/build --target bootcd" | "${GITHUB_WORKSPACE}/RosBE-CI/RosBE.sh" . 0 "${ARCH}"
+        run: bash src/scripts/ci-build.sh bootcd
 
       - name: Print ccache statistics
         if: always()
-        run: ccache -s
+        run: bash src/scripts/ci-build.sh ccache-stats
 
       # Saved even when the build failed, so a retry starts warm.
       - name: Save ccache
@@ -333,39 +325,58 @@ jobs:
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ccache
-          key: ccache-gcc-i386-Release-0x502-${{ github.sha }}
+          key: ccache-img-${{ steps.image.outputs.digest }}-gcc-i386-Release-0x502-${{ github.sha }}
 
+      # The disc is one compressed file (105 MB against 326 MB measured on the first CI disc). The sums cover the disc
+      # and the .xz, so a download can be checked before and after `xz -d`.
       - name: Describe the build
         env:
-          HOST_MARCH: ${{ steps.host.outputs.march }}
+          IMAGE: ${{ steps.image.outputs.image }}
         run: |
-          mkdir -p artefacts
-          cp build/bootcd.iso artefacts/bootcd.iso
-          (cd artefacts && sha256sum bootcd.iso > SHA256SUMS)
+          mkdir -p artefacts disc
+          xz -9e -T0 --stdout build/bootcd.iso > disc/bootcd.iso.xz
+          {
+            (cd build && sha256sum bootcd.iso)
+            (cd disc && sha256sum bootcd.iso.xz)
+          } > artefacts/SHA256SUMS
           {
             echo "source: ${GITHUB_REPOSITORY}@${GITHUB_SHA}"
             echo "configuration: gcc, ${ARCH}, Release, DLL version ${DLL_VERSION}"
-            echo "host cpu family: ${HOST_MARCH}"
-            echo "gcc: $(echo 'gcc --version | head -n 1' | "${GITHUB_WORKSPACE}/RosBE-CI/RosBE.sh" . 0 "${ARCH}" | tail -n 1)"
+            echo "build image: ${IMAGE}"
+            bash src/scripts/ci-build.sh versions
           } > artefacts/BUILD-INFO.txt
           {
             echo "### Boot CD"
             echo
             echo '```'
             cat artefacts/SHA256SUMS
-            ls -l artefacts/bootcd.iso
+            ls -l build/bootcd.iso disc/bootcd.iso.xz
+            echo '```'
+            echo
+            echo '```'
+            cat artefacts/BUILD-INFO.txt
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
 
-      # ReactOS binaries stay short-lived: a pull request's artefact is for testing, not for release.
+      # ReactOS binaries stay short-lived: a pull request's artefact is for testing, not for release. Not zipped, so
+      # the artefact is the .xz itself and its name is the file's name.
       - name: Upload the boot CD
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: afterglow-bootcd-${{ github.sha }}
-          path: artefacts
+          path: disc/bootcd.iso.xz
+          archive: false
           if-no-files-found: error
           retention-days: 7
-          compression-level: 0
+
+      - name: Upload the sums and build info
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: afterglow-bootcd-info-${{ github.sha }}
+          path: |
+            artefacts/SHA256SUMS
+            artefacts/BUILD-INFO.txt
+          if-no-files-found: error
+          retention-days: 7
 
   # The scripts that decide what CI runs are tested here, so a mistake in them is caught before it skips a build.
   ci-scripts:
