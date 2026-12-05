@@ -2881,6 +2881,22 @@
       "module_licence": "GPL-2.0-or-later"
     },
     {
+      "path": "dll/win32/browseui/res/230.bmp",
+      "from": "desktop/icons/bmp/go.bmp",
+      "sha256": "c29f0e904e8ae0189576df5fddd2feedea354dfcd267aa2c3dd427b92b09eae4",
+      "upstream_sha256": "408bb42f90aa71e6265e4f3841d6e795737eef596aec4111a1c96681a6fc2f9e",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "LGPL-2.1-or-later"
+    },
+    {
+      "path": "dll/win32/browseui/res/231.bmp",
+      "from": "desktop/icons/bmp/go.bmp",
+      "sha256": "c29f0e904e8ae0189576df5fddd2feedea354dfcd267aa2c3dd427b92b09eae4",
+      "upstream_sha256": "0ce1cc5551a48fb3ebfab0be48f2045051ad11ec62fc4e94be439ab86051c45a",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "LGPL-2.1-or-later"
+    },
+    {
       "path": "dll/win32/bthci/resources/bluetooth.ico",
       "from": "desktop/icons/ico/bluetooth.ico",
       "sha256": "5176b31f864765fdb82bb3084007ae249eaf316fbcc29ace8ea13a8fe36d3439",

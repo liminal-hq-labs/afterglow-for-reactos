@@ -228,16 +228,6 @@ reason = "sweep"
 package = "C"  # Explorer toolbar strip
 
 [[keep]]
-file = "dll/win32/browseui/res/230.bmp"
-reason = "sweep"
-package = "B"  # art ready at the pin
-
-[[keep]]
-file = "dll/win32/browseui/res/231.bmp"
-reason = "sweep"
-package = "B"  # art ready at the pin
-
-[[keep]]
 file = "dll/win32/browseui/res/240.bmp"
 reason = "sweep"
 package = "D"  # the throbber
