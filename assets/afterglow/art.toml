@@ -471,6 +471,20 @@ licence = "Apache-2.0 OR MIT"
 module_licence = "GPL-2.0-or-later"
 
 [[file]]
+from = "desktop/boot/afterglow-logo-xmas-rle4.bmp"
+to = "ntoskrnl/inbv/resources/logo_xmas.bmp"  # ntoskrnl.exe IDB_LOGO_XMAS 19 (414 x 366, 4-bit RLE4), the logo from 20 to 31 December
+upstream_sha256 = "637e503cc7a8e047d77a53bfd0f954549c7e5067af3e7483d9064c79ddeaba32"
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"  # bootanim.c header
+
+[[file]]
+from = "desktop/boot/afterglow-hibernate-rle4.bmp"
+to = "ntoskrnl/inbv/resources/hibernate.bmp"  # ntoskrnl.exe IDB_HIBERNATE_BAR 2 (278 x 15, 4-bit RLE4), which the kernel carries and never draws
+upstream_sha256 = "3c48ef5531e59af89073bc9b680e1e0b3bcba7c9853b944831a41922955a63e6"
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"  # bootanim.c header
+
+[[file]]
 from = "desktop/boot/afterglow-copyright-rle4.bmp"
 to = "ntoskrnl/inbv/resources/afterglow_copyright.bmp"  # ntoskrnl.exe IDB_AFTERGLOW_COPYRIGHT 23 (153 x 26, 4-bit RLE4), drawn at the bottom right
 new = true
