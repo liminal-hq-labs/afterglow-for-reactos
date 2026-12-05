@@ -509,14 +509,6 @@ file = "ntoskrnl/inbv/resources/copyright.bmp"
 reason = "identity-kept"  # ReactOS's own copyright notice stays (REL-20)
 
 [[keep]]
-file = "ntoskrnl/inbv/resources/fserver.bmp"
-reason = "legacy"  # the text-mode screen of the Live and Setup entries draws it (they run as a server product), with the ReactOS wordmark; the art repository has no Afterglow server header
-
-[[keep]]
-file = "ntoskrnl/inbv/resources/hserver.bmp"
-reason = "legacy"  # the text-mode screen of the Live and Setup entries draws it (they run as a server product), with the ReactOS wordmark; the art repository has no Afterglow server header
-
-[[keep]]
 file = "ntoskrnl/inbv/resources/progress.bmp"
 reason = "owner-kept"  # owner prefers the flat bar over the pill frame (2026-12-05)
 

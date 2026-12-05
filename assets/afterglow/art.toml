@@ -11,9 +11,9 @@
 
 [source]
 repo = "liminal-hq/afterglow-themes"
-commit = "b69e6c8fe2c756de775c9f7742caa13910a43f50"
+commit = "554c0767a4d9bda128c9e969c64769d798ba60c3"
 # SHA-256 of the *uncompressed* tar GitHub serves for the commit (GitHub may recompress the .tar.gz).
-tar_sha256 = "20ff64bd1de474e465a6489b5322f71cdd3bde667be9a468c5263fb24d332853"
+tar_sha256 = "2f75c79070affdd6ddddfd749d3bb62f698d1fa981a11b6252e723622eb4cdf9"
 
 [[file]]
 from = "desktop/boot/afterglow-logo-rle4.bmp"    # <art folder>/<render output>; the folder holds render.py and SHA256SUMS
@@ -1800,6 +1800,20 @@ module_licence = "GPL-2.0-or-later"
 from = "desktop/boot/afterglow-bar-rle4.bmp"
 to = "ntoskrnl/inbv/resources/barserver.bmp"  # ntoskrnl.exe IDB_BAR_DEFAULT 4 (22 x 9, 4-bit RLE4), the square-cell bar the default mode does not use
 upstream_sha256 = "d950f8cfeffa3ce33eded5a5ee45b187566630075603a13a4c0fd43ac38ee66d"
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/boot/afterglow-hserver-rle4.bmp"
+to = "ntoskrnl/inbv/resources/hserver.bmp"  # ntoskrnl.exe IDB_SERVER_HEADER 14 (640 x 55, 4-bit RLE4), the header of the text-mode screen of the Live and Setup entries
+upstream_sha256 = "1282382ad3e6bc0295b66319311f2361cd161f14850bec277586f28f49a7bbd2"
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/boot/afterglow-fserver-rle4.bmp"
+to = "ntoskrnl/inbv/resources/fserver.bmp"  # ntoskrnl.exe IDB_SERVER_FOOTER 15 (640 x 2, 4-bit RLE4), the footer of the text-mode screen of the Live and Setup entries
+upstream_sha256 = "686054cbbfab01bc340dca059164cec19d6c1546f27cef071dafb3a95c1d46fa"
 licence = "Apache-2.0 OR MIT"
 module_licence = "GPL-2.0-or-later"
 
