@@ -34,7 +34,9 @@ typedef struct _FONT_ASPECT
             BYTE Italic;
         } Emu;
     } DUMMYUNIONNAME;
-    WORD RenderMode;
+    /* Modified 2026-12-04 for Afterglow for ReactOS (Liminal HQ): the hinting is part of the key, in the room the WORD had (SHELL-76) */
+    BYTE RenderMode;
+    BYTE Hinting;
 } FONT_ASPECT, *PFONT_ASPECT;
 
 typedef struct _FONT_CACHE_HASHED

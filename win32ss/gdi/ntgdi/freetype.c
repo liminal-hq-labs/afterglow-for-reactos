@@ -979,6 +979,9 @@ InitFontSupport(VOID)
     DumpFontInfo(TRUE);
 #endif
 
+    /* Modified 2026-12-04 for Afterglow for ReactOS (Liminal HQ): stem darkening as the user's settings say (SHELL-75) */
+    IntApplyFontProperties();
+
     FontLink_LoadSettings();
     FontLink_LoadDefaultFonts();
     FontLink_LoadDefaultCharset();
@@ -2608,6 +2611,62 @@ IntGetFontRenderMode(LOGFONTW *logfont)
         break;
     }
     return FT_RENDER_MODE_NORMAL;
+}
+
+/* Modified 2026-12-04 for Afterglow for ReactOS (Liminal HQ): one load target for every glyph load, so that the widths a program
+ * measures equal the glyphs it draws (SHELL-76). Mono bitmaps keep full hinting; otherwise the setting decides: 0 none, 1 light
+ * (vertical snapping only, the default), 2 full (SHELL-77). */
+static FT_Int FASTCALL
+IntGetLoadTargetFor(FT_Render_Mode RenderMode, UINT Hinting)
+{
+    if (RenderMode == FT_RENDER_MODE_MONO)
+        return FT_LOAD_DEFAULT;
+    switch (Hinting)
+    {
+        case 0:
+            return FT_LOAD_NO_HINTING;
+        case 2:
+            return FT_LOAD_DEFAULT;
+        default:
+            return FT_LOAD_TARGET_LIGHT;
+    }
+}
+
+/* The hinting a cache key records for a render mode: mono is always full. */
+static BYTE FASTCALL
+IntGetHintingKey(FT_Render_Mode RenderMode)
+{
+    return (BYTE)((RenderMode == FT_RENDER_MODE_MONO) ? 2 : gspv.uiFontHinting);
+}
+
+/* The render mode text with this font is drawn in, as the drawing code chooses it. */
+static FT_Render_Mode FASTCALL
+IntGetDrawRenderMode(LOGFONTW *plf)
+{
+    if (!IntIsFontRenderingEnabled())
+        return FT_RENDER_MODE_MONO;
+    return IntGetFontRenderMode(plf);
+}
+
+static FT_Int FASTCALL
+IntGetLoadTarget(LOGFONTW *plf)
+{
+    FT_Render_Mode Mode = IntGetDrawRenderMode(plf);
+    return IntGetLoadTargetFor(Mode, IntGetHintingKey(Mode));
+}
+
+VOID FASTCALL
+IntApplyFontProperties(VOID)
+{
+    FT_Bool NoDarkening = !gspv.bFontStemDarkening;
+
+    if (!g_FreeTypeLibrary)
+        return;
+
+    IntLockFreeType();
+    FT_Property_Set(g_FreeTypeLibrary, "autofitter", "no-stem-darkening", &NoDarkening);
+    FT_Property_Set(g_FreeTypeLibrary, "cff", "no-stem-darkening", &NoDarkening);
+    IntUnLockFreeType();
 }
 
 NTSTATUS FASTCALL
@@ -4465,7 +4524,7 @@ ftGdiGetGlyphOutline(
     FT_Bitmap ft_bitmap;
     FT_Error error;
     INT left, right, top = 0, bottom = 0;
-    FT_Int load_flags = FT_LOAD_DEFAULT | FT_LOAD_IGNORE_GLOBAL_ADVANCE_WIDTH;
+    FT_Int load_flags = FT_LOAD_IGNORE_GLOBAL_ADVANCE_WIDTH;
     FLOATOBJ eM11, widthRatio, eTemp;
     FT_Matrix mat, transMat = identityMat;
     BOOL needsTransform = FALSE;
@@ -4535,6 +4594,12 @@ ftGdiGetGlyphOutline(
 
     glyph_index = get_glyph_index_flagged(ft_face, wch, (iFormat & GGO_GLYPH_INDEX));
     iFormat &= ~GGO_GLYPH_INDEX;
+
+    /* Modified 2026-12-04 for Afterglow for ReactOS (Liminal HQ): the hinting of drawn text (SHELL-76); a 1 bpp bitmap keeps full hinting */
+    if (iFormat == GGO_BITMAP)
+        load_flags |= IntGetLoadTargetFor(FT_RENDER_MODE_MONO, 2);
+    else
+        load_flags |= IntGetLoadTarget(plf);
 
     if (orientation || (iFormat != GGO_METRICS && iFormat != GGO_BITMAP) || aveWidth || pmat2)
         load_flags |= FT_LOAD_NO_BITMAP;
@@ -4946,7 +5011,8 @@ IntGetRealGlyph(
     if (realglyph)
         return realglyph;
 
-    error = FT_Load_Glyph(Cache->Hashed.Face, Cache->Hashed.GlyphIndex, FT_LOAD_DEFAULT);
+    error = FT_Load_Glyph(Cache->Hashed.Face, Cache->Hashed.GlyphIndex,
+                          IntGetLoadTargetFor((FT_Render_Mode)Cache->Hashed.Aspect.RenderMode, Cache->Hashed.Aspect.Hinting));
     if (error)
     {
         DPRINT1("WARNING: Failed to load and render glyph! [index: %d]\n", Cache->Hashed.GlyphIndex);
@@ -5015,6 +5081,7 @@ TextIntGetTextExtentPoint(
         Cache.Hashed.Aspect.RenderMode = (BYTE)IntGetFontRenderMode(plf);
     else
         Cache.Hashed.Aspect.RenderMode = (BYTE)FT_RENDER_MODE_MONO;
+    Cache.Hashed.Aspect.Hinting = IntGetHintingKey((FT_Render_Mode)Cache.Hashed.Aspect.RenderMode);
 
     // NOTE: GetTextExtentPoint32 simply ignores lfEscapement and XFORM.
     IntLockFreeType();
@@ -6823,6 +6890,7 @@ IntExtTextOutW(
         Cache.Hashed.Aspect.RenderMode = (BYTE)IntGetFontRenderMode(plf);
     else
         Cache.Hashed.Aspect.RenderMode = (BYTE)FT_RENDER_MODE_MONO;
+    Cache.Hashed.Aspect.Hinting = IntGetHintingKey((FT_Render_Mode)Cache.Hashed.Aspect.RenderMode);
 
     if (!TextIntUpdateSize(dc, TextObj, FontGDI, FALSE))
     {
@@ -7484,7 +7552,7 @@ GreGetCharABCWidthsW(
         else
             glyph_index = get_glyph_index_flagged(face, i, (fl & GCABCW_INDICES));
 
-        FT_Load_Glyph(face, glyph_index, FT_LOAD_DEFAULT);
+        FT_Load_Glyph(face, glyph_index, IntGetLoadTarget(plf));
 
         left = (INT)face->glyph->metrics.horiBearingX  & -64;
         right = (INT)((face->glyph->metrics.horiBearingX + face->glyph->metrics.width) + 63) & -64;
@@ -7588,7 +7656,7 @@ GreGetCharWidthW(
         else
             glyph_index = get_glyph_index_flagged(face, i, (fl & GCW_INDICES));
 
-        FT_Load_Glyph(face, glyph_index, FT_LOAD_DEFAULT);
+        FT_Load_Glyph(face, glyph_index, IntGetLoadTarget(plf));
 
         if (!fl)
             SafeBuffF[i - FirstChar] = (FLOAT) ((face->glyph->advance.x + 32) >> 6);

@@ -194,3 +194,6 @@ Add a row in the same commit as any change to a ReactOS file.
 | `dll/win32/syssetup/wizard.c` | The Appearance page is a list of palettes, a Dark and Light pair and one preview, applied on Next, with Classic last (SETUP-35 to SETUP-37) | 2026-12-04 |
 | `dll/win32/syssetup/resource.h` | `IDC_THEMELIST` to `IDC_THEMEMODEGROUP` and `IDS_DUSK` to `IDS_INDIGO` (SETUP-35, SETUP-38) | 2026-12-04 |
 | `dll/win32/syssetup/lang/*.rc` (34 files) | `IDD_THEMEPAGE` has the list, the mode pair and the preview, and the five palette names are strings (SETUP-35, SETUP-38) | 2026-12-04 |
+| `win32ss/user/ntuser/sysparams.c`, `win32ss/user/ntuser/sysparams.h` | `gspv.uiFontHinting` and `gspv.bFontStemDarkening` are read from `AfterglowFontHinting` and `AfterglowStemDarkening` when a user logs on, and handed to FreeType (SHELL-75) | 2026-12-04 |
+| `win32ss/gdi/ntgdi/freetype.c`, `win32ss/gdi/ntgdi/font.h`, `win32ss/gdi/ntgdi/text.h` | One load target (light hinting by default) for every glyph load, with the hinting in the glyph cache key; `IntApplyFontProperties` sets stem darkening (SHELL-76, SHELL-77) | 2026-12-04 |
+| `win32ss/drivers/font/ftfd/ftfd.spec` | `FT_Property_Set` is exported to win32k, which sets stem darkening with it (SHELL-75) | 2026-12-04 |
