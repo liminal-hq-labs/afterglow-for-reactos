@@ -213,3 +213,4 @@ Add a row in the same commit as any change to a ReactOS file.
 | `boot/bootdata/hivedef.inf` | `FontSmoothingGamma` 1400 and a note on the smoothing values (SHELL-109) | 2026-12-05 |
 | `dll/cpl/desk/lang/en-US.rc`, `dll/cpl/desk/lang/en-GB.rc` | `IDS_CLEARTYPEEFFECT` reads "ClearType" (SHELL-111) | 2026-12-05 |
 | `boot/bootdata/hivedef.inf` | The 3D Text saver's `DisplayString` is removed with the saver (SHELL-100) | 2026-12-05 |
+| `dll/cpl/desk/screensaver.c` | The screensaver preview window is sized by `GetPreviewScreenRect`, which scales the monitor bitmap's screen rectangle by the preview control's size over the bitmap's size, instead of using fixed pixels (SHELL-117) | 2026-12-05 |

@@ -91,6 +91,7 @@ The saver for it is `AGLOGON.SCR`, "Afterglow Logon": a separate Liminal HQ prog
 - `python3 scripts/check-savers.py --check` requires the committed file to equal the manifest's SHA-256 and size, to be named by its `CMakeLists.txt` and to carry its `title`, and the module list to add those folders and no ReactOS saver; CI's `Savers` job runs it (SHELL-22). It does not rebuild.
 - `media/inf/syssetup.inf` selects it for the logon screen of an installed system only: its `LogonScreenSaver` section, which `RegisterDlls` in `wizard.c` installs after `RegistrationPhase2` as SYSTEM, once the Default User hive is saved, writes `SCRNSAVE.EXE` (`%11%\AGLOGON.SCR`, REG_SZ), `ScreenSaveActive` `1` and `ScreenSaverIsSecure` `0` into `.DEFAULT`. The timeout is 600 s, `hivedef.inf`'s value. A person's own profile has no saver, and the live disc does not select it either, because its live shell runs as SYSTEM with the same profile (SHELL-25).
 - `README-AFTERGLOW.txt` names the program, its licence, its source repository and the pinned commit, and the written offer covers it (SHELL-24).
+- Display Properties > Screensaver sizes its preview window to the monitor as drawn: `GetPreviewScreenRect` in `dll/cpl/desk/screensaver.c` scales the monitor bitmap's screen rectangle (`MONITOR_*`) by the preview control's size over the bitmap's size, so any saver's `/p` fills the little monitor's screen at any dialog font and at any size of the bitmap (SHELL-117).
 
 ### Licences on the disc
 

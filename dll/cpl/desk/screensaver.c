@@ -133,6 +133,32 @@ RedrawSubclassProc(HWND hwndDlg,
 }
 
 
+/*
+ * The monitor bitmap is stretched to fill the preview control, so the part of it
+ * that is the screen (MONITOR_*, in bitmap pixels) is scaled by the same factors.
+ */
+static VOID
+GetPreviewScreenRect(HWND hwndPreview, LPRECT prc)
+{
+    RECT rcClient;
+    LONG cx, cy;
+
+    SetRect(prc, MONITOR_LEFT, MONITOR_TOP, MONITOR_RIGHT, MONITOR_BOTTOM);
+
+    GetClientRect(hwndPreview, &rcClient);
+    cx = rcClient.right - rcClient.left;
+    cy = rcClient.bottom - rcClient.top;
+
+    if (g_GlobalData.bmMonWidth > 0 && g_GlobalData.bmMonHeight > 0 && cx > 0 && cy > 0)
+    {
+        prc->left = MulDiv(MONITOR_LEFT, cx, g_GlobalData.bmMonWidth);
+        prc->top = MulDiv(MONITOR_TOP, cy, g_GlobalData.bmMonHeight);
+        prc->right = MulDiv(MONITOR_RIGHT, cx, g_GlobalData.bmMonWidth);
+        prc->bottom = MulDiv(MONITOR_BOTTOM, cy, g_GlobalData.bmMonHeight);
+    }
+}
+
+
 static VOID
 ShowScreenSaverPreview(IN LPDRAWITEMSTRUCT draw, IN PDATA pData)
 {
@@ -689,10 +715,9 @@ OnInitDialog(HWND hwndDlg, PDATA pData)
         if (hChild != NULL)
         {
             RECT rc;
-            GetClientRect(hParent, &rc);
-            rc.left += MONITOR_LEFT;
-            rc.top += MONITOR_TOP;
-            MoveWindow(hChild, rc.left, rc.top, MONITOR_WIDTH, MONITOR_HEIGHT, FALSE);
+            GetPreviewScreenRect(hParent, &rc);
+            MoveWindow(hChild, rc.left, rc.top,
+                       rc.right - rc.left, rc.bottom - rc.top, FALSE);
         }
 
         pData->ScreenSaverPreviewParent = hChild;
