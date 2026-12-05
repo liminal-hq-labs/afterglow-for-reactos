@@ -12,6 +12,7 @@
  */
 
 /* Modified 2026-12-04 for Afterglow for ReactOS (Liminal HQ): new computers are named AFTERGLOW- plus five random characters. */
+/* Modified 2026-12-05 for Afterglow for ReactOS (Liminal HQ): the Appearance page is a gallery, an owner-drawn grid of thumbnails beside a large picture (SETUP-50, SETUP-53, SETUP-54). */
 /* Modified 2026-12-04 for Afterglow for ReactOS (Liminal HQ): EnableVisualTheme reads the colour scheme, the size and the wallpaper of a .theme file (SETUP-32, SETUP-33). */
 /* Modified 2026-12-04 for Afterglow for ReactOS (Liminal HQ): the Appearance page offers the Afterglow palettes in a dark and a light mode, applied on Next (SETUP-35 to SETUP-37). */
 
@@ -2182,6 +2183,368 @@ DateTimePageDlgProc(HWND hwndDlg,
 }
 
 /*
+ * A gallery of pictures in a grid: each cell has a thumbnail and a name, the
+ * chosen one is ringed. It knows a count, a chosen index, a bitmap and a name
+ * for each item, and nothing about themes. The page fills it with TGM_SETCOUNT
+ * and TGM_SETITEM, and it tells the page with a WM_COMMAND whose notification
+ * code is TGN_SELCHANGE. The arrow keys move through the grid, Home and End go
+ * to the first and last item, and none of them wraps.
+ */
+#define TGM_SETCOUNT  (WM_USER + 1) /* wParam: the number of items */
+#define TGM_SETITEM   (WM_USER + 2) /* wParam: the index, lParam: a TGITEM */
+#define TGM_SETCURSEL (WM_USER + 3) /* wParam: the index, or -1 for none */
+#define TGM_GETCURSEL (WM_USER + 4)
+#define TGN_SELCHANGE 1
+#define TG_MAXITEMS   12
+#define TG_COLUMNS    3
+#define TG_RING       3 /* the width of the ring round the chosen thumbnail */
+
+typedef struct _TGITEM
+{
+    HBITMAP hbm;   /* owned by the caller */
+    PCWSTR pszName;
+} TGITEM;
+
+typedef struct _TGDATA
+{
+    INT nCount;
+    INT iSel;
+    HFONT hFont;
+    HBITMAP hbm[TG_MAXITEMS];
+    WCHAR szName[TG_MAXITEMS][64];
+} TGDATA;
+
+/* The cell of an item, or the whole client area's share of it */
+static VOID
+ThemeGalleryCellRect(HWND hwnd, TGDATA *pData, INT i, PRECT prc)
+{
+    RECT rcClient;
+    INT nRows = (pData->nCount + TG_COLUMNS - 1) / TG_COLUMNS;
+
+    GetClientRect(hwnd, &rcClient);
+    if (nRows < 1)
+        nRows = 1;
+    prc->left = rcClient.left + (rcClient.right - rcClient.left) * (i % TG_COLUMNS) / TG_COLUMNS;
+    prc->right = rcClient.left + (rcClient.right - rcClient.left) * (i % TG_COLUMNS + 1) / TG_COLUMNS;
+    prc->top = rcClient.top + (rcClient.bottom - rcClient.top) * (i / TG_COLUMNS) / nRows;
+    prc->bottom = rcClient.top + (rcClient.bottom - rcClient.top) * (i / TG_COLUMNS + 1) / nRows;
+}
+
+/* The thumbnail of an item: its bitmap's size, centred at the top of its cell */
+static VOID
+ThemeGalleryThumbRect(HWND hwnd, TGDATA *pData, INT i, PRECT prc)
+{
+    RECT rcCell;
+    BITMAP bm = {0};
+    INT cx = 72, cy = 65;
+
+    ThemeGalleryCellRect(hwnd, pData, i, &rcCell);
+    if (pData->hbm[i] && GetObjectW(pData->hbm[i], sizeof(bm), &bm))
+    {
+        cx = bm.bmWidth;
+        cy = bm.bmHeight;
+    }
+    prc->left = rcCell.left + ((rcCell.right - rcCell.left) - cx) / 2;
+    prc->top = rcCell.top + TG_RING;
+    prc->right = prc->left + cx;
+    prc->bottom = prc->top + cy;
+}
+
+static INT
+ThemeGalleryHitTest(HWND hwnd, TGDATA *pData, INT x, INT y)
+{
+    POINT pt = {x, y};
+    RECT rc;
+    INT i;
+
+    for (i = 0; i < pData->nCount; ++i)
+    {
+        ThemeGalleryCellRect(hwnd, pData, i, &rc);
+        if (PtInRect(&rc, pt))
+            return i;
+    }
+    return -1;
+}
+
+/* Names the choice for tools that read a window's text, and says it changed */
+static VOID
+ThemeGalleryAnnounce(HWND hwnd, TGDATA *pData)
+{
+    WCHAR szText[96] = L"";
+
+    if ((pData->iSel >= 0) && (pData->iSel < pData->nCount))
+        StringCchPrintfW(szText, _countof(szText), L"%s, %d/%d",
+                         pData->szName[pData->iSel], pData->iSel + 1, pData->nCount);
+    SetWindowTextW(hwnd, szText);
+    NotifyWinEvent(EVENT_OBJECT_NAMECHANGE, hwnd, OBJID_CLIENT, CHILDID_SELF);
+    NotifyWinEvent(EVENT_OBJECT_SELECTION, hwnd, OBJID_CLIENT, CHILDID_SELF);
+}
+
+static VOID
+ThemeGallerySelect(HWND hwnd, TGDATA *pData, INT iNew, BOOL bNotify)
+{
+    if ((iNew < -1) || (iNew >= pData->nCount) || (iNew == pData->iSel))
+        return;
+    pData->iSel = iNew;
+    ThemeGalleryAnnounce(hwnd, pData);
+    InvalidateRect(hwnd, NULL, FALSE);
+    if (bNotify)
+    {
+        SendMessageW(GetParent(hwnd), WM_COMMAND,
+                     MAKEWPARAM(GetDlgCtrlID(hwnd), TGN_SELCHANGE), (LPARAM)hwnd);
+    }
+}
+
+static VOID
+ThemeGalleryPaint(HWND hwnd, TGDATA *pData, HDC hdcOut)
+{
+    RECT rcClient, rc;
+    HDC hdc, hdcSrc;
+    HBITMAP hbmBuf, hbmOldBuf, hbmOldSrc;
+    HFONT hOldFont;
+    BOOL bFocus = (GetFocus() == hwnd) && !(SendMessageW(hwnd, WM_QUERYUISTATE, 0, 0) & UISF_HIDEFOCUS);
+    BOOL bHighContrast = FALSE;
+    HIGHCONTRASTW hc = {sizeof(hc)};
+    COLORREF crRing;
+    HBRUSH hbr;
+    INT i;
+
+    GetClientRect(hwnd, &rcClient);
+    hdc = CreateCompatibleDC(hdcOut);
+    hdcSrc = CreateCompatibleDC(hdcOut);
+    hbmBuf = CreateCompatibleBitmap(hdcOut, rcClient.right, rcClient.bottom);
+    if (!hdc || !hdcSrc || !hbmBuf)
+    {
+        if (hbmBuf)
+            DeleteObject(hbmBuf);
+        if (hdcSrc)
+            DeleteDC(hdcSrc);
+        if (hdc)
+            DeleteDC(hdc);
+        return;
+    }
+    hbmOldBuf = SelectObject(hdc, hbmBuf);
+    hOldFont = SelectObject(hdc, pData->hFont ? pData->hFont : GetStockObject(DEFAULT_GUI_FONT));
+    SetBkMode(hdc, TRANSPARENT);
+
+    if (SystemParametersInfoW(SPI_GETHIGHCONTRAST, sizeof(hc), &hc, 0))
+        bHighContrast = !!(hc.dwFlags & HCF_HIGHCONTRASTON);
+    /* Gold, or the scheme's highlight colour in high contrast */
+    crRing = bHighContrast ? GetSysColor(COLOR_HIGHLIGHT) : RGB(255, 170, 64);
+
+    FillRect(hdc, &rcClient, GetSysColorBrush(COLOR_BTNFACE));
+
+    for (i = 0; i < pData->nCount; ++i)
+    {
+        RECT rcCell, rcThumb, rcName;
+        BOOL bSel = (i == pData->iSel);
+
+        ThemeGalleryCellRect(hwnd, pData, i, &rcCell);
+        ThemeGalleryThumbRect(hwnd, pData, i, &rcThumb);
+
+        if (bSel)
+        {
+            hbr = CreateSolidBrush(crRing);
+            rc = rcThumb;
+            InflateRect(&rc, TG_RING, TG_RING);
+            FillRect(hdc, &rc, hbr);
+            DeleteObject(hbr);
+        }
+        if (pData->hbm[i])
+        {
+            hbmOldSrc = SelectObject(hdcSrc, pData->hbm[i]);
+            BitBlt(hdc, rcThumb.left, rcThumb.top, rcThumb.right - rcThumb.left, rcThumb.bottom - rcThumb.top,
+                   hdcSrc, 0, 0, SRCCOPY);
+            SelectObject(hdcSrc, hbmOldSrc);
+        }
+
+        /* The name, centred under the thumbnail */
+        rcName.left = rcCell.left;
+        rcName.right = rcCell.right;
+        rcName.top = rcThumb.bottom + TG_RING + 2;
+        rcName.bottom = rcCell.bottom;
+        if (bSel && bFocus)
+        {
+            RECT rcText = rcName;
+            INT cxText;
+
+            DrawTextW(hdc, pData->szName[i], -1, &rcText, DT_SINGLELINE | DT_CALCRECT | DT_NOPREFIX);
+            cxText = min(rcText.right - rcText.left, rcName.right - rcName.left - 4);
+            rcText.left = rcName.left + ((rcName.right - rcName.left) - cxText) / 2 - 2;
+            rcText.right = rcText.left + cxText + 4;
+            rcText.top = rcName.top;
+            rcText.bottom = rcName.top + (rcText.bottom - rcText.top) + 2;
+            FillRect(hdc, &rcText, GetSysColorBrush(COLOR_HIGHLIGHT));
+            SetTextColor(hdc, GetSysColor(COLOR_HIGHLIGHTTEXT));
+        }
+        else
+        {
+            SetTextColor(hdc, GetSysColor(COLOR_BTNTEXT));
+        }
+        DrawTextW(hdc, pData->szName[i], -1, &rcName, DT_SINGLELINE | DT_CENTER | DT_END_ELLIPSIS | DT_NOPREFIX);
+
+        /* The focus rectangle goes round the whole thumbnail and its ring */
+        if (bSel && bFocus)
+        {
+            rc = rcThumb;
+            InflateRect(&rc, TG_RING + 1, TG_RING + 1);
+            DrawFocusRect(hdc, &rc);
+        }
+    }
+
+    BitBlt(hdcOut, 0, 0, rcClient.right, rcClient.bottom, hdc, 0, 0, SRCCOPY);
+
+    SelectObject(hdc, hOldFont);
+    SelectObject(hdc, hbmOldBuf);
+    DeleteObject(hbmBuf);
+    DeleteDC(hdcSrc);
+    DeleteDC(hdc);
+}
+
+static LRESULT CALLBACK
+ThemeGalleryWndProc(HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lParam)
+{
+    TGDATA *pData = (TGDATA *)GetWindowLongPtrW(hwnd, GWLP_USERDATA);
+
+    switch (uMsg)
+    {
+        case WM_CREATE:
+            pData = HeapAlloc(GetProcessHeap(), HEAP_ZERO_MEMORY, sizeof(*pData));
+            if (!pData)
+                return -1;
+            pData->iSel = -1;
+            SetWindowLongPtrW(hwnd, GWLP_USERDATA, (LONG_PTR)pData);
+            return 0;
+
+        case WM_NCDESTROY:
+            if (pData)
+                HeapFree(GetProcessHeap(), 0, pData);
+            SetWindowLongPtrW(hwnd, GWLP_USERDATA, 0);
+            break;
+
+        case WM_SETFONT:
+            pData->hFont = (HFONT)wParam;
+            if (LOWORD(lParam))
+                InvalidateRect(hwnd, NULL, FALSE);
+            return 0;
+
+        case WM_GETFONT:
+            return (LRESULT)pData->hFont;
+
+        case WM_GETDLGCODE:
+            return DLGC_WANTARROWS;
+
+        case WM_ERASEBKGND:
+            return 1;
+
+        case WM_PAINT:
+        {
+            PAINTSTRUCT ps;
+            HDC hdc = BeginPaint(hwnd, &ps);
+
+            if (hdc)
+                ThemeGalleryPaint(hwnd, pData, hdc);
+            EndPaint(hwnd, &ps);
+            return 0;
+        }
+
+        case WM_PRINTCLIENT:
+            ThemeGalleryPaint(hwnd, pData, (HDC)wParam);
+            return 0;
+
+        case WM_SETFOCUS:
+        case WM_KILLFOCUS:
+            InvalidateRect(hwnd, NULL, FALSE);
+            return 0;
+
+        case WM_UPDATEUISTATE:
+            DefWindowProcW(hwnd, uMsg, wParam, lParam);
+            InvalidateRect(hwnd, NULL, FALSE);
+            return 0;
+
+        case WM_LBUTTONDOWN:
+        {
+            INT i = ThemeGalleryHitTest(hwnd, pData, GET_X_LPARAM(lParam), GET_Y_LPARAM(lParam));
+
+            SetFocus(hwnd);
+            if (i >= 0)
+                ThemeGallerySelect(hwnd, pData, i, TRUE);
+            return 0;
+        }
+
+        case WM_KEYDOWN:
+        {
+            INT iNew = pData->iSel;
+
+            switch (wParam)
+            {
+                case VK_LEFT:  iNew = pData->iSel - 1; break;
+                case VK_RIGHT: iNew = pData->iSel + 1; break;
+                case VK_UP:    iNew = pData->iSel - TG_COLUMNS; break;
+                case VK_DOWN:  iNew = pData->iSel + TG_COLUMNS; break;
+                case VK_HOME:  iNew = 0; break;
+                case VK_END:   iNew = pData->nCount - 1; break;
+                default:
+                    return 0;
+            }
+            /* Using the keyboard shows the focus rectangle */
+            SendMessageW(hwnd, WM_CHANGEUISTATE, MAKEWPARAM(UIS_CLEAR, UISF_HIDEFOCUS), 0);
+            /* No wrapping: a key that would leave the grid stays where it is */
+            if (pData->nCount <= 0)
+                return 0;
+            if (pData->iSel < 0)
+                iNew = 0;
+            else if ((iNew < 0) || (iNew >= pData->nCount))
+                iNew = pData->iSel;
+            ThemeGallerySelect(hwnd, pData, iNew, TRUE);
+            return 0;
+        }
+
+        case TGM_SETCOUNT:
+            pData->nCount = min((INT)wParam, TG_MAXITEMS);
+            if (pData->iSel >= pData->nCount)
+                pData->iSel = -1;
+            InvalidateRect(hwnd, NULL, FALSE);
+            return 0;
+
+        case TGM_SETITEM:
+        {
+            TGITEM *pItem = (TGITEM *)lParam;
+
+            if ((wParam >= TG_MAXITEMS) || !pItem)
+                return FALSE;
+            pData->hbm[wParam] = pItem->hbm;
+            StringCchCopyW(pData->szName[wParam], _countof(pData->szName[wParam]), pItem->pszName ? pItem->pszName : L"");
+            if ((INT)wParam == pData->iSel)
+                ThemeGalleryAnnounce(hwnd, pData);
+            InvalidateRect(hwnd, NULL, FALSE);
+            return TRUE;
+        }
+
+        case TGM_SETCURSEL:
+            ThemeGallerySelect(hwnd, pData, (INT)wParam, FALSE);
+            return 0;
+
+        case TGM_GETCURSEL:
+            return pData->iSel;
+    }
+
+    return DefWindowProcW(hwnd, uMsg, wParam, lParam);
+}
+
+static BOOL
+RegisterThemeGalleryClass(VOID)
+{
+    WNDCLASSW wc = {0};
+
+    wc.lpfnWndProc = ThemeGalleryWndProc;
+    wc.hInstance = hDllInstance;
+    wc.hCursor = LoadCursorW(NULL, IDC_ARROW);
+    wc.lpszClassName = L"SetupThemeGallery";
+    return RegisterClassW(&wc) || (GetLastError() == ERROR_CLASS_ALREADY_EXISTS);
+}
+
+/*
  * The Appearance page offers themes, each in up to two variants (dark and
  * light). A theme file is relative to the Resources folder; a variant with no
  * theme file is the classic look, and a theme with no second variant has only
@@ -2189,8 +2552,9 @@ DateTimePageDlgProc(HWND hwndDlg,
  */
 typedef struct _THEME_VARIANT
 {
-    LPCWSTR PreviewBitmap;
+    LPCWSTR PreviewBitmap; /* the large picture */
     LPCWSTR ThemeFile;
+    LPCWSTR ThumbBitmap;   /* the thumbnail in the grid */
 } THEME_VARIANT;
 
 static const struct ThemeInfo
@@ -2199,29 +2563,32 @@ static const struct ThemeInfo
     THEME_VARIANT Variant[2]; /* [0] dark, or the only one; [1] light */
 } Themes[] = {
     { IDS_DUSK, {
-        { MAKEINTRESOURCE(IDB_DUSK), L"themes\\afterglow\\dusk.theme" },
-        { MAKEINTRESOURCE(IDB_DUSKLIGHT), L"themes\\afterglow\\dusk-light.theme" } } },
+        { MAKEINTRESOURCE(IDB_DUSK), L"themes\\afterglow\\dusk.theme", MAKEINTRESOURCE(IDB_DUSKTN) },
+        { MAKEINTRESOURCE(IDB_DUSKLIGHT), L"themes\\afterglow\\dusk-light.theme", MAKEINTRESOURCE(IDB_DUSKLIGHTTN) } } },
     { IDS_EMBER, {
-        { MAKEINTRESOURCE(IDB_EMBER), L"themes\\afterglow\\ember.theme" },
-        { MAKEINTRESOURCE(IDB_EMBERLIGHT), L"themes\\afterglow\\ember-light.theme" } } },
+        { MAKEINTRESOURCE(IDB_EMBER), L"themes\\afterglow\\ember.theme", MAKEINTRESOURCE(IDB_EMBERTN) },
+        { MAKEINTRESOURCE(IDB_EMBERLIGHT), L"themes\\afterglow\\ember-light.theme", MAKEINTRESOURCE(IDB_EMBERLIGHTTN) } } },
     { IDS_AURORA, {
-        { MAKEINTRESOURCE(IDB_AURORA), L"themes\\afterglow\\aurora.theme" },
-        { MAKEINTRESOURCE(IDB_AURORALIGHT), L"themes\\afterglow\\aurora-light.theme" } } },
+        { MAKEINTRESOURCE(IDB_AURORA), L"themes\\afterglow\\aurora.theme", MAKEINTRESOURCE(IDB_AURORATN) },
+        { MAKEINTRESOURCE(IDB_AURORALIGHT), L"themes\\afterglow\\aurora-light.theme", MAKEINTRESOURCE(IDB_AURORALIGHTTN) } } },
     { IDS_GRAPHITE, {
-        { MAKEINTRESOURCE(IDB_GRAPHITE), L"themes\\afterglow\\graphite.theme" },
-        { MAKEINTRESOURCE(IDB_GRAPHITELIGHT), L"themes\\afterglow\\graphite-light.theme" } } },
+        { MAKEINTRESOURCE(IDB_GRAPHITE), L"themes\\afterglow\\graphite.theme", MAKEINTRESOURCE(IDB_GRAPHITETN) },
+        { MAKEINTRESOURCE(IDB_GRAPHITELIGHT), L"themes\\afterglow\\graphite-light.theme", MAKEINTRESOURCE(IDB_GRAPHITELIGHTTN) } } },
     { IDS_INDIGO, {
-        { MAKEINTRESOURCE(IDB_INDIGO), L"themes\\afterglow\\indigo.theme" },
-        { MAKEINTRESOURCE(IDB_INDIGOLIGHT), L"themes\\afterglow\\indigo-light.theme" } } },
+        { MAKEINTRESOURCE(IDB_INDIGO), L"themes\\afterglow\\indigo.theme", MAKEINTRESOURCE(IDB_INDIGOTN) },
+        { MAKEINTRESOURCE(IDB_INDIGOLIGHT), L"themes\\afterglow\\indigo-light.theme", MAKEINTRESOURCE(IDB_INDIGOLIGHTTN) } } },
     { IDS_CLASSIC, {
-        { MAKEINTRESOURCE(IDB_CLASSIC), NULL },
-        { NULL, NULL } } },
+        { MAKEINTRESOURCE(IDB_CLASSIC), NULL, MAKEINTRESOURCE(IDB_CLASSICTN) },
+        { NULL, NULL, NULL } } },
 };
 
 /* The theme and variant that are selected and that are applied, or -1 for none */
 static INT iThemeSelected = -1, iVariantSelected = 0;
 static INT iThemeApplied = -1, iVariantApplied = 0;
 static HBITMAP hbmThemePreview = NULL;
+static HBITMAP hbmThemeThumb[TG_MAXITEMS];
+static INT iThumbVariant = -1; /* the mode the thumbnails show, or -1 for none loaded */
+static HFONT hfThemeName = NULL;
 
 /* Returns the full path of a variant's theme file, or FALSE for the classic look */
 static BOOL
@@ -2297,7 +2664,40 @@ GetDefaultThemeSelection(PINT piTheme, PINT piVariant)
     }
 }
 
-/* Shows the preview of the selection and enables the mode buttons that apply */
+static VOID PlaceThemePreview(HWND hwndDlg);
+
+/* Loads the thumbnails of the chosen mode into the grid. A theme with no such mode shows its only one. */
+static VOID
+LoadThemeThumbs(HWND hwndDlg)
+{
+    HWND hGallery = GetDlgItem(hwndDlg, IDC_THEMEGALLERY);
+    WCHAR szName[64];
+    TGITEM item;
+    UINT n;
+
+    if (iThumbVariant == iVariantSelected)
+        return;
+    iThumbVariant = iVariantSelected;
+    SendMessageW(hGallery, TGM_SETCOUNT, ARRAYSIZE(Themes), 0);
+    for (n = 0; n < ARRAYSIZE(Themes); ++n)
+    {
+        INT iVariant = Themes[n].Variant[iVariantSelected].ThumbBitmap ? iVariantSelected : 0;
+        HBITMAP hbmOld = hbmThemeThumb[n];
+
+        hbmThemeThumb[n] = LoadImageW(hDllInstance, Themes[n].Variant[iVariant].ThumbBitmap,
+                                      IMAGE_BITMAP, 0, 0, LR_CREATEDIBSECTION);
+        szName[0] = UNICODE_NULL;
+        LoadStringW(hDllInstance, Themes[n].DisplayName, szName, ARRAYSIZE(szName));
+        szName[ARRAYSIZE(szName) - 1] = UNICODE_NULL;
+        item.hbm = hbmThemeThumb[n];
+        item.pszName = szName;
+        SendMessageW(hGallery, TGM_SETITEM, n, (LPARAM)&item);
+        if (hbmOld)
+            DeleteObject(hbmOld);
+    }
+}
+
+/* Shows the large picture and the name of the selection, marks it in the grid and enables the mode buttons that apply */
 static VOID
 UpdateThemePage(HWND hwndDlg)
 {
@@ -2305,6 +2705,7 @@ UpdateThemePage(HWND hwndDlg)
     BOOL bTheme = (iThemeSelected >= 0);
     BOOL bLight = bTheme && Themes[iThemeSelected].Variant[1].ThemeFile;
     HBITMAP hbmOld = hbmThemePreview;
+    WCHAR szName[64];
 
     hbmThemePreview = NULL;
     if (bTheme)
@@ -2316,6 +2717,15 @@ UpdateThemePage(HWND hwndDlg)
     if (hbmOld)
         DeleteObject(hbmOld);
     ShowWindow(hPreview, hbmThemePreview ? SW_SHOW : SW_HIDE);
+    PlaceThemePreview(hwndDlg);
+
+    szName[0] = UNICODE_NULL;
+    if (bTheme)
+        LoadStringW(hDllInstance, Themes[iThemeSelected].DisplayName, szName, ARRAYSIZE(szName));
+    SetDlgItemTextW(hwndDlg, IDC_THEMENAME, szName);
+
+    LoadThemeThumbs(hwndDlg);
+    SendDlgItemMessageW(hwndDlg, IDC_THEMEGALLERY, TGM_SETCURSEL, iThemeSelected, 0);
 
     EnableWindow(GetDlgItem(hwndDlg, IDC_THEMEDARK), bLight);
     EnableWindow(GetDlgItem(hwndDlg, IDC_THEMELIGHT), bLight);
@@ -2323,18 +2733,21 @@ UpdateThemePage(HWND hwndDlg)
                      (bLight && iVariantSelected) ? IDC_THEMELIGHT : IDC_THEMEDARK);
 }
 
-/* Centres the 180 x 163 preview in the space to the right of the list */
+/* Centres the large picture in its space left of the grid, at the picture's own size */
 static VOID
 PlaceThemePreview(HWND hwndDlg)
 {
-    RECT rcArea = {124, 8, 306, 138};
+    RECT rcArea = {5, 10, 152, 134};
     HWND hPreview = GetDlgItem(hwndDlg, IDC_THEMEPREVIEW);
+    BITMAP bm = {0};
 
+    if (!hbmThemePreview || !GetObjectW(hbmThemePreview, sizeof(bm), &bm))
+        return;
     MapDialogRect(hwndDlg, &rcArea);
     SetWindowPos(hPreview, NULL,
-                 rcArea.left + ((rcArea.right - rcArea.left) - 182) / 2,
-                 rcArea.top + ((rcArea.bottom - rcArea.top) - 165) / 2,
-                 182, 165, SWP_NOZORDER | SWP_NOACTIVATE);
+                 rcArea.left + ((rcArea.right - rcArea.left) - bm.bmWidth) / 2,
+                 rcArea.top + ((rcArea.bottom - rcArea.top) - bm.bmHeight) / 2,
+                 bm.bmWidth, bm.bmHeight, SWP_NOZORDER | SWP_NOACTIVATE);
 }
 
 static INT_PTR CALLBACK
@@ -2352,31 +2765,29 @@ ThemePageDlgProc(HWND hwndDlg,
     {
         case WM_INITDIALOG:
         {
-            HWND hList;
-            UINT n;
-            WCHAR DisplayName[100];
+            HFONT hfDialog;
+            LOGFONTW lf;
 
             /* Save pointer to the global setup data */
             SetupData = (PSETUPDATA)((LPPROPSHEETPAGE)lParam)->lParam;
             SetWindowLongPtr(hwndDlg, GWLP_USERDATA, (DWORD_PTR)SetupData);
 
-            hList = GetDlgItem(hwndDlg, IDC_THEMELIST);
-            for (n = 0; n < ARRAYSIZE(Themes); ++n)
+            /* The name over the large picture is the dialog's font in bold */
+            hfDialog = (HFONT)SendMessageW(hwndDlg, WM_GETFONT, 0, 0);
+            if (hfDialog && GetObjectW(hfDialog, sizeof(lf), &lf))
             {
-                DisplayName[0] = UNICODE_NULL;
-                LoadStringW(hDllInstance, Themes[n].DisplayName, DisplayName, ARRAYSIZE(DisplayName));
-                DisplayName[ARRAYSIZE(DisplayName) - 1] = UNICODE_NULL;
-                SendMessageW(hList, LB_ADDSTRING, 0, (LPARAM)DisplayName);
+                lf.lfWeight = FW_BOLD;
+                hfThemeName = CreateFontIndirectW(&lf);
+                if (hfThemeName)
+                    SendDlgItemMessageW(hwndDlg, IDC_THEMENAME, WM_SETFONT, (WPARAM)hfThemeName, FALSE);
             }
-
-            PlaceThemePreview(hwndDlg);
 
             /* Select the default theme. It is already applied, so Next does not
              * apply it again. */
             GetDefaultThemeSelection(&iThemeSelected, &iVariantSelected);
             iThemeApplied = iThemeSelected;
             iVariantApplied = iVariantSelected;
-            SendMessageW(hList, LB_SETCURSEL, (iThemeSelected >= 0) ? iThemeSelected : -1, 0);
+            iThumbVariant = -1;
             UpdateThemePage(hwndDlg);
             break;
         }
@@ -2384,10 +2795,10 @@ ThemePageDlgProc(HWND hwndDlg,
         case WM_COMMAND:
             switch (LOWORD(wParam))
             {
-                case IDC_THEMELIST:
-                    if (HIWORD(wParam) == LBN_SELCHANGE)
+                case IDC_THEMEGALLERY:
+                    if (HIWORD(wParam) == TGN_SELCHANGE)
                     {
-                        INT iSel = (INT)SendDlgItemMessageW(hwndDlg, IDC_THEMELIST, LB_GETCURSEL, 0, 0);
+                        INT iSel = (INT)SendDlgItemMessageW(hwndDlg, IDC_THEMEGALLERY, TGM_GETCURSEL, 0, 0);
 
                         if (iSel >= 0)
                         {
@@ -2457,6 +2868,24 @@ ThemePageDlgProc(HWND hwndDlg,
             {
                 DeleteObject(hbmThemePreview);
                 hbmThemePreview = NULL;
+            }
+            {
+                UINT n;
+
+                for (n = 0; n < ARRAYSIZE(Themes); ++n)
+                {
+                    if (hbmThemeThumb[n])
+                    {
+                        DeleteObject(hbmThemeThumb[n]);
+                        hbmThemeThumb[n] = NULL;
+                    }
+                }
+                iThumbVariant = -1;
+            }
+            if (hfThemeName)
+            {
+                DeleteObject(hfThemeName);
+                hfThemeName = NULL;
             }
             break;
 
@@ -3741,6 +4170,8 @@ InstallWizard(VOID)
     DWORD dwPageCount = 10, dwNetworkPageCount = 0;
 
     LogItem(L"BEGIN_SECTION", L"InstallWizard");
+
+    RegisterThemeGalleryClass();
 
     /* Allocate setup data */
     pSetupData = HeapAlloc(GetProcessHeap(),
