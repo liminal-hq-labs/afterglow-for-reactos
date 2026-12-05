@@ -1545,10 +1545,6 @@ reason = "sweep"
 wave = "art"
 
 [[keep]]
-file = "modules/rosapps/applications/devutils/gdihv/system.ico"
-reason = "not-built"  # ENABLE_ROSAPPS is OFF; the row lands with the package that turns rosapps on
-
-[[keep]]
 file = "modules/rosapps/applications/devutils/vgafontedit/res/doc.ico"
 reason = "sweep"
 wave = "art"
@@ -1557,10 +1553,6 @@ wave = "art"
 file = "modules/rosapps/applications/devutils/vgafontedit/res/main.ico"
 reason = "sweep"
 wave = "art"
-
-[[keep]]
-file = "modules/rosapps/applications/fraginator/icon1.ico"
-reason = "not-built"  # ENABLE_ROSAPPS is OFF; the row lands with the package that turns rosapps on
 
 [[keep]]
 file = "modules/rosapps/applications/screensavers/blankscr/res/icon_blankscr.ico"
@@ -1593,14 +1585,6 @@ reason = "not-built"
 [[keep]]
 file = "modules/rosapps/applications/screensavers/starfield/res/icon_starfield.ico"
 reason = "not-built"
-
-[[keep]]
-file = "modules/rosapps/applications/sysutils/fontsub/fontsub.ico"
-reason = "not-built"  # ENABLE_ROSAPPS is OFF; the row lands with the package that turns rosapps on
-
-[[keep]]
-file = "modules/rosapps/applications/sysutils/screenshot/snap.ico"
-reason = "not-built"  # ENABLE_ROSAPPS is OFF; the row lands with the package that turns rosapps on
 
 [[keep]]
 file = "modules/rosapps/lib/vfdlib/res/config.ico"

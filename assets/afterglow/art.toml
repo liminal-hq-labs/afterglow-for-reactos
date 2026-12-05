@@ -4594,6 +4594,38 @@ licence = "Apache-2.0 OR MIT"
 module_licence = "GPL-2.0-or-later"
 
 [[file]]
+from = "desktop/icons/ico/program.ico"
+to = "modules/rosapps/applications/devutils/gdihv/system.ico"  # gdihv.exe 2000
+upstream_sha256 = "0d2cf4ae941d870b08801a2d7c28384883682d076618d8fcac9915dd818cb640"
+upstream_bytes = 29926
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/icons/ico/hdd.ico"
+to = "modules/rosapps/applications/fraginator/icon1.ico"  # frag.exe 114
+upstream_sha256 = "08df99ed878c6556109fed489f398eb299d459e45d9008bd43250974a3baaa88"
+upstream_bytes = 8166
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0"
+
+[[file]]
+from = "desktop/icons/ico/fontsub.ico"
+to = "modules/rosapps/applications/sysutils/fontsub/fontsub.ico"  # fontsub.exe 1
+upstream_sha256 = "8726ffd707c82f110d304fe76e42458bae78d43ed0754c3432ac48118fc430cd"
+upstream_bytes = 24358
+licence = "Apache-2.0 OR MIT"
+module_licence = "CC0-1.0"
+
+[[file]]
+from = "desktop/icons/ico/snapshot.ico"
+to = "modules/rosapps/applications/sysutils/screenshot/snap.ico"  # screenshot.exe 1
+upstream_sha256 = "7fbcfacf33a35962773842859d4425c4b408c5a43f8349d14acd55df1a743900"
+upstream_bytes = 22486
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
 from = "desktop/icons/ico/console-app.ico"
 to = "subsystems/mvdm/ntvdm/res/ntvdm_pc_at_grey.ico"  # ntvdm.exe 1
 upstream_sha256 = "faf52d3aa3fb27ba7aadec288982ff8c14c4789055522f45dd80c7afa3d04571"
