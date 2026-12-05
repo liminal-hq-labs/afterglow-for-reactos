@@ -1729,6 +1729,22 @@
       "module_licence": "GPL-2.0-or-later"
     },
     {
+      "path": "dll/cpl/appwiz/resources/shortcut.bmp",
+      "from": "desktop/icons/bmp/wiz-shortcut.bmp",
+      "sha256": "344227593815de9c30e0d2deefa6faf723036bf1fe25c5961f1c3ec55701862d",
+      "upstream_sha256": "3a8466fdd23a0dd72e60a7cfaf02445eb509e07c98203bbb66e8caeefd46671a",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
+      "path": "dll/cpl/appwiz/resources/watermark.bmp",
+      "from": "desktop/icons/bmp/wiz-shortcut.bmp",
+      "sha256": "344227593815de9c30e0d2deefa6faf723036bf1fe25c5961f1c3ec55701862d",
+      "upstream_sha256": "2d34792e1c8fc873694697db38284238c6330fbeb5f832c885b88368cf38cbcb",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
       "path": "dll/cpl/console/res/terminal.ico",
       "from": "desktop/icons/ico/console.ico",
       "sha256": "bb8c087abfd99808707b626a60b19a1b70e2093ec9e2f425a8f80e569e0067a7",
@@ -6233,10 +6249,26 @@
       "module_licence": "LGPL-2.1-or-later"
     },
     {
+      "path": "dll/win32/shimgvw/res/best_fit.bmp",
+      "from": "desktop/icons/bmp/shimgvw-fit.bmp",
+      "sha256": "8155df375abb1def22be6b4118f635a4ec4d2cc9070e20985254bdf9245bf139",
+      "upstream_sha256": "62381cd4eba2b8b5908fac2b7db65b1f6a8c0d1a09b5fa2bd4d9db0af7ae7ac4",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
       "path": "dll/win32/shimgvw/res/bmp.ico",
       "from": "desktop/icons/ico/image.ico",
       "sha256": "5b604786fb6dbabfb46cd7c4277929f74541b307489ee98ac48f426b18594706",
       "upstream_sha256": "9f940498320a703559552318104c1ed3b0ae73e163539aae4e0e0c3457f066b3",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
+      "path": "dll/win32/shimgvw/res/delete.bmp",
+      "from": "desktop/icons/bmp/shimgvw-delete.bmp",
+      "sha256": "f1f1137dfb4ef8a0a0a8e569cedc339046eea8826de72b075cbc9645a0b6de0f",
+      "upstream_sha256": "039edcf052c64bd23613fff0d5c1efc294e334b0f110124e7eff558494aa4274",
       "licence": "Apache-2.0 OR MIT",
       "module_licence": "GPL-2.0-or-later"
     },
@@ -6249,6 +6281,14 @@
       "module_licence": "GPL-2.0"
     },
     {
+      "path": "dll/win32/shimgvw/res/help_toc.bmp",
+      "from": "desktop/icons/bmp/shimgvw-help.bmp",
+      "sha256": "63e25bc64ab39e8da3c1f70e047983833b6127ffcfd018e7867f094a790c6070",
+      "upstream_sha256": "b60a92a570feb4cf052a1ee41ce73a7cc0bba784e09a305c6e0a668dec7af93d",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
       "path": "dll/win32/shimgvw/res/main.ico",
       "from": "desktop/icons/ico/image.ico",
       "sha256": "5b604786fb6dbabfb46cd7c4277929f74541b307489ee98ac48f426b18594706",
@@ -6257,10 +6297,114 @@
       "module_licence": "GPL-2.0-or-later"
     },
     {
+      "path": "dll/win32/shimgvw/res/modify.bmp",
+      "from": "desktop/icons/bmp/shimgvw-modify.bmp",
+      "sha256": "9df3252f49b135758c05aba6ef5168ef00d745a0e3c28ff29bb5545ac311cdfe",
+      "upstream_sha256": "648bc1d6886ea10b5abf7326c4fd49ca6a40525db3c8d4983ba4539f7b59a831",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
+      "path": "dll/win32/shimgvw/res/next.bmp",
+      "from": "desktop/icons/bmp/shimgvw-next.bmp",
+      "sha256": "c9c3c1cc55e0886de99900543d506aeae899829f77affd3a871e26dea354f1e6",
+      "upstream_sha256": "82ba1f568ba297087148fc9a62eace969add8da5ddccaf6de8c4288213e555ea",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
       "path": "dll/win32/shimgvw/res/png.ico",
       "from": "desktop/icons/ico/image.ico",
       "sha256": "5b604786fb6dbabfb46cd7c4277929f74541b307489ee98ac48f426b18594706",
       "upstream_sha256": "e96155d65f5b51fe7e02d9bf394912ea5f7b1d4ca8dea779d1f5090a050ecd91",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
+      "path": "dll/win32/shimgvw/res/prev.bmp",
+      "from": "desktop/icons/bmp/shimgvw-prev.bmp",
+      "sha256": "f4d91a9b283833b1198454488f29a5c92eca1c5d26447585c6109511ef824b89",
+      "upstream_sha256": "ec93d010a333a7aad3afd6bd7ee29dd3c5d6566ed09d795c75c20e84c8cda725",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
+      "path": "dll/win32/shimgvw/res/print.bmp",
+      "from": "desktop/icons/bmp/shimgvw-print.bmp",
+      "sha256": "1c8a36ba3d71cd55192017795e5b1baef16abe127e4c9db62df1f7abda5c14d5",
+      "upstream_sha256": "d6d63f7fb639ffd2e91921ba4fa53a6ab35d1c4a8579f67370507f9b48428a28",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
+      "path": "dll/win32/shimgvw/res/real_size.bmp",
+      "from": "desktop/icons/bmp/shimgvw-realsize.bmp",
+      "sha256": "b952b161441a00548d31b817440ac843e8500ac62288c3ca73031187a492745b",
+      "upstream_sha256": "5b72ceaaeb6c2bd7c7dbfa6e9e50cc3bff8af16ce0a8e477af8fb4c1e1c60503",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
+      "path": "dll/win32/shimgvw/res/rot1.bmp",
+      "from": "desktop/icons/bmp/shimgvw-rotcw.bmp",
+      "sha256": "1f97730cd6c527c7006ff02c8385e3572a8f835de7805519c0830ef5ade6c7b4",
+      "upstream_sha256": "e9a6aa2f6305f21a9309418ae0b440aabe682239b2ba93e6a7d3c0a626bb5295",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
+      "path": "dll/win32/shimgvw/res/rot1save.bmp",
+      "from": "desktop/icons/bmp/shimgvw-rotcwsave.bmp",
+      "sha256": "1f97730cd6c527c7006ff02c8385e3572a8f835de7805519c0830ef5ade6c7b4",
+      "upstream_sha256": "22a7e8e2b57f1b2f80ed405504b506c37498cf0c5356972bae3b1d8fe9a03e53",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
+      "path": "dll/win32/shimgvw/res/rot2.bmp",
+      "from": "desktop/icons/bmp/shimgvw-rotccw.bmp",
+      "sha256": "a9f15153def34f31c2471c25b20f01e98e76ec647dad037b1330de9768fbbb8d",
+      "upstream_sha256": "438c431d713e50d1265a8b9cbcf7d02cf0165f981ef4a872d1308e90bbd79069",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
+      "path": "dll/win32/shimgvw/res/rot2save.bmp",
+      "from": "desktop/icons/bmp/shimgvw-rotccwsave.bmp",
+      "sha256": "a9f15153def34f31c2471c25b20f01e98e76ec647dad037b1330de9768fbbb8d",
+      "upstream_sha256": "cf2a5228d2f98de875569ed77695c543d06c41cd33c6e56cceadc15125f8d705",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
+      "path": "dll/win32/shimgvw/res/save.bmp",
+      "from": "desktop/icons/bmp/shimgvw-saveas.bmp",
+      "sha256": "17bd67cf08a71ebf30c9c5dd3fd47388b3531cf720d76cda264b851b63c67d45",
+      "upstream_sha256": "82e95b841eea0b5e547920e312f346ac47b0fd0a576d2617b82d8e561fb11b98",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
+      "path": "dll/win32/shimgvw/res/slide_show.bmp",
+      "from": "desktop/icons/bmp/shimgvw-slideshow.bmp",
+      "sha256": "620a350dfef9465c3fc95923ffabf2cab7aa6a346394bef19929bc8cff936298",
+      "upstream_sha256": "dd7e0909be28cfe0ccd085b8407d389f5da5367f33055202347ad33a54c851ee",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
+      "path": "dll/win32/shimgvw/res/zoomm.bmp",
+      "from": "desktop/icons/bmp/shimgvw-zoomout.bmp",
+      "sha256": "8438a06324bc5cbce1070b4bc851f601bb2156f79671886ef1c234379b227e14",
+      "upstream_sha256": "978de5ce700a7f7b3c5f4d2709d04fc6dc6452b2f2a75bb42d72415f565dd997",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
+      "path": "dll/win32/shimgvw/res/zoomp.bmp",
+      "from": "desktop/icons/bmp/shimgvw-zoomin.bmp",
+      "sha256": "e14238dd0197351c2ab819431cb08952af647d35c6c61d28c5e6811564cdbf17",
+      "upstream_sha256": "8d843399143e8a9ea975b8ec2f08c33ffa8294f4546fd44a0ff1ab8d8291fe26",
       "licence": "Apache-2.0 OR MIT",
       "module_licence": "GPL-2.0-or-later"
     },
