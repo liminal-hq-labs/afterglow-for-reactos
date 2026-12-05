@@ -18,17 +18,17 @@ The [ReactOS](https://reactos.org/) source tree at the `0.4.16-release` tag, wit
 
 Real frames from the disc in QEMU at 1024 × 768, cropped, never mocked up. Several were taken on local builds of changes that have since merged; each caption says which. None shows an installed system on real hardware.
 
-![The Appearance page of Afterglow's Setup: a list of palettes (Dusk, Ember, Aurora, Graphite, Indigo, Classic) with Dusk selected, a Dark and Light choice with Dark chosen, and a preview of the Dusk dark desktop with a classic window body](docs/images/afterglow-setup-appearance-page.png)
+![The Appearance page of Afterglow's Setup: a large preview of the Dusk dark desktop on the left, a grid of six palette thumbnails (Dusk, Ember, Aurora, Graphite, Indigo, Classic) with Dusk selected on the right, and a Dark and Light choice with Dark chosen](docs/images/afterglow-setup-appearance-page.png)
 
-*The Appearance page of graphical Setup on a default install, with nothing pressed: Dusk dark, whose preview shows dark chrome around the classic window body. Taken on the CI build of the preview art pin move (#98). It does not show Setup applying the choice.*
+*The Appearance page of graphical Setup on a default install, with nothing pressed: the palette gallery with Dusk dark chosen and its large preview. Taken on the CI build of the merge of #114 (the default branch's disc). It does not show Setup applying the choice.*
 
 ![Display Properties on the Afterglow desktop: the Background tab listing the Afterglow wallpapers with Dusk selected, over the dusk wallpaper, with the Start button and taskbar at the bottom](docs/images/afterglow-display-properties-afterglow-ui.png)
 
-*The Dusk (dark) desktop with Display Properties on the Background tab, set in Afterglow UI, the interface font. Local build of the font change (#86) before it merged, live disc. Only the Background tab was looked at.*
+*The Dusk (dark) desktop with Display Properties on the Background tab, set in Afterglow UI, the interface font, with the Afterglow icons and taskbar Quick Launch. Taken on the CI build of the merge of #114, live disc. Only the Background tab was looked at.*
 
 ![The Start menu at 2 times size, with an "Afterglow" banner down its left edge and the items Programs, Documents, Settings, Search, Help and Support, Run and Shut Down](docs/images/afterglow-start-menu-afterglow-ui-2x.png)
 
-*The Start menu enlarged to twice its size, with the Afterglow banner and Afterglow UI text. A local build of the stack of changes #84, #83 and #86, before they merged. The scale is 2×; the menu's own items are unchanged ReactOS ones.*
+*The Start menu enlarged to twice its size, with the Afterglow banner, Afterglow UI text and the Afterglow icon set. Taken on the CI build of the merge of #114, live disc. The scale is 2×; the menu's own items are unchanged ReactOS ones.*
 
 ![Two pointers enlarged six times on a dark desktop: the white Outline arrow with a black edge on the left and the navy Default arrow with a gold rim on the right](docs/images/afterglow-pointer-outline-and-default-6x.png)
 
