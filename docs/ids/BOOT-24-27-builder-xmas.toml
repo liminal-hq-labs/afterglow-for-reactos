@@ -1,0 +1,11 @@
+# Decision-id block BOOT-24 to BOOT-27. Change the status here (reserved, in use, retired); do not edit by hand otherwise.
+#
+# (c) Copyright 2026 Liminal HQ, Scott Morris
+# SPDX-License-Identifier: Apache-2.0 OR MIT
+
+prefix = "BOOT"
+first = 24
+last = 27
+owner = "builder-xmas"
+status = "in use"
+source = "docs/decisions.md"

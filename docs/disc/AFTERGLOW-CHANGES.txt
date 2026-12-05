@@ -18,6 +18,8 @@ What looks different
  * The boot screen has the Afterglow logo, and its copyright line sits
    beside ReactOS's own. The boot menu is dusk-coloured, and its entries
    are named "ReactOS (Afterglow)".
+   From 20 to 31 December the sun on the boot and shutdown screens wears
+   a Santa hat.
  * Setup, the live disc's first page and the logon and status screens use
    Afterglow's pictures. Text-mode Setup uses the Afterglow colours.
  * The Appearance page of Setup has Afterglow as a fifth choice, and
