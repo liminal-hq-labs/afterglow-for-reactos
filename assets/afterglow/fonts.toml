@@ -1,0 +1,50 @@
+# The UI font Afterglow ships, "Afterglow UI": Microsoft's Selawik, scaled and renamed (SHELL-80).
+#
+# (c) Copyright 2026 Liminal HQ, Scott Morris
+# SPDX-License-Identifier: Apache-2.0 OR MIT
+#
+# `python3 scripts/build-ui-font.py --zip Selawik_Release.zip --check` rebuilds the three files from the pinned release and requires
+# the committed ones to equal `sha256` and `bytes` below. `--fetch DIR` downloads the release and checks it first. The committed
+# files are `media/fonts/aglui.ttf`, `agluisb.ttf` and `agluib.ttf`; their licence is the SIL Open Font License 1.1 (an SPDX header
+# cannot go in a .ttf), whose text is `media/fonts/doc/AfterglowUI/OFL.txt`. Selawik has a Reserved Font Name, so the derivative may
+# not use it: the name is "Afterglow UI". A second face (Adwaita Sans) is a second `[[family]]` table and a change of the names the
+# registry points at (SHELL-80), not a change of the build.
+
+[source]
+url = "https://github.com/microsoft/Selawik/releases/download/1.01/Selawik_Release.zip"
+version = "1.01"
+zip_sha256 = "3f62c51e05e3b5a1e6241cf92a371f0be2ea1183aa87b30718bbd40832a8d423"
+
+[recipe]
+# The outlines are scaled 12/11 by setting unitsPerEm to round(UPM * 11 / 12): the glyphs, the metrics and the kerning all grow by
+# 2048 / 1877 = 1.0911 (12/11 to 0.01%), so dialogs laid out in "8 pt" dialog units look like Segoe UI at 9 pt.
+scale_numerator = 12
+scale_denominator = 11
+# head.created and head.modified, fixed so that two builds are the same file: 2026-12-04T00:00:00Z in seconds since 1904-01-01.
+timestamp = 3879187200
+family = "Afterglow UI"
+notice = "Modified 2026 Liminal HQ: scaled and renamed from Selawik. Licensed under the SIL Open Font License, Version 1.1."
+
+[[font]]
+style = "Regular"
+member = "selawk.ttf"
+member_sha256 = "e9d98518d8ac2817782a9a382430463a2e0793ea68350b695bb727d9a830ee1c"
+file = "media/fonts/aglui.ttf"
+sha256 = "286ee43864ec09f80bdd42bdcbd3b137a93fadabf165b9fba69d8b4b6ad0fa5b"
+bytes = 36916
+
+[[font]]
+style = "Semibold"
+member = "selawksb.ttf"
+member_sha256 = "0a9e9d0549a10f24bef9b3a29e06fe6e0b5c21e7a784c503b048a307841a7783"
+file = "media/fonts/agluisb.ttf"
+sha256 = "413cff91675337ea70f26c3000acee02aedc5ab51b424434ba39e57d10fb6ed8"
+bytes = 36936
+
+[[font]]
+style = "Bold"
+member = "selawkb.ttf"
+member_sha256 = "f0db5e174a90e0956ad7d2844bdca1d5e6da92ec65b2c04e57ba9b180668c904"
+file = "media/fonts/agluib.ttf"
+sha256 = "c4fcb98f9dec2c202ea09c2a54ee30e210df30aa17e136401fcde0d7dfaea952"
+bytes = 36800

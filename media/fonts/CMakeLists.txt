@@ -1,5 +1,9 @@
 
 list(APPEND FONT_FILES
+    # Modified 2026-12-04 for Afterglow for ReactOS (Liminal HQ): the UI font, Selawik scaled and renamed (SHELL-80; assets/afterglow/fonts.toml)
+    aglui.ttf
+    agluisb.ttf
+    agluib.ttf
     arial.ttf
     arialbd.ttf
     arialbi.ttf

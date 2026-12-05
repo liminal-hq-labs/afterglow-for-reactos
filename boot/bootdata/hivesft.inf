@@ -732,6 +732,13 @@ HKLM,"SOFTWARE\Microsoft\Windows NT\CurrentVersion\FontLink","FontLinkDefaultCha
 HKLM,"SOFTWARE\Microsoft\Windows NT\CurrentVersion\FontLink\SystemLink",,0x00000012
 
 ; FontLink (Latin to others)
+; Modified 2026-12-04 for Afterglow for ReactOS (Liminal HQ): Afterglow UI is Latin only; Tahoma gives it Cyrillic and Greek, then the CJK fonts (SHELL-81)
+HKLM,"SOFTWARE\Microsoft\Windows NT\CurrentVersion\FontLink\SystemLink","Afterglow UI",0x00010000,\
+	"tahoma.ttf,Tahoma",\
+	"msgothic.ttc,MS UI Gothic",\
+	"mingliu.ttc,PMingLiU",\
+	"simsun.ttc,SimSun",\
+	"gulim.ttc,Gulim"
 HKLM,"SOFTWARE\Microsoft\Windows NT\CurrentVersion\FontLink\SystemLink","Tahoma",0x00010000,\
 	"msgothic.ttc,MS UI Gothic",\
 	"simsun.ttc,SimSun",\

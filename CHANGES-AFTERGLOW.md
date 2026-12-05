@@ -197,3 +197,7 @@ Add a row in the same commit as any change to a ReactOS file.
 | `win32ss/user/ntuser/sysparams.c`, `win32ss/user/ntuser/sysparams.h` | `gspv.uiFontHinting` and `gspv.bFontStemDarkening` are read from `AfterglowFontHinting` and `AfterglowStemDarkening` when a user logs on, and handed to FreeType (SHELL-75) | 2026-12-04 |
 | `win32ss/gdi/ntgdi/freetype.c`, `win32ss/gdi/ntgdi/font.h`, `win32ss/gdi/ntgdi/text.h` | One load target (light hinting by default) for every glyph load, with the hinting in the glyph cache key; `IntApplyFontProperties` sets stem darkening (SHELL-76, SHELL-77) | 2026-12-04 |
 | `win32ss/drivers/font/ftfd/ftfd.spec` | `FT_Property_Set` is exported to win32k, which sets stem darkening with it (SHELL-75) | 2026-12-04 |
+| `base/setup/lib/muifonts.h`, `media/inf/font.inf`, `boot/bootdata/livecd.inf` | `MS Shell Dlg` and `MS Shell Dlg 2` are Afterglow UI for Latin code pages (SHELL-80) | 2026-12-04 |
+| `boot/bootdata/hivedef.inf` | The six `WindowMetrics` fonts are Afterglow UI at -11, and the desktop icon cell is 85 px (SHELL-80) | 2026-12-04 |
+| `boot/bootdata/hivesft.inf` | `FontLink` for Afterglow UI: Tahoma, then the CJK fonts (SHELL-81) | 2026-12-04 |
+| `media/fonts/CMakeLists.txt`, `boot/bootdata/CMakeLists.txt` | Afterglow UI's three files go in `Fonts`, and its licence text on the disc (SHELL-80) | 2026-12-04 |

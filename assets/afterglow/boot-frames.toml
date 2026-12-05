@@ -130,7 +130,7 @@ size = [1024, 768]
 [[stage.check]]
 type = "count"
 what = "the title bar is the dusk indigo for about 25 rows of the column through it (the 30 px bar less its two rim rows)"
-region = [420, 200, 1, 62]
+region = [420, 164, 1, 62]
 colour = [56, 58, 108]
 tolerance = 12
 expect = 25
@@ -139,14 +139,14 @@ slack = 3
 [[stage.check]]
 type = "mean"
 what = "the page under the title bar is the dialog grey"
-region = [300, 242, 200, 8]
+region = [300, 206, 200, 8]
 expect = [212, 208, 200]
 tolerance = 6
 
 [[stage.check]]
 type = "fraction"
 what = "the banner's amber sun"
-region = [366, 250, 304, 145]
+region = [366, 214, 304, 145]
 colour = [255, 170, 64]
 tolerance = 8
 min = 0.01

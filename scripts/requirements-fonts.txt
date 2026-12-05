@@ -1,0 +1,8 @@
+# The one package the Afterglow UI font build needs (scripts/build-ui-font.py), pinned with its hash like requirements-art.txt.
+#
+# (c) Copyright 2026 Liminal HQ, Scott Morris
+# SPDX-License-Identifier: Apache-2.0 OR MIT
+#
+# pip install --require-hashes -r scripts/requirements-fonts.txt
+fonttools==4.62.0 \
+    --hash=sha256:75064f19a10c50c74b336aa5ebe7b1f89fd0fb5255807bfd4b0c6317098f4af3

@@ -18,8 +18,9 @@ MUI_SUBFONT LatinFonts[] =
     { L"Helv",                   L"MS Sans Serif" },
     { L"Helvetica",              L"Arial" },
     { L"MS Sans Serif",          L"Microsoft Sans Serif" },
-    { L"MS Shell Dlg",           L"Tahoma" },
-    { L"MS Shell Dlg 2",         L"Tahoma" },
+    /* Modified 2026-12-04 for Afterglow for ReactOS (Liminal HQ): the dialog font is Afterglow UI (SHELL-80); the other code pages keep Tahoma */
+    { L"MS Shell Dlg",           L"Afterglow UI" },
+    { L"MS Shell Dlg 2",         L"Afterglow UI" },
     { L"Segoe UI Symbol",        L"Arial" },
     { L"System",                 L"FreeSans" },
     { L"Terminal",               L"Lucida Console" },
