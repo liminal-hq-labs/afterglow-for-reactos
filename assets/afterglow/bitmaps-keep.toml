@@ -64,51 +64,6 @@ reason = "sweep"
 package = "E"  # program toolbar
 
 [[keep]]
-file = "base/applications/mscutils/servman/res/create.bmp"
-reason = "sweep"
-package = "B"  # art ready at the pin
-
-[[keep]]
-file = "base/applications/mscutils/servman/res/delete.bmp"
-reason = "sweep"
-package = "B"  # art ready at the pin
-
-[[keep]]
-file = "base/applications/mscutils/servman/res/export.bmp"
-reason = "sweep"
-package = "B"  # art ready at the pin
-
-[[keep]]
-file = "base/applications/mscutils/servman/res/pause.bmp"
-reason = "sweep"
-package = "B"  # art ready at the pin
-
-[[keep]]
-file = "base/applications/mscutils/servman/res/properties.bmp"
-reason = "sweep"
-package = "B"  # art ready at the pin
-
-[[keep]]
-file = "base/applications/mscutils/servman/res/refresh.bmp"
-reason = "sweep"
-package = "B"  # art ready at the pin
-
-[[keep]]
-file = "base/applications/mscutils/servman/res/restart.bmp"
-reason = "sweep"
-package = "B"  # art ready at the pin
-
-[[keep]]
-file = "base/applications/mscutils/servman/res/start.bmp"
-reason = "sweep"
-package = "B"  # art ready at the pin
-
-[[keep]]
-file = "base/applications/mscutils/servman/res/stop.bmp"
-reason = "sweep"
-package = "B"  # art ready at the pin
-
-[[keep]]
 file = "base/applications/mspaint/img/fontstoolbar.bmp"
 reason = "sweep"
 package = "E"  # program toolbar

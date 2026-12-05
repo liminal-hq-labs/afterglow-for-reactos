@@ -7262,6 +7262,78 @@ module_licence = "LGPL-2.1-or-later"
 # BEGIN generated bitmap rows
 
 [[file]]
+from = "desktop/icons/bmp/servman-create.bmp"
+to = "base/applications/mscutils/servman/res/create.bmp"  # servman.exe 10003
+upstream_sha256 = "0db4617a98f142ecd3f0fd54ab00b283d8719bcf9ad91cbcae50abe9256a1267"
+upstream_bytes = 822
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/icons/bmp/servman-delete.bmp"
+to = "base/applications/mscutils/servman/res/delete.bmp"  # servman.exe 10004
+upstream_sha256 = "6a38a712a0ebfcf0b2d8dfa6f877e52ac3a9f2751654e4d5657f9d8239972e48"
+upstream_bytes = 822
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/icons/bmp/servman-export.bmp"
+to = "base/applications/mscutils/servman/res/export.bmp"  # servman.exe 10002
+upstream_sha256 = "76cf3743e6224d4654d11aa7b1c17a8fd1efe5d9c0abb70dc751e01efdac9382"
+upstream_bytes = 822
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/icons/bmp/servman-pause.bmp"
+to = "base/applications/mscutils/servman/res/pause.bmp"  # servman.exe 10007
+upstream_sha256 = "bda2999c31801aaad0e353a21d0d9bf6d1aa93e5991c8411422c8f98c93d2be1"
+upstream_bytes = 822
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/icons/bmp/servman-prop.bmp"
+to = "base/applications/mscutils/servman/res/properties.bmp"  # servman.exe 10000
+upstream_sha256 = "610eb89b5b7424333e660656172b6b3b511f176d92d555e0bc72d32f420085b2"
+upstream_bytes = 822
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/icons/bmp/servman-refresh.bmp"
+to = "base/applications/mscutils/servman/res/refresh.bmp"  # servman.exe 10001
+upstream_sha256 = "2a4cb5603e7bf70f28fdaf9c2f4a99487c5a1fa9194daa90e5154b0b41e30509"
+upstream_bytes = 822
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/icons/bmp/servman-restart.bmp"
+to = "base/applications/mscutils/servman/res/restart.bmp"  # servman.exe 10008
+upstream_sha256 = "04a1da037a97b2e9bf7828626d863709dea8331a716088013c0b81efb103dd0d"
+upstream_bytes = 822
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/icons/bmp/servman-start.bmp"
+to = "base/applications/mscutils/servman/res/start.bmp"  # servman.exe 10005
+upstream_sha256 = "cb90b78a90eca28d7487744b0ed0def50f79ca43f33cc53c822a8ccad043c5a3"
+upstream_bytes = 822
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/icons/bmp/servman-stop.bmp"
+to = "base/applications/mscutils/servman/res/stop.bmp"  # servman.exe 10006
+upstream_sha256 = "6ba51277da950d7ec9202fcf9803966b6ed3311645f0fe6dc268fa37a44a171d"
+upstream_bytes = 822
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
 from = "desktop/icons/bmp/taskmgr-meter.bmp"
 to = "base/applications/taskmgr/res/trayicon.bmp"  # taskmgr.exe 153
 upstream_sha256 = "cf645d020757bc813c61f2f26c5fcb678f41b7068d31e15a450863b355d817f5"

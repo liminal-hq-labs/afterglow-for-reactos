@@ -321,6 +321,22 @@
       "module_licence": "GPL-2.0-or-later"
     },
     {
+      "path": "base/applications/mscutils/servman/res/create.bmp",
+      "from": "desktop/icons/bmp/servman-create.bmp",
+      "sha256": "ff8d355751d18cbcd250fddcbd687ef4aa717e81714ce6fd0d44fc03be61076e",
+      "upstream_sha256": "0db4617a98f142ecd3f0fd54ab00b283d8719bcf9ad91cbcae50abe9256a1267",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
+      "path": "base/applications/mscutils/servman/res/delete.bmp",
+      "from": "desktop/icons/bmp/servman-delete.bmp",
+      "sha256": "c9cdd78d84220df7079d883d77b48fb27c5f5654aedc23d96f0fb1b5e1dde629",
+      "upstream_sha256": "6a38a712a0ebfcf0b2d8dfa6f877e52ac3a9f2751654e4d5657f9d8239972e48",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
       "path": "base/applications/mscutils/servman/res/driver.ico",
       "from": "desktop/icons/ico/ntdevice.ico",
       "sha256": "8312771f230de1ddbf71ef6e361e23f67557d435e9a8dd4ca858de8b4166160e",
@@ -329,10 +345,66 @@
       "module_licence": "GPL-2.0-or-later"
     },
     {
+      "path": "base/applications/mscutils/servman/res/export.bmp",
+      "from": "desktop/icons/bmp/servman-export.bmp",
+      "sha256": "77ce041b9a744e8dcd154fd035814baf18376745a9fc9ed827cbab62ddf000ac",
+      "upstream_sha256": "76cf3743e6224d4654d11aa7b1c17a8fd1efe5d9c0abb70dc751e01efdac9382",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
       "path": "base/applications/mscutils/servman/res/nodepends.ico",
       "from": "desktop/icons/ico/info.ico",
       "sha256": "38d043055b50e29ac17a1991f586157bdefaa218dab291ad1a2874aae66241be",
       "upstream_sha256": "b66597b8f1b242cb54a37eddf23add53c23467ead478a3de971801158ee67975",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
+      "path": "base/applications/mscutils/servman/res/pause.bmp",
+      "from": "desktop/icons/bmp/servman-pause.bmp",
+      "sha256": "de3b0aa27b4f833f6461aad191eb5b4042203451ee39e409e265b76c818819bf",
+      "upstream_sha256": "bda2999c31801aaad0e353a21d0d9bf6d1aa93e5991c8411422c8f98c93d2be1",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
+      "path": "base/applications/mscutils/servman/res/properties.bmp",
+      "from": "desktop/icons/bmp/servman-prop.bmp",
+      "sha256": "105517cdf162288da0ba5281e228cb0f610583b93b9da4edb291de9e65db2b8a",
+      "upstream_sha256": "610eb89b5b7424333e660656172b6b3b511f176d92d555e0bc72d32f420085b2",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
+      "path": "base/applications/mscutils/servman/res/refresh.bmp",
+      "from": "desktop/icons/bmp/servman-refresh.bmp",
+      "sha256": "99ac80c0bad6e1267c820fe9dfd8acd1a5b3049fe10566297fcc4c85cea0679b",
+      "upstream_sha256": "2a4cb5603e7bf70f28fdaf9c2f4a99487c5a1fa9194daa90e5154b0b41e30509",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
+      "path": "base/applications/mscutils/servman/res/restart.bmp",
+      "from": "desktop/icons/bmp/servman-restart.bmp",
+      "sha256": "99ac80c0bad6e1267c820fe9dfd8acd1a5b3049fe10566297fcc4c85cea0679b",
+      "upstream_sha256": "04a1da037a97b2e9bf7828626d863709dea8331a716088013c0b81efb103dd0d",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
+      "path": "base/applications/mscutils/servman/res/start.bmp",
+      "from": "desktop/icons/bmp/servman-start.bmp",
+      "sha256": "b182dad2061b2b32457cd1e4ec78d5df18648eb006d39269dc258f052110ca28",
+      "upstream_sha256": "cb90b78a90eca28d7487744b0ed0def50f79ca43f33cc53c822a8ccad043c5a3",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
+      "path": "base/applications/mscutils/servman/res/stop.bmp",
+      "from": "desktop/icons/bmp/servman-stop.bmp",
+      "sha256": "bdd02bcdec8fd2c24d04f7f301fd86472c05b86012cece517753a218cad35bab",
+      "upstream_sha256": "6ba51277da950d7ec9202fcf9803966b6ed3311645f0fe6dc268fa37a44a171d",
       "licence": "Apache-2.0 OR MIT",
       "module_licence": "GPL-2.0-or-later"
     },
