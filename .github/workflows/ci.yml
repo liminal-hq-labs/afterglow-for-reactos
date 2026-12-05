@@ -264,7 +264,8 @@ jobs:
         run: python3 -I scripts/check-savers.py --check
 
   # The UI font files are what the pinned Selawik release gives under scripts/build-ui-font.py (SHELL-80): the committed files
-  # equal their pins, and a rebuild from the downloaded, hash-checked release is the same bytes.
+  # equal their pins, and a rebuild from the downloaded, hash-checked release is the same bytes. They also give dialogs Tahoma's
+  # base units, so a dialog keeps its stock proportions (SHELL-89).
   fonts:
     name: Fonts
     runs-on: ubuntu-24.04
@@ -284,6 +285,11 @@ jobs:
           python3 -m venv "${RUNNER_TEMP}/fonts"
           "${RUNNER_TEMP}/fonts/bin/pip" install --require-hashes -r scripts/requirements-fonts.txt
           "${RUNNER_TEMP}/fonts/bin/python" scripts/build-ui-font.py --zip "${RUNNER_TEMP}/selawik/Selawik_Release.zip" --check
+
+      - name: Check the dialog base units against Tahoma's
+        run: |
+          "${RUNNER_TEMP}/fonts/bin/python" -m unittest discover -s scripts/tests -p 'test_check_dialog_units.py' -v
+          "${RUNNER_TEMP}/fonts/bin/python" scripts/check-dialog-units.py
 
   build-i386:
     name: Build i386 (gcc, Release)

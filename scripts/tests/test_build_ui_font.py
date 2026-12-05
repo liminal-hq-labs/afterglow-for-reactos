@@ -39,7 +39,7 @@ class PinTests(unittest.TestCase):
 		self.assertEqual(tool.main(["--check"]), 0)
 		with tempfile.TemporaryDirectory() as tmp:
 			broken = Path(tmp) / "fonts.toml"
-			broken.write_text((ROOT / "assets/afterglow/fonts.toml").read_text().replace("bytes = 36916", "bytes = 1"))
+			broken.write_text((ROOT / "assets/afterglow/fonts.toml").read_text().replace("bytes = 36304", "bytes = 1"))
 			self.assertEqual(tool.main(["--manifest", str(broken), "--check"]), 1)
 
 	def test_the_manifest_names_three_styles_and_the_pinned_release(self):
@@ -80,6 +80,17 @@ class FontTests(unittest.TestCase):
 			self.assertNotIn("DSIG", font)
 			self.assertIn("SIL Open Font License", names.getName(13, 3, 1, 0x409).toUnicode())
 			self.assertIn("Modified 2026 Liminal HQ", names.getName(0, 3, 1, 0x409).toUnicode())
+
+	def test_the_line_height_is_ten_px_of_ascent_and_three_of_descent_at_eight_point(self):
+		for spec_ in tool.load_manifest()["font"]:
+			font = TTFont(ROOT / spec_["file"])
+			upm, os2 = font["head"].unitsPerEm, font["OS/2"]
+			self.assertEqual((os2.usWinAscent, os2.usWinDescent), (round(upm * 10 / 11), round(upm * 3 / 11)))
+			self.assertEqual((font["hhea"].ascent, font["hhea"].descent, font["hhea"].lineGap), (os2.usWinAscent, -os2.usWinDescent, 0))
+
+	def test_the_recipe_condenses_by_nine_tenths(self):
+		recipe = tool.load_manifest()["recipe"]
+		self.assertEqual((recipe["condense_numerator"], recipe["condense_denominator"]), (9, 10))
 
 
 if __name__ == "__main__":

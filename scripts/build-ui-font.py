@@ -12,7 +12,9 @@
 
 The recipe (SHELL-80), from `assets/afterglow/fonts.toml`: take Selawik's Regular, Semibold and Bold from the pinned zip (each member's
 SHA-256 is checked), scale the outlines 12/11 by setting `unitsPerEm` to `round(UPM * 11 / 12)` (the glyphs, the metrics and the kerning all
-grow by the same 1.0911, which makes a dialog laid out in "8 pt" units look like Segoe UI at 9 pt), rename the family to "Afterglow UI" in
+grow by the same 1.0911, so the letters look like Segoe UI at 9 pt), condense every x coordinate, advance and kerning value by 9/10 and set the
+line height to 13 px at 8 pt, so that the dialog base units come out as Tahoma's 6 x 13 and a dialog laid out in "8 pt" units keeps its stock
+proportions (SHELL-89), rename the family to "Afterglow UI" in
 the `name` table (IDs 1, 2, 3, 4, 6, 16 and 17; the Reserved Font Name "Selawik" stays out of every name), add the modification notice to
 the copyright, drop the trademark line and the digital signature (which no longer fits the file), and fix the timestamps. The result is
 the same bytes on any machine with the same fontTools (`scripts/requirements-fonts.txt`). The plain `--check` needs only the standard
@@ -51,6 +53,51 @@ def names_for(family, style):
 	return {1: full, 2: "Regular", 4: full, 16: family, 17: style}, f"{family.replace(' ', '')}-{style}"
 
 
+def condense(font, numerator, denominator):
+	"""Scales everything horizontal by numerator / denominator: outlines, composite offsets, advances, side bearings, kerning and anchors."""
+	k = numerator / denominator
+	glyf, hmtx = font["glyf"], font["hmtx"]
+	for name in font.getGlyphOrder():
+		glyph = glyf[name]
+		advance, _ = hmtx[name]
+		if glyph.isComposite():
+			for component in glyph.components:
+				component.x = round(component.x * k)
+		elif glyph.numberOfContours > 0:
+			glyph.coordinates.scale((k, 1))
+		glyph.recalcBounds(glyf)
+		hmtx[name] = (round(advance * k), glyph.xMin if glyph.numberOfContours else 0)
+	font["OS/2"].xAvgCharWidth = round(font["OS/2"].xAvgCharWidth * k)
+	if "GPOS" in font:
+		seen = set()
+
+		def walk(node):
+			if id(node) in seen:
+				return
+			seen.add(id(node))
+			if isinstance(node, (list, tuple)):
+				for item in node:
+					walk(item)
+			elif hasattr(node, "__dict__"):
+				for attribute, value in list(node.__dict__.items()):
+					if attribute in ("XAdvance", "XPlacement", "XCoordinate") and isinstance(value, int):
+						setattr(node, attribute, round(value * k))
+					else:
+						walk(value)
+
+		walk(font["GPOS"].table)
+
+
+def set_line_height(font, ascent_px, descent_px, at_px):
+	"""Sets the ascent and descent that GDI reads (usWinAscent and usWinDescent) and the matching hhea and typographic values, so that tmHeight at at_px is their sum."""
+	upm = font["head"].unitsPerEm
+	ascent, descent = round(upm * ascent_px / at_px), round(upm * descent_px / at_px)
+	os2, hhea = font["OS/2"], font["hhea"]
+	os2.usWinAscent, os2.usWinDescent = ascent, descent
+	os2.sTypoAscender, os2.sTypoDescender, os2.sTypoLineGap = ascent, -descent, 0
+	hhea.ascent, hhea.descent, hhea.lineGap = ascent, -descent, 0
+
+
 def build_font(data, spec, recipe, version):
 	"""The bytes of one Afterglow UI style made from the bytes of one Selawik style."""
 	from fontTools.ttLib import TTFont
@@ -60,6 +107,8 @@ def build_font(data, spec, recipe, version):
 	upm = font["head"].unitsPerEm
 	font["head"].unitsPerEm = round(upm * recipe["scale_denominator"] / recipe["scale_numerator"])
 	font["head"].created = font["head"].modified = recipe["timestamp"]
+	condense(font, recipe["condense_numerator"], recipe["condense_denominator"])
+	set_line_height(font, recipe["ascent_px"], recipe["descent_px"], recipe["metrics_px"])
 	if "DSIG" in font:
 		del font["DSIG"]
 	table = font["name"]
