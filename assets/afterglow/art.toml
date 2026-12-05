@@ -1666,10 +1666,634 @@ module_licence = "GPL-2.0-or-later"
 # BEGIN generated icon rows
 
 [[file]]
+from = "desktop/icons/ico/calc.ico"
+to = "base/applications/calc/res/calc.ico"  # calc.exe 110
+upstream_sha256 = "975306a179d3929679fb240a20a88f937f152a583c493d4d0bfcef032dd45214"
+upstream_bytes = 25214
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/icons/ico/charmap.ico"
+to = "base/applications/charmap/res/charmap.ico"  # charmap.exe 100
+upstream_sha256 = "7cfa758afca4c5d6df7ead396a87fe5578d1f1b55a05e77cc4384536750dc09a"
+upstream_bytes = 25214
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/icons/ico/recycle.ico"
+to = "base/applications/cleanmgr/cleanmgr/resources/cleanmgr.ico"  # cleanmgr.exe 100
+upstream_sha256 = "77ba34c48a7bf264bd1523811a01d3ce3542d4e67ea3161ec979781bbfaf020b"
+upstream_bytes = 59389
+licence = "Apache-2.0 OR MIT"
+module_licence = "MIT"
+
+[[file]]
+from = "desktop/icons/ico/clipbrd.ico"
+to = "base/applications/clipbrd/res/clipbrd.ico"  # clipbrd.exe 100
+upstream_sha256 = "67ec6e651bde87602e0cd7241447561d2d1ff5dc45934ff7821c1dd4d2d354cd"
+upstream_bytes = 25214
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/icons/ico/paste.ico"
+to = "base/applications/clipbrd/res/clpfile.ico"  # clipbrd.exe 101
+upstream_sha256 = "48df438773f4539db974dfd82fe8ebcdaa01cac904c8099056e04fb36bd1b9f4"
+upstream_bytes = 25214
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/icons/ico/controlpanel.ico"
+to = "base/applications/control/resources/config.ico"  # control.exe 100
+upstream_sha256 = "fa98d63b835aed09b5b692b49c0bddc46d7ab8943e5b6fdd8dfb3f0895af60f0"
+upstream_bytes = 25214
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/icons/ico/dxdiag.ico"
+to = "base/applications/dxdiag/res/dxdiag.ico"  # dxdiag.exe 20000
+upstream_sha256 = "100a045249614e27da7ddd7e1feada05bcd4c2da6196ee10e7a0df5195733a09"
+upstream_bytes = 25214
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/icons/ico/font.ico"
+to = "base/applications/fontview/ttf.ico"  # fontview.exe 800
+upstream_sha256 = "6899b6da36177104b5a3ee3a9c892a8ac36a244aa321747c79d64ab37a6e9cf5"
+upstream_bytes = 25214
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/icons/ico/sol.ico"
+to = "base/applications/games/solitaire/solitaire.ico"  # sol.exe 100
+upstream_sha256 = "583d6c18d46147d6f797d4ebbe8621053dcdd6f06f2716863ad37d0dd3fb1e16"
+upstream_bytes = 25214
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/icons/ico/spider.ico"
+to = "base/applications/games/spider/spider.ico"  # spider.exe 100
+upstream_sha256 = "9f253ee5b222289cd3c227ab79a22a5a7621139af66e0233da33717adb85ba7c"
+upstream_bytes = 25214
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/icons/ico/winmine.ico"
+to = "base/applications/games/winmine/rc/winemine.ico"  # winmine.exe 1
+upstream_sha256 = "7ace79c8cf0b23bc7570c7e6574775c37d28a3746fcdd664e67d08deeca663ee"
+upstream_bytes = 25214
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/icons/ico/help.ico"
+to = "base/applications/hh/hh.ico"  # hh.exe 2
+upstream_sha256 = "c77a754d536644120923bc5f726d16cf9b8ed7c55236f5b0a1a825154c051a2c"
+upstream_bytes = 22486
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/icons/ico/browser.ico"
+to = "base/applications/iexplore/iexplore.ico"  # iexplore.exe 1
+upstream_sha256 = "9aea4e53ef79a09af6c1a542adeac37302320053bb9ff085c01c800ff6758972"
+upstream_bytes = 25214
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
 from = "desktop/icons/ico/kbdlayout.ico"
 to = "base/applications/kbswitch/res/kbswitch.ico"  # kbswitch.exe 150
 upstream_sha256 = "ed937cb4b86f76ab451977f056cc02cd02d4c932df5fac8e9eeee686e51317b0"
 upstream_bytes = 22486
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/icons/ico/magnify.ico"
+to = "base/applications/magnify/res/magnify.ico"  # magnify.exe 101
+upstream_sha256 = "1e98b065e533cb28d7808fed7b4086e0dd270331e8e21b2c3f51ee96982bb2d4"
+upstream_bytes = 25214
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/icons/ico/mmc.ico"
+to = "base/applications/mmc/resources/mmc.ico"  # mmc.exe 101
+upstream_sha256 = "c3be2d178ce5853038b4abdc935dc7975ae9c05a8586505c900e0fe14bceb43e"
+upstream_bytes = 25214
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/icons/ico/mplay32.ico"
+to = "base/applications/mplay32/resources/mplay32.ico"  # mplay32.exe 10
+upstream_sha256 = "2624d5e1c8a12f040691f025020be743a5ea26ff9f36633970526546c3c28ecf"
+upstream_bytes = 25214
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/icons/ico/msconfig.ico"
+to = "base/applications/msconfig/res/msconfig.ico"  # msconfig.exe 3001
+upstream_sha256 = "20f21c49d76c57787c928f4ac309065a5fa0da5c5592b9cacae605ece0562670"
+upstream_bytes = 22486
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/icons/ico/certificate.ico"
+to = "base/applications/mscutils/certmgr/resources/certmgr.ico"  # certmgr.exe 100
+upstream_sha256 = "945fcdd82f9391f0c57765ab873a9251b2c0d392b976be49fe5662751a2113d0"
+upstream_bytes = 9062
+licence = "Apache-2.0 OR MIT"
+module_licence = "MIT"
+
+[[file]]
+from = "desktop/icons/ico/devmgmt.ico"
+to = "base/applications/mscutils/devmgmt/devmgmt.ico"  # devmgmt.exe 1
+upstream_sha256 = "4629e2572d9f4d1f0e6be2f1b3b96c4acaa9567a2d6d0f7718b141760c3519f0"
+upstream_bytes = 40454
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/icons/ico/copyclip.ico"
+to = "base/applications/mscutils/eventvwr/res/copy.ico"  # eventvwr.exe 21
+upstream_sha256 = "d07bc43738600b057978930d8d20772ac97b2365970941f29176af369c33fc49"
+upstream_bytes = 2550
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/icons/ico/error.ico"
+to = "base/applications/mscutils/eventvwr/res/error.ico"  # eventvwr.exe 16
+upstream_sha256 = "66a5e0e721c5f305dad7d12ece33b0d1b152c7f8db5a2922bcf71f85142b6cc1"
+upstream_bytes = 2550
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/icons/ico/eventlog.ico"
+to = "base/applications/mscutils/eventvwr/res/eventlog.ico"  # eventvwr.exe 11
+upstream_sha256 = "1f072ea51bca2e89e4e79cc6f95808c071f039eb05c4d95ad7e8cce60930d1f2"
+upstream_bytes = 22486
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/icons/ico/eventvwr.ico"
+to = "base/applications/mscutils/eventvwr/res/eventvwr.ico"  # eventvwr.exe 10
+upstream_sha256 = "0c4ec6fa12f3bb0a6165ac679ad2d030e0456fa80ee26022a176f4a81e7d1c9c"
+upstream_bytes = 22486
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/icons/ico/folder.ico"
+to = "base/applications/mscutils/eventvwr/res/folder.ico"  # eventvwr.exe 12
+upstream_sha256 = "20ffc9f02f3bcedb8415b2e7fae0c7e7ae131e52c6f1b85e9d9fc2ac0a7fc954"
+upstream_bytes = 2550
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/icons/ico/folderopen.ico"
+to = "base/applications/mscutils/eventvwr/res/folderopen.ico"  # eventvwr.exe 13
+upstream_sha256 = "118a381756d506fd5fb0d5c4a64268cbfbef6fc413ceb70363416ff387cf18e8"
+upstream_bytes = 2550
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/icons/ico/info.ico"
+to = "base/applications/mscutils/eventvwr/res/info.ico"  # eventvwr.exe 14
+upstream_sha256 = "bfe7d7602536a15855fff038a3f83e417fa9d4192b3e861970897db5bbfa90e6"
+upstream_bytes = 2550
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/icons/ico/key.ico"
+to = "base/applications/mscutils/eventvwr/res/key.ico"  # eventvwr.exe 17
+upstream_sha256 = "36af206d92e0c94056f8b17e9abf7335aebec1f319077d2926fedc7f855d308c"
+upstream_bytes = 2550
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/icons/ico/shield.ico"
+to = "base/applications/mscutils/eventvwr/res/lock.ico"  # eventvwr.exe 18
+upstream_sha256 = "6a89539d69d25c612493f4a737d70181828f47572390d7b542149cfaa34765ba"
+upstream_bytes = 2550
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/icons/ico/down.ico"
+to = "base/applications/mscutils/eventvwr/res/next_event.ico"  # eventvwr.exe 19
+upstream_sha256 = "96838daf5234f018fa815e1473e9eed408e1e5c6ffcbbf2ac399fad9463ee2ff"
+upstream_bytes = 2550
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/icons/ico/up.ico"
+to = "base/applications/mscutils/eventvwr/res/prev_event.ico"  # eventvwr.exe 20
+upstream_sha256 = "7335a4ebc3c96e6b540f3713f3f51f6c8946d9c0539ceccf2bf66b5dc4016c77"
+upstream_bytes = 2550
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/icons/ico/warning.ico"
+to = "base/applications/mscutils/eventvwr/res/warning.ico"  # eventvwr.exe 15
+upstream_sha256 = "8b81ecc5861740780dfcb7820e7cb4c7e8e0f860c987c7a5bb7580ea95e71fc3"
+upstream_bytes = 2550
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/icons/ico/ntdevice.ico"
+to = "base/applications/mscutils/servman/res/driver.ico"  # servman.exe 54
+upstream_sha256 = "dfed4791f3dab96012a6f332848f40917ec612fe40cbd2b343cadfddad90568a"
+upstream_bytes = 10134
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/icons/ico/info.ico"
+to = "base/applications/mscutils/servman/res/nodepends.ico"  # servman.exe 52
+upstream_sha256 = "b66597b8f1b242cb54a37eddf23add53c23467ead478a3de971801158ee67975"
+upstream_bytes = 10134
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/icons/ico/servman.ico"
+to = "base/applications/mscutils/servman/res/system.ico"  # servman.exe 50
+upstream_sha256 = "76ff1eb1e266b2f003d84f18b4c2aea3034fb5a0c199e0852a637f6cc652c868"
+upstream_bytes = 25214
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/icons/ico/html.ico"
+to = "base/applications/mshta/mshta.ico"  # mshta.exe 1
+upstream_sha256 = "139bbdf7194d650988db1e1c494b48d700886dfb8fddef940ea317331632ca58"
+upstream_bytes = 5430
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/icons/ico/paint.ico"
+to = "base/applications/mspaint/img/paint.ico"  # mspaint.exe 500
+upstream_sha256 = "d24f313a86a768270fbbb3fa356496405c123208924ce6d752ceed664950f1ac"
+upstream_bytes = 22486
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.0-or-later"
+
+[[file]]
+from = "desktop/icons/ico/rdp-colours.ico"
+to = "base/applications/mstsc/res/colors.ico"  # mstsc.exe 2004
+upstream_sha256 = "8ef7353e2c55dc2e9477b3eeded03a46ccebb98410b0e3415e145f421d469f77"
+upstream_bytes = 7278
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/icons/ico/rdp-connection.ico"
+to = "base/applications/mstsc/res/connection.ico"  # mstsc.exe 2002
+upstream_sha256 = "00fd0a502529642f5896dce18dc5d3480c9167a3ba5c69b952073f679b8f1e90"
+upstream_bytes = 7278
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/icons/ico/rdp-logon.ico"
+to = "base/applications/mstsc/res/logon.ico"  # mstsc.exe 2001
+upstream_sha256 = "2968b11a95a00c190575cc1e9f4f067d2df450b6d9f68818d9b040aac2e39189"
+upstream_bytes = 7278
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/icons/ico/mstsc.ico"
+to = "base/applications/mstsc/res/mstsc.ico"  # mstsc.exe 2000
+upstream_sha256 = "eacb0cf358b162d4f7ecc7fcedf70361eaa5f7364542c1de1fb5ed5f4c6b2776"
+upstream_bytes = 25214
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/icons/ico/rdp-display.ico"
+to = "base/applications/mstsc/res/remote.ico"  # mstsc.exe 2003
+upstream_sha256 = "bcc5eb4ca52e02db398fd113d70f7e1fd22da3b48fcbc4c1d1f76b98e73d0b77"
+upstream_bytes = 12662
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/icons/ico/telnet.ico"
+to = "base/applications/network/telnet/telnet.ico"  # telnet.exe IDI_APPICON
+upstream_sha256 = "ffb5bb3bff6b4634b0fe8f4d2df764a15e8e21d7b2f730d3f72e92ac3a5b4226"
+upstream_bytes = 25214
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/icons/ico/text.ico"
+to = "base/applications/notepad/res/notepad.ico"  # notepad.exe 521
+upstream_sha256 = "c7c6b9f26444fcb722b343d7cc2ceea7434aef9f4b22ff76b32ccc992ae4187b"
+upstream_bytes = 25214
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/icons/ico/osk.ico"
+to = "base/applications/osk/res/osk.ico"  # osk.exe 200
+upstream_sha256 = "209bb19af88da04eff6000fa9696d43a8745e97e1216e7cf9cbe78c5191fcdbf"
+upstream_bytes = 25214
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/icons/ico/programs.ico"
+to = "base/applications/rapps/res/apps.ico"  # rapps.exe 17
+upstream_sha256 = "3d9b60657d85d5edebb41df96e27db1c975bc9da32ff3131357b3525c46541e6"
+upstream_bytes = 4214
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/icons/ico/wusa.ico"
+to = "base/applications/rapps/res/appupd.ico"  # rapps.exe 18
+upstream_sha256 = "ed4547f34a1b935290ad627b0b4f0531b30cf6635695d3382776eb062a082a8c"
+upstream_bytes = 4214
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/icons/ico/folder.ico"
+to = "base/applications/rapps/res/cat.ico"  # rapps.exe 19
+upstream_sha256 = "8498492c58fc6ab34e2cb24f9df6fef4c30e3428e915915b6af91cb4e3978fdb"
+upstream_bytes = 4214
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/icons/ico/audio.ico"
+to = "base/applications/rapps/res/cats/audio.ico"  # rapps.exe 50
+upstream_sha256 = "6f3d6ce59f33a5cbc44ca3b7943976b4ccfe3abc20995affe3bef71eb41c136c"
+upstream_bytes = 4214
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/icons/ico/console-app.ico"
+to = "base/applications/rapps/res/cats/devel.ico"  # rapps.exe 51
+upstream_sha256 = "48348b1a20121c55dfd7c63c4e0fd115791db8acfe784cd40e6d69d9259fac29"
+upstream_bytes = 4214
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/icons/ico/devcard.ico"
+to = "base/applications/rapps/res/cats/drivers.ico"  # rapps.exe 52
+upstream_sha256 = "c12d7e457be5a8085e3dabf243d09c41ba2420713bbcbecffe9c8eb5f6ab455e"
+upstream_bytes = 4214
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/icons/ico/readme.ico"
+to = "base/applications/rapps/res/cats/edu.ico"  # rapps.exe 53
+upstream_sha256 = "d01e4f31aff87c5112c6fdc36e9aeb5e17f4ea6136d974299353b5314e51c453"
+upstream_bytes = 4214
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/icons/ico/settings.ico"
+to = "base/applications/rapps/res/cats/engineer.ico"  # rapps.exe 54
+upstream_sha256 = "f5dad3f44dbf45fb60ed44644a8e1b54d8a72dd75667a5ed1a5e0dd32cc5f565"
+upstream_bytes = 4214
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/icons/ico/calc.ico"
+to = "base/applications/rapps/res/cats/finance.ico"  # rapps.exe 55
+upstream_sha256 = "e5a25d208049398a1fc4941bd2b7605eaafb8a0c79a807267026a17424f68f36"
+upstream_bytes = 4214
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/icons/ico/sol.ico"
+to = "base/applications/rapps/res/cats/games.ico"  # rapps.exe 56
+upstream_sha256 = "5baa0c676d619d604284babe72db18c33494d1284d0713619984e01e08307a49"
+upstream_bytes = 4214
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/icons/ico/paint.ico"
+to = "base/applications/rapps/res/cats/graphics.ico"  # rapps.exe 57
+upstream_sha256 = "746c9451d607c1609dd1e97e4074c7ab42e5d40caa77369fea713bcdd866ecad"
+upstream_bytes = 4214
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/icons/ico/browser.ico"
+to = "base/applications/rapps/res/cats/internet.ico"  # rapps.exe 58
+upstream_sha256 = "9dbdf327cc7d592f7bfd2578abf1031045ce3c08880aa8c62dd9d27ffb922674"
+upstream_bytes = 4214
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/icons/ico/library.ico"
+to = "base/applications/rapps/res/cats/libs.ico"  # rapps.exe 59
+upstream_sha256 = "4c73d56ca63b57c461873bef1c9b6ea30ce136e249abbf1684c842623dad4f7d"
+upstream_bytes = 4214
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/icons/ico/doc.ico"
+to = "base/applications/rapps/res/cats/office.ico"  # rapps.exe 60
+upstream_sha256 = "19b5824234eb7bbd75eb6a23a0b496cc46e1720d939076113fb5819686fad98b"
+upstream_bytes = 4214
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/icons/ico/appmanager.ico"
+to = "base/applications/rapps/res/cats/other.ico"  # rapps.exe 61
+upstream_sha256 = "ec7f94bedf8b10e99ae54c06ad88722d2cd3533bda6b387c313ec4d6874c6ff3"
+upstream_bytes = 4214
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/icons/ico/flask.ico"
+to = "base/applications/rapps/res/cats/science.ico"  # rapps.exe 62
+upstream_sha256 = "92776ce0ce1f109d8be0dbe6e5ddc08e2780ad1d987984dbf13d38f7752ff3a5"
+upstream_bytes = 4214
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/icons/ico/display.ico"
+to = "base/applications/rapps/res/cats/themes.ico"  # rapps.exe 65
+upstream_sha256 = "7cac8de76f5097b97dbb56a7fd9dffe9a9638b132a002a633a649d46890f901b"
+upstream_bytes = 2462
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/icons/ico/admintools.ico"
+to = "base/applications/rapps/res/cats/tools.ico"  # rapps.exe 63
+upstream_sha256 = "e482302ce3b10ef433d79cb2ddb4374a4e7305dfa4e18e215caed9e16a9177dc"
+upstream_bytes = 4214
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/icons/ico/video.ico"
+to = "base/applications/rapps/res/cats/video.ico"  # rapps.exe 64
+upstream_sha256 = "ca946aee2f0a5f491e721d03487ba499cad1800b12a6dfd159395d4c783b6893"
+upstream_bytes = 4214
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/icons/ico/logoff.ico"
+to = "base/applications/rapps/res/exit.ico"  # rapps.exe 11
+upstream_sha256 = "d9715e4982cd5d3a2fd71e00bb44c58992eb836b02df4061771b5ca1c694707e"
+upstream_bytes = 1758
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/icons/ico/install.ico"
+to = "base/applications/rapps/res/install.ico"  # rapps.exe 12
+upstream_sha256 = "ec3d1161bbd67f3026bff2881533c2a49f57d5fbf7b3fb5c73e150ecce746528"
+upstream_bytes = 4214
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/icons/ico/appmanager.ico"
+to = "base/applications/rapps/res/main.ico"  # rapps.exe 10
+upstream_sha256 = "bad0912972b2ff0aea634d9403217b6c99eefe442ae8cc415b1561929572fbfd"
+upstream_bytes = 29926
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/icons/ico/properties.ico"
+to = "base/applications/rapps/res/modify.ico"  # rapps.exe 15
+upstream_sha256 = "bdc9bfea13caff60f42af9642800c26f9bd5458353a794a94831964397743ed7"
+upstream_bytes = 4214
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/icons/ico/refresh.ico"
+to = "base/applications/rapps/res/refresh.ico"  # rapps.exe 16
+upstream_sha256 = "2e28eaafd0827bfa413138fae4a8c932bdb1c4514c64f07ca7a89b0313c367c2"
+upstream_bytes = 4214
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/icons/ico/check.ico"
+to = "base/applications/rapps/res/select.ico"  # rapps.exe 21
+upstream_sha256 = "b723512dbdba220178c76ab75f51af9e94ba02e24826e649783c5b9244b28e7e"
+upstream_bytes = 4214
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/icons/ico/settings.ico"
+to = "base/applications/rapps/res/settings.ico"  # rapps.exe 14
+upstream_sha256 = "efeb660acdeb2b0681d982e881255053be67e346db0c7bd9c7edad060e215c5a"
+upstream_bytes = 4214
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/icons/ico/uninstall.ico"
+to = "base/applications/rapps/res/uninstall.ico"  # rapps.exe 13
+upstream_sha256 = "ee964c9288c819130631c759dc01d01e62d653de8dd814f1a93b3185b69dc272"
+upstream_bytes = 4214
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/icons/ico/refresh.ico"
+to = "base/applications/rapps/res/updatedb.ico"  # rapps.exe 20
+upstream_sha256 = "924522274b3a1256371906b5a4050f8ec3cb606570ec9f35244f4712451be7eb"
+upstream_bytes = 4214
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/icons/ico/regbinary.ico"
+to = "base/applications/regedit/res/bin.ico"  # regedit.exe 136
+upstream_sha256 = "9d158d54db438cc46dc1308f872c1d4455373866dc8032427cdbd96f43c08304"
+upstream_bytes = 1150
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/icons/ico/regedit.ico"
+to = "base/applications/regedit/res/regedit.ico"  # regedit.exe 100
+upstream_sha256 = "cfa3473bfa4ff81f3be8d1259d6b05d490e6dc4d8041df836315b66acd77585c"
+upstream_bytes = 25214
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/icons/ico/regfile.ico"
+to = "base/applications/regedit/res/regfile.ico"  # regedit.exe 101
+upstream_sha256 = "6bfddba544103bb8b37dc0c811e349a718e70b622a5735dabbc6f1e692138327"
+upstream_bytes = 25214
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/icons/ico/regstring.ico"
+to = "base/applications/regedit/res/string.ico"  # regedit.exe 135
+upstream_sha256 = "122df48f8a6e59ad445243d0c20c4dd526aaf071167ab8a466b2c8fd7b49ba58"
+upstream_bytes = 1150
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/icons/ico/regedit.ico"
+to = "base/applications/regedt32/res/regedt32.ico"  # regedt32.exe 101
+upstream_sha256 = "05d1f2c10e3a22f48c4cb7bcfb534608fc5cc2e151030247378e5441b666e1c0"
+upstream_bytes = 33982
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/icons/ico/sndrec32.ico"
+to = "base/applications/sndrec32/resources/record-app.ico"  # sndrec32.exe 107
+upstream_sha256 = "f5529fc6244a0f51bba6b9c63c6653b5d15d4e1080d06bd06863253587d6da52"
+upstream_bytes = 29822
 licence = "Apache-2.0 OR MIT"
 module_licence = "GPL-2.0-or-later"
 
@@ -1698,6 +2322,78 @@ licence = "Apache-2.0 OR MIT"
 module_licence = "LGPL-2.1-or-later"
 
 [[file]]
+from = "desktop/icons/ico/taskmgr.ico"
+to = "base/applications/taskmgr/res/taskmgr.ico"  # taskmgr.exe 136
+upstream_sha256 = "f61dd7ce15435616e767b93d18471e4f7b1feb1ca144582d69077abe69d8d04d"
+upstream_bytes = 25214
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/icons/ico/program.ico"
+to = "base/applications/taskmgr/res/window.ico"  # taskmgr.exe 137
+upstream_sha256 = "2439a9695bfe5dce3a352a7316ae35cd5b3777db15396b33a013b3356bbfdfe5"
+upstream_bytes = 4286
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/icons/ico/program.ico"
+to = "base/applications/taskmgr/res/windowsm.ico"  # taskmgr.exe 138
+upstream_sha256 = "7d474e661c943f070dae238f74a639e5212a9e96d87e2787779e881cb1609342"
+upstream_bytes = 1150
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/icons/ico/utilman.ico"
+to = "base/applications/utilman/res/utilman.ico"  # utilman.exe 30
+upstream_sha256 = "0c67c3f542b7fba11a54633f554b97f73fc7b2f3893e819f6de967244f7265c6"
+upstream_bytes = 4286
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/icons/ico/help.ico"
+to = "base/applications/winhlp32/res/winhelp.ico"  # winhlp32.exe 3840
+upstream_sha256 = "db3c73873675cfd75f4562fcfd00071d018d9f051d43637b66c8ac70f9b27eb8"
+upstream_bytes = 25214
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/icons/ico/rtf.ico"
+to = "base/applications/wordpad/res/document.ico"  # wordpad.exe 103
+upstream_sha256 = "507c8f4d5b0770a2859117c358dffdf5cf42db8693ffc70b9b649d5a41edb1f4"
+upstream_bytes = 22486
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/icons/ico/wordpad.ico"
+to = "base/applications/wordpad/res/wordpad.ico"  # wordpad.exe 102
+upstream_sha256 = "c4ae985c67a5286db29bc983bbec288f5b2d70cd05b2fbab787ba2ed790109b0"
+upstream_bytes = 25214
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/icons/ico/wordpad.ico"
+to = "base/applications/write/write.ico"  # write.exe 1
+upstream_sha256 = "c4ae985c67a5286db29bc983bbec288f5b2d70cd05b2fbab787ba2ed790109b0"
+upstream_bytes = 25214
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/icons/ico/wusa.ico"
+to = "base/applications/wusa/res/setup.ico"  # wusa.exe 101
+upstream_sha256 = "018ef1031ef60d1c029cdea2bc5b29b518e8926d0c65dd24b2f03fdfc4b3c4d6"
+upstream_bytes = 22486
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
 from = "desktop/icons/ico/kbdlayout.ico"
 to = "base/ctf/ctfmon/res/ctfmon.ico"  # ctfmon.exe 100
 upstream_sha256 = "ed937cb4b86f76ab451977f056cc02cd02d4c932df5fac8e9eeee686e51317b0"
@@ -1712,6 +2408,118 @@ upstream_sha256 = "85762f6442a2cc9e191b92928d87f1c48ef37f1212091ee7965e9baff1850
 upstream_bytes = 5430
 licence = "Apache-2.0 OR MIT"
 module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/icons/ico/cmd.ico"
+to = "base/shell/cmd/res/terminal.ico"  # cmd.exe 1
+upstream_sha256 = "22911402ffb0f788f98edcc367a06a3b0144fbf12ed26435c1dbf9e372898b2b"
+upstream_bytes = 25214
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/icons/ico/explorer.ico"
+to = "base/shell/explorer/res/ico/101.ico"  # explorer.exe 101
+upstream_sha256 = "209dc5c0d36697d3985f3ae391bba1e30c6f735a0013039b617c8fbf1c2cc725"
+upstream_bytes = 25214
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/icons/ico/startmenu.ico"
+to = "base/shell/explorer/res/ico/107.ico"  # explorer.exe 107
+upstream_sha256 = "25d67f8da4641327bf01d09690ffaf21faaec7c74173a7ad826aad6d4b9c92b5"
+upstream_bytes = 10134
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/icons/ico/recycle.ico"
+to = "base/shell/explorer/res/ico/108.ico"  # explorer.exe 108
+upstream_sha256 = "eac7ab4b4ce351681761990992cc4c288cde40413e422f60eb438ce748caf473"
+upstream_bytes = 25214
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/icons/ico/startmenu.ico"
+to = "base/shell/explorer/res/ico/257.ico"  # explorer.exe 257
+upstream_sha256 = "dfa60d3c68e420cddae7dcc5cc5a012b35a6412822935b1a18e82d8241361b7c"
+upstream_bytes = 5358
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/icons/ico/programs.ico"
+to = "base/shell/progman/res/group.ico"  # progman.exe 48
+upstream_sha256 = "57955ce67301101a21f6ea77e4d9c0a51301636043f21c2034a7a01383870cfe"
+upstream_bytes = 9062
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/icons/ico/programs.ico"
+to = "base/shell/progman/res/group_common.ico"  # progman.exe 9
+upstream_sha256 = "3135501926cadb4dafd0f469c73e98ef9be812341a9529df4018e956e4740613"
+upstream_bytes = 9062
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/icons/ico/programs.ico"
+to = "base/shell/progman/res/group_personal.ico"  # progman.exe 8
+upstream_sha256 = "c82e2334b557cba9abdfd615dbe1f6140ddaf2a6d692af918b91994e9e3aa77b"
+upstream_bytes = 9062
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/icons/ico/progman.ico"
+to = "base/shell/progman/res/progman.ico"  # progman.exe 1
+upstream_sha256 = "81232db1d2ec44d1c024cf5ff5d0649dc022d8c180c75bccf967932447823120"
+upstream_bytes = 22486
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/icons/ico/console-app.ico"
+to = "base/shell/progman/res/terminal.ico"  # progman.exe 49
+upstream_sha256 = "22911402ffb0f788f98edcc367a06a3b0144fbf12ed26435c1dbf9e372898b2b"
+upstream_bytes = 25214
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/icons/ico/wusa.ico"
+to = "base/system/msiexec/msiexec.ico"  # msiexec.exe 1
+upstream_sha256 = "fb9e27c03138f9f694841fc73fd2cd88299c2a265583f320a34287eaa1c9bdcf"
+upstream_bytes = 22486
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/icons/ico/program.ico"
+to = "base/system/rundll32/res/main.ico"  # rundll32.exe 100
+upstream_sha256 = "c4a7f87dbf6920f8ca0883744c5c7f79ebfc713f4b66ff8ce34e1bc6875c113b"
+upstream_bytes = 22486
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/icons/ico/wusa.ico"
+to = "base/system/runonce/res/icon.ico"  # runonce.exe 10
+upstream_sha256 = "fb9e27c03138f9f694841fc73fd2cd88299c2a265583f320a34287eaa1c9bdcf"
+upstream_bytes = 22486
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/icons/ico/shield.ico"
+to = "base/system/winlogon/res/winlogon.ico"  # winlogon.exe 4
+upstream_sha256 = "b59013b698760390e74c63d897c848c0e94282f037be9a34ba79b0e11ab15a8f"
+upstream_bytes = 10134
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
 
 [[file]]
 from = "desktop/icons/ico/access.ico"

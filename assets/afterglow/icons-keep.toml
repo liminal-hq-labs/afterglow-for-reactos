@@ -25,73 +25,8 @@ file = "dll/cpl/powercfg/resources/batterycharginghigh.ico"
 art = "charging4"  # slot 113; slot 114 takes it too
 
 [[keep]]
-file = "base/applications/calc/res/calc.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "base/applications/charmap/res/charmap.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
 file = "base/applications/charmap_new/res/charmap.ico"
 reason = "not-built"
-
-[[keep]]
-file = "base/applications/cleanmgr/cleanmgr/resources/cleanmgr.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "base/applications/clipbrd/res/clipbrd.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "base/applications/clipbrd/res/clpfile.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "base/applications/control/resources/config.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "base/applications/dxdiag/res/dxdiag.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "base/applications/fontview/ttf.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "base/applications/games/solitaire/solitaire.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "base/applications/games/spider/spider.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "base/applications/games/winmine/rc/winemine.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "base/applications/hh/hh.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "base/applications/iexplore/iexplore.ico"
-reason = "sweep"
-wave = "B"
 
 [[keep]]
 file = "base/applications/kbswitch/indicdll/res/10.ico"
@@ -129,118 +64,8 @@ reason = "sweep"
 wave = "art"
 
 [[keep]]
-file = "base/applications/magnify/res/magnify.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "base/applications/mmc/resources/mmc.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "base/applications/mplay32/resources/mplay32.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "base/applications/msconfig/res/msconfig.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
 file = "base/applications/msconfig_new/res/msconfig.ico"
 reason = "not-built"
-
-[[keep]]
-file = "base/applications/mscutils/certmgr/resources/certmgr.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "base/applications/mscutils/devmgmt/devmgmt.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "base/applications/mscutils/eventvwr/res/copy.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "base/applications/mscutils/eventvwr/res/error.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "base/applications/mscutils/eventvwr/res/eventlog.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "base/applications/mscutils/eventvwr/res/eventvwr.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "base/applications/mscutils/eventvwr/res/folder.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "base/applications/mscutils/eventvwr/res/folderopen.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "base/applications/mscutils/eventvwr/res/info.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "base/applications/mscutils/eventvwr/res/key.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "base/applications/mscutils/eventvwr/res/lock.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "base/applications/mscutils/eventvwr/res/next_event.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "base/applications/mscutils/eventvwr/res/prev_event.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "base/applications/mscutils/eventvwr/res/warning.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "base/applications/mscutils/servman/res/driver.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "base/applications/mscutils/servman/res/nodepends.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "base/applications/mscutils/servman/res/system.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "base/applications/mshta/mshta.ico"
-reason = "sweep"
-wave = "B"
 
 [[keep]]
 file = "base/applications/mspaint/img/horzskew.ico"
@@ -258,11 +83,6 @@ reason = "sweep"
 wave = "art"
 
 [[keep]]
-file = "base/applications/mspaint/img/paint.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
 file = "base/applications/mspaint/img/transparent.ico"
 reason = "sweep"
 wave = "art"
@@ -276,41 +96,6 @@ wave = "art"
 file = "base/applications/mspaint/img/vertstretch.ico"
 reason = "sweep"
 wave = "art"
-
-[[keep]]
-file = "base/applications/mstsc/res/colors.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "base/applications/mstsc/res/connection.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "base/applications/mstsc/res/logon.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "base/applications/mstsc/res/mstsc.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "base/applications/mstsc/res/remote.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "base/applications/network/telnet/telnet.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "base/applications/notepad/res/notepad.ico"
-reason = "sweep"
-wave = "B"
 
 [[keep]]
 file = "base/applications/osk/res/back.ico"
@@ -341,11 +126,6 @@ wave = "art"
 file = "base/applications/osk/res/menu.ico"
 reason = "sweep"
 wave = "art"
-
-[[keep]]
-file = "base/applications/osk/res/osk.ico"
-reason = "sweep"
-wave = "B"
 
 [[keep]]
 file = "base/applications/osk/res/pg_down.ico"
@@ -388,179 +168,14 @@ reason = "sweep"
 wave = "art"
 
 [[keep]]
-file = "base/applications/rapps/res/apps.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "base/applications/rapps/res/appupd.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
 file = "base/applications/rapps/res/brokenimg.ico"
 reason = "sweep"
 wave = "art"
 
 [[keep]]
-file = "base/applications/rapps/res/cat.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "base/applications/rapps/res/cats/audio.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "base/applications/rapps/res/cats/devel.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "base/applications/rapps/res/cats/drivers.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "base/applications/rapps/res/cats/edu.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "base/applications/rapps/res/cats/engineer.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "base/applications/rapps/res/cats/finance.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "base/applications/rapps/res/cats/games.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "base/applications/rapps/res/cats/graphics.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "base/applications/rapps/res/cats/internet.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "base/applications/rapps/res/cats/libs.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "base/applications/rapps/res/cats/office.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "base/applications/rapps/res/cats/other.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "base/applications/rapps/res/cats/science.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "base/applications/rapps/res/cats/themes.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "base/applications/rapps/res/cats/tools.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "base/applications/rapps/res/cats/video.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "base/applications/rapps/res/exit.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "base/applications/rapps/res/install.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "base/applications/rapps/res/main.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "base/applications/rapps/res/modify.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "base/applications/rapps/res/refresh.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "base/applications/rapps/res/select.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "base/applications/rapps/res/settings.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "base/applications/rapps/res/uninstall.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "base/applications/rapps/res/updatedb.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
 file = "base/applications/regedit/res/arrow.ico"
 reason = "sweep"
 wave = "art"
-
-[[keep]]
-file = "base/applications/regedit/res/bin.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "base/applications/regedit/res/regedit.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "base/applications/regedit/res/regfile.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "base/applications/regedit/res/string.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "base/applications/regedt32/res/regedt32.ico"
-reason = "sweep"
-wave = "B"
 
 [[keep]]
 file = "base/applications/screensavers/3dtext/res/icon_3dtext.ico"
@@ -569,56 +184,6 @@ reason = "removed"
 [[keep]]
 file = "base/applications/screensavers/logon/res/icon_logon.ico"
 reason = "removed"
-
-[[keep]]
-file = "base/applications/sndrec32/resources/record-app.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "base/applications/taskmgr/res/taskmgr.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "base/applications/taskmgr/res/window.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "base/applications/taskmgr/res/windowsm.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "base/applications/utilman/res/utilman.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "base/applications/winhlp32/res/winhelp.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "base/applications/wordpad/res/document.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "base/applications/wordpad/res/wordpad.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "base/applications/write/write.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "base/applications/wusa/res/setup.ico"
-reason = "sweep"
-wave = "B"
 
 [[keep]]
 file = "base/ctf/msctfime/res/down.ico"
@@ -656,19 +221,9 @@ reason = "sweep"
 wave = "art"
 
 [[keep]]
-file = "base/shell/cmd/res/terminal.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
 file = "base/shell/explorer/res/ico/100.ico"
 reason = "sweep"
 wave = "art"
-
-[[keep]]
-file = "base/shell/explorer/res/ico/101.ico"
-reason = "sweep"
-wave = "B"
 
 [[keep]]
 file = "base/shell/explorer/res/ico/102.ico"
@@ -684,16 +239,6 @@ wave = "art"
 file = "base/shell/explorer/res/ico/104.ico"
 reason = "sweep"
 wave = "art"
-
-[[keep]]
-file = "base/shell/explorer/res/ico/107.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "base/shell/explorer/res/ico/108.ico"
-reason = "sweep"
-wave = "B"
 
 [[keep]]
 file = "base/shell/explorer/res/ico/109.ico"
@@ -746,64 +291,14 @@ reason = "sweep"
 wave = "art"
 
 [[keep]]
-file = "base/shell/explorer/res/ico/257.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "base/shell/progman/res/group.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "base/shell/progman/res/group_common.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "base/shell/progman/res/group_personal.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "base/shell/progman/res/progman.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
 file = "base/shell/progman/res/roslogo.ico"
 reason = "sweep"
 wave = "art"
 
 [[keep]]
-file = "base/shell/progman/res/terminal.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
 file = "base/system/conime/res/conime.ico"
 reason = "sweep"
 wave = "art"
-
-[[keep]]
-file = "base/system/msiexec/msiexec.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "base/system/rundll32/res/main.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "base/system/runonce/res/icon.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "base/system/winlogon/res/winlogon.ico"
-reason = "sweep"
-wave = "B"
 
 [[keep]]
 file = "boot/freeldr/fdebug/fdebug.ico"

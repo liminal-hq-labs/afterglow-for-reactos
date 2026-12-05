@@ -9,10 +9,290 @@
   },
   "files": [
     {
+      "path": "base/applications/calc/res/calc.ico",
+      "from": "desktop/icons/ico/calc.ico",
+      "sha256": "abd1a4a7d2220bc9cb982274901a54c604c834f39fb5b01513fd1fcddb9a47e6",
+      "upstream_sha256": "975306a179d3929679fb240a20a88f937f152a583c493d4d0bfcef032dd45214",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "LGPL-2.1-or-later"
+    },
+    {
+      "path": "base/applications/charmap/res/charmap.ico",
+      "from": "desktop/icons/ico/charmap.ico",
+      "sha256": "0af4eeaae8e0254bd016c8130bbb2593e6751eb5578404ed9f0d39f1b680ddbc",
+      "upstream_sha256": "7cfa758afca4c5d6df7ead396a87fe5578d1f1b55a05e77cc4384536750dc09a",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
+      "path": "base/applications/cleanmgr/cleanmgr/resources/cleanmgr.ico",
+      "from": "desktop/icons/ico/recycle.ico",
+      "sha256": "94e69b99470d8d1d0341eb3d0bb24299af049dde80aeb8fed2aa68fcd1adae9b",
+      "upstream_sha256": "77ba34c48a7bf264bd1523811a01d3ce3542d4e67ea3161ec979781bbfaf020b",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "MIT"
+    },
+    {
+      "path": "base/applications/clipbrd/res/clipbrd.ico",
+      "from": "desktop/icons/ico/clipbrd.ico",
+      "sha256": "80107cbae935c6fd3294155f6375569744dd2dc2fe62a3ccf49cbf7288669787",
+      "upstream_sha256": "67ec6e651bde87602e0cd7241447561d2d1ff5dc45934ff7821c1dd4d2d354cd",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
+      "path": "base/applications/clipbrd/res/clpfile.ico",
+      "from": "desktop/icons/ico/paste.ico",
+      "sha256": "f8fdfcb22ca7a929478fc8ec1b963c08772108876a5053be4dbf29261f5af876",
+      "upstream_sha256": "48df438773f4539db974dfd82fe8ebcdaa01cac904c8099056e04fb36bd1b9f4",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
+      "path": "base/applications/control/resources/config.ico",
+      "from": "desktop/icons/ico/controlpanel.ico",
+      "sha256": "fd707ea2c5e57fa79afbf320b15baae05ce4d40a16ad929a79c3231a67e708a9",
+      "upstream_sha256": "fa98d63b835aed09b5b692b49c0bddc46d7ab8943e5b6fdd8dfb3f0895af60f0",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
+      "path": "base/applications/dxdiag/res/dxdiag.ico",
+      "from": "desktop/icons/ico/dxdiag.ico",
+      "sha256": "fa270f7f40a0f2d4ebd33177939fa5089bf47a2469996dd034e60f046e889eb5",
+      "upstream_sha256": "100a045249614e27da7ddd7e1feada05bcd4c2da6196ee10e7a0df5195733a09",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "LGPL-2.1-or-later"
+    },
+    {
+      "path": "base/applications/fontview/ttf.ico",
+      "from": "desktop/icons/ico/font.ico",
+      "sha256": "d6a0629fbe3ef4326883d687eee7b0671597e8e57ad48604ab1400399f5e041f",
+      "upstream_sha256": "6899b6da36177104b5a3ee3a9c892a8ac36a244aa321747c79d64ab37a6e9cf5",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
+      "path": "base/applications/games/solitaire/solitaire.ico",
+      "from": "desktop/icons/ico/sol.ico",
+      "sha256": "70edff5eef6f5ae9bf99694713eb9fbf1e10db346a52e650716a67ce485854ed",
+      "upstream_sha256": "583d6c18d46147d6f797d4ebbe8621053dcdd6f06f2716863ad37d0dd3fb1e16",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
+      "path": "base/applications/games/spider/spider.ico",
+      "from": "desktop/icons/ico/spider.ico",
+      "sha256": "f20ff6bfc3e2fd4d206c8a6e452ceb9466f6ac5c52157f4d20d9e7588fe25051",
+      "upstream_sha256": "9f253ee5b222289cd3c227ab79a22a5a7621139af66e0233da33717adb85ba7c",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
+      "path": "base/applications/games/winmine/rc/winemine.ico",
+      "from": "desktop/icons/ico/winmine.ico",
+      "sha256": "beeb1cd815e564734096c7d800e82c6241452b6a9fc3255baf26838a9ee660bc",
+      "upstream_sha256": "7ace79c8cf0b23bc7570c7e6574775c37d28a3746fcdd664e67d08deeca663ee",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "LGPL-2.1-or-later"
+    },
+    {
+      "path": "base/applications/hh/hh.ico",
+      "from": "desktop/icons/ico/help.ico",
+      "sha256": "adc3d4eb86aeb4466738b5dbd90975992f86126d833793e01b952b95771cdfbe",
+      "upstream_sha256": "c77a754d536644120923bc5f726d16cf9b8ed7c55236f5b0a1a825154c051a2c",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
+      "path": "base/applications/iexplore/iexplore.ico",
+      "from": "desktop/icons/ico/browser.ico",
+      "sha256": "3789d75245b047711764f65717f1b52e9393327d72759a4fb2f20478614e7c64",
+      "upstream_sha256": "9aea4e53ef79a09af6c1a542adeac37302320053bb9ff085c01c800ff6758972",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "LGPL-2.1-or-later"
+    },
+    {
       "path": "base/applications/kbswitch/res/kbswitch.ico",
       "from": "desktop/icons/ico/kbdlayout.ico",
       "sha256": "4d149f3b806bae228f9256bb01dbb0f0a86c0580d618513c1d2ceb8771daba8f",
       "upstream_sha256": "ed937cb4b86f76ab451977f056cc02cd02d4c932df5fac8e9eeee686e51317b0",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
+      "path": "base/applications/magnify/res/magnify.ico",
+      "from": "desktop/icons/ico/magnify.ico",
+      "sha256": "e97080d3e703ea8c59b6abe6843473190659829620e74028bf7cf29e71945aa9",
+      "upstream_sha256": "1e98b065e533cb28d7808fed7b4086e0dd270331e8e21b2c3f51ee96982bb2d4",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
+      "path": "base/applications/mmc/resources/mmc.ico",
+      "from": "desktop/icons/ico/mmc.ico",
+      "sha256": "c7a9d311eb5362e96d222cd12b7ef3046785219c7f22a331b4b55e88b24b1dce",
+      "upstream_sha256": "c3be2d178ce5853038b4abdc935dc7975ae9c05a8586505c900e0fe14bceb43e",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "LGPL-2.1-or-later"
+    },
+    {
+      "path": "base/applications/mplay32/resources/mplay32.ico",
+      "from": "desktop/icons/ico/mplay32.ico",
+      "sha256": "9fee62b66684a9278efe541deb392cde2aeb153e5404500d69a04cedef3211e1",
+      "upstream_sha256": "2624d5e1c8a12f040691f025020be743a5ea26ff9f36633970526546c3c28ecf",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
+      "path": "base/applications/msconfig/res/msconfig.ico",
+      "from": "desktop/icons/ico/msconfig.ico",
+      "sha256": "d156f7e9d7c21c2c8f8762de3f19d22ce5103c54bfe4508fa64faa993a531d5d",
+      "upstream_sha256": "20f21c49d76c57787c928f4ac309065a5fa0da5c5592b9cacae605ece0562670",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "LGPL-2.1-or-later"
+    },
+    {
+      "path": "base/applications/mscutils/certmgr/resources/certmgr.ico",
+      "from": "desktop/icons/ico/certificate.ico",
+      "sha256": "bcca2e742a6dca090dae8a4d4bd9191ccdd9c78db543ea97a19afa7a467fb68e",
+      "upstream_sha256": "945fcdd82f9391f0c57765ab873a9251b2c0d392b976be49fe5662751a2113d0",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "MIT"
+    },
+    {
+      "path": "base/applications/mscutils/devmgmt/devmgmt.ico",
+      "from": "desktop/icons/ico/devmgmt.ico",
+      "sha256": "4897419acb0a16ffea57deb63eb57015c4d7e9e9ea2fc17ac629b4ddde5fd308",
+      "upstream_sha256": "4629e2572d9f4d1f0e6be2f1b3b96c4acaa9567a2d6d0f7718b141760c3519f0",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
+      "path": "base/applications/mscutils/eventvwr/res/copy.ico",
+      "from": "desktop/icons/ico/copyclip.ico",
+      "sha256": "20b321428bcf75e6005f3ff984bac2abd0f97f037dbbc88da65dc4b15b4398c7",
+      "upstream_sha256": "d07bc43738600b057978930d8d20772ac97b2365970941f29176af369c33fc49",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
+      "path": "base/applications/mscutils/eventvwr/res/error.ico",
+      "from": "desktop/icons/ico/error.ico",
+      "sha256": "d12fff621228f35b6d6ad015778b8b381efe852d21e832f53556da661937d9f4",
+      "upstream_sha256": "66a5e0e721c5f305dad7d12ece33b0d1b152c7f8db5a2922bcf71f85142b6cc1",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
+      "path": "base/applications/mscutils/eventvwr/res/eventlog.ico",
+      "from": "desktop/icons/ico/eventlog.ico",
+      "sha256": "006f2ec247b2f86e435bcdf04eec0007226941ff72e87aa4fffc9c059b2ac1e3",
+      "upstream_sha256": "1f072ea51bca2e89e4e79cc6f95808c071f039eb05c4d95ad7e8cce60930d1f2",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
+      "path": "base/applications/mscutils/eventvwr/res/eventvwr.ico",
+      "from": "desktop/icons/ico/eventvwr.ico",
+      "sha256": "6576c10371478919234f2fd74092c1db8ee7980fdc9d851cc4c0f3efcc9ccb8b",
+      "upstream_sha256": "0c4ec6fa12f3bb0a6165ac679ad2d030e0456fa80ee26022a176f4a81e7d1c9c",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
+      "path": "base/applications/mscutils/eventvwr/res/folder.ico",
+      "from": "desktop/icons/ico/folder.ico",
+      "sha256": "5cba467c2283f41317c00dc508694bc766a3953b219a2ca3095698d2c8cb8fdf",
+      "upstream_sha256": "20ffc9f02f3bcedb8415b2e7fae0c7e7ae131e52c6f1b85e9d9fc2ac0a7fc954",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
+      "path": "base/applications/mscutils/eventvwr/res/folderopen.ico",
+      "from": "desktop/icons/ico/folderopen.ico",
+      "sha256": "60ed50d8d3b96af5a5422b83c8ce1f556904438be1c16e19a1b5ce68eda1c482",
+      "upstream_sha256": "118a381756d506fd5fb0d5c4a64268cbfbef6fc413ceb70363416ff387cf18e8",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
+      "path": "base/applications/mscutils/eventvwr/res/info.ico",
+      "from": "desktop/icons/ico/info.ico",
+      "sha256": "38d043055b50e29ac17a1991f586157bdefaa218dab291ad1a2874aae66241be",
+      "upstream_sha256": "bfe7d7602536a15855fff038a3f83e417fa9d4192b3e861970897db5bbfa90e6",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
+      "path": "base/applications/mscutils/eventvwr/res/key.ico",
+      "from": "desktop/icons/ico/key.ico",
+      "sha256": "bb9276660372c06bc83462f00411d7227fdefce6d0168db246cbaa62037c10b1",
+      "upstream_sha256": "36af206d92e0c94056f8b17e9abf7335aebec1f319077d2926fedc7f855d308c",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
+      "path": "base/applications/mscutils/eventvwr/res/lock.ico",
+      "from": "desktop/icons/ico/shield.ico",
+      "sha256": "d8238a3ca188e242fa70ceadb56a9cd20349f4c36b3c7633ea06c6e689c5d011",
+      "upstream_sha256": "6a89539d69d25c612493f4a737d70181828f47572390d7b542149cfaa34765ba",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
+      "path": "base/applications/mscutils/eventvwr/res/next_event.ico",
+      "from": "desktop/icons/ico/down.ico",
+      "sha256": "885a87321b4124c8ed0b967640859cb8889cd9058b3ecac97938bd5b65d502b6",
+      "upstream_sha256": "96838daf5234f018fa815e1473e9eed408e1e5c6ffcbbf2ac399fad9463ee2ff",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
+      "path": "base/applications/mscutils/eventvwr/res/prev_event.ico",
+      "from": "desktop/icons/ico/up.ico",
+      "sha256": "6d11f46397c6707e2e8ae0f96d8d8dbd93342998653841f3432778b7402acabf",
+      "upstream_sha256": "7335a4ebc3c96e6b540f3713f3f51f6c8946d9c0539ceccf2bf66b5dc4016c77",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
+      "path": "base/applications/mscutils/eventvwr/res/warning.ico",
+      "from": "desktop/icons/ico/warning.ico",
+      "sha256": "44278d187785e01dec4742e264e2db1078f2aa82094972ae8584a1079531a72c",
+      "upstream_sha256": "8b81ecc5861740780dfcb7820e7cb4c7e8e0f860c987c7a5bb7580ea95e71fc3",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
+      "path": "base/applications/mscutils/servman/res/driver.ico",
+      "from": "desktop/icons/ico/ntdevice.ico",
+      "sha256": "8312771f230de1ddbf71ef6e361e23f67557d435e9a8dd4ca858de8b4166160e",
+      "upstream_sha256": "dfed4791f3dab96012a6f332848f40917ec612fe40cbd2b343cadfddad90568a",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
+      "path": "base/applications/mscutils/servman/res/nodepends.ico",
+      "from": "desktop/icons/ico/info.ico",
+      "sha256": "38d043055b50e29ac17a1991f586157bdefaa218dab291ad1a2874aae66241be",
+      "upstream_sha256": "b66597b8f1b242cb54a37eddf23add53c23467ead478a3de971801158ee67975",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
+      "path": "base/applications/mscutils/servman/res/system.ico",
+      "from": "desktop/icons/ico/servman.ico",
+      "sha256": "abde22b2cb01db41b3f78323f51b896c857956c4a28bc128b8c419c56b2eca7e",
+      "upstream_sha256": "76ff1eb1e266b2f003d84f18b4c2aea3034fb5a0c199e0852a637f6cc652c868",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
+      "path": "base/applications/mshta/mshta.ico",
+      "from": "desktop/icons/ico/html.ico",
+      "sha256": "43cd9a70496e753312f04ce87f086a6f96d599627a912028ecff2f40ced61408",
+      "upstream_sha256": "139bbdf7194d650988db1e1c494b48d700886dfb8fddef940ea317331632ca58",
       "licence": "Apache-2.0 OR MIT",
       "module_licence": "GPL-2.0-or-later"
     },
@@ -49,6 +329,14 @@
       "module_licence": "LGPL-2.0-or-later"
     },
     {
+      "path": "base/applications/mspaint/img/paint.ico",
+      "from": "desktop/icons/ico/paint.ico",
+      "sha256": "d84dee314d6879ecd497f0439a698619da0e8d5136024b44ea4c2d5c165aadb2",
+      "upstream_sha256": "d24f313a86a768270fbbb3fa356496405c123208924ce6d752ceed664950f1ac",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "LGPL-2.0-or-later"
+    },
+    {
       "path": "base/applications/mspaint/img/pen.cur",
       "from": "desktop/pointers/afterglow-paint-pencil.cur",
       "sha256": "a7cfa2b0671945f6a182f0376d93711355f3a9d78b011cec987e4c4fa5239f00",
@@ -63,6 +351,342 @@
       "upstream_sha256": "96f0a7971b53e91189ddb96aecfb306f5ac9c0b2865b369c18f27be7360ef663",
       "licence": "Apache-2.0 OR MIT",
       "module_licence": "LGPL-2.0-or-later"
+    },
+    {
+      "path": "base/applications/mstsc/res/colors.ico",
+      "from": "desktop/icons/ico/rdp-colours.ico",
+      "sha256": "667d48c343af8f84c31b7006f02db12b4ce098b2b52d0ade84b7614c32fc2de1",
+      "upstream_sha256": "8ef7353e2c55dc2e9477b3eeded03a46ccebb98410b0e3415e145f421d469f77",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
+      "path": "base/applications/mstsc/res/connection.ico",
+      "from": "desktop/icons/ico/rdp-connection.ico",
+      "sha256": "90cb4d274399b1e24a4085bb14e5ec1342bd89b4032665b48d2ab5164c1ba0d0",
+      "upstream_sha256": "00fd0a502529642f5896dce18dc5d3480c9167a3ba5c69b952073f679b8f1e90",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
+      "path": "base/applications/mstsc/res/logon.ico",
+      "from": "desktop/icons/ico/rdp-logon.ico",
+      "sha256": "4ec2b667247e2ce6bea3767242993472910ce2dc49b048c5354d5f188b18a642",
+      "upstream_sha256": "2968b11a95a00c190575cc1e9f4f067d2df450b6d9f68818d9b040aac2e39189",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
+      "path": "base/applications/mstsc/res/mstsc.ico",
+      "from": "desktop/icons/ico/mstsc.ico",
+      "sha256": "1432bae43d710b5bb73f588e9d34d7a371e86d7c1ce8f0c3a8dd4de8d1692dcc",
+      "upstream_sha256": "eacb0cf358b162d4f7ecc7fcedf70361eaa5f7364542c1de1fb5ed5f4c6b2776",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
+      "path": "base/applications/mstsc/res/remote.ico",
+      "from": "desktop/icons/ico/rdp-display.ico",
+      "sha256": "5b8c97130b3ed63d574e0ba9227a31fe424553eedd56dd5c4a2caa4cb8d7eb18",
+      "upstream_sha256": "bcc5eb4ca52e02db398fd113d70f7e1fd22da3b48fcbc4c1d1f76b98e73d0b77",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
+      "path": "base/applications/network/telnet/telnet.ico",
+      "from": "desktop/icons/ico/telnet.ico",
+      "sha256": "1dd50b114fc664bd06e63e9ad497c212e89e5ab7a5344c05f5013ec632c18836",
+      "upstream_sha256": "ffb5bb3bff6b4634b0fe8f4d2df764a15e8e21d7b2f730d3f72e92ac3a5b4226",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
+      "path": "base/applications/notepad/res/notepad.ico",
+      "from": "desktop/icons/ico/text.ico",
+      "sha256": "c36ce25465e5b8fc8e3ee4d6623bba9365274ee3a68d7a3fc6d5e5b242dafffc",
+      "upstream_sha256": "c7c6b9f26444fcb722b343d7cc2ceea7434aef9f4b22ff76b32ccc992ae4187b",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "LGPL-2.1-or-later"
+    },
+    {
+      "path": "base/applications/osk/res/osk.ico",
+      "from": "desktop/icons/ico/osk.ico",
+      "sha256": "44d34beadc74d62227e84c69046f82cade2d25460e4cd11035e8514a4f0c8f79",
+      "upstream_sha256": "209bb19af88da04eff6000fa9696d43a8745e97e1216e7cf9cbe78c5191fcdbf",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
+      "path": "base/applications/rapps/res/apps.ico",
+      "from": "desktop/icons/ico/programs.ico",
+      "sha256": "43b78c86ffe610e3481a3956f69f56a6e6a0639c84bbcab82e6ca1f9c1a97ebc",
+      "upstream_sha256": "3d9b60657d85d5edebb41df96e27db1c975bc9da32ff3131357b3525c46541e6",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
+      "path": "base/applications/rapps/res/appupd.ico",
+      "from": "desktop/icons/ico/wusa.ico",
+      "sha256": "a021775e014628101cdd4fb46c4e683271f40a878cf54630d3ad15a10c854ebd",
+      "upstream_sha256": "ed4547f34a1b935290ad627b0b4f0531b30cf6635695d3382776eb062a082a8c",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
+      "path": "base/applications/rapps/res/cat.ico",
+      "from": "desktop/icons/ico/folder.ico",
+      "sha256": "5cba467c2283f41317c00dc508694bc766a3953b219a2ca3095698d2c8cb8fdf",
+      "upstream_sha256": "8498492c58fc6ab34e2cb24f9df6fef4c30e3428e915915b6af91cb4e3978fdb",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
+      "path": "base/applications/rapps/res/cats/audio.ico",
+      "from": "desktop/icons/ico/audio.ico",
+      "sha256": "a4270a6752bde8faf33bbb0586cd4a82e5c042414dd1b85842ed7ddd0f9701e8",
+      "upstream_sha256": "6f3d6ce59f33a5cbc44ca3b7943976b4ccfe3abc20995affe3bef71eb41c136c",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
+      "path": "base/applications/rapps/res/cats/devel.ico",
+      "from": "desktop/icons/ico/console-app.ico",
+      "sha256": "b549fcdf9ef34a2a02a573ecd417c44d807f764113923b01e9d54a85f03367ec",
+      "upstream_sha256": "48348b1a20121c55dfd7c63c4e0fd115791db8acfe784cd40e6d69d9259fac29",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
+      "path": "base/applications/rapps/res/cats/drivers.ico",
+      "from": "desktop/icons/ico/devcard.ico",
+      "sha256": "4ea9f9bb84571259ab0be60837ade0ba7b912569bd64c6f52ebfc1ce834cbdf8",
+      "upstream_sha256": "c12d7e457be5a8085e3dabf243d09c41ba2420713bbcbecffe9c8eb5f6ab455e",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
+      "path": "base/applications/rapps/res/cats/edu.ico",
+      "from": "desktop/icons/ico/readme.ico",
+      "sha256": "09a10b234a5bcb336e79ad4e096ab47093b7f4cf98d159c0da4291b114ecc59e",
+      "upstream_sha256": "d01e4f31aff87c5112c6fdc36e9aeb5e17f4ea6136d974299353b5314e51c453",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
+      "path": "base/applications/rapps/res/cats/engineer.ico",
+      "from": "desktop/icons/ico/settings.ico",
+      "sha256": "7fdd47d3ed26a09073dc5dccb13f780fd26c2dfa9f5a22b7c183a1b2dcea5768",
+      "upstream_sha256": "f5dad3f44dbf45fb60ed44644a8e1b54d8a72dd75667a5ed1a5e0dd32cc5f565",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
+      "path": "base/applications/rapps/res/cats/finance.ico",
+      "from": "desktop/icons/ico/calc.ico",
+      "sha256": "abd1a4a7d2220bc9cb982274901a54c604c834f39fb5b01513fd1fcddb9a47e6",
+      "upstream_sha256": "e5a25d208049398a1fc4941bd2b7605eaafb8a0c79a807267026a17424f68f36",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
+      "path": "base/applications/rapps/res/cats/games.ico",
+      "from": "desktop/icons/ico/sol.ico",
+      "sha256": "70edff5eef6f5ae9bf99694713eb9fbf1e10db346a52e650716a67ce485854ed",
+      "upstream_sha256": "5baa0c676d619d604284babe72db18c33494d1284d0713619984e01e08307a49",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
+      "path": "base/applications/rapps/res/cats/graphics.ico",
+      "from": "desktop/icons/ico/paint.ico",
+      "sha256": "d84dee314d6879ecd497f0439a698619da0e8d5136024b44ea4c2d5c165aadb2",
+      "upstream_sha256": "746c9451d607c1609dd1e97e4074c7ab42e5d40caa77369fea713bcdd866ecad",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
+      "path": "base/applications/rapps/res/cats/internet.ico",
+      "from": "desktop/icons/ico/browser.ico",
+      "sha256": "3789d75245b047711764f65717f1b52e9393327d72759a4fb2f20478614e7c64",
+      "upstream_sha256": "9dbdf327cc7d592f7bfd2578abf1031045ce3c08880aa8c62dd9d27ffb922674",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
+      "path": "base/applications/rapps/res/cats/libs.ico",
+      "from": "desktop/icons/ico/library.ico",
+      "sha256": "26b72fef5669e2ba7f8bee862430c22f18968c27243d5dc1c34081d425c33663",
+      "upstream_sha256": "4c73d56ca63b57c461873bef1c9b6ea30ce136e249abbf1684c842623dad4f7d",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
+      "path": "base/applications/rapps/res/cats/office.ico",
+      "from": "desktop/icons/ico/doc.ico",
+      "sha256": "cf8fca287e9852917837c99a6ea4ca09cc683e4841e27470b83b3b67640ea7f5",
+      "upstream_sha256": "19b5824234eb7bbd75eb6a23a0b496cc46e1720d939076113fb5819686fad98b",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
+      "path": "base/applications/rapps/res/cats/other.ico",
+      "from": "desktop/icons/ico/appmanager.ico",
+      "sha256": "8602907f36bb9a1c9987e4a77d487af67c84498cd0f831bdddb3bf6655088dbc",
+      "upstream_sha256": "ec7f94bedf8b10e99ae54c06ad88722d2cd3533bda6b387c313ec4d6874c6ff3",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
+      "path": "base/applications/rapps/res/cats/science.ico",
+      "from": "desktop/icons/ico/flask.ico",
+      "sha256": "7c3290959f99f44808197300cb8cc672bbc58cb3ee305a2d1262e251242c87fc",
+      "upstream_sha256": "92776ce0ce1f109d8be0dbe6e5ddc08e2780ad1d987984dbf13d38f7752ff3a5",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
+      "path": "base/applications/rapps/res/cats/themes.ico",
+      "from": "desktop/icons/ico/display.ico",
+      "sha256": "94c9decd6c8e5dd5618397097f4f36d081d02fe40f403b75edd3f536f9fab24b",
+      "upstream_sha256": "7cac8de76f5097b97dbb56a7fd9dffe9a9638b132a002a633a649d46890f901b",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
+      "path": "base/applications/rapps/res/cats/tools.ico",
+      "from": "desktop/icons/ico/admintools.ico",
+      "sha256": "5b9be1d664c63f41355f14a335c8cf310a0db776c891d3e9c545832d0c69c4ed",
+      "upstream_sha256": "e482302ce3b10ef433d79cb2ddb4374a4e7305dfa4e18e215caed9e16a9177dc",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
+      "path": "base/applications/rapps/res/cats/video.ico",
+      "from": "desktop/icons/ico/video.ico",
+      "sha256": "e4155704363a52106fc30f52321605bbc6edbb3585d2346976b8c04c477e05ea",
+      "upstream_sha256": "ca946aee2f0a5f491e721d03487ba499cad1800b12a6dfd159395d4c783b6893",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
+      "path": "base/applications/rapps/res/exit.ico",
+      "from": "desktop/icons/ico/logoff.ico",
+      "sha256": "b808a754216d32e60d12f9928ba450cafc8c208340388c2244c04d3173b00314",
+      "upstream_sha256": "d9715e4982cd5d3a2fd71e00bb44c58992eb836b02df4061771b5ca1c694707e",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
+      "path": "base/applications/rapps/res/install.ico",
+      "from": "desktop/icons/ico/install.ico",
+      "sha256": "c900cd27f0ef11997e1291b642bfb8095d8181dfa628f52166a1512493608437",
+      "upstream_sha256": "ec3d1161bbd67f3026bff2881533c2a49f57d5fbf7b3fb5c73e150ecce746528",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
+      "path": "base/applications/rapps/res/main.ico",
+      "from": "desktop/icons/ico/appmanager.ico",
+      "sha256": "8602907f36bb9a1c9987e4a77d487af67c84498cd0f831bdddb3bf6655088dbc",
+      "upstream_sha256": "bad0912972b2ff0aea634d9403217b6c99eefe442ae8cc415b1561929572fbfd",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
+      "path": "base/applications/rapps/res/modify.ico",
+      "from": "desktop/icons/ico/properties.ico",
+      "sha256": "db49dbee3872c6958e0c64aa8101f9d6bdc640b8e9f3c40c407198917c79d0f0",
+      "upstream_sha256": "bdc9bfea13caff60f42af9642800c26f9bd5458353a794a94831964397743ed7",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
+      "path": "base/applications/rapps/res/refresh.ico",
+      "from": "desktop/icons/ico/refresh.ico",
+      "sha256": "907e41ec5697366c1b992e7ab904404cf002a3cf59c95fc87f503a4dc50efa72",
+      "upstream_sha256": "2e28eaafd0827bfa413138fae4a8c932bdb1c4514c64f07ca7a89b0313c367c2",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
+      "path": "base/applications/rapps/res/select.ico",
+      "from": "desktop/icons/ico/check.ico",
+      "sha256": "c70bb3a09a0e1b45a05c2af800995d65248d7b9ba15f39b71b294ac461021eb2",
+      "upstream_sha256": "b723512dbdba220178c76ab75f51af9e94ba02e24826e649783c5b9244b28e7e",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
+      "path": "base/applications/rapps/res/settings.ico",
+      "from": "desktop/icons/ico/settings.ico",
+      "sha256": "7fdd47d3ed26a09073dc5dccb13f780fd26c2dfa9f5a22b7c183a1b2dcea5768",
+      "upstream_sha256": "efeb660acdeb2b0681d982e881255053be67e346db0c7bd9c7edad060e215c5a",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
+      "path": "base/applications/rapps/res/uninstall.ico",
+      "from": "desktop/icons/ico/uninstall.ico",
+      "sha256": "a7ea331a4d3ccceba1364018bb63c9b634edcda1b8556e747129faccc1b897b7",
+      "upstream_sha256": "ee964c9288c819130631c759dc01d01e62d653de8dd814f1a93b3185b69dc272",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
+      "path": "base/applications/rapps/res/updatedb.ico",
+      "from": "desktop/icons/ico/refresh.ico",
+      "sha256": "907e41ec5697366c1b992e7ab904404cf002a3cf59c95fc87f503a4dc50efa72",
+      "upstream_sha256": "924522274b3a1256371906b5a4050f8ec3cb606570ec9f35244f4712451be7eb",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
+      "path": "base/applications/regedit/res/bin.ico",
+      "from": "desktop/icons/ico/regbinary.ico",
+      "sha256": "2eec6d52db59d452fee814b0eda98edae5c6e9165bbe494cecf3822cbc94df68",
+      "upstream_sha256": "9d158d54db438cc46dc1308f872c1d4455373866dc8032427cdbd96f43c08304",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "LGPL-2.1-or-later"
+    },
+    {
+      "path": "base/applications/regedit/res/regedit.ico",
+      "from": "desktop/icons/ico/regedit.ico",
+      "sha256": "26fc5da6c8b4b7ca209ec52d2080f5834f84b03ebb6961fb01002087ed1e5f3a",
+      "upstream_sha256": "cfa3473bfa4ff81f3be8d1259d6b05d490e6dc4d8041df836315b66acd77585c",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "LGPL-2.1-or-later"
+    },
+    {
+      "path": "base/applications/regedit/res/regfile.ico",
+      "from": "desktop/icons/ico/regfile.ico",
+      "sha256": "74c10fd602fd9b2ea6fd10626d8a1212385a42039d0634833f2506a777b5a15e",
+      "upstream_sha256": "6bfddba544103bb8b37dc0c811e349a718e70b622a5735dabbc6f1e692138327",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "LGPL-2.1-or-later"
+    },
+    {
+      "path": "base/applications/regedit/res/string.ico",
+      "from": "desktop/icons/ico/regstring.ico",
+      "sha256": "a81fce478a6d55d1317b4fe66b12f0d251baf7ebf7ad2a2a7dbda044203a7558",
+      "upstream_sha256": "122df48f8a6e59ad445243d0c20c4dd526aaf071167ab8a466b2c8fd7b49ba58",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "LGPL-2.1-or-later"
+    },
+    {
+      "path": "base/applications/regedt32/res/regedt32.ico",
+      "from": "desktop/icons/ico/regedit.ico",
+      "sha256": "26fc5da6c8b4b7ca209ec52d2080f5834f84b03ebb6961fb01002087ed1e5f3a",
+      "upstream_sha256": "05d1f2c10e3a22f48c4cb7bcfb534608fc5cc2e151030247378e5441b666e1c0",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "LGPL-2.1-or-later"
+    },
+    {
+      "path": "base/applications/sndrec32/resources/record-app.ico",
+      "from": "desktop/icons/ico/sndrec32.ico",
+      "sha256": "6298de1b3bea2f4da9b4d59c759c4ea1e9b3dd3cc97ee2cb42f0d3dbe30169df",
+      "upstream_sha256": "f5529fc6244a0f51bba6b9c63c6653b5d15d4e1080d06bd06863253587d6da52",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
     },
     {
       "path": "base/applications/sndvol32/resources/sndvol32.ico",
@@ -89,12 +713,84 @@
       "module_licence": "LGPL-2.1-or-later"
     },
     {
+      "path": "base/applications/taskmgr/res/taskmgr.ico",
+      "from": "desktop/icons/ico/taskmgr.ico",
+      "sha256": "83bf1b8a9ece43457dda7bce74f8b92a4c4b463b616e314971f0dca4aba18894",
+      "upstream_sha256": "f61dd7ce15435616e767b93d18471e4f7b1feb1ca144582d69077abe69d8d04d",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "LGPL-2.1-or-later"
+    },
+    {
+      "path": "base/applications/taskmgr/res/window.ico",
+      "from": "desktop/icons/ico/program.ico",
+      "sha256": "5b9cc8dac6c08cd44c478f359b86b0348977ac137b36de3094cb2d1eda07661c",
+      "upstream_sha256": "2439a9695bfe5dce3a352a7316ae35cd5b3777db15396b33a013b3356bbfdfe5",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "LGPL-2.1-or-later"
+    },
+    {
+      "path": "base/applications/taskmgr/res/windowsm.ico",
+      "from": "desktop/icons/ico/program.ico",
+      "sha256": "5b9cc8dac6c08cd44c478f359b86b0348977ac137b36de3094cb2d1eda07661c",
+      "upstream_sha256": "7d474e661c943f070dae238f74a639e5212a9e96d87e2787779e881cb1609342",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "LGPL-2.1-or-later"
+    },
+    {
+      "path": "base/applications/utilman/res/utilman.ico",
+      "from": "desktop/icons/ico/utilman.ico",
+      "sha256": "9dd4690a664b30f3706308c7b9ac0c0b9474950c7b4f732dd41861c214d12229",
+      "upstream_sha256": "0c67c3f542b7fba11a54633f554b97f73fc7b2f3893e819f6de967244f7265c6",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
+      "path": "base/applications/winhlp32/res/winhelp.ico",
+      "from": "desktop/icons/ico/help.ico",
+      "sha256": "adc3d4eb86aeb4466738b5dbd90975992f86126d833793e01b952b95771cdfbe",
+      "upstream_sha256": "db3c73873675cfd75f4562fcfd00071d018d9f051d43637b66c8ac70f9b27eb8",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "LGPL-2.1-or-later"
+    },
+    {
+      "path": "base/applications/wordpad/res/document.ico",
+      "from": "desktop/icons/ico/rtf.ico",
+      "sha256": "eaa320af7b3beaced1923ea43d10ed1d46e9f708c469591776df8b5b2a7fec44",
+      "upstream_sha256": "507c8f4d5b0770a2859117c358dffdf5cf42db8693ffc70b9b649d5a41edb1f4",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "LGPL-2.1-or-later"
+    },
+    {
+      "path": "base/applications/wordpad/res/wordpad.ico",
+      "from": "desktop/icons/ico/wordpad.ico",
+      "sha256": "b3e1f65bcfe061d7f91a03c0f99b2e68d7d1a5a3e401fb414da7f6259fa60a81",
+      "upstream_sha256": "c4ae985c67a5286db29bc983bbec288f5b2d70cd05b2fbab787ba2ed790109b0",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "LGPL-2.1-or-later"
+    },
+    {
       "path": "base/applications/wordpad/res/zoom.cur",
       "from": "desktop/pointers/afterglow-zoom.cur",
       "sha256": "14a351ff9f978086ccd91e815d8cd860da184b38b3c723c0f7328556ad645984",
       "upstream_sha256": "56768531b1f35ff1bc4d4f82c269076f19f344b0ffc7307be58bd3bb62650de1",
       "licence": "Apache-2.0 OR MIT",
       "module_licence": "LGPL-2.1-or-later"
+    },
+    {
+      "path": "base/applications/write/write.ico",
+      "from": "desktop/icons/ico/wordpad.ico",
+      "sha256": "b3e1f65bcfe061d7f91a03c0f99b2e68d7d1a5a3e401fb414da7f6259fa60a81",
+      "upstream_sha256": "c4ae985c67a5286db29bc983bbec288f5b2d70cd05b2fbab787ba2ed790109b0",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "LGPL-2.1-or-later"
+    },
+    {
+      "path": "base/applications/wusa/res/setup.ico",
+      "from": "desktop/icons/ico/wusa.ico",
+      "sha256": "a021775e014628101cdd4fb46c4e683271f40a878cf54630d3ad15a10c854ebd",
+      "upstream_sha256": "018ef1031ef60d1c029cdea2bc5b29b518e8926d0c65dd24b2f03fdfc4b3c4d6",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
     },
     {
       "path": "base/ctf/ctfmon/res/ctfmon.ico",
@@ -133,6 +829,14 @@
       "from": "desktop/icons/ico/cd-disc.ico",
       "sha256": "f9e10abe2f0020de082eb138a16dd020d1206f54e353ecdf11ffe8fb35c4dbad",
       "upstream_sha256": "bfe2c30eb3c77aa4dd25eb10024276532ab2e54ca38b0d945b0e4c2405754b51",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
+      "path": "base/shell/cmd/res/terminal.ico",
+      "from": "desktop/icons/ico/cmd.ico",
+      "sha256": "540bf92adf10ab2a1cb5231376d1cdad5965a582b1eee22e38c2dfdd25e4d55a",
+      "upstream_sha256": "22911402ffb0f788f98edcc367a06a3b0144fbf12ed26435c1dbf9e372898b2b",
       "licence": "Apache-2.0 OR MIT",
       "module_licence": "GPL-2.0-or-later"
     },
@@ -337,6 +1041,102 @@
       "module_licence": "LGPL-2.1-or-later"
     },
     {
+      "path": "base/shell/explorer/res/ico/101.ico",
+      "from": "desktop/icons/ico/explorer.ico",
+      "sha256": "56134036ff16329b6467e935868053cd0f1f1730d5e7ed1b708d9aabb06bdbff",
+      "upstream_sha256": "209dc5c0d36697d3985f3ae391bba1e30c6f735a0013039b617c8fbf1c2cc725",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "LGPL-2.1-or-later"
+    },
+    {
+      "path": "base/shell/explorer/res/ico/107.ico",
+      "from": "desktop/icons/ico/startmenu.ico",
+      "sha256": "793cb950ee150c4fb70ec94af7b6a7b00a76fe2ee5f5bdb91a31d9af0e59f588",
+      "upstream_sha256": "25d67f8da4641327bf01d09690ffaf21faaec7c74173a7ad826aad6d4b9c92b5",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "LGPL-2.1-or-later"
+    },
+    {
+      "path": "base/shell/explorer/res/ico/108.ico",
+      "from": "desktop/icons/ico/recycle.ico",
+      "sha256": "94e69b99470d8d1d0341eb3d0bb24299af049dde80aeb8fed2aa68fcd1adae9b",
+      "upstream_sha256": "eac7ab4b4ce351681761990992cc4c288cde40413e422f60eb438ce748caf473",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "LGPL-2.1-or-later"
+    },
+    {
+      "path": "base/shell/explorer/res/ico/257.ico",
+      "from": "desktop/icons/ico/startmenu.ico",
+      "sha256": "793cb950ee150c4fb70ec94af7b6a7b00a76fe2ee5f5bdb91a31d9af0e59f588",
+      "upstream_sha256": "dfa60d3c68e420cddae7dcc5cc5a012b35a6412822935b1a18e82d8241361b7c",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "LGPL-2.1-or-later"
+    },
+    {
+      "path": "base/shell/progman/res/group.ico",
+      "from": "desktop/icons/ico/programs.ico",
+      "sha256": "43b78c86ffe610e3481a3956f69f56a6e6a0639c84bbcab82e6ca1f9c1a97ebc",
+      "upstream_sha256": "57955ce67301101a21f6ea77e4d9c0a51301636043f21c2034a7a01383870cfe",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "LGPL-2.1-or-later"
+    },
+    {
+      "path": "base/shell/progman/res/group_common.ico",
+      "from": "desktop/icons/ico/programs.ico",
+      "sha256": "43b78c86ffe610e3481a3956f69f56a6e6a0639c84bbcab82e6ca1f9c1a97ebc",
+      "upstream_sha256": "3135501926cadb4dafd0f469c73e98ef9be812341a9529df4018e956e4740613",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "LGPL-2.1-or-later"
+    },
+    {
+      "path": "base/shell/progman/res/group_personal.ico",
+      "from": "desktop/icons/ico/programs.ico",
+      "sha256": "43b78c86ffe610e3481a3956f69f56a6e6a0639c84bbcab82e6ca1f9c1a97ebc",
+      "upstream_sha256": "c82e2334b557cba9abdfd615dbe1f6140ddaf2a6d692af918b91994e9e3aa77b",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "LGPL-2.1-or-later"
+    },
+    {
+      "path": "base/shell/progman/res/progman.ico",
+      "from": "desktop/icons/ico/progman.ico",
+      "sha256": "b95a39e01cf5b982bf1ac7bf7d3bff48a91b8264b015791e971b6947fefecc4f",
+      "upstream_sha256": "81232db1d2ec44d1c024cf5ff5d0649dc022d8c180c75bccf967932447823120",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "LGPL-2.1-or-later"
+    },
+    {
+      "path": "base/shell/progman/res/terminal.ico",
+      "from": "desktop/icons/ico/console-app.ico",
+      "sha256": "b549fcdf9ef34a2a02a573ecd417c44d807f764113923b01e9d54a85f03367ec",
+      "upstream_sha256": "22911402ffb0f788f98edcc367a06a3b0144fbf12ed26435c1dbf9e372898b2b",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "LGPL-2.1-or-later"
+    },
+    {
+      "path": "base/system/msiexec/msiexec.ico",
+      "from": "desktop/icons/ico/wusa.ico",
+      "sha256": "a021775e014628101cdd4fb46c4e683271f40a878cf54630d3ad15a10c854ebd",
+      "upstream_sha256": "fb9e27c03138f9f694841fc73fd2cd88299c2a265583f320a34287eaa1c9bdcf",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "LGPL-2.1-or-later"
+    },
+    {
+      "path": "base/system/rundll32/res/main.ico",
+      "from": "desktop/icons/ico/program.ico",
+      "sha256": "5b9cc8dac6c08cd44c478f359b86b0348977ac137b36de3094cb2d1eda07661c",
+      "upstream_sha256": "c4a7f87dbf6920f8ca0883744c5c7f79ebfc713f4b66ff8ce34e1bc6875c113b",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
+      "path": "base/system/runonce/res/icon.ico",
+      "from": "desktop/icons/ico/wusa.ico",
+      "sha256": "a021775e014628101cdd4fb46c4e683271f40a878cf54630d3ad15a10c854ebd",
+      "upstream_sha256": "fb9e27c03138f9f694841fc73fd2cd88299c2a265583f320a34287eaa1c9bdcf",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
       "path": "base/system/userinit/res/rosbitmap.bmp",
       "from": "desktop/setup/live-logo.bmp",
       "sha256": "b7bb79664611efa99054a8898170f83cfc9b380add68468f7d723a56e39fad0b",
@@ -349,6 +1149,14 @@
       "from": "desktop/setup/live-logo-mask.bmp",
       "sha256": "403406c61f771ab9aab0a8c502c481bcf5b8323dd06c9c8cd9d77ff8795f61c1",
       "upstream_sha256": "b2962940ab2863cd63656a93e53192e855575ef800737b8d48d85e7c627023b1",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
+      "path": "base/system/winlogon/res/winlogon.ico",
+      "from": "desktop/icons/ico/shield.ico",
+      "sha256": "d8238a3ca188e242fa70ceadb56a9cd20349f4c36b3c7633ea06c6e689c5d011",
+      "upstream_sha256": "b59013b698760390e74c63d897c848c0e94282f037be9a34ba79b0e11ab15a8f",
       "licence": "Apache-2.0 OR MIT",
       "module_licence": "GPL-2.0-or-later"
     },
