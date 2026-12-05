@@ -231,6 +231,11 @@ macro(dir_to_num dir var)
     # Modified 2026-12-04 for Afterglow for ReactOS (Liminal HQ): the Afterglow visual style's folder (SHELL-41); 82 is a number nothing else uses.
     elseif(${dir} STREQUAL reactos/Resources/Themes/Afterglow)
         set(${var} 82)
+    # Modified 2026-12-05 for Afterglow for ReactOS (Liminal HQ): Porchlight, the welcome tour, is installed in \Program Files\Afterglow\Porchlight (SHELL-118); 83 and 84 are numbers nothing else uses.
+    elseif(${dir} STREQUAL programfiles/afterglow/porchlight)
+        set(${var} 83)
+    elseif(${dir} STREQUAL programfiles/afterglow/porchlight/images)
+        set(${var} 84)
     elseif(${dir} STREQUAL reactos/system32/spool/prtprocs/x64)
         set(${var} 66)
     elseif(${dir} STREQUAL reactos/winsxs/amd64_microsoft.windows.common-controls_6595b64144ccf1df_5.82.2600.2982_none_deadbeef)

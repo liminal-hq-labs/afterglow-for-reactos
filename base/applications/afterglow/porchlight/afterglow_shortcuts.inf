@@ -1,0 +1,17 @@
+[Version]
+Signature = $Windows NT$
+ClassGUID = {00000000-0000-0000-0000-000000000000}
+
+; Afterglow for ReactOS (Liminal HQ, 2026-12-05): the Start menu entry for Porchlight, the welcome tour (SHELL-120).
+; syssetup.dll reads this file after shortcuts.inf when it is on the disc. The strings are English in every language,
+; as the Afterglow Read Me entry's are.
+
+[ShortcutFolders]
+ProgramShortcuts=2,
+
+[ProgramShortcuts]
+%SystemDrive%\Program Files\Afterglow\Porchlight\AGPORCH.EXE, %PORCHLIGHT_TITLE%, %PORCHLIGHT_DESC%, 0
+
+[Strings]
+PORCHLIGHT_TITLE=Welcome to Afterglow
+PORCHLIGHT_DESC=Afterglow for ReactOS, an unofficial remaster: what changed and where the settings are
