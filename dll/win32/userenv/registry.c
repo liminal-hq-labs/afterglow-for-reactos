@@ -53,6 +53,34 @@ CopyKey(HKEY hDstKey,
 }
 
 
+/*
+ * The logon screen's screen saver lives in HKEY_USERS\.Default, which
+ * CreateUserHive copies, so a new profile starts with no saver selected.
+ */
+static
+VOID
+ClearInheritedScreenSaver(HKEY hUserKey)
+{
+    HKEY hDesktopKey;
+
+    if (RegOpenKeyExW(hUserKey,
+                      L"Control Panel\\Desktop",
+                      0,
+                      KEY_SET_VALUE,
+                      &hDesktopKey) != ERROR_SUCCESS)
+        return;
+
+    RegDeleteValueW(hDesktopKey, L"SCRNSAVE.EXE");
+    RegSetValueExW(hDesktopKey,
+                   L"ScreenSaveActive",
+                   0,
+                   REG_SZ,
+                   (const BYTE *)L"0",
+                   2 * sizeof(WCHAR));
+    RegCloseKey(hDesktopKey);
+}
+
+
 BOOL
 CreateUserHive(LPCWSTR lpKeyName,
                LPCWSTR lpProfilePath)
@@ -90,6 +118,8 @@ CreateUserHive(LPCWSTR lpKeyName,
     {
         goto Cleanup;
     }
+
+    ClearInheritedScreenSaver(hUserKey);
 
     if (!UpdateUsersShellFolderSettings(lpProfilePath,
                                         hUserKey))

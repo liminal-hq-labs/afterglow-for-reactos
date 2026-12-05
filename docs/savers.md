@@ -12,6 +12,10 @@ The Afterglow screen savers (`AGCOLLCT.SCR`, `AGCRACK.SCR`, `AGINK.SCR`, `AGLOGO
 
 `python3 scripts/check-savers.py --check` needs Python 3.11 or later and nothing else. It exits 0 when every listed file exists with the recorded size and SHA-256 and is named by the `CMakeLists.txt` beside it and carries its `title`, when the savers' module list adds those modules and no other, 1 on a difference and 2 on a manifest or usage failure. CI's `Savers` job runs it with the unit tests in `scripts/tests/test_check_savers.py`. It does not rebuild the file. `--measure FILE` prints the `sha256` and `bytes` lines for a new file.
 
+## Logon saver and user profiles
+
+`AGLOGON.SCR` is selected in `HKEY_USERS\.DEFAULT` only, which is where Winlogon looks for the logon screen. ReactOS creates a new profile's hive by copying that live key, so `CreateUserHive` removes `SCRNSAVE.EXE` and sets `ScreenSaveActive` to `0` in the copy (SHELL-130): a user's desktop has no saver until they choose one. `scripts/tests/test_saver_off_default.py` guards both halves.
+
 ## Updating the pin
 
 The pin is a merged commit of the saver repository's `main` (SHELL-124). To move it to a newer commit (SHELL-27):
