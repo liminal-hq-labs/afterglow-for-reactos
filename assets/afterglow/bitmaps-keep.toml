@@ -9,157 +9,24 @@
 # SPDX-License-Identifier: Apache-2.0 OR MIT
 
 [[keep]]
-file = "base/applications/games/winmine/rc/faces.bmp"
-reason = "sweep"
-package = "F"  # games
-
-[[keep]]
-file = "base/applications/games/winmine/rc/leds.bmp"
-reason = "sweep"
-package = "F"  # games
-
-[[keep]]
-file = "base/applications/games/winmine/rc/mines.bmp"
-reason = "sweep"
-package = "F"  # games
-
-[[keep]]
-file = "base/applications/mplay32/resources/backward.bmp"
-reason = "sweep"
-package = "E"  # program toolbar
-
-[[keep]]
-file = "base/applications/mplay32/resources/eject.bmp"
-reason = "sweep"
-package = "E"  # program toolbar
-
-[[keep]]
-file = "base/applications/mplay32/resources/forward.bmp"
-reason = "sweep"
-package = "E"  # program toolbar
-
-[[keep]]
-file = "base/applications/mplay32/resources/pause.bmp"
-reason = "sweep"
-package = "E"  # program toolbar
-
-[[keep]]
-file = "base/applications/mplay32/resources/play.bmp"
-reason = "sweep"
-package = "E"  # program toolbar
-
-[[keep]]
-file = "base/applications/mplay32/resources/seekback.bmp"
-reason = "sweep"
-package = "E"  # program toolbar
-
-[[keep]]
-file = "base/applications/mplay32/resources/seekforw.bmp"
-reason = "sweep"
-package = "E"  # program toolbar
-
-[[keep]]
-file = "base/applications/mplay32/resources/stop.bmp"
-reason = "sweep"
-package = "E"  # program toolbar
-
-[[keep]]
-file = "base/applications/mspaint/img/fontstoolbar.bmp"
-reason = "sweep"
-package = "E"  # program toolbar
-
-[[keep]]
-file = "base/applications/mspaint/img/iconbar.bmp"
-reason = "sweep"
-package = "E"  # program toolbar
-
-[[keep]]
-file = "base/applications/mstsc/res/header.bmp"
-reason = "sweep"
-package = "D"  # Remote Desktop banner
-
-[[keep]]
 file = "base/applications/mstsc/res/spectrum.bmp"
-reason = "sweep"
-package = "D"  # Remote Desktop banner
+reason = "owner-kept"  # owner decision: the stock file stays
 
 [[keep]]
 file = "base/applications/screensavers/logon/res/0.bmp"
 reason = "removed"  # the stock logon saver is replaced by AGLOGON.SCR
 
 [[keep]]
-file = "base/applications/sndrec32/resources/but_end.bmp"
-reason = "sweep"
-package = "E"  # program toolbar
-
-[[keep]]
-file = "base/applications/sndrec32/resources/but_end_dis.bmp"
-reason = "sweep"
-package = "E"  # program toolbar
-
-[[keep]]
-file = "base/applications/sndrec32/resources/but_play.bmp"
-reason = "sweep"
-package = "E"  # program toolbar
-
-[[keep]]
-file = "base/applications/sndrec32/resources/but_play_dis.bmp"
-reason = "sweep"
-package = "E"  # program toolbar
-
-[[keep]]
-file = "base/applications/sndrec32/resources/but_rec.bmp"
-reason = "sweep"
-package = "E"  # program toolbar
-
-[[keep]]
-file = "base/applications/sndrec32/resources/but_rec_dis.bmp"
-reason = "sweep"
-package = "E"  # program toolbar
-
-[[keep]]
-file = "base/applications/sndrec32/resources/but_start.bmp"
-reason = "sweep"
-package = "E"  # program toolbar
-
-[[keep]]
-file = "base/applications/sndrec32/resources/but_start_dis.bmp"
-reason = "sweep"
-package = "E"  # program toolbar
-
-[[keep]]
-file = "base/applications/sndrec32/resources/but_stop.bmp"
-reason = "sweep"
-package = "E"  # program toolbar
-
-[[keep]]
-file = "base/applications/sndrec32/resources/but_stop_dis.bmp"
-reason = "sweep"
-package = "E"  # program toolbar
-
-[[keep]]
 file = "base/applications/taskmgr/res/traymask.bmp"
 reason = "legacy"  # the mask for the tray meter; stays with its image
 
 [[keep]]
-file = "base/applications/wordpad/res/formatbar.bmp"
-reason = "sweep"
-package = "E"  # program toolbar
-
-[[keep]]
-file = "base/applications/wordpad/res/toolbar.bmp"
-reason = "sweep"
-package = "E"  # program toolbar
-
-[[keep]]
 file = "base/ctf/msutb/res/Bitmap-154.bmp"
-reason = "sweep"
-package = "E"  # program toolbar
+reason = "owner-kept"  # owner decision: the stock file stays
 
 [[keep]]
 file = "base/ctf/msutb/res/Bitmap-155.bmp"
-reason = "sweep"
-package = "E"  # program toolbar
+reason = "owner-kept"  # owner decision: the stock file stays
 
 [[keep]]
 file = "base/setup/welcome/res/title.bmp"
@@ -199,38 +66,15 @@ reason = "owner-kept"  # the owner keeps the stock world map
 
 [[keep]]
 file = "dll/shellext/zipfldr/res/zipfldr.bmp"
-reason = "sweep"
-package = "G"  # small and legacy art
-
-[[keep]]
-file = "dll/win32/browseui/res/214.bmp"
-reason = "sweep"
-package = "C"  # Explorer toolbar strip
-
-[[keep]]
-file = "dll/win32/browseui/res/215.bmp"
-reason = "sweep"
-package = "C"  # Explorer toolbar strip
-
-[[keep]]
-file = "dll/win32/browseui/res/216.bmp"
-reason = "sweep"
-package = "C"  # Explorer toolbar strip
-
-[[keep]]
-file = "dll/win32/browseui/res/217.bmp"
-reason = "sweep"
-package = "C"  # Explorer toolbar strip
+reason = "legacy"  # no Afterglow art for this file; the stock one stays
 
 [[keep]]
 file = "dll/win32/browseui/res/240.bmp"
-reason = "sweep"
-package = "D"  # the throbber
+reason = "owner-kept"  # owner decision: the stock file stays
 
 [[keep]]
 file = "dll/win32/browseui/res/barbtn.bmp"
-reason = "sweep"
-package = "G"  # band close buttons
+reason = "legacy"  # no Afterglow art for this file; the stock one stays
 
 [[keep]]
 file = "dll/win32/cards/res/bavarian/Eichel10.bmp"
@@ -505,113 +349,48 @@ file = "dll/win32/cards/res/bavarian/XSign.bmp"
 reason = "not-built"  # selected by CARDSTYLE_BAVARIAN, which no build sets
 
 [[keep]]
-file = "dll/win32/cards/res/default/Background_10.bmp"
-reason = "sweep"
-package = "F"  # games
-
-[[keep]]
-file = "dll/win32/cards/res/default/Background_11.bmp"
-reason = "sweep"
-package = "F"  # games
-
-[[keep]]
-file = "dll/win32/cards/res/default/Background_12.bmp"
-reason = "sweep"
-package = "F"  # games
-
-[[keep]]
-file = "dll/win32/cards/res/default/Background_2.bmp"
-reason = "sweep"
-package = "F"  # games
-
-[[keep]]
-file = "dll/win32/cards/res/default/Background_3.bmp"
-reason = "sweep"
-package = "F"  # games
-
-[[keep]]
-file = "dll/win32/cards/res/default/Background_4.bmp"
-reason = "sweep"
-package = "F"  # games
-
-[[keep]]
-file = "dll/win32/cards/res/default/Background_5.bmp"
-reason = "sweep"
-package = "F"  # games
-
-[[keep]]
-file = "dll/win32/cards/res/default/Background_6.bmp"
-reason = "sweep"
-package = "F"  # games
-
-[[keep]]
-file = "dll/win32/cards/res/default/Background_7.bmp"
-reason = "sweep"
-package = "F"  # games
-
-[[keep]]
-file = "dll/win32/cards/res/default/Background_8.bmp"
-reason = "sweep"
-package = "F"  # games
-
-[[keep]]
-file = "dll/win32/cards/res/default/Background_9.bmp"
-reason = "sweep"
-package = "F"  # games
-
-[[keep]]
 file = "dll/win32/comctl32/idt_check.bmp"
 reason = "unused"  # no code reference
 
 [[keep]]
 file = "dll/win32/comdlg32/res/bitmaps/fontpics.bmp"
-reason = "sweep"
-package = "G"  # small and legacy art
+reason = "legacy"  # no Afterglow art for this file; the stock one stays
 
 [[keep]]
 file = "dll/win32/cryptui/res/checks.bmp"
-reason = "sweep"
-package = "G"  # small and legacy art
+reason = "legacy"  # no Afterglow art for this file; the stock one stays
 
 [[keep]]
 file = "dll/win32/cryptui/res/smallicons.bmp"
-reason = "sweep"
-package = "G"  # small and legacy art
+reason = "legacy"  # no Afterglow art for this file; the stock one stays
 
 [[keep]]
 file = "dll/win32/msi/instabsent.bmp"
-reason = "sweep"
-package = "G"  # small and legacy art
+reason = "legacy"  # no Afterglow art for this file; the stock one stays
 
 [[keep]]
 file = "dll/win32/msi/instadvert.bmp"
-reason = "sweep"
-package = "G"  # small and legacy art
+reason = "legacy"  # no Afterglow art for this file; the stock one stays
 
 [[keep]]
 file = "dll/win32/msi/instlocal.bmp"
-reason = "sweep"
-package = "G"  # small and legacy art
+reason = "legacy"  # no Afterglow art for this file; the stock one stays
 
 [[keep]]
 file = "dll/win32/rasdlg/res/bitmaps/100.bmp"
-reason = "sweep"
-package = "G"  # small and legacy art
+reason = "legacy"  # no Afterglow art for this file; the stock one stays
 
 [[keep]]
 file = "dll/win32/rasdlg/res/bitmaps/101.bmp"
-reason = "sweep"
-package = "G"  # small and legacy art
+reason = "legacy"  # no Afterglow art for this file; the stock one stays
 
 [[keep]]
 file = "dll/win32/rasdlg/res/bitmaps/102.bmp"
-reason = "sweep"
-package = "G"  # small and legacy art
+reason = "legacy"  # no Afterglow art for this file; the stock one stays
 
 [[keep]]
 file = "dll/win32/rasdlg/res/bitmaps/1678.bmp"
-reason = "sweep"
-package = "G"  # small and legacy art
+reason = "legacy"  # no Afterglow art for this file; the stock one stays
 
 [[keep]]
 file = "dll/win32/shell32/res/avis/150.avi"
@@ -626,22 +405,12 @@ file = "dll/win32/shell32/res/avis/152.avi"
 reason = "unused"  # nothing in the tree plays it
 
 [[keep]]
-file = "dll/win32/shell32/res/avis/160+161+167+168.avi"
-reason = "sweep"
-package = "AVI"  # copy and delete animations, played by shlfileop.cpp
-
-[[keep]]
 file = "dll/win32/shell32/res/avis/162.avi"
 reason = "unused"  # nothing in the tree plays it
 
 [[keep]]
 file = "dll/win32/shell32/res/avis/163.avi"
 reason = "unused"  # nothing in the tree plays it
-
-[[keep]]
-file = "dll/win32/shell32/res/avis/164+169.avi"
-reason = "sweep"
-package = "AVI"  # copy and delete animations, played by shlfileop.cpp
 
 [[keep]]
 file = "dll/win32/shell32/res/avis/170.avi"
@@ -693,13 +462,11 @@ reason = "unused"  # unused since SETUP-35
 
 [[keep]]
 file = "dll/win32/tapiui/res/301.bmp"
-reason = "sweep"
-package = "G"  # small and legacy art
+reason = "legacy"  # no Afterglow art for this file; the stock one stays
 
 [[keep]]
 file = "dll/win32/tapiui/res/302.bmp"
-reason = "sweep"
-package = "G"  # small and legacy art
+reason = "legacy"  # no Afterglow art for this file; the stock one stays
 
 [[keep]]
 file = "modules/rosapps/applications/devutils/vgafontedit/res/toolbar.bmp"
@@ -738,16 +505,6 @@ file = "modules/rosapps/templates/old_wordpad/res/toolbar.bmp"
 reason = "not-built"  # ENABLE_ROSAPPS is OFF
 
 [[keep]]
-file = "ntoskrnl/inbv/resources/barserver.bmp"
-reason = "sweep"
-package = "D"  # text-mode boot art
-
-[[keep]]
-file = "ntoskrnl/inbv/resources/barwksta.bmp"
-reason = "sweep"
-package = "D"  # text-mode boot art
-
-[[keep]]
 file = "ntoskrnl/inbv/resources/copyright.bmp"
 reason = "identity-kept"  # ReactOS's own copyright notice stays (REL-20)
 
@@ -756,33 +513,8 @@ file = "ntoskrnl/inbv/resources/fserver.bmp"
 reason = "unused"  # server boot header and footer are never drawn on a workstation
 
 [[keep]]
-file = "ntoskrnl/inbv/resources/fwksta.bmp"
-reason = "sweep"
-package = "D"  # text-mode boot art
-
-[[keep]]
 file = "ntoskrnl/inbv/resources/hserver.bmp"
 reason = "unused"  # server boot header and footer are never drawn on a workstation
-
-[[keep]]
-file = "ntoskrnl/inbv/resources/hwksta.bmp"
-reason = "sweep"
-package = "D"  # text-mode boot art
-
-[[keep]]
-file = "ntoskrnl/inbv/resources/line.bmp"
-reason = "sweep"
-package = "D"  # text-mode boot art
-
-[[keep]]
-file = "ntoskrnl/inbv/resources/progress.bmp"
-reason = "sweep"
-package = "D"  # text-mode boot art
-
-[[keep]]
-file = "ntoskrnl/inbv/resources/shutdown.bmp"
-reason = "sweep"
-package = "D"  # text-mode boot art
 
 [[keep]]
 file = "win32ss/user/imm32/res/1033_Bitmap_100.bmp"
