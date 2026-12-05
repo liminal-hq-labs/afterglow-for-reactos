@@ -669,11 +669,6 @@ reason = "sweep"
 package = "G"  # small and legacy art
 
 [[keep]]
-file = "dll/win32/credui/res/banner.bmp"
-reason = "sweep"
-package = "B"  # art ready at the pin
-
-[[keep]]
 file = "dll/win32/cryptui/res/checks.bmp"
 reason = "sweep"
 package = "G"  # small and legacy art
