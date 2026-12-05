@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Writes the icon rows of assets/afterglow/art.toml from the pinned Afterglow icon map and the tree's own resource files.
+# Writes the icon and bitmap rows of assets/afterglow/art.toml from the pinned Afterglow icon map and the tree's own resource files.
 #
 # (c) Copyright 2026 Liminal HQ, Scott Morris
 # SPDX-License-Identifier: Apache-2.0 OR MIT
@@ -8,6 +8,12 @@
 # name) of the ReactOS icon it replaces. About 400 rows of art.toml follow from it, so they are generated (ART-27)
 # into the block between `# BEGIN generated icon rows` and `# END generated icon rows`, sorted by target. Rows outside
 # the block are written by hand and win over a generated row for the same file.
+#
+# The map's `bitmaps` list works the same way (ART-41): each entry whose file the icon renderer writes (`desktop/icons/bmp/`, listed in
+# SHA256SUMS) names a module and a resource number or name; the tool finds the `BITMAP` statement in the module's `.rc` files and writes a row
+# from `desktop/icons/bmp/<file>.bmp` to the bitmap file, into the block between `# BEGIN generated bitmap rows` and `# END generated bitmap rows`.
+# Bitmaps that other folders of the art repository render (cards, dialogs, setup, wallpapers) keep their hand-written rows, and a bitmap file
+# named in assets/afterglow/bitmaps-keep.toml gets no row.
 #
 # For each map reference the tool finds the `ICON` statement in the module's `.rc` files (a quoted or an unquoted
 # file name, a number, a hex number or a name from the module's headers), resolves the icon file relative to the
@@ -30,16 +36,22 @@ from pathlib import Path
 
 MANIFEST = "assets/afterglow/art.toml"
 KEEP = "assets/afterglow/icons-keep.toml"
+BITMAP_KEEP = "assets/afterglow/bitmaps-keep.toml"
 LICENCES = "assets/afterglow/module-licences.toml"
 BEGIN = "# BEGIN generated icon rows"
 END = "# END generated icon rows"
+BITMAP_BEGIN = "# BEGIN generated bitmap rows"
+BITMAP_END = "# END generated bitmap rows"
 UPSTREAM_REF = "0.4.16-release"
 ICON_ART = "desktop/icons/ico/{}.ico"
-SKIP_FOLDERS = ("modules/rostests/", "sdk/")
+ICON_DIR = "desktop/icons/"
+BITMAP_ART = "desktop/icons/bmp/{}.bmp"
+EXTENSION = {"ICON": "ico", "BITMAP": "bmp", "AVI": "avi"}
+SKIP_FOLDERS = ("media/themes/", "modules/rostests/", "sdk/")  # the stock msstyles themes hold ReactOS's own style bitmaps, which the Afterglow style replaces
 SKIP_DIRS = {".git", "output-MinGW-i386", "obj", "out"}
 
-ICON_LINE = re.compile(r'^[ \t]*([A-Za-z_][A-Za-z_0-9]*|\d+|0[xX][0-9a-fA-F]+)[ \t]+ICON\b([^\n]*)$', re.M | re.I)
-ICON_FILE = re.compile(r'"([^"\n]+\.ico)"|([^\s"]+\.ico)\b', re.I)
+RESOURCE_LINE = re.compile(r'^[ \t]*([A-Za-z_][A-Za-z_0-9]*|\d+|0[xX][0-9a-fA-F]+)[ \t]+(ICON|BITMAP|AVI)\b([^\n]*)$', re.M | re.I)
+RESOURCE_FILE = re.compile(r'"([^"\n]+\.(?:ico|bmp|avi))"|([^\s"]+\.(?:ico|bmp|avi))\b', re.I)
 DEFINE = re.compile(r'^[ \t]*#[ \t]*define[ \t]+(\w+)[ \t]+\(?[ \t]*(-?0[xX][0-9a-fA-F]+|-?\d+)\b', re.M)
 SUBDIR = re.compile(r'^[ \t]*add_subdirectory[ \t]*\([ \t]*([^\s)]+)', re.M | re.I)
 TARGET = re.compile(r'^[ \t]*add_(?:library|executable)[ \t]*\([ \t]*([\w.+-]+)', re.M | re.I)
@@ -64,6 +76,11 @@ def read(path):
 		return path.read_text(encoding="utf-8", errors="replace")
 	except OSError:
 		return ""
+
+
+def strip_block_comments(text):
+	"""`text` without its /* ... */ comments, the line breaks kept."""
+	return re.sub(r'/\*.*?\*/', lambda match: re.sub(r'[^\n]', '', match.group(0)), text, flags=re.S)
 
 
 def strip_comments(text):
@@ -109,10 +126,10 @@ def find_defines(folder, cache):
 	return cache[folder]
 
 
-def scan(root):
-	"""Every ICON statement in the tree's .rc files outside modules/rostests and sdk, resolved as far as the tree allows.
+def scan(root, kinds=("ICON",)):
+	"""Every statement of the given kinds (ICON, BITMAP, AVI) in the tree's .rc files outside media/themes, modules/rostests and sdk, resolved as far as the tree allows.
 
-	A slot is {rc, ident, group, file, exists, module, target, built}: `group` is the icon group number as text (None when
+	A slot is {kind, rc, ident, group, file, exists, module, target, built}: `group` is the resource number as text (None when
 	a name is not defined in the module), `file` the icon's path relative to the root (None when the .rc line names none),
 	`module` the module folder, `target` the lower-case CMake target.
 	"""
@@ -131,10 +148,13 @@ def scan(root):
 			if not name.lower().endswith(".rc"):
 				continue
 			rc = Path(base) / name
-			text = read(rc)
-			for match in ICON_LINE.finditer(text):
-				found = ICON_FILE.search(match.group(2))
-				if not found:
+			text = strip_block_comments(read(rc))
+			for match in RESOURCE_LINE.finditer(text):
+				kind = match.group(2).upper()
+				if kind not in kinds:
+					continue
+				found = RESOURCE_FILE.search(match.group(3))
+				if not found or not (found.group(1) or found.group(2)).lower().endswith("." + EXTENSION[kind]):
 					continue
 				ident = match.group(1)
 				module = module_root(root, rc.parent)
@@ -152,6 +172,7 @@ def scan(root):
 						path = candidate
 						break
 				slots.append({
+					"kind": kind,
 					"rc": rc.relative_to(root).as_posix(),
 					"ident": ident,
 					"group": group,
@@ -177,18 +198,18 @@ def load_toml(root, name, required):
 		raise ToolError(f"{name}: {error}")
 
 
-def split_block(text):
+def split_block(text, begin=BEGIN, end=END):
 	"""(before, block, after) around the fence, the fence lines themselves kept with before and after."""
-	start = text.find(BEGIN)
-	end = text.find(END)
-	if start < 0 or end < start:
-		raise ToolError(f"{MANIFEST} has no `{BEGIN}` and `{END}` lines")
+	start = text.find(begin)
+	stop = text.find(end)
+	if start < 0 or stop < start:
+		raise ToolError(f"{MANIFEST} has no `{begin}` and `{end}` lines")
 	start = text.index("\n", start) + 1
-	return text[:start], text[start:end], text[end:]
+	return text[:start], text[start:stop], text[stop:]
 
 
 def references(icon_map):
-	"""[(art id, module stem, group or name, kind)] from map.json: each icon's `resource` and its `also` list."""
+	"""[(art id, module stem, group or name)] from map.json: each icon's `resource` and its `also` list."""
 	found = []
 	for icon in icon_map["icons"]:
 		for item in ([icon["resource"]] if icon.get("resource") else []) + icon.get("also", []):
@@ -201,7 +222,29 @@ def references(icon_map):
 				group, name = None, group
 			if group is None and name is None:
 				continue
-			found.append((icon["id"], module, group, name))
+			found.append((icon["id"], ICON_ART.format(icon["id"]), module, group, name))
+	return found
+
+
+def bitmap_references(icon_map, sums):
+	"""[(art key, art path, module, resource or None, name)] for the map's bitmaps that the icon renderer writes.
+
+	An entry whose file is in SHA256SUMS (as `bmp/<file>` or as it is named) belongs to this tool; one that another folder of the
+	art repository renders (cards, dialogs, setup) keeps its hand-written row. An entry that names `bmp/` and is not in the sums is
+	an error, which `plan` reports.
+	"""
+	found = []
+	for item in icon_map.get("bitmaps", []):
+		name = item["bitmap"]
+		path = next((candidate for candidate in (name, "bmp/" + name) if candidate in sums), None)
+		if path is None and not name.startswith("bmp/"):
+			continue
+		resource = item.get("resource")
+		if isinstance(resource, str) and not resource.isdigit():
+			resource, ident = None, resource
+		else:
+			ident = item.get("name")
+		found.append((Path(name).stem, ICON_DIR + (path or name), item["module"], resource, ident))
 	return found
 
 
@@ -230,11 +273,15 @@ def git_upstream(root, target):
 	return hashlib.sha256(done.stdout).hexdigest(), len(done.stdout)
 
 
-def plan(root, icon_map, sums, slots, keep, licences, hand, recorded, upstream):
+ARTICLE = {"ICON": "an ICON", "BITMAP": "a BITMAP", "AVI": "an AVI"}
+
+
+def plan(refs, sums, slots, keep, licences, hand, recorded, upstream, kind="ICON", keep_name=KEEP):
 	"""The rows to generate: [{from, to, note, upstream_sha256, upstream_bytes, module_licence}] sorted by target.
 
-	`hand` is the set of targets with a hand-written row, `recorded` {target: (sha, bytes)} from the current block, and
-	`upstream` a function target -> (sha, bytes) or None.
+	`refs` is [(art key, art path, module, group, name)], `sums` the set of rendered files (relative to desktop/icons), `slots` the
+	scanned resource lines of `kind`, `hand` the set of targets with a hand-written row, `recorded` {target: (sha, bytes)} from the
+	current block, and `upstream` a function target -> (sha, bytes) or None.
 	"""
 	kept = {item["file"] for item in keep.get("keep", [])}
 	winners = {item["file"]: item["art"] for item in keep.get("shared", [])}
@@ -246,20 +293,22 @@ def plan(root, icon_map, sums, slots, keep, licences, hand, recorded, upstream):
 			by_stem.setdefault(folder, []).append(slot)
 	errors = []
 	chosen = {}
-	for art, module, group, name in references(icon_map):
-		if ICON_ART.format(art).removeprefix("desktop/icons/") not in sums:
-			errors.append(f"map.json icon {art}: no {ICON_ART.format(art)} in SHA256SUMS")
+	paths = {}
+	for art, path, module, group, name in refs:
+		if path.removeprefix(ICON_DIR) not in sums:
+			errors.append(f"map.json {kind.lower()} {art}: no {path} in SHA256SUMS")
 			continue
+		paths[art] = path
 		candidates = [slot for slot in by_stem.get(stem(module), []) if slot["built"]]
 		if group is not None:
 			hits = [slot for slot in candidates if slot["group"] == str(group)]
 		else:
 			hits = [slot for slot in candidates if slot["ident"] == name]
 		if not hits and not [slot for slot in by_stem.get(stem(module), []) if not slot["built"]]:
-			errors.append(f"map.json icon {art}: {module} {group if group is not None else name} is not an ICON line of any module in the tree")
+			errors.append(f"map.json {kind.lower()} {art}: {module} {group if group is not None else name} is not {ARTICLE[kind]} line of any module in the tree")
 		for slot in hits:
 			if slot["file"] is None:
-				errors.append(f"map.json icon {art}: {slot['rc']} {slot['ident']} names {slot['named']}, which is not in the tree")
+				errors.append(f"map.json {kind.lower()} {art}: {slot['rc']} {slot['ident']} names {slot['named']}, which is not in the tree")
 				continue
 			chosen.setdefault(slot["file"], {}).setdefault(art, []).append((module, slot))
 	rows = []
@@ -269,7 +318,7 @@ def plan(root, icon_map, sums, slots, keep, licences, hand, recorded, upstream):
 		if len(arts) > 1:
 			winner = winners.get(file)
 			if winner not in arts:
-				errors.append(f"{file} gets two pieces of art ({', '.join(sorted(arts))}); name the winner in a [[shared]] entry of {KEEP}")
+				errors.append(f"{file} gets two pieces of art ({', '.join(sorted(arts))}); name the winner in a [[shared]] entry of {keep_name}")
 				continue
 			arts = {winner: arts[winner]}
 		(art, uses), = arts.items()
@@ -288,7 +337,7 @@ def plan(root, icon_map, sums, slots, keep, licences, hand, recorded, upstream):
 			if label not in seen:
 				seen.append(label)
 		rows.append({
-			"from": ICON_ART.format(art),
+			"from": paths[art],
 			"to": file,
 			"note": ", ".join(seen),
 			"upstream_sha256": known[0],
@@ -313,23 +362,60 @@ def block_rows(block):
 	return rows
 
 
+def rows_body(rows):
+	body = "\n".join(row_text(row) for row in rows)
+	return ("\n" + body + "\n") if body else "\n"
+
+
 def generate(root, tree, upstream=None):
 	"""The new text of art.toml for the tree at `root` and the pinned Afterglow tree `tree`."""
 	text = (root / MANIFEST).read_text(encoding="utf-8")
-	before, block, after = split_block(text)
-	hand = {entry["to"] for entry in tomllib.loads(before + after).get("file", [])}
+	upstream = upstream or (lambda target: git_upstream(root, target))
+	icon_block = split_block(text)[1]
 	icon_map = json.loads(read(tree / "desktop/icons/map.json"))
 	sums = {}
 	for line in read(tree / "desktop/icons/SHA256SUMS").splitlines():
 		fields = line.split(None, 1)
 		if len(fields) == 2:
 			sums[fields[1].lstrip("*")] = fields[0]
+	bitmaps = bitmap_references(icon_map, sums)
+	bitmap_block = split_block(text, BITMAP_BEGIN, BITMAP_END)[1] if bitmaps else ""
+	try:
+		hand = {entry["to"] for entry in tomllib.loads(strip_blocks(text)).get("file", [])}
+	except tomllib.TOMLDecodeError as error:
+		raise ToolError(f"{MANIFEST} does not parse: {error}")
 	licences = load_toml(root, LICENCES, True).get("module", {})
-	keep = load_toml(root, KEEP, False)
-	rows = plan(root, icon_map, sums, scan(root), keep, licences, hand, block_rows(block),
-		upstream or (lambda target: git_upstream(root, target)))
-	body = "\n".join(row_text(row) for row in rows)
-	return before + (("\n" + body + "\n") if body else "\n") + after
+	slots = scan(root, ("ICON", "BITMAP"))
+	icon_rows = plan(references(icon_map), set(sums), [slot for slot in slots if slot["kind"] == "ICON"], load_toml(root, KEEP, False),
+		licences, hand, block_rows(icon_block), upstream)
+	out = replace_block(text, BEGIN, END, rows_body(icon_rows))
+	if bitmaps:
+		bitmap_rows = plan(bitmaps, set(sums), [slot for slot in slots if slot["kind"] == "BITMAP"], load_toml(root, BITMAP_KEEP, False),
+			licences, hand, block_rows(bitmap_block), upstream, "BITMAP", BITMAP_KEEP)
+		out = replace_block(out, BITMAP_BEGIN, BITMAP_END, rows_body(bitmap_rows))
+	return out
+
+
+def count_rows(text):
+	total = split_block(text)[1].count("[[file]]")
+	if BITMAP_BEGIN in text:
+		total += split_block(text, BITMAP_BEGIN, BITMAP_END)[1].count("[[file]]")
+	return total
+
+
+def strip_blocks(text):
+	"""The manifest without its generated blocks: the hand-written rows only."""
+	for begin, end in ((BEGIN, END), (BITMAP_BEGIN, BITMAP_END)):
+		start = text.find(begin)
+		stop = text.find(end)
+		if 0 <= start < stop:
+			text = text[:start] + text[stop:]
+	return text
+
+
+def replace_block(text, begin, end, body):
+	before, _, after = split_block(text, begin, end)
+	return before + body + after
 
 
 def main(argv=None):
@@ -338,7 +424,7 @@ def main(argv=None):
 		return 2
 	default_root = Path(__file__).resolve().parent.parent
 	default_cache = Path(os.environ.get("XDG_CACHE_HOME") or Path.home() / ".cache") / "afterglow-for-reactos" / "afterglow"
-	parser = argparse.ArgumentParser(description="Write the generated icon rows of art.toml from the pinned icon map.")
+	parser = argparse.ArgumentParser(description="Write the generated icon and bitmap rows of art.toml from the pinned icon map.")
 	parser.add_argument("--check", action="store_true", help="write nothing; exit 1 if the generated block differs")
 	parser.add_argument("--tarball", metavar="FILE", help="a local .tar.gz used instead of the download, checked the same way")
 	parser.add_argument("--source", metavar="DIR", help="an already-extracted tree whose .verified holds the pinned tar hash")
@@ -363,13 +449,13 @@ def main(argv=None):
 		print(f"icon-rows: {error}", file=sys.stderr)
 		return 2
 	if wanted == current:
-		print(f"icon-rows: ok ({split_block(wanted)[1].count('[[file]]')} generated row(s))")
+		print(f"icon-rows: ok ({count_rows(wanted)} generated row(s))")
 		return 0
 	if args.check:
 		print(f"icon-rows: the generated block of {MANIFEST} is out of date; run scripts/icon-rows.py", file=sys.stderr)
 		return 1
 	(root / MANIFEST).write_text(wanted, encoding="utf-8")
-	print(f"icon-rows: wrote {split_block(wanted)[1].count('[[file]]')} generated row(s) to {MANIFEST}")
+	print(f"icon-rows: wrote {count_rows(wanted)} generated row(s) to {MANIFEST}")
 	return 0
 
 
