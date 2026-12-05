@@ -565,36 +565,6 @@ reason = "sweep"
 package = "F"  # games
 
 [[keep]]
-file = "dll/win32/comctl32/idb_hist_large.bmp"
-reason = "sweep"
-package = "B"  # art ready at the pin
-
-[[keep]]
-file = "dll/win32/comctl32/idb_hist_small.bmp"
-reason = "sweep"
-package = "B"  # art ready at the pin
-
-[[keep]]
-file = "dll/win32/comctl32/idb_std_large.bmp"
-reason = "sweep"
-package = "B"  # art ready at the pin
-
-[[keep]]
-file = "dll/win32/comctl32/idb_std_small.bmp"
-reason = "sweep"
-package = "B"  # art ready at the pin
-
-[[keep]]
-file = "dll/win32/comctl32/idb_view_large.bmp"
-reason = "sweep"
-package = "B"  # art ready at the pin
-
-[[keep]]
-file = "dll/win32/comctl32/idb_view_small.bmp"
-reason = "sweep"
-package = "B"  # art ready at the pin
-
-[[keep]]
 file = "dll/win32/comctl32/idt_check.bmp"
 reason = "unused"  # no code reference
 

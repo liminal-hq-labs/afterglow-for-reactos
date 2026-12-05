@@ -3361,6 +3361,54 @@
       "module_licence": "LGPL-2.1-or-later"
     },
     {
+      "path": "dll/win32/comctl32/idb_hist_large.bmp",
+      "from": "desktop/icons/bmp/hist-large.bmp",
+      "sha256": "ec1f3ba0096c3d0277b494caafa5fa332ba1cb8617078500bcb4b84427bdb508",
+      "upstream_sha256": "b40cea37886e4bdbc7cf71084d69cfcfce83d81a651d94b0724e71af77fe5708",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "LGPL-2.1-or-later"
+    },
+    {
+      "path": "dll/win32/comctl32/idb_hist_small.bmp",
+      "from": "desktop/icons/bmp/hist-small.bmp",
+      "sha256": "ae24c2c1b5b6d02328c4722e81cc7d43224c05c31878f847e088ec38b280154d",
+      "upstream_sha256": "267b7e6ec8ac582d9c01e2841b8320bb559415b5eaae4bf05c366b24b7d54bf1",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "LGPL-2.1-or-later"
+    },
+    {
+      "path": "dll/win32/comctl32/idb_std_large.bmp",
+      "from": "desktop/icons/bmp/std-large.bmp",
+      "sha256": "89c61810b8b22aef6ca1d7bb5fe446026361c92a7c6639e4e1ffc47f09b648a8",
+      "upstream_sha256": "8b91364e6067550b8b3fdc009cbb6cb92bc3a964016f3d745d30f7fbf0fcfd87",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "LGPL-2.1-or-later"
+    },
+    {
+      "path": "dll/win32/comctl32/idb_std_small.bmp",
+      "from": "desktop/icons/bmp/std-small.bmp",
+      "sha256": "3f03ffd6a94b56bd0edf68e9cafbe9ca97af28f59cce1978a6fe1f48a969956a",
+      "upstream_sha256": "310e2a74bc8d8aee2b29027d4f36cea44d90dbff70becae317a2d3494c45535d",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "LGPL-2.1-or-later"
+    },
+    {
+      "path": "dll/win32/comctl32/idb_view_large.bmp",
+      "from": "desktop/icons/bmp/view-large.bmp",
+      "sha256": "e60691edea5e1b83cdf270e0f6af9d5b9150ccf9c25511b0d8feb1c1a626f64d",
+      "upstream_sha256": "9480bf5f2a79fde306de749472650840aced3e9cd80cb558c6b516f3463f11d6",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "LGPL-2.1-or-later"
+    },
+    {
+      "path": "dll/win32/comctl32/idb_view_small.bmp",
+      "from": "desktop/icons/bmp/view-small.bmp",
+      "sha256": "a18f073bf0b099fbc205aaa889694507c235c2e633de5c8c1d288ad70fe58183",
+      "upstream_sha256": "bdef73c500e5d5dd3d6fceefddc16cb97189ca2c3fb01234087ecc29ac665d86",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "LGPL-2.1-or-later"
+    },
+    {
       "path": "dll/win32/comctl32/idc_copy.cur",
       "from": "desktop/pointers/afterglow-drag-copy.cur",
       "sha256": "fa23853fc675a967b92a3e3161893bdc9d392a64cc87ab9f0fa9bb5ef5230a77",

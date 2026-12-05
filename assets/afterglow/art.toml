@@ -7406,6 +7406,54 @@ licence = "Apache-2.0 OR MIT"
 module_licence = "LGPL-2.1-or-later"
 
 [[file]]
+from = "desktop/icons/bmp/hist-large.bmp"
+to = "dll/win32/comctl32/idb_hist_large.bmp"  # comctl32.dll 131
+upstream_sha256 = "b40cea37886e4bdbc7cf71084d69cfcfce83d81a651d94b0724e71af77fe5708"
+upstream_bytes = 11642
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/icons/bmp/hist-small.bmp"
+to = "dll/win32/comctl32/idb_hist_small.bmp"  # comctl32.dll 130
+upstream_sha256 = "267b7e6ec8ac582d9c01e2841b8320bb559415b5eaae4bf05c366b24b7d54bf1"
+upstream_bytes = 5242
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/icons/bmp/std-large.bmp"
+to = "dll/win32/comctl32/idb_std_large.bmp"  # comctl32.dll 121
+upstream_sha256 = "8b91364e6067550b8b3fdc009cbb6cb92bc3a964016f3d745d30f7fbf0fcfd87"
+upstream_bytes = 34682
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/icons/bmp/std-small.bmp"
+to = "dll/win32/comctl32/idb_std_small.bmp"  # comctl32.dll 120
+upstream_sha256 = "310e2a74bc8d8aee2b29027d4f36cea44d90dbff70becae317a2d3494c45535d"
+upstream_bytes = 15482
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/icons/bmp/view-large.bmp"
+to = "dll/win32/comctl32/idb_view_large.bmp"  # comctl32.dll 125
+upstream_sha256 = "9480bf5f2a79fde306de749472650840aced3e9cd80cb558c6b516f3463f11d6"
+upstream_bytes = 27770
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/icons/bmp/view-small.bmp"
+to = "dll/win32/comctl32/idb_view_small.bmp"  # comctl32.dll 124
+upstream_sha256 = "bdef73c500e5d5dd3d6fceefddc16cb97189ca2c3fb01234087ecc29ac665d86"
+upstream_bytes = 12410
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
 from = "desktop/icons/bmp/credui-banner.bmp"
 to = "dll/win32/credui/res/banner.bmp"  # credui.dll 200
 upstream_sha256 = "e46becf5f15cb39b44f0b0174b208a04e90bf72b8df4516e0e9bb75b237c7c0d"
