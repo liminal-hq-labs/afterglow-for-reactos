@@ -24,8 +24,13 @@ Pillow; the checks do not).
 
 --kernel PATH reads the PE resources of a built ntoskrnl.exe and requires the RT_BITMAP resources 5 (IDB_LOGO_DEFAULT)
 and 13 (IDB_SERVER_LOGO) to equal logo.bmp, resource 22 (IDB_COPYRIGHT, ReactOS's own) to equal copyright.bmp and
-resource 23 (IDB_AFTERGLOW_COPYRIGHT) to equal afterglow_copyright.bmp, each without its 14-byte file header. This also
-catches a stale incremental build, and a kernel that lost or changed ReactOS's copyright.
+resource 23 (IDB_AFTERGLOW_COPYRIGHT) to equal afterglow_copyright.bmp, each without its 14-byte file header. While
+ntoskrnl/include/resource.h defines AFTERGLOW_XMAS_LOGO (BOOT-24), resource 19 (IDB_LOGO_XMAS) must equal logo_xmas.bmp
+too. This also catches a stale incremental build, and a kernel that lost or changed ReactOS's copyright.
+
+The Christmas logo (BOOT-24) is checked in the tree mode as the logo is: the logo's size, 4 bpp RLE4 with a 16-colour palette
+that agrees with the logo's at indices 0 and 15 (the copyright bitmaps' only two), and index 0 under the progress frame and
+bar. The date window of IsXmasTime() in bootanim.c is one of the anchors.
 
 Standard library only for the checks. Exit codes: 0 ok, 1 a check failed, 2 a usage or read failure.
 """
@@ -44,6 +49,9 @@ RESOURCES = INBV + "/resources"
 
 # Resource ids from ntoskrnl/inbv/include/resource.h that both logo entries in bootanim.rc use.
 LOGO_RESOURCE_IDS = (5, 13)
+# The Christmas logo's resource id, carried while resource.h defines the switch.
+XMAS_RESOURCE = (19, "logo_xmas.bmp", "IDB_LOGO_XMAS")
+XMAS_SWITCH = re.compile(r"^#define\s+AFTERGLOW_XMAS_LOGO\b", re.M)
 # The kernel resources checked against a file in resources/: id -> (file, what it is).
 KERNEL_RESOURCES = (
 	(5, "logo.bmp", "IDB_LOGO_DEFAULT"),
@@ -58,6 +66,8 @@ BOOTANIM_ANCHORS = (
 	("the progress frame is centred, 118 down", re.compile(r"BitBltAligned\(BootProgress,\s*TRUE,\s*AL_HORIZONTAL_CENTER,\s*AL_VERTICAL_CENTER,\s*0, 118, 0, 0\);")),
 	("the copyright is at the bottom left", re.compile(r"BitBltAligned\(BootCopy,\s*TRUE,\s*AL_HORIZONTAL_LEFT,\s*AL_VERTICAL_BOTTOM,\s*22, 0, 0, 20\);")),
 	("Afterglow's copyright is at the bottom right", re.compile(r"BitBltAligned\(BootAfterglowCopy,\s*TRUE,\s*AL_HORIZONTAL_RIGHT,\s*AL_VERTICAL_BOTTOM,\s*0, 0, 22, 20\);")),
+	("the Christmas window is 20 to 31 December", re.compile(r"return \(\(Time\.Month == 12\) && \(20 <= Time\.Day\) && \(Time\.Day <= 31\)\);")),
+	("the Christmas logo is chosen by IsXmasTime()", re.compile(r"SELECT_LOGO_ID\(IDB_LOGO_DEFAULT, IsXmas, IDB_LOGO_XMAS\)")),
 	("REACTOS_SKUS is off", re.compile(r"^// #define REACTOS_SKUS$", re.M)),
 	("REACTOS_FANCY_BOOT is off", re.compile(r"^// #define REACTOS_FANCY_BOOT$", re.M)),
 	("the default bar is the progress bar", re.compile(r"^#define ROT_BAR_DEFAULT_MODE    RB_PROGRESS_BAR$", re.M)),
@@ -167,7 +177,7 @@ def read_logo_h(root):
 
 def read_bitmaps(root):
 	bitmaps = {}
-	for name in ("logo", "progress", "copyright", "afterglow_copyright", "line", "shutdown"):
+	for name in ("logo", "logo_xmas", "progress", "copyright", "afterglow_copyright", "line", "shutdown"):
 		path = root / RESOURCES / f"{name}.bmp"
 		try:
 			bitmaps[name] = Bitmap(f"{name}.bmp", path.read_bytes())
@@ -231,6 +241,13 @@ def check_tree(root):
 		f"afterglow_copyright.bmp: bpp {ours.bits}, compression {ours.compression}, biSize {ours.size}, biClrUsed {ours.clr_used}; expected 4, 2, 40, 16")
 	need(ours.palette() == logo.palette(), "afterglow_copyright.bmp has the logo's palette (the screen shows every bitmap through it)",
 		"afterglow_copyright.bmp's palette differs from the logo's, and the boot screen shows it through the logo's palette")
+	xmas = bmp["logo_xmas"]
+	need((xmas.bits, xmas.compression, xmas.size, xmas.clr_used, xmas.width, xmas.height) == (4, 2, 40, 16, logo.width, logo.height),
+		f"logo_xmas.bmp: the logo's size ({logo.width} x {logo.height}), 4 bpp, BI_RLE4, biSize 40, biClrUsed 16",
+		f"logo_xmas.bmp: {xmas.width} x {xmas.height}, bpp {xmas.bits}, compression {xmas.compression}, biSize {xmas.size}, biClrUsed {xmas.clr_used}; expected {logo.width} x {logo.height}, 4, 2, 40, 16")
+	need(xmas.palette()[0] == logo.palette()[0] and xmas.palette()[15] == logo.palette()[15],
+		"logo_xmas.bmp agrees with the logo at palette indices 0 and 15 (the copyright bitmaps' two)",
+		"logo_xmas.bmp's palette differs from the logo's at index 0 or 15, which both copyright bitmaps and the progress fill are drawn with")
 	rects = layout(logo_h, bmp)
 	screen = (0, 0, SCREEN_WIDTH, SCREEN_HEIGHT)
 	for name, rect in rects.items():
@@ -254,7 +271,16 @@ def check_tree(root):
 		f"the shutdown message is at {rects['shutdown message'][0]}, the centre is {message_centre}")
 
 	# The frame and the bar are drawn over the logo with stock indices; the logo must hold index 0 under them.
-	rows = logo.indices()
+	for picture, bitmap in (("logo", logo), ("logo_xmas", xmas)):
+		if (bitmap.width, bitmap.height) != (logo.width, logo.height):
+			continue  # its size was reported above
+		rows = bitmap.indices()
+		_check_box(rects, boot_logo, picture, rows, logo, need, failures)
+	return notes, failures, rects
+
+
+def _check_box(rects, boot_logo, picture, rows, logo, need, failures):
+	"""The progress frame and bar must lie on index 0 of the given logo's rows."""
 	for name in ("progress frame", "progress bar"):
 		x0, y0 = rects[name][0] - boot_logo[0], rects[name][1] - boot_logo[1]
 		in_logo = 0 <= x0 and 0 <= y0 and x0 + rects[name][2] <= logo.width and y0 + rects[name][3] <= logo.height
@@ -262,9 +288,8 @@ def check_tree(root):
 			failures.append(f"{name} {rects[name]} is not inside the boot logo {boot_logo}")
 			continue
 		stray = sorted({rows[y][x] for y in range(y0, y0 + rects[name][3]) for x in range(x0, x0 + rects[name][2])} - {0})
-		need(not stray, f"{name} lies on index 0 of the logo (logo-local {x0}, {y0})",
-			f"{name} covers logo indices {stray} at logo-local {x0}, {y0}; the logo must be index 0 there")
-	return notes, failures, rects
+		need(not stray, f"{name} lies on index 0 of {picture}.bmp (logo-local {x0}, {y0})",
+			f"{name} covers {picture}.bmp indices {stray} at logo-local {x0}, {y0}; the logo must be index 0 there")
 
 
 def shown(value):
@@ -356,7 +381,11 @@ def read_pe_bitmap(data, resource_id):
 def check_kernel(root, kernel):
 	data = Path(kernel).read_bytes()
 	notes, failures = [], []
-	for resource_id, file_name, what in KERNEL_RESOURCES:
+	resources = KERNEL_RESOURCES
+	header = root / "ntoskrnl/include/resource.h"
+	if header.is_file() and XMAS_SWITCH.search(header.read_text(encoding="utf-8", errors="replace")):
+		resources = KERNEL_RESOURCES + (XMAS_RESOURCE,)
+	for resource_id, file_name, what in resources:
 		expected = (root / RESOURCES / file_name).read_bytes()[14:]
 		try:
 			found = read_pe_bitmap(data, resource_id)
