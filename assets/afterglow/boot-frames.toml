@@ -15,8 +15,10 @@ change = 3000
 poll = 0.5
 min_gap = 1
 
-# No frame after the kernel logo may have this much stock ReactOS blue (the desktop and logo blue of the unmodified disc).
+# No frame from the LiveCD welcome page on may have this much stock ReactOS blue (the desktop and logo blue of the unmodified disc).
+# The desktop shows that blue for a moment while it starts, before the welcome page appears; the frames of that moment are not looked at.
 [stock_blue]
+from_stage = "welcome"
 colour = [58, 110, 165]
 tolerance = 6
 max_fraction = 0.01
