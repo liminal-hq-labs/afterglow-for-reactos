@@ -252,3 +252,6 @@ Add a row in the same commit as any change to a ReactOS file.
 | `ntoskrnl/inbv/bootanim.c` | `IsXmasTime()`, `SELECT_LOGO_ID` and the `IsXmas` locals are compiled when `AFTERGLOW_XMAS_LOGO` is defined, not only under `REACTOS_FANCY_BOOT`, so the boot and shutdown screens show the Christmas logo from 20 to 31 December (BOOT-25) | 2026-12-05 |
 | `base/shell/rshell/CMakeLists.txt` | `add_cd_file(TARGET rshell DESTINATION reactos FOR all)` puts the Quick Launch band on the disc, and a dated notice is added (SHELL-86) | 2026-12-04 |
 | `boot/bootdata/hivesft.inf` | The Quick Launch band's CLSID, in-process server and desk band category are registered (SHELL-86) | 2026-12-04 |
+| `base/shell/explorer/precomp.h`, `settings.cpp`, `tbsite.cpp`, `trayprop.cpp`, `traywnd.cpp` | The Quick Launch band is a setting, `ShowQuickLaunch`; the tray adds it after its first layout, Taskbar Properties shows and applies the box, and `CTrayBandSite::ShowQuickLaunch` creates and removes the band (SHELL-87) | 2026-12-05 |
+| `boot/bootdata/hivedef.inf` | `ShowQuickLaunch` is 1 in a new profile (SHELL-87) | 2026-12-05 |
+| `media/inf/shortcuts.inf` | The Internet Browser is a Quick Launch shortcut on an installed system (SHELL-87) | 2026-12-05 |
