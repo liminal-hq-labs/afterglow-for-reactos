@@ -9,7 +9,7 @@
 # assets/afterglow/icons-keep.toml (ART-29). It fails on an entry for a file that has a row (stale), for a file no ICON line names, for a file listed
 # twice, for an unknown reason, and for a `sweep` entry without a `wave`. `--strict` also fails on any `sweep` entry (the sweep is closed).
 # `--budget` sums the committed bytes of every generated row's target against the stock file's recorded size (ART-32): at most +5% in total,
-# +15% for one module, and 64 KiB for one file. `--table` prints the coverage table in markdown. Standard library only; Python 3.11 or later.
+# +15% for one module (or 16 KiB for each of its icons, whichever is more: an Afterglow icon is 15 KB and a stock one can be 1 KB), and 64 KiB for one file. `--table` prints the coverage table in markdown. Standard library only; Python 3.11 or later.
 # Exit codes: 0 ok, 1 a check failed, 2 a usage or manifest error.
 
 import argparse
@@ -23,6 +23,7 @@ KEEP = "assets/afterglow/icons-keep.toml"
 REASONS = ("empty", "not-built", "not-installed", "removed", "owner-kept", "sweep")
 TOTAL_GROWTH = 0.05
 MODULE_GROWTH = 0.15
+ICON_ALLOWANCE = 16 * 1024
 FILE_LIMIT = 64 * 1024
 
 
@@ -133,8 +134,8 @@ def check_budget(root, manifest_rows, files):
 	for module, (old, new, count) in sorted(modules.items()):
 		change = (new - old) / old if old else 0
 		lines.append(f"| `{module}` | {count} | {old} | {new} | {change:+.1%} |")
-		if old and change > MODULE_GROWTH:
-			problems.append(f"{module}: icon bytes grew {change:+.1%}, over the {MODULE_GROWTH:.0%} limit")
+		if old and new > max(old * (1 + MODULE_GROWTH), count * ICON_ALLOWANCE):
+			problems.append(f"{module}: icon bytes grew {change:+.1%} ({new - old} bytes), over the {MODULE_GROWTH:.0%} limit")
 	change = (total_new - total_old) / total_old if total_old else 0
 	lines.append(f"| **Total** | {sum(m[2] for m in modules.values())} | {total_old} | {total_new} | {change:+.1%} |")
 	if total_old and change > TOTAL_GROWTH:

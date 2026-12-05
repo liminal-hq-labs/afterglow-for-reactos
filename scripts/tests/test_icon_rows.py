@@ -286,6 +286,13 @@ class Check(unittest.TestCase):
 		self.assertIn("in total", joined)
 		self.assertTrue(lines[-1].startswith("| **Total**"))
 
+	def test_a_module_may_grow_to_16_kib_an_icon(self):
+		art = self.root / "dll/win32/foo/res/alpha.ico"
+		art.write_bytes(b"x" * 3000)
+		files = {slot["file"]: [slot] for slot in self.slots if slot["file"]}
+		problems, _ = checker.check_budget(self.root, [{"to": "dll/win32/foo/res/alpha.ico", "upstream_bytes": 1000}], files)
+		self.assertFalse(any("dll/win32/foo: icon bytes grew" in problem for problem in problems))
+
 	def test_the_budget_passes_inside_the_limits(self):
 		art = self.root / "dll/win32/foo/res/alpha.ico"
 		art.write_bytes(b"x" * 1040)
