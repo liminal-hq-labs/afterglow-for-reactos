@@ -259,16 +259,6 @@ file = "dll/cpl/desk/resources/spectrum_8.bmp"
 reason = "legacy"  # a neutral colour-depth ramp; no style needed
 
 [[keep]]
-file = "dll/cpl/hdwwiz/resources/header.bmp"
-reason = "sweep"
-package = "B"  # art ready at the pin
-
-[[keep]]
-file = "dll/cpl/hdwwiz/resources/watermark.bmp"
-reason = "sweep"
-package = "B"  # art ready at the pin
-
-[[keep]]
 file = "dll/cpl/timedate/resources/world.bmp"
 reason = "owner-kept"  # the owner keeps the stock world map
 
@@ -777,16 +767,6 @@ package = "G"  # small and legacy art
 file = "dll/win32/msi/instlocal.bmp"
 reason = "sweep"
 package = "G"  # small and legacy art
-
-[[keep]]
-file = "dll/win32/newdev/resources/header.bmp"
-reason = "sweep"
-package = "B"  # art ready at the pin
-
-[[keep]]
-file = "dll/win32/newdev/resources/watermark.bmp"
-reason = "sweep"
-package = "B"  # art ready at the pin
 
 [[keep]]
 file = "dll/win32/rasdlg/res/bitmaps/100.bmp"

@@ -1673,6 +1673,14 @@
       "module_licence": "LGPL-2.1-or-later"
     },
     {
+      "path": "dll/cpl/hdwwiz/resources/header.bmp",
+      "from": "desktop/icons/bmp/wizhead-addhw.bmp",
+      "sha256": "87780e967039600eeed77dfe0f480a1ef5b4fc945e9c28ba531cdb266db66fd5",
+      "upstream_sha256": "03c781a46b7e9bfd5abb047c693102e81a227017c229cf29e07f1a3b43295a6e",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "LGPL-2.1-or-later"
+    },
+    {
       "path": "dll/cpl/hdwwiz/resources/search.ico",
       "from": "desktop/icons/ico/search.ico",
       "sha256": "2afe1c30ad1fd257342c50881502a8ea82286bd9489cbc95af0f12d3868a0dbe",
@@ -1685,6 +1693,14 @@
       "from": "desktop/icons/ico/warning.ico",
       "sha256": "44278d187785e01dec4742e264e2db1078f2aa82094972ae8584a1079531a72c",
       "upstream_sha256": "3d45025edcc682dec47de89325a749b311c0b2a413054e8aa030b951ae903672",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "LGPL-2.1-or-later"
+    },
+    {
+      "path": "dll/cpl/hdwwiz/resources/watermark.bmp",
+      "from": "desktop/icons/bmp/wiz-addhw.bmp",
+      "sha256": "11100df2c72d1be9c331f0af1e99e20f4b3a8c9c7cfe6c0d8c56c941845d1f64",
+      "upstream_sha256": "248d7a069dc65e3c05bf5cfe1e44d3de8566b32bcfa3c4f3a87e2d29cf2e0f4a",
       "licence": "Apache-2.0 OR MIT",
       "module_licence": "LGPL-2.1-or-later"
     },
@@ -3575,6 +3591,22 @@
       "upstream_sha256": "ddbe031a8ca34c855c34c4bf9661390b7843e317af6983f0b280b0895ea95f9e",
       "licence": "Apache-2.0 OR MIT",
       "module_licence": "GPL-2.0-or-later"
+    },
+    {
+      "path": "dll/win32/newdev/resources/header.bmp",
+      "from": "desktop/icons/bmp/wizhead-newdev.bmp",
+      "sha256": "abaeaf03265c07b7706a6bfda67a4dbd258f716d54cd3946f1bb8d1ef3c6e5c5",
+      "upstream_sha256": "03c781a46b7e9bfd5abb047c693102e81a227017c229cf29e07f1a3b43295a6e",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "LGPL-2.1-or-later"
+    },
+    {
+      "path": "dll/win32/newdev/resources/watermark.bmp",
+      "from": "desktop/icons/bmp/wiz-newdev.bmp",
+      "sha256": "837ccee80c6ae3f57838a473d085cc62890cd23d58056e5e93996cdda6388703",
+      "upstream_sha256": "248d7a069dc65e3c05bf5cfe1e44d3de8566b32bcfa3c4f3a87e2d29cf2e0f4a",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "LGPL-2.1-or-later"
     },
     {
       "path": "dll/win32/ole32/drag_copy.cur",
