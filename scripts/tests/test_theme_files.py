@@ -128,15 +128,33 @@ class PickerTests(unittest.TestCase):
 	def test_the_palettes_come_in_the_owners_order_and_classic_is_last(self):
 		names = re.findall(r"^    \{ (IDS_\w+), \{$", self.wizard, re.M)
 		self.assertEqual(names, ["IDS_DUSK", "IDS_EMBER", "IDS_AURORA", "IDS_GRAPHITE", "IDS_INDIGO", "IDS_CLASSIC"])
-		self.assertRegex(self.wizard, r"\{ IDS_CLASSIC, \{\n\s+\{ MAKEINTRESOURCE\(IDB_CLASSIC\), NULL \},")
+		self.assertRegex(self.wizard, r"\{ IDS_CLASSIC, \{\n\s+\{ MAKEINTRESOURCE\(IDB_CLASSIC\), NULL, MAKEINTRESOURCE\(IDB_CLASSICTN\) \},\n\s+\{ NULL, NULL, NULL \} \} \},")
 
 	def test_every_name_is_a_string_in_every_language(self):
 		for path in (ROOT / "dll" / "win32" / "syssetup" / "lang").glob("*.rc"):
 			text = path.read_text(encoding="utf-8-sig")
 			for name in ["Dusk", "Ember", "Aurora", "Graphite", "Indigo"]:
 				self.assertIn(f'IDS_{name.upper()} "{name}"', text, path.name)
-			for control in ["IDC_THEMELIST", "IDC_THEMEDARK", "IDC_THEMELIGHT", "IDC_THEMEPREVIEW"]:
+			for control in ["IDC_THEMEGALLERY", "IDC_THEMEDARK", "IDC_THEMELIGHT", "IDC_THEMEPREVIEW", "IDC_THEMENAME", "IDC_THEMEMODELABEL"]:
 				self.assertIn(control, text, path.name)
+			self.assertNotIn("IDC_THEMELIST", text, path.name)
+			self.assertNotIn("IDC_THEMEMODEGROUP", text, path.name)
+			self.assertIn('"SetupThemeGallery"', text, path.name)
+
+	def test_the_gallerys_class_name_is_the_one_wizard_c_registers(self):
+		self.assertIn('wc.lpszClassName = L"SetupThemeGallery";', self.wizard)
+
+	def test_every_picture_of_every_variant_has_a_thumbnail(self):
+		"""Each row of the table names a large picture and a thumbnail, and a variant with no theme file has neither."""
+		rows = re.findall(r"\{ MAKEINTRESOURCE\((IDB_\w+)\), (?:L\"[^\"]+\"|NULL), MAKEINTRESOURCE\((IDB_\w+)\) \}", self.wizard)
+		self.assertEqual(len(rows), 11)
+		for large, thumb in rows:
+			self.assertEqual(thumb, large + "TN")
+
+	def test_the_grid_has_room_for_the_table(self):
+		count = len(re.findall(r"^    \{ IDS_\w+, \{$", self.wizard, re.M))
+		self.assertLessEqual(count, 6, "the grid is 3 x 2")
+		self.assertRegex(self.wizard, r"#define TG_MAXITEMS\s+12")
 
 	def test_the_previews_the_table_uses_are_resources(self):
 		rc = (ROOT / "dll" / "win32" / "syssetup" / "syssetup.rc").read_text(encoding="utf-8")
