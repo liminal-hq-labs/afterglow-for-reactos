@@ -264,8 +264,8 @@ class CDownloaderProgress : public CWindowImpl<CDownloaderProgress, CWindow, CCo
         SelectFont(hdcMem, GetStockFont(DEFAULT_GUI_FONT));
         DrawShadowText(
             hdcMem, m_szProgressText.GetString(), m_szProgressText.GetLength(), &myRect,
-            DT_CENTER | DT_VCENTER | DT_NOPREFIX | DT_SINGLELINE, GetSysColor(COLOR_CAPTIONTEXT),
-            GetSysColor(COLOR_3DDKSHADOW), 1, 1);
+            DT_CENTER | DT_VCENTER | DT_NOPREFIX | DT_SINGLELINE, GetSysColor(COLOR_WINDOWTEXT),
+            GetSysColor(COLOR_WINDOW), 1, 1);
 
         /* transfer the off-screen DC to the screen */
         BitBlt(hDC, 0, 0, win_width, win_height, hdcMem, 0, 0, SRCCOPY);
