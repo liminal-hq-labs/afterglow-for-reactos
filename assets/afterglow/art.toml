@@ -7262,6 +7262,14 @@ module_licence = "LGPL-2.1-or-later"
 # BEGIN generated bitmap rows
 
 [[file]]
+from = "desktop/icons/bmp/taskmgr-meter.bmp"
+to = "base/applications/taskmgr/res/trayicon.bmp"  # taskmgr.exe 153
+upstream_sha256 = "cf645d020757bc813c61f2f26c5fcb678f41b7068d31e15a450863b355d817f5"
+upstream_bytes = 246
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
 from = "desktop/icons/bmp/wiz-shortcut.bmp"
 to = "dll/cpl/appwiz/resources/shortcut.bmp"  # appwiz.cpl 5002
 upstream_sha256 = "3a8466fdd23a0dd72e60a7cfaf02445eb509e07c98203bbb66e8caeefd46671a"

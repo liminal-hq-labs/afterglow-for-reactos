@@ -183,11 +183,6 @@ reason = "sweep"
 package = "E"  # program toolbar
 
 [[keep]]
-file = "base/applications/taskmgr/res/trayicon.bmp"
-reason = "sweep"
-package = "B"  # art ready at the pin
-
-[[keep]]
 file = "base/applications/taskmgr/res/traymask.bmp"
 reason = "legacy"  # the mask for the tray meter; stays with its image
 

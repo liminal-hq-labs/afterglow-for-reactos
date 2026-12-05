@@ -953,6 +953,14 @@
       "module_licence": "LGPL-2.1-or-later"
     },
     {
+      "path": "base/applications/taskmgr/res/trayicon.bmp",
+      "from": "desktop/icons/bmp/taskmgr-meter.bmp",
+      "sha256": "99c9d7a2fc5b49340b0f2ffd866dc65ba19e67209bd49542ba65aedc870e5ea0",
+      "upstream_sha256": "cf645d020757bc813c61f2f26c5fcb678f41b7068d31e15a450863b355d817f5",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "LGPL-2.1-or-later"
+    },
+    {
       "path": "base/applications/taskmgr/res/window.ico",
       "from": "desktop/icons/ico/program.ico",
       "sha256": "5b9cc8dac6c08cd44c478f359b86b0348977ac137b36de3094cb2d1eda07661c",
