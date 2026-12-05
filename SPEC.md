@@ -118,6 +118,17 @@ The logon and status box, the About ReactOS box, the Shut Down and Log Off dialo
 
 The text, links, licence and credits on these screens stay ReactOS's.
 
+### Dialog and toolbar bitmaps
+
+Fifty-four dialog, wizard and toolbar bitmaps that the stock disc draws in ReactOS's style take Afterglow's art (ART-41, ART-45). They are rendered by `scripts/sync-art.py` from `desktop/icons/bmp` at the pin, written into the generated bitmap block of `art.toml` (one hand row, ART-48), and committed over the stock files. Each has the stock size and no `.rc`, `.h` or C file changes; where stock is 4-bit or 8-bit the new file is 24-bit, which the programs load at the screen's depth. One commit per module family keeps each one revertable alone.
+
+- The wizard panels and headers: Found New Hardware (`newdev.dll` 100, 101), Add Hardware (`hdwwiz.cpl` 50, 51), Create Shortcut (`appwiz.cpl` 5002 and its unused twin 5001), the Extract Wizard (`zipfldr.dll` 200, 201) and the certificate wizard and its three pictures (`cryptui.dll` 201 to 203, 205, 206), plus the credential prompt banner (`credui.dll` 200).
+- The toolbars and strips: Services (`servman.exe` 10000 to 10008), the image viewer (`shimgvw.dll` 50 to 65), Device Manager (`devmgr.dll` 21, 22), the Security tab's user strip (`aclui.dll` 1001), Task Manager's tray meter ground (`taskmgr.exe` 153) and the Explorer Go button (`browseui.dll` 230, 231).
+- The nine strips the old patch could not ship, because stock stores them as `BI_BITFIELDS` and its patcher could not write such a file: `comctl32.dll` 120, 121, 124, 125, 130 and 131 (standard, view and history, 16 and 24 px), `hhctrl.ocx` 1000, 1001 and `ieframe.dll` 1400. The new files are 32-bit `BI_RGB` with straight alpha and 0,0,0,0 for transparent pixels, the form `devmgr.dll` 22 and `browseui.dll` 230 already ship, and QEMU frames show seven of the nine keeping their transparent edges (ART-46).
+- The Display Properties monitor (`desk.cpl` 1001) is held back (ART-47): the art's background is `(254, 0, 255)`, one step off the `(255, 0, 255)` that `MONITOR_ALPHA` keys out, so the preview would draw a magenta frame. It lands when the art repository's `desk-monitor` leaves its background exactly `(255, 0, 255)`, or when `MONITOR_ALPHA` in `dll/cpl/desk/desk.h` names `(254, 0, 255)`.
+
+`scripts/check-bitmaps.py` keeps every other bitmap and AVI of a built module in `assets/afterglow/bitmaps-keep.toml` with a reason, so a resource nobody listed is a red check (ART-42). The Welcome program's `title.bmp` (the owner's design) and the time-zone map stay stock.
+
 ### Start menu and pointers
 
 The Start button, the Start menu's side banner and the Taskbar and Start Menu Properties previews use Afterglow's art (SHELL-36, SHELL-37), as do the standard mouse pointers (SHELL-38) and the message-box icons (SHELL-40), rendered by `scripts/sync-art.py` from `desktop/start`, `desktop/icons` and `desktop/pointers` at the pin. The bitmaps have the stock size, the pointers and icons the stock slot size, and no `.rc`, `.h` or C file changes:

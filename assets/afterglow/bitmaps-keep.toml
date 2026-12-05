@@ -184,7 +184,7 @@ reason = "unused"  # logonui is built but msgina draws the logon
 [[keep]]
 file = "dll/cpl/desk/resources/monitor.bmp"
 reason = "sweep"
-package = "B"  # art ready at the pin
+package = "B"  # held (ART-47): the art keys its background with (254, 0, 255), not the (255, 0, 255) that `MONITOR_ALPHA` names
 
 [[keep]]
 file = "dll/cpl/desk/resources/spectrum_16.bmp"

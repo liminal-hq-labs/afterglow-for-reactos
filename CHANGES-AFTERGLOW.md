@@ -220,3 +220,15 @@ Add a row in the same commit as any change to a ReactOS file.
 | `dll/win32/comctl32/listbox.c` | The same list box item clip as the user32 list box, for windows that use comctl32 version 6 (SHELL-112) | 2026-12-05 |
 | `dll/win32/syssetup/resources/thmafterglow.bmp`, `thmaurora.bmp`, `thmauroralight.bmp`, `thmdusk.bmp`, `thmdusklight.bmp`, `thmember.bmp`, `thmemberlight.bmp`, `thmgraphite.bmp`, `thmgraphitelight.bmp`, `thmindigo.bmp`, `thmindigolight.bmp` | The dark Appearance previews show a palette's dark chrome over the classic window body, as the dark styles draw real windows (ART-40) | 2026-12-04 |
 | 324 `.ico` files across shell32, Control Panel, Setup, programs, system DLLs and the legacy DOS and dial-up set | Afterglow icons for the remaining stock icons, from afterglow-themes `de73315` (ART-51) | 2026-12-05 |
+| `dll/win32/newdev/resources/watermark.bmp`, `header.bmp`, `dll/cpl/hdwwiz/resources/watermark.bmp`, `header.bmp` | Replaced with Afterglow's wizard panel and header (164 x 400 and 49 x 49, 24-bit) (ART-45) | 2026-12-05 |
+| `dll/cpl/appwiz/resources/shortcut.bmp`, `watermark.bmp` | Replaced with Afterglow's Create Shortcut wizard panel (164 x 400, 24-bit); `watermark.bmp` is the unused twin (ART-45, ART-48) | 2026-12-05 |
+| `dll/shellext/zipfldr/res/watermark.bmp`, `header.bmp` | Replaced with Afterglow's Extract Wizard panel and header (164 x 628 and 49 x 49, 24-bit) (ART-45) | 2026-12-05 |
+| `dll/win32/cryptui/res/cert.bmp`, `certerror.bmp`, `certwarning.bmp`, `certwatermark.bmp`, `certheader.bmp` | Replaced with Afterglow's certificate pictures, wizard panel and header (24-bit) (ART-45) | 2026-12-05 |
+| `dll/win32/credui/res/banner.bmp` | Replaced with Afterglow's 320 x 60 credential prompt banner (ART-45) | 2026-12-05 |
+| `base/applications/taskmgr/res/trayicon.bmp` | Replaced with Afterglow's 16 x 16 tray meter ground, 24-bit (ART-45) | 2026-12-05 |
+| `base/applications/mscutils/servman/res/*.bmp` (9 files) | Replaced with Afterglow's Services toolbar glyphs (16 x 16, 24-bit) (ART-45) | 2026-12-05 |
+| `dll/win32/shimgvw/res/*.bmp` (16 files) | Replaced with Afterglow's image viewer toolbar glyphs (16 x 16, 24-bit) (ART-45) | 2026-12-05 |
+| `dll/win32/devmgr/resources/root.bmp`, `toolbar.bmp`, `dll/win32/aclui/res/usrgrp.bmp` | Replaced with Afterglow's Device Manager tree root and toolbar and the Security tab's user strip (ART-45) | 2026-12-05 |
+| `dll/win32/browseui/res/230.bmp`, `231.bmp` | Replaced with Afterglow's 20 x 20 Go button, 32-bit with alpha (ART-45) | 2026-12-05 |
+| `dll/win32/comctl32/idb_std_small.bmp`, `idb_std_large.bmp`, `idb_view_small.bmp`, `idb_view_large.bmp`, `idb_hist_small.bmp`, `idb_hist_large.bmp` | Replaced with Afterglow's standard, view and history toolbar strips, 32-bit `BI_RGB` with alpha where stock is `BI_BITFIELDS` (ART-45, ART-46) | 2026-12-05 |
+| `dll/win32/hhctrl.ocx/res/hhtoolbar.bmp`, `hhtreeview.bmp`, `dll/win32/ieframe/resources/ietoolbar.bmp` | Replaced with Afterglow's Help and Internet Explorer toolbar strips, 32-bit `BI_RGB` with alpha where stock is `BI_BITFIELDS` (ART-45, ART-46) | 2026-12-05 |

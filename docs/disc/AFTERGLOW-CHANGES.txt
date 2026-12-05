@@ -28,6 +28,10 @@ What looks different
  * The Start button and the Start menu banner are Afterglow's.
  * The About and Shut Down boxes use Afterglow's pictures.
  * The mouse pointers and the message box icons are Afterglow's.
+ * The Add Hardware, Create Shortcut and Extract wizards, the Services
+   and image viewer toolbars, Device Manager, Help, WordPad's and the
+   Open dialog's toolbars and the Explorer Go button use Afterglow's
+   pictures. Display Properties' monitor is still ReactOS's.
  * The desktop has the Afterglow dusk wallpaper, and the desktop,
    selection and command prompt colours match it.
  * The screen savers are Afterglow's own: Collection, Cracktro, Ink, Logon,
