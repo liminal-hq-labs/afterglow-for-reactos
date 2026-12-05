@@ -10,9 +10,29 @@
 
 > **Unofficial.** Afterglow for ReactOS™ is a remaster by Liminal HQ Labs, built from the ReactOS source. It is not made, endorsed or supported by the ReactOS project, and ReactOS is a trademark of the ReactOS Project. Report problems here, not to the ReactOS project, unless they also happen on the official ReactOS.
 
-The [ReactOS](https://reactos.org/) source tree at the `0.4.16-release` tag, with a series of patches that turn it into Afterglow for ReactOS: a boot loader, Setup and desktop that look and start the way Liminal HQ's [Afterglow](https://github.com/liminal-hq/afterglow-themes) theme does from the first screen, not after a restart. Today the patch series is empty and this repository builds the stock 0.4.16 boot CD, so there is a way to build it before anything changes.
+The [ReactOS](https://reactos.org/) source tree at the `0.4.16-release` tag, with a series of patches that turn it into Afterglow for ReactOS: a boot loader, Setup and desktop that look and start the way Liminal HQ's [Afterglow](https://github.com/liminal-hq/afterglow-themes) theme does from the first screen, not after a restart. The patches so far cover the boot menu and logo, Setup, the desktop look, fonts, pointers and wallpapers; [CHANGES-AFTERGLOW.md](CHANGES-AFTERGLOW.md) lists them.
 
-> **Status:** experimental. The default branch is the ReactOS 0.4.16 release plus house files, and CI builds `bootcd.iso`. There are no patches and no releases yet. The ISO that people install today comes from [reactos-liminal](https://github.com/liminal-hq-labs/reactos-liminal), which patches the official ISO after the fact; this repository is where that work is meant to move to.
+> **Status:** experimental. The default branch is the ReactOS 0.4.16 release plus our patches, and CI builds `bootcd.iso`. There are no releases yet. The ISO that people install today comes from [reactos-liminal](https://github.com/liminal-hq-labs/reactos-liminal), which patches the official ISO after the fact; this repository is where that work is meant to move to.
+
+## Screenshots
+
+Real frames from the disc in QEMU at 1024 × 768, cropped, never mocked up. Several were taken on local builds of changes that have since merged; each caption says which. None shows an installed system on real hardware.
+
+![The Appearance page of Afterglow's Setup: a list of palettes (Dusk, Ember, Aurora, Graphite, Indigo, Classic) with Dusk selected, a Dark and Light choice with Dark chosen, and a preview of the Dusk dark desktop](docs/images/afterglow-setup-appearance-page.png)
+
+*The Appearance page of graphical Setup on a default install, with nothing pressed. Local build of the theme-picker change (#81) before it merged. It does not show Setup applying the choice; later frames in the project's notes cover Ember Light and Classic.*
+
+![Display Properties on the Afterglow desktop: the Background tab listing the Afterglow wallpapers with Dusk selected, over the dusk wallpaper, with the Start button and taskbar at the bottom](docs/images/afterglow-display-properties-afterglow-ui.png)
+
+*The Dusk (dark) desktop with Display Properties on the Background tab, set in Afterglow UI, the interface font. Local build of the font change (#86) before it merged, live disc. Only the Background tab was looked at.*
+
+![The Start menu at 2 times size, with an "Afterglow" banner down its left edge and the items Programs, Documents, Settings, Search, Help and Support, Run and Shut Down](docs/images/afterglow-start-menu-afterglow-ui-2x.png)
+
+*The Start menu enlarged to twice its size, with the Afterglow banner and Afterglow UI text. A local build of the stack of changes #84, #83 and #86, before they merged. The scale is 2×; the menu's own items are unchanged ReactOS ones.*
+
+![Two pointers enlarged six times on a dark desktop: the white Outline arrow with a black edge on the left and the navy Default arrow with a gold rim on the right](docs/images/afterglow-pointer-outline-and-default-6x.png)
+
+*The pointer after choosing the "Afterglow Outline" scheme in Mouse Properties and pressing Apply (left), then back to "Afterglow Default" (right), enlarged six times with nearest-neighbour scaling. Local build of the theme-picker change (#81). The Large scheme is not shown here.*
 
 ## What it's for
 
