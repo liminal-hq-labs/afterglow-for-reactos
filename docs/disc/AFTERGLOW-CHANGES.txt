@@ -41,6 +41,11 @@ What looks different
    screen has Afterglow Logon after 10 minutes idle.
  * The sounds are Afterglow's own sound scheme, 16 short sounds written
    for it.
+ * A welcome tour, "Welcome to Afterglow", opens when you first log on to
+   an installed system. It says what changed and has buttons that open the
+   settings it describes. It is in the Start menu under Programs, and you
+   can stop it opening at logon by unticking "Show this at startup" in its
+   window. The live disc does not open it by itself.
 
 
 What behaves differently
