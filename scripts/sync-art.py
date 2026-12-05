@@ -41,6 +41,8 @@ NEW_FILE_ROOTS = ("base/", "boot/", "dll/", "drivers/", "hal/", "media/", "modul
 HEX40 = re.compile(r"^[0-9a-f]{40}$")
 HEX64 = re.compile(r"^[0-9a-f]{64}$")
 REPO = re.compile(r"^[\w.-]+/[\w.-]+$")
+# An art folder's renderer is `render.py`, except for the folders whose generator writes the final files itself.
+RENDERERS = {"desktop/avi": "gen_avi.py"}
 
 
 class ToolError(Exception):
@@ -241,16 +243,21 @@ def read_sums(path):
 	return sums
 
 
+def renderer(folder):
+	"""The name of the script that renders an art folder."""
+	return RENDERERS.get(folder, "render.py")
+
+
 def split_from(tree, source_path):
 	"""Split a manifest `from` into the art folder and the output name.
 
-	The art folder is the nearest folder above the file that holds render.py, so `desktop/icons/ico/error.ico` is the
+	The art folder is the nearest folder above the file that holds its renderer (render.py, or the script RENDERERS names), so `desktop/icons/ico/error.ico` is the
 	output `ico/error.ico` of `desktop/icons`. The tree's top level is never an art folder.
 	"""
 	parts = source_path.split("/")
 	for count in range(len(parts) - 1, 0, -1):
 		folder = "/".join(parts[:count])
-		if (tree / folder / "render.py").is_file():
+		if (tree / folder / renderer(folder)).is_file():
 			return folder, "/".join(parts[count:])
 	raise ToolError(2, f"{source_path}: no folder above it in the pinned Afterglow tree has a render.py")
 
@@ -258,10 +265,10 @@ def split_from(tree, source_path):
 def render_folder(tree, folder, names, scratch):
 	"""Run one art folder's render.py and return {name: path} for the outputs named, each checked against SHA256SUMS."""
 	art = tree / folder
-	tool = art / "render.py"
+	tool = art / renderer(folder)
 	sums_file = art / "SHA256SUMS"
 	if not tool.is_file() or not sums_file.is_file():
-		raise ToolError(2, f"{folder} needs render.py and SHA256SUMS in the pinned Afterglow tree")
+		raise ToolError(2, f"{folder} needs {renderer(folder)} and SHA256SUMS in the pinned Afterglow tree")
 	masters = art / "SHA256SUMS.masters"
 	if masters.is_file():
 		for name, expected in read_sums(masters).items():
@@ -285,7 +292,7 @@ def render_folder(tree, folder, names, scratch):
 		check=False,
 	)
 	if done.returncode != 0:
-		raise ToolError(2, f"{folder}/render.py failed: {(done.stderr or done.stdout).strip()[-400:]}")
+		raise ToolError(2, f"{folder}/{renderer(folder)} failed: {(done.stderr or done.stdout).strip()[-400:]}")
 	recorded = read_sums(sums_file)
 	rendered = {}
 	for name in names:
@@ -293,7 +300,7 @@ def render_folder(tree, folder, names, scratch):
 		if name not in recorded:
 			raise ToolError(2, f"{folder}/SHA256SUMS has no sum for {name}")
 		if not path.is_file():
-			raise ToolError(2, f"{folder}/render.py wrote no {name}")
+			raise ToolError(2, f"{folder}/{renderer(folder)} wrote no {name}")
 		actual = sha256_file(path)
 		if actual != recorded[name]:
 			raise ToolError(

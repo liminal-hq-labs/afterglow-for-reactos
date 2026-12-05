@@ -255,3 +255,8 @@ Add a row in the same commit as any change to a ReactOS file.
 | `base/shell/explorer/precomp.h`, `settings.cpp`, `tbsite.cpp`, `trayprop.cpp`, `traywnd.cpp` | The Quick Launch band is a setting, `ShowQuickLaunch`; the tray adds it after its first layout, Taskbar Properties shows and applies the box, and `CTrayBandSite::ShowQuickLaunch` creates and removes the band (SHELL-87) | 2026-12-05 |
 | `boot/bootdata/hivedef.inf` | `ShowQuickLaunch` is 1 in a new profile (SHELL-87) | 2026-12-05 |
 | `media/inf/shortcuts.inf` | The Internet Browser is a Quick Launch shortcut on an installed system (SHELL-87) | 2026-12-05 |
+| `dll/win32/cards/res/default/Background_2.bmp` to `Background_12.bmp` | Replaced with Afterglow's eleven card backs, 72 x 112 and 24-bit (ART-53) | 2026-12-05 |
+| `ntoskrnl/inbv/resources/progress.bmp`, `line.bmp`, `shutdown.bmp`, `hwksta.bmp`, `fwksta.bmp`, `barwksta.bmp`, `barserver.bmp` | Replaced with Afterglow's boot and text-mode bitmaps at the stock sizes, in the logo's palette (ART-53, ART-57) | 2026-12-05 |
+| `dll/win32/shell32/res/avis/160+161+167+168.avi`, `164+169.avi` | Replaced with Afterglow's 272 x 60 file copy and delete animations (ART-53, ART-54) | 2026-12-05 |
+| `base/applications/mstsc/res/header.bmp` | Replaced with Afterglow's Remote Desktop Connection header (ART-53) | 2026-12-05 |
+| `base/applications/games/winmine/rc/*.bmp`, `mplay32/resources/*.bmp`, `mspaint/img/*.bmp`, `sndrec32/resources/*.bmp`, `wordpad/res/*.bmp`, `dll/win32/browseui/res/214.bmp` to `217.bmp` | Replaced with Afterglow's board and toolbar art at the stock sizes (ART-53) | 2026-12-05 |

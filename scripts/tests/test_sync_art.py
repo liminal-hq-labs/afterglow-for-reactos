@@ -339,8 +339,8 @@ class SyncArt(unittest.TestCase):
 		self.assertIn("ignores", done.stderr)
 		self.assertFalse(self.created.exists())
 
-	def subfolder_tree(self, source, top_level=False):
-		"""A pinned tree whose only render.py is in desktop/art and writes sub/x.bin; the manifest row names `source`."""
+	def subfolder_tree(self, source, top_level=False, folder="desktop/art", tool="render.py"):
+		"""A pinned tree whose only renderer is `tool` in `folder` and writes sub/x.bin; the manifest row names `source`."""
 		payload = b"subfolder output\n"
 		script = (
 			"import os, sys\nos.makedirs(sys.argv[1] + '/sub')\n"
@@ -349,8 +349,8 @@ class SyncArt(unittest.TestCase):
 
 		def add(archive):
 			files = [
-				("fake-abc/desktop/art/render.py", script),
-				("fake-abc/desktop/art/SHA256SUMS", f"{sha(payload)}  sub/x.bin\n".encode()),
+				(f"fake-abc/{folder}/{tool}", script),
+				(f"fake-abc/{folder}/SHA256SUMS", f"{sha(payload)}  sub/x.bin\n".encode()),
 			]
 			if top_level:
 				files.append(("fake-abc/render.py", script))
@@ -365,6 +365,12 @@ class SyncArt(unittest.TestCase):
 		manifest = self.repo / "assets" / "afterglow" / "art.toml"
 		manifest.write_text(manifest.read_text().replace('from = "desktop/boot/x.bmp"', f'from = "{source}"'))
 		return payload
+
+	def test_the_avi_folder_is_rendered_by_gen_avi(self):
+		payload = self.subfolder_tree("desktop/avi/sub/x.bin", folder="desktop/avi", tool="gen_avi.py")
+		done = self.run_tool()
+		self.assertEqual(done.returncode, 0, done.stderr)
+		self.assertEqual(self.target.read_bytes(), payload)
 
 	def test_a_row_may_name_a_file_in_a_subfolder_of_the_art_folder(self):
 		payload = self.subfolder_tree("desktop/art/sub/x.bin")
