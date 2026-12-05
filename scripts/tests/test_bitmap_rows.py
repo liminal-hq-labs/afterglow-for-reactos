@@ -280,9 +280,9 @@ class Check(unittest.TestCase):
 		self.assertIn("in total", joined)
 		self.assertTrue(lines[-1].startswith("| **Total**"))
 
-	def test_a_module_may_grow_to_128_kib_a_file_but_the_total_still_counts(self):
+	def test_a_module_may_grow_to_256_kib_a_file_but_the_total_still_counts(self):
 		target = self.root / "dll/win32/foo/res/panel.bmp"
-		target.write_bytes(b"x" * 100000)
+		target.write_bytes(b"x" * 200000)
 		files = {slot["file"]: [slot] for slot in self.slots if slot["file"]}
 		problems, _ = checker.check_budget(self.root, [{"to": "dll/win32/foo/res/panel.bmp", "upstream_bytes": 1000}], files)
 		self.assertFalse(any("dll/win32/foo: bitmap bytes grew" in problem for problem in problems))

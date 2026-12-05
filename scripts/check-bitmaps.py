@@ -9,7 +9,7 @@
 # (ART-42). The rules are scripts/check-icons.py's: it fails on an entry for a file that has a row (stale), for a file no BITMAP or AVI line names, for a
 # file listed twice, for an unknown reason, and for a `sweep` entry without a `package`; `--strict` also fails on any `sweep` entry (the sweep is closed).
 # `--budget` sums the committed bytes of every generated row's target against the stock file's recorded size (ART-43): at most +25% for one module
-# (or 128 KiB for each of its files, whichever is more: a wizard panel is 308 KB 24-bit and its stock twin can be 31 KB 8-bit), 512 KiB for one file, and
+# (or 256 KiB for each of its files, whichever is more: a 24-bit wizard panel is 196 KB and its stock twin can be 66 KB 8-bit), 512 KiB for one file, and
 # +200% in total, with a printed table per module. `--table` prints the coverage table in markdown. Standard library only; Python 3.11 or later.
 # Exit codes: 0 ok, 1 a check failed, 2 a usage or manifest error.
 
@@ -24,7 +24,7 @@ KINDS = ("BITMAP", "AVI")
 WHAT = "a bitmap or AVI file of any BITMAP or AVI line"
 TOTAL_GROWTH = 2.00
 MODULE_GROWTH = 0.25
-FILE_ALLOWANCE = 128 * 1024
+FILE_ALLOWANCE = 256 * 1024
 FILE_LIMIT = 512 * 1024
 
 
