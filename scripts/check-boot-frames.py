@@ -213,7 +213,7 @@ def cmd_run(args):
 	argv = ["--iso", str(args.iso), "--out", str(args.out), "--keys", run["keys"], "--at", run["at"], "--until", str(run["until"]),
 		"--change", str(run["change"]), "--poll", str(run["poll"]), "--min-gap", str(run["min_gap"]),
 		"--max-frames", str(run["max_frames"]), "--timeout", str(args.timeout),
-		*args.passthrough]
+		*(["--rtc", run["rtc"]] if run.get("rtc") else []), *args.passthrough]
 	code = shots.main(argv)
 	manifest = Path(args.out) / "manifest.json"
 	info = json.loads(manifest.read_text()) if manifest.is_file() else {}

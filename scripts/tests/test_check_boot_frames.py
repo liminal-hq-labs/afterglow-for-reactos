@@ -292,6 +292,9 @@ class UpdateAndRunTests(unittest.TestCase):
 		self.assertLessEqual(spec["run"]["poll"], 0.2)
 		self.assertLessEqual(spec["run"]["min_gap"], 0.2)
 		self.assertGreaterEqual(spec["run"]["max_frames"], 150)
+		rtc = spec["run"]["rtc"]
+		self.assertRegex(rtc, r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}$")
+		self.assertFalse(rtc[5:7] == "12" and 20 <= int(rtc[8:10]) <= 31, "the Christmas logo's window would change the expected logo")
 		for stage in spec["stage"]:
 			for check in stage["check"]:
 				self.assertIn(check["type"], ("fraction", "count", "mean", "extent"))

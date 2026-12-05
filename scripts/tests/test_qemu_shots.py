@@ -244,6 +244,14 @@ class RunTests(unittest.TestCase):
 		both = command("--boot", "disk", "--disk", "d.img", "--iso", "a.iso")
 		self.assertEqual((both[both.index("-boot") + 1], both[both.index("-cdrom") + 1]), ("c", "a.iso"))
 
+	def test_rtc_sets_the_guest_clock_and_is_absent_by_default(self):
+		def command(*argv):
+			return shots.qemu_command(shots.build_parser().parse_args(argv), "/q")
+
+		self.assertNotIn("-rtc", command("--iso", "a.iso"))
+		dated = command("--iso", "a.iso", "--rtc", "2026-12-24T12:00:00")
+		self.assertEqual(dated[dated.index("-rtc") + 1], "base=2026-12-24T12:00:00")
+
 	def test_boot_disk_without_a_disk_or_iso_is_refused(self):
 		with redirect_stderr(io.StringIO()) as err:
 			self.assertEqual(shots.main(["--boot", "disk", "--out", str(self.out)]), shots.EXIT_USAGE)

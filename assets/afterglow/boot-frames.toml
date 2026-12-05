@@ -6,11 +6,12 @@
 # (c) Copyright 2026 Liminal HQ, Scott Morris
 # SPDX-License-Identifier: Apache-2.0 OR MIT
 
-# How the disc is booted: key presses (the LiveCD pages take Enter), the times of extra frames, and how long to run.
+# How the disc is booted: key presses (the LiveCD pages take Enter), the times of extra frames, how long to run and the guest's clock.
 [run]
 keys = "30:ret,40:ret"
 at = "2,3.5,20,32,48,62"
 until = 66
+rtc = "2026-06-15T12:00:00"  # the guest's clock at power on: a date outside 20 to 31 December, so the plain logo is the one expected whenever CI runs
 change = 3000
 poll = 0.2
 min_gap = 0.2
