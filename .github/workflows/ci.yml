@@ -272,8 +272,8 @@ jobs:
       - name: Check the committed files against the manifest
         run: python3 -I scripts/check-savers.py --check
 
-  # The Porchlight program and pictures committed in the tree are the ones assets/afterglow/apps.toml pins, and the folders it is installed
-  # in are numbered alike in reactos.dff.in and CMakeMacros.cmake. Standard library only.
+  # The Porchlight and Afterfetch programs and Porchlight's pictures committed in the tree are the ones assets/afterglow/apps.toml pins, and the folders
+  # Porchlight is installed in are numbered alike in reactos.dff.in and CMakeMacros.cmake. Standard library only.
   apps:
     name: Apps
     runs-on: ubuntu-24.04

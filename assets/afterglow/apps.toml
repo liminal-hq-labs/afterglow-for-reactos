@@ -1,9 +1,9 @@
-# The Afterglow welcome tour this tree ships from another Liminal HQ repository: its pinned source commit, the built program and its pictures.
+# The Liminal HQ programs this tree ships from other repositories: each one's pinned source commit, the built program and its pictures.
 #
 # (c) Copyright 2026 Liminal HQ, Scott Morris
 # SPDX-License-Identifier: Apache-2.0 OR MIT
 #
-# AGPORCH.EXE is built from liminal-hq-labs/afterglow-porchlight with `platforms/win32/build.sh --out OUT_DIR` (Rust 1.98.0,
+# Each `[source.NAME]` is one repository and each `[[file]]` names its `source`. AGPORCH.EXE is built from liminal-hq-labs/afterglow-porchlight with `platforms/win32/build.sh --out OUT_DIR` (Rust 1.98.0,
 # i586) and committed here, so the ReactOS build needs no Rust toolchain (SHELL-21, SHELL-118). `python3
 # scripts/check-apps.py --check` requires each committed file to match `sha256` and `bytes` below, to be named by the
 # CMakeLists.txt beside it, and (for the program) to carry its `title`. It does not rebuild: the source is pinned by `commit`
@@ -14,7 +14,7 @@
 # `dll/win32/syssetup/resources/thm*.bmp`, the files `scripts/sync-art.py` renders for Setup, so one render serves both and a
 # new pin of the themes repository changes the tour's pictures with it (SHELL-119).
 
-[source]
+[source.porchlight]
 repo = "liminal-hq-labs/afterglow-porchlight"
 commit = "75bb0765497700413e46c20589881c8ae9e91c74"
 # SHA-256 of the *uncompressed* tar GitHub serves for the commit (GitHub may recompress the .tar.gz).
@@ -23,6 +23,7 @@ script = "platforms/win32/build.sh"  # run in the extracted tar as `build.sh --o
 toolchain = "1.98.0"                 # rust-toolchain.toml of the pinned commit, with rust-src and llvm-tools
 
 [[file]]
+source = "porchlight"
 name = "AGPORCH.EXE"
 to = "base/applications/afterglow/porchlight/AGPORCH.EXE"
 title = "Welcome to Afterglow"  # the tour's own window title, in its embedded pages
@@ -34,6 +35,7 @@ module_licence = "Apache-2.0 OR MIT"  # the module is these files, with no React
 # The pointer-set pictures the tour's pointer page shows, drawn by the repository's `art/gen_pointer_previews.py` from this
 # tree's own arrow cursors (`ocr_normal.cur`, `afterglow-outline-arrow.cur`, `afterglow-large-arrow.cur`).
 [[file]]
+source = "porchlight"
 name = "afterglow-pointer-default.bmp"
 to = "base/applications/afterglow/porchlight/afterglow-pointer-default.bmp"
 sha256 = "f90932ddb72e3d1deb5882820165c483448ed99564c763989c947ad90792cc9d"
@@ -42,6 +44,7 @@ licence = "Apache-2.0 OR MIT"
 module_licence = "Apache-2.0 OR MIT"
 
 [[file]]
+source = "porchlight"
 name = "afterglow-pointer-large.bmp"
 to = "base/applications/afterglow/porchlight/afterglow-pointer-large.bmp"
 sha256 = "ba0f1ab636e162734751191bcb99caebd6235a7b1399c0521bad08b63070b6fa"
@@ -50,9 +53,31 @@ licence = "Apache-2.0 OR MIT"
 module_licence = "Apache-2.0 OR MIT"
 
 [[file]]
+source = "porchlight"
 name = "afterglow-pointer-outline.bmp"
 to = "base/applications/afterglow/porchlight/afterglow-pointer-outline.bmp"
 sha256 = "033cbbcaea7d24b62e16803132e0e3624f4b85f769315fcfbddf1c5b42708b42"
 bytes = 88074
 licence = "Apache-2.0 OR MIT"
 module_licence = "Apache-2.0 OR MIT"
+
+# afterfetch.exe is built from liminal-hq-labs/afterfetch with `platforms/win32/build.sh i586 --out OUT_DIR` (Rust 1.98.0), checked
+# there by `platforms/win32/check.sh i586` (PE structure, imports, a Pentium's instructions only, 24 KiB with no spare byte) and
+# reproduced by `scripts/repro-win32.sh i586` (byte-identical across three directories). It is committed here for the same
+# reason as the tour: the ReactOS build needs no Rust toolchain (SHELL-126). The pin is a commit on that repository's `main`.
+[source.afterfetch]
+repo = "liminal-hq-labs/afterfetch"
+commit = "5cca3570b46f7c91340bed282f72652df7b17cf2"
+tar_sha256 = "d8534dfc85196bea95a99e047f8c5eaa901000570bcb05e937aa8db802e937e2"
+script = "platforms/win32/build.sh"  # run in the extracted tar as `build.sh i586 --out OUT_DIR`
+toolchain = "1.98.0"                 # rust-toolchain.toml of the pinned commit, with rust-src and llvm-tools
+
+[[file]]
+source = "afterfetch"
+name = "afterfetch.exe"
+to = "base/applications/afterglow/afterfetch/afterfetch.exe"
+title = "afterfetch: system information with an Afterglow sun"  # the program's own usage line
+sha256 = "0d76a501221493eedca604ca1531992ebc598abcbdeb60b850ba41897e4eda3f"
+bytes = 24576
+licence = "Apache-2.0 OR MIT"
+module_licence = "Apache-2.0 OR MIT"  # the module is this file and four batch shims of ours, with no ReactOS code in it
