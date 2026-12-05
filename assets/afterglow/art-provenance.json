@@ -7857,14 +7857,6 @@
       "module_licence": "GPL-2.0-or-later"
     },
     {
-      "path": "ntoskrnl/inbv/resources/progress.bmp",
-      "from": "desktop/boot/afterglow-progress-rle4.bmp",
-      "sha256": "704587bc9dfd943ab3a3b7f83addd1bcfae7109ca5bde67fee0a716c27de5b36",
-      "upstream_sha256": "3a8f33c8012f39befacb102928eaf364f98ef5d84539535aaf17479ec3691d82",
-      "licence": "Apache-2.0 OR MIT",
-      "module_licence": "GPL-2.0-or-later"
-    },
-    {
       "path": "ntoskrnl/inbv/resources/shutdown.bmp",
       "from": "desktop/boot/afterglow-shutdown-rle4.bmp",
       "sha256": "6caf60c7d053ed5c3543907fa8854b45ad4aa7ae61a6e4c755ca80b169594738",

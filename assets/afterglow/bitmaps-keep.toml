@@ -517,6 +517,10 @@ file = "ntoskrnl/inbv/resources/hserver.bmp"
 reason = "legacy"  # the text-mode screen of the Live and Setup entries draws it (they run as a server product), with the ReactOS wordmark; the art repository has no Afterglow server header
 
 [[keep]]
+file = "ntoskrnl/inbv/resources/progress.bmp"
+reason = "owner-kept"  # owner prefers the flat bar over the pill frame (2026-12-05)
+
+[[keep]]
 file = "win32ss/user/imm32/res/1033_Bitmap_100.bmp"
 reason = "legacy"  # IME soft keyboard keys; shown only with an IME
 
