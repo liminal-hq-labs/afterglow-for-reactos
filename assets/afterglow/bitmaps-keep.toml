@@ -232,16 +232,6 @@ file = "base/system/logonui/res/126.bmp"
 reason = "unused"  # logonui is built but msgina draws the logon
 
 [[keep]]
-file = "dll/cpl/appwiz/resources/shortcut.bmp"
-reason = "sweep"
-package = "B"  # art ready at the pin
-
-[[keep]]
-file = "dll/cpl/appwiz/resources/watermark.bmp"
-reason = "sweep"
-package = "B"  # art ready at the pin
-
-[[keep]]
 file = "dll/cpl/desk/resources/monitor.bmp"
 reason = "sweep"
 package = "B"  # art ready at the pin
