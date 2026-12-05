@@ -11,9 +11,9 @@
 
 [source]
 repo = "liminal-hq/afterglow-themes"
-commit = "e87157bfa56d8283baca9d34903506257d372501"
+commit = "51d0178a1b83461fe3b57d59c487256b086756d7"
 # SHA-256 of the *uncompressed* tar GitHub serves for the commit (GitHub may recompress the .tar.gz).
-tar_sha256 = "ae39824e6ffa0489b933f264b6ac27daa302f6de591a1f73eccc44b5df6cb79a"
+tar_sha256 = "8cbf74ffcb7ecb28e49f233d45d61ac5be3045a5fe0803cbcbfec29e60c9bc0b"
 
 [[file]]
 from = "desktop/boot/afterglow-logo-rle4.bmp"    # <art folder>/<render output>; the folder holds render.py and SHA256SUMS
