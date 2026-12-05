@@ -246,6 +246,9 @@ jobs:
       - name: Check icon coverage and budget
         run: python3 -I scripts/check-icons.py --budget
 
+      - name: Check bitmap coverage and budget
+        run: python3 -I scripts/check-bitmaps.py --budget
+
       - name: Re-render and compare
         run: '"${RUNNER_TEMP}/art/bin/python" scripts/sync-art.py --check'
 

@@ -49,8 +49,10 @@ def load(root, name, required=True):
 		raise SystemExit(2)
 
 
-def check_coverage(slots, rows, keep, strict):
-	"""(problems, per-file state): every built file has a row or a keep entry, and no entry is stale or malformed."""
+def check_coverage(slots, rows, keep, strict, keep_name=KEEP, reasons=REASONS, sweep_field="wave", what="an icon file of any ICON line"):
+	"""(problems, per-file state): every built file has a row or a keep entry, and no entry is stale or malformed.
+
+	`keep_name`, `reasons`, `sweep_field` and `what` let scripts/check-bitmaps.py use the same rules for its own keep list."""
 	problems = []
 	files = {}
 	for slot in slots:
@@ -63,21 +65,21 @@ def check_coverage(slots, rows, keep, strict):
 		file = entry.get("file")
 		reason = entry.get("reason")
 		if file in entries:
-			problems.append(f"{KEEP}: {file} is listed twice")
+			problems.append(f"{keep_name}: {file} is listed twice")
 		entries[file] = entry
-		if reason not in REASONS:
-			problems.append(f"{KEEP}: {file}: reason {reason!r} is not one of {', '.join(REASONS)}")
-		if reason == "sweep" and not entry.get("wave"):
-			problems.append(f"{KEEP}: {file}: a `sweep` entry needs a `wave`")
+		if reason not in reasons:
+			problems.append(f"{keep_name}: {file}: reason {reason!r} is not one of {', '.join(reasons)}")
+		if reason == "sweep" and not entry.get(sweep_field):
+			problems.append(f"{keep_name}: {file}: a `sweep` entry needs a `{sweep_field}`")
 		if reason == "sweep" and strict:
-			problems.append(f"{KEEP}: {file}: still `sweep` (wave {entry.get('wave')}); the sweep is closed")
+			problems.append(f"{keep_name}: {file}: still `sweep` ({sweep_field} {entry.get(sweep_field)}); the sweep is closed")
 		if file in rows:
-			problems.append(f"{KEEP}: {file} has a row in {MANIFEST}; delete its entry")
+			problems.append(f"{keep_name}: {file} has a row in {MANIFEST}; delete its entry")
 		if file not in files:
-			problems.append(f"{KEEP}: {file} is not an icon file of any ICON line in the tree")
+			problems.append(f"{keep_name}: {file} is not {what} in the tree")
 	for file, group in sorted(files.items()):
 		if any(slot["built"] for slot in group) and file not in rows and file not in entries:
-			problems.append(f"{file} ({group[0]['rc']} {group[0]['ident']}) has no row in {MANIFEST} and no entry in {KEEP}")
+			problems.append(f"{file} ({group[0]['rc']} {group[0]['ident']}) has no row in {MANIFEST} and no entry in {keep_name}")
 	return problems, files
 
 
@@ -113,8 +115,8 @@ def check_budget(root, manifest_rows, files):
 	modules = {}
 	total_old = total_new = 0
 	for row in manifest_rows:
-		if "upstream_bytes" not in row:
-			continue
+		if "upstream_bytes" not in row or not row["to"].lower().endswith(".ico"):
+			continue  # a generated bitmap row is checked by scripts/check-bitmaps.py
 		target = root / row["to"]
 		if not target.is_file():
 			problems.append(f"{row['to']} is missing")

@@ -97,10 +97,14 @@
 "dll/shellext/shellbtrfs" = "LGPL-2.1-or-later"
 "dll/shellext/stobject" = "GPL-2.0-or-later"
 "dll/shellext/zipfldr" = "GPL-2.0-or-later"
+"dll/win32/aclui" = "LGPL-2.1-or-later"  # the sources carry Wine-style LGPL 2.1 or later text
 "dll/win32/batt" = "GPL-2.0-or-later"
+"dll/win32/browseui" = "LGPL-2.1-or-later"  # most files say LGPL-2.1-or-later; a few say GPL-2.0-or-later or LGPL-2.0-or-later
 "dll/win32/bthci" = "GPL-2.0-or-later"
 "dll/win32/comctl32" = "LGPL-2.1-or-later"
 "dll/win32/comdlg32" = "LGPL-2.1-or-later"
+"dll/win32/credui" = "LGPL-2.1-or-later"
+"dll/win32/cryptui" = "LGPL-2.1-or-later"
 "dll/win32/devmgr" = "GPL-2.0-or-later"
 "dll/win32/hhctrl.ocx" = "LGPL-2.1-or-later"
 "dll/win32/ieframe" = "LGPL-2.1-or-later"
@@ -111,6 +115,7 @@
 "dll/win32/msxml3" = "LGPL-2.1-or-later"
 "dll/win32/netcfgx" = "GPL-2.0-or-later"
 "dll/win32/netid" = "GPL-2.0-or-later"
+"dll/win32/newdev" = "LGPL-2.1-or-later"
 "dll/win32/rasdlg" = "LGPL-2.1-or-later"  # rasdlg.c is Wine's LGPL-2.1-or-later
 "dll/win32/setupapi" = "LGPL-2.1-or-later"
 "dll/win32/shell32" = "LGPL-2.1-or-later"

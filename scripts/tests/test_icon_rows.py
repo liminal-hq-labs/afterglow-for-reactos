@@ -293,6 +293,16 @@ class Check(unittest.TestCase):
 		problems, _ = checker.check_budget(self.root, [{"to": "dll/win32/foo/res/alpha.ico", "upstream_bytes": 1000}], files)
 		self.assertFalse(any("dll/win32/foo: icon bytes grew" in problem for problem in problems))
 
+	def test_the_icon_budget_leaves_bitmap_rows_to_check_bitmaps(self):
+		art = self.root / "dll/win32/foo/res/alpha.ico"
+		art.write_bytes(b"x" * 1040)
+		(self.root / "dll/win32/foo/res/panel.bmp").write_bytes(b"x" * 300000)
+		files = {slot["file"]: [slot] for slot in self.slots if slot["file"]}
+		manifest_rows = [{"to": "dll/win32/foo/res/alpha.ico", "upstream_bytes": 1000}, {"to": "dll/win32/foo/res/panel.bmp", "upstream_bytes": 1000}]
+		problems, lines = checker.check_budget(self.root, manifest_rows, files)
+		self.assertEqual(problems, [])
+		self.assertIn("| 1 | 1000 | 1040 |", lines[-1])
+
 	def test_the_budget_passes_inside_the_limits(self):
 		art = self.root / "dll/win32/foo/res/alpha.ico"
 		art.write_bytes(b"x" * 1040)
