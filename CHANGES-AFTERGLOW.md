@@ -207,3 +207,6 @@ Add a row in the same commit as any change to a ReactOS file.
 | `win32ss/gdi/ntgdi/stockobj.c` | The built-in `COLOR_BACKGROUND` is Dusk, a fallback for a hive with no `Background` value (SHELL-98) | 2026-12-04 |
 | `dll/win32/uxtheme/nonclient.c` | `DrawClassicFrame` draws the bottom and right sides of a `WS_BORDER` frame as positive rectangles instead of `PatBlt` calls with a negative size, so a tooltip has a full frame; a dated notice is added (SHELL-85) | 2026-12-04 |
 | `base/applications/rapps/loaddlg.cpp` | The download bar's text colours follow the window text, so it reads on the orange fill and the white trough (SHELL-104) | 2026-12-05 |
+| `sdk/lib/3rdparty/freetype/include/freetype/config/ftoption.h` | `FT_CONFIG_OPTION_SUBPIXEL_RENDERING` is left off, so LCD glyphs use FreeType's Harmony (SHELL-105) | 2026-12-05 |
+| `win32ss/gdi/ntgdi/freetype.c` | `IntGetGlyphRenderMode`, the LCD glyph mask in `IntExtTextOutW` and the widening of embedded bitmaps in `IntGetBitmapGlyphWithCache` for ClearType text (SHELL-106, SHELL-107, SHELL-110) | 2026-12-05 |
+| `win32ss/gdi/eng/bitblt.c` | `LcdBltMask`, the per-channel blend with orientation and contrast, and its dispatch in `EngMaskBitBlt` (SHELL-107, SHELL-108) | 2026-12-05 |

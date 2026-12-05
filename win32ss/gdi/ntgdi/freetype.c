@@ -2648,6 +2648,30 @@ IntGetDrawRenderMode(LOGFONTW *plf)
     return IntGetFontRenderMode(plf);
 }
 
+/* Modified 2026-12-05 for Afterglow for ReactOS (Liminal HQ): text is drawn with LCD (subpixel) glyphs when the smoothing type
+ * is ClearType and the glyph can be blended per channel: an identity transform and a destination of 16 bits or more (SHELL-106).
+ * Everything else, and every font that asks for ANTIALIASED_QUALITY, keeps the greyscale mode IntGetFontRenderMode chose.
+ * The load target does not depend on LCD, so advances and extents are the same in both. */
+static FT_Render_Mode FASTCALL
+IntGetGlyphRenderMode(LOGFONTW *plf, ULONG iBitmapFormat, BOOL bIdentity)
+{
+    FT_Render_Mode Mode = IntGetDrawRenderMode(plf);
+
+    if (Mode != FT_RENDER_MODE_NORMAL || !bIdentity ||
+        plf->lfQuality == ANTIALIASED_QUALITY ||
+        gspv.uiFontSmoothingType != FE_FONTSMOOTHINGCLEARTYPE)
+        return Mode;
+
+    switch (iBitmapFormat)
+    {
+        case BMF_16BPP:
+        case BMF_24BPP:
+        case BMF_32BPP:
+            return FT_RENDER_MODE_LCD;
+    }
+    return Mode;
+}
+
 static FT_Int FASTCALL
 IntGetLoadTarget(LOGFONTW *plf)
 {
@@ -3799,6 +3823,51 @@ IntGetBitmapGlyphWithCache(
         FT_Bitmap_Done(GlyphSlot->library, &AlignedBitmap);
         FT_Done_Glyph((FT_Glyph)BitmapGlyph);
         return NULL;
+    }
+
+    /* Modified 2026-12-05 for Afterglow for ReactOS (Liminal HQ): an LCD request that comes back as an ordinary bitmap
+     * (a font's embedded bitmap, such as Marlett's, is never re-rendered) is widened to three equal samples a pixel, so
+     * that every cached LCD glyph has the layout IntExtTextOutW expects (SHELL-106). */
+    if (Cache->Hashed.Aspect.RenderMode == FT_RENDER_MODE_LCD &&
+        BitmapGlyph->bitmap.pixel_mode != FT_PIXEL_MODE_LCD && AlignedBitmap.width != 0 && AlignedBitmap.rows != 0)
+    {
+        FT_Bitmap Wide, Triple;
+        PBYTE pbTemp, pbDst;
+        const BYTE *pbSrc;
+        UINT x, y, cbWide = AlignedBitmap.width * 3;
+
+        pbTemp = ExAllocatePoolWithTag(PagedPool, cbWide * AlignedBitmap.rows, TAG_FONT);
+        if (!pbTemp)
+        {
+            ExFreePoolWithTag(NewEntry, TAG_FONT);
+            FT_Bitmap_Done(GlyphSlot->library, &AlignedBitmap);
+            FT_Done_Glyph((FT_Glyph)BitmapGlyph);
+            return NULL;
+        }
+        for (y = 0; y < AlignedBitmap.rows; y++)
+        {
+            pbSrc = AlignedBitmap.buffer + y * AlignedBitmap.pitch;
+            pbDst = pbTemp + y * cbWide;
+            for (x = 0; x < AlignedBitmap.width; x++, pbDst += 3)
+                pbDst[0] = pbDst[1] = pbDst[2] = pbSrc[x];
+        }
+        Wide = AlignedBitmap;
+        Wide.width = cbWide;
+        Wide.pitch = cbWide;
+        Wide.buffer = pbTemp;
+        FT_Bitmap_New(&Triple);
+        error = FT_Bitmap_Convert_ReactOS_Hack(GlyphSlot->library, &Wide, &Triple, 4, TRUE);
+        ExFreePoolWithTag(pbTemp, TAG_FONT);
+        if (error)
+        {
+            ExFreePoolWithTag(NewEntry, TAG_FONT);
+            FT_Bitmap_Done(GlyphSlot->library, &Triple);
+            FT_Bitmap_Done(GlyphSlot->library, &AlignedBitmap);
+            FT_Done_Glyph((FT_Glyph)BitmapGlyph);
+            return NULL;
+        }
+        FT_Bitmap_Done(GlyphSlot->library, &AlignedBitmap);
+        AlignedBitmap = Triple;
     }
 
     FT_Bitmap_Done(GlyphSlot->library, &BitmapGlyph->bitmap);
@@ -6778,7 +6847,7 @@ IntExtTextOutW(
     BOOL use_kerning, bResult, DoBreak;
     FONT_CACHE_ENTRY Cache;
     FT_Matrix mat;
-    BOOL bNoTransform;
+    BOOL bNoTransform, bLcd;
     DWORD ch0, ch1;
     const DWORD del = 0x7f, nbsp = 0xa0; // DEL is ASCII DELETE and nbsp is a non-breaking space
     FONTLINK_CHAIN Chain;
@@ -6916,6 +6985,16 @@ IntExtTextOutW(
     bNoTransform = ((mat.xy == 0) && (mat.yx == 0) &&
                     (mat.xx == (1 << 16)) && (mat.yy == (1 << 16)));
 
+    /* Modified 2026-12-05 for Afterglow for ReactOS (Liminal HQ): ClearType text (SHELL-106) */
+    Cache.Hashed.Aspect.RenderMode =
+        (BYTE)IntGetGlyphRenderMode(plf, psoDest->iBitmapFormat,
+                                    (Cache.Hashed.matTransform.xx == (1 << 16)) &&
+                                    (Cache.Hashed.matTransform.yy == (1 << 16)) &&
+                                    (Cache.Hashed.matTransform.xy == 0) &&
+                                    (Cache.Hashed.matTransform.yx == 0));
+    Cache.Hashed.Aspect.Hinting = IntGetHintingKey((FT_Render_Mode)Cache.Hashed.Aspect.RenderMode);
+    bLcd = (Cache.Hashed.Aspect.RenderMode == FT_RENDER_MODE_LCD);
+
     /* Calculate the ascent point and the descent point */
     vecAscent64.x = 0;
     vecAscent64.y = (FontGDI->tmAscent << 6);
@@ -7045,7 +7124,8 @@ IntExtTextOutW(
         DPRINT("X64, Y64: %I64d, %I64d\n", X64, Y64);
         DPRINT("Advance: %d, %d\n", realglyph->root.advance.x, realglyph->root.advance.y);
 
-        glyphSize.cx = realglyph->bitmap.width;
+        /* An LCD bitmap has three samples (red, green, blue) for each pixel */
+        glyphSize.cx = bLcd ? (realglyph->bitmap.width / 3) : realglyph->bitmap.width;
         glyphSize.cy = realglyph->bitmap.rows;
 
         /* Do chars > space & not DEL & not nbsp have a glyphSize.cx of zero? */
@@ -7068,7 +7148,7 @@ IntExtTextOutW(
             realglyph->left = 0;
         }
 
-        MaskRect.right = realglyph->bitmap.width;
+        MaskRect.right = glyphSize.cx;
         MaskRect.bottom = realglyph->bitmap.rows;
 
         DestRect.left   = ((X64 + 32) >> 6) + realglyph->left;
@@ -7084,8 +7164,9 @@ IntExtTextOutW(
              * glyph size. Then use memset with 0 to clear it and sourcerect to
              * limit the work of the transbitblt.
              */
+            /* An LCD glyph is a 24 bpp mask whose three bytes are the samples of one pixel */
             hbmGlyph = EngCreateBitmap(glyphSize, realglyph->bitmap.pitch,
-                                       BMF_8BPP, BMF_TOPDOWN,
+                                       bLcd ? BMF_24BPP : BMF_8BPP, BMF_TOPDOWN,
                                        realglyph->bitmap.buffer);
             if (!hbmGlyph)
             {
