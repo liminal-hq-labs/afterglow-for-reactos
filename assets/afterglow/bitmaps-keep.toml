@@ -584,21 +584,6 @@ reason = "sweep"
 package = "G"  # small and legacy art
 
 [[keep]]
-file = "dll/win32/hhctrl.ocx/res/hhtoolbar.bmp"
-reason = "sweep"
-package = "B"  # art ready at the pin
-
-[[keep]]
-file = "dll/win32/hhctrl.ocx/res/hhtreeview.bmp"
-reason = "sweep"
-package = "B"  # art ready at the pin
-
-[[keep]]
-file = "dll/win32/ieframe/resources/ietoolbar.bmp"
-reason = "sweep"
-package = "B"  # art ready at the pin
-
-[[keep]]
 file = "dll/win32/msi/instabsent.bmp"
 reason = "sweep"
 package = "G"  # small and legacy art

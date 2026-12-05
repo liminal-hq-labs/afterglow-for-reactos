@@ -7518,6 +7518,30 @@ licence = "Apache-2.0 OR MIT"
 module_licence = "GPL-2.0-or-later"
 
 [[file]]
+from = "desktop/icons/bmp/hh-toolbar.bmp"
+to = "dll/win32/hhctrl.ocx/res/hhtoolbar.bmp"  # hhctrl.ocx 1000
+upstream_sha256 = "48d56cba36eae6be3185818ad4ea5791ac773ae8145d55bb1810a93d34238635"
+upstream_bytes = 13946
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/icons/bmp/hh-tree.bmp"
+to = "dll/win32/hhctrl.ocx/res/hhtreeview.bmp"  # hhctrl.ocx 1001
+upstream_sha256 = "3c70ce1732ca0e55fe42d7d82c1a1b70a19253b9b7c84219f183e02b90d130e6"
+upstream_bytes = 3194
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/icons/bmp/ie-toolbar.bmp"
+to = "dll/win32/ieframe/resources/ietoolbar.bmp"  # ieframe.dll 1400
+upstream_sha256 = "63906f1ce16c7cbb058eea63679ca2ac083cc82a63e76370f22fdf0c9ab17a87"
+upstream_bytes = 24698
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
 from = "desktop/icons/bmp/wizhead-newdev.bmp"
 to = "dll/win32/newdev/resources/header.bmp"  # newdev.dll 101
 upstream_sha256 = "03c781a46b7e9bfd5abb047c693102e81a227017c229cf29e07f1a3b43295a6e"

@@ -3633,6 +3633,30 @@
       "module_licence": "LGPL-2.1-or-later"
     },
     {
+      "path": "dll/win32/hhctrl.ocx/res/hhtoolbar.bmp",
+      "from": "desktop/icons/bmp/hh-toolbar.bmp",
+      "sha256": "f7ea27154f9708a48ae59736c5585f671db8e9054f367c57c16a6efdaea81ab7",
+      "upstream_sha256": "48d56cba36eae6be3185818ad4ea5791ac773ae8145d55bb1810a93d34238635",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "LGPL-2.1-or-later"
+    },
+    {
+      "path": "dll/win32/hhctrl.ocx/res/hhtreeview.bmp",
+      "from": "desktop/icons/bmp/hh-tree.bmp",
+      "sha256": "c43ba5d7f28d9d587b3ae618b70be30e2ee8e2bed5c7cee7facf8f2ee22509c8",
+      "upstream_sha256": "3c70ce1732ca0e55fe42d7d82c1a1b70a19253b9b7c84219f183e02b90d130e6",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "LGPL-2.1-or-later"
+    },
+    {
+      "path": "dll/win32/ieframe/resources/ietoolbar.bmp",
+      "from": "desktop/icons/bmp/ie-toolbar.bmp",
+      "sha256": "2a96311482f0e088c012b4580ff566e732e6cf905ba2e15295e80d1d412f9676",
+      "upstream_sha256": "63906f1ce16c7cbb058eea63679ca2ac083cc82a63e76370f22fdf0c9ab17a87",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "LGPL-2.1-or-later"
+    },
+    {
       "path": "dll/win32/ieframe/resources/pages.ico",
       "from": "desktop/icons/ico/html.ico",
       "sha256": "43cd9a70496e753312f04ce87f086a6f96d599627a912028ecff2f40ced61408",
