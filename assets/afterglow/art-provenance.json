@@ -3,9 +3,9 @@
   "note": "Generated; do not edit. Each file below is Afterglow art rendered from the masters at this commit and committed over the ReactOS file at path.",
   "source": {
     "repo": "liminal-hq/afterglow-themes",
-    "commit": "b69e6c8fe2c756de775c9f7742caa13910a43f50",
-    "tar_sha256": "20ff64bd1de474e465a6489b5322f71cdd3bde667be9a468c5263fb24d332853",
-    "url": "https://codeload.github.com/liminal-hq/afterglow-themes/tar.gz/b69e6c8fe2c756de775c9f7742caa13910a43f50"
+    "commit": "586583df75241114bdbbbbe13d167dba1eb60a7b",
+    "tar_sha256": "166c604e6dc866ba63eb337b3e96e310f4c9c99c5e8216252a44fb8f04ecf636",
+    "url": "https://codeload.github.com/liminal-hq/afterglow-themes/tar.gz/586583df75241114bdbbbbe13d167dba1eb60a7b"
   },
   "files": [
     {
@@ -7809,6 +7809,14 @@
       "module_licence": "GPL-2.0-or-later"
     },
     {
+      "path": "ntoskrnl/inbv/resources/fserver.bmp",
+      "from": "desktop/boot/afterglow-fserver-rle4.bmp",
+      "sha256": "6e10257badf2801a788df429a9bdf2cdcf081aaa8779f17573bb1c5488b2dfae",
+      "upstream_sha256": "686054cbbfab01bc340dca059164cec19d6c1546f27cef071dafb3a95c1d46fa",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
       "path": "ntoskrnl/inbv/resources/fwksta.bmp",
       "from": "desktop/boot/afterglow-footer-rle4.bmp",
       "sha256": "d2d03e489fa3c10fc1475e15044ae15d42a918f8279fd7a0e4943c66a6c51c33",
@@ -7821,6 +7829,14 @@
       "from": "desktop/boot/afterglow-hibernate-rle4.bmp",
       "sha256": "d1056ba3f28161bca0cf8fd3e4b7572e6bcc1123b2eb231bb89d48c888a82fce",
       "upstream_sha256": "3c48ef5531e59af89073bc9b680e1e0b3bcba7c9853b944831a41922955a63e6",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
+      "path": "ntoskrnl/inbv/resources/hserver.bmp",
+      "from": "desktop/boot/afterglow-hserver-rle4.bmp",
+      "sha256": "73b182fb038e2a43ade9bc348e7d070930b4905519ff834f40cabbeca9248a25",
+      "upstream_sha256": "1282382ad3e6bc0295b66319311f2361cd161f14850bec277586f28f49a7bbd2",
       "licence": "Apache-2.0 OR MIT",
       "module_licence": "GPL-2.0-or-later"
     },

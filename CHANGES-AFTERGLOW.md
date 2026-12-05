@@ -260,3 +260,4 @@ Add a row in the same commit as any change to a ReactOS file.
 | `dll/win32/shell32/res/avis/160+161+167+168.avi`, `164+169.avi` | Replaced with Afterglow's 272 x 60 file copy and delete animations (ART-53, ART-54) | 2026-12-05 |
 | `base/applications/mstsc/res/header.bmp` | Replaced with Afterglow's Remote Desktop Connection header (ART-53) | 2026-12-05 |
 | `base/applications/games/winmine/rc/*.bmp`, `mplay32/resources/*.bmp`, `mspaint/img/*.bmp`, `sndrec32/resources/*.bmp`, `wordpad/res/*.bmp`, `dll/win32/browseui/res/214.bmp` to `217.bmp` | Replaced with Afterglow's board and toolbar art at the stock sizes (ART-53) | 2026-12-05 |
+| `ntoskrnl/inbv/resources/hserver.bmp`, `fserver.bmp` | Replaced with Afterglow's server text-mode header and footer at the stock sizes, in the logo's palette (ART-58, ART-59) | 2026-12-05 |
