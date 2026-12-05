@@ -75,15 +75,16 @@ License, version 2.0 or the MIT licence, at your option. Art that is part of
 a ReactOS module is also under that module's licence. A change to a ReactOS
 file takes that file's licence. Each file's own header says which applies.
 
-One program on this disc is not part of ReactOS and is not under the GNU
-General Public License. The logon screen saver, AGLOGON.SCR in the system32
-folder, is Liminal HQ's own program, licensed under either the Apache License,
-version 2.0 or the MIT licence, at your option. Its source is at
+Six programs on this disc are not part of ReactOS and are not under the GNU
+General Public License: the Afterglow screen savers, AGCOLLCT.SCR, AGCRACK.SCR,
+AGINK.SCR, AGLOGON.SCR (the logon screen saver), AGMAZE.SCR and AGTWILIT.SCR in the system32 folder. They are Liminal HQ's own programs,
+licensed under either the Apache License,
+version 2.0 or the MIT licence, at your option. Their source is at
 https://github.com/liminal-hq-labs/afterglow-savers, built from commit
-c4d8a1fe0b6c0a82b0a80e385cab996c0e248fe0, and it is written in Rust. The
-parts of the Rust runtime in it (core, alloc and compiler_builtins) are the
-Rust project's, under the same two licences. It contains no ReactOS code.
-The written offer in section 5 covers it.
+c4d8a1fe0b6c0a82b0a80e385cab996c0e248fe0, and they are written in Rust. The
+parts of the Rust runtime in them (core, alloc and compiler_builtins) are the
+Rust project's, under the same two licences. They contain no ReactOS code.
+The written offer in section 5 covers them.
 
 Three files on this disc come from outside the ReactOS tree and are not
 changed: Wine Gecko 2.40 (the web page engine), WineVDM (which runs 16-bit
@@ -113,7 +114,7 @@ GNU Lesser General Public License. Ask in the repository's issue tracker
 for at least three years from the date you received the disc, and any
 charge will be no more than the cost of physically providing the copy.
 
-The offer also covers the source of AGLOGON.SCR, Wine Gecko and WineVDM, which
+The offer also covers the source of the Afterglow screen savers, Wine Gecko and WineVDM, which
 are at the addresses in section 4.
 
 To build it yourself, follow the INSTALL file and the building section of

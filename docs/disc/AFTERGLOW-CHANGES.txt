@@ -30,8 +30,11 @@ What looks different
  * The mouse pointers and the message box icons are Afterglow's.
  * The desktop has the Afterglow dusk wallpaper, and the desktop,
    selection and command prompt colours match it.
- * The 3D Text screen saver says "Afterglow". On an installed system the
-   logon screen has Afterglow's own screen saver after 10 minutes idle.
+ * The screen savers are Afterglow's own: Collection, Cracktro, Ink, Logon,
+   Maze and Twilight. They replace ReactOS's 3D Text and
+   Logon savers, which are not on this disc. The screen saver is off until
+   you choose one in Display Properties. On an installed system the logon
+   screen has Afterglow Logon after 10 minutes idle.
  * The sounds are Afterglow's own sound scheme, 16 short sounds written
    for it.
 
