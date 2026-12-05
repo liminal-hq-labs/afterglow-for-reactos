@@ -1,3 +1,5 @@
+# Afterglow for ReactOS: changed by Liminal HQ, 2026-12-05. The Afterglow welcome tour (SHELL-118).
+add_subdirectory(afterglow)
 
 add_subdirectory(atactl)
 add_subdirectory(cacls)

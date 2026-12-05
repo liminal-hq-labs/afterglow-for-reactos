@@ -316,6 +316,7 @@ InstallStartMenuItems(
 {
     HINF hShortcutsInf1 = INVALID_HANDLE_VALUE;
     HINF hShortcutsInf2 = INVALID_HANDLE_VALUE;
+    HINF hShortcutsInf3 = INVALID_HANDLE_VALUE;
     LONG Steps = 0;
     DWORD LastError = 0;
     REGISTRATIONNOTIFY Notify;
@@ -337,9 +338,17 @@ InstallStartMenuItems(
                                        INF_STYLE_WIN4,
                                        NULL);
 
+    /* Afterglow for ReactOS (Liminal HQ, 2026-12-05): the Start menu entries of the Afterglow programs, when the disc has them (SHELL-120) */
+    hShortcutsInf3 = SetupOpenInfFileW(L"afterglow_shortcuts.inf",
+                                       NULL,
+                                       INF_STYLE_WIN4,
+                                       NULL);
+
     Steps = CountShortcuts(hShortcutsInf1, L"ShortcutFolders");
     if (hShortcutsInf2 != INVALID_HANDLE_VALUE)
         Steps += CountShortcuts(hShortcutsInf2, L"ShortcutFolders");
+    if (hShortcutsInf3 != INVALID_HANDLE_VALUE)
+        Steps += CountShortcuts(hShortcutsInf3, L"ShortcutFolders");
 
     SendMessage(pItemsData->hwndDlg, PM_ITEM_START, 1, (LPARAM)Steps);
 
@@ -358,7 +367,19 @@ InstallStartMenuItems(
         }
     }
 
+    if (hShortcutsInf3 != INVALID_HANDLE_VALUE)
+    {
+        if (!CreateShortcuts(pItemsData, &Notify, hShortcutsInf3, L"ShortcutFolders"))
+        {
+            DPRINT1("CreateShortcuts(afterglow) failed");
+            goto done;
+        }
+    }
+
 done:
+    if (hShortcutsInf3 != INVALID_HANDLE_VALUE)
+        SetupCloseInfFile(hShortcutsInf3);
+
     if (hShortcutsInf2 != INVALID_HANDLE_VALUE)
         SetupCloseInfFile(hShortcutsInf2);
 

@@ -1,0 +1,14 @@
+; Porchlight, the Afterglow welcome tour, starts at each logon (SHELL-121, WLC-8).
+;
+; (c) Copyright 2026 Liminal HQ, Scott Morris
+; SPDX-License-Identifier: Apache-2.0 OR MIT
+;
+; This is the first logon's Run value. It goes in the default user's hive with the other Run values, so every new user
+; has it. The program's own "Show this at startup" box deletes it for that person. AGPORCH.EXE exits at once on
+; /startup on the live disc and when HKLM\Software\Liminal HQ\Afterglow Porchlight "Autostart" is 0.
+
+[Version]
+Signature = "$Windows NT$"
+
+[AddReg]
+HKCU,"SOFTWARE\Microsoft\Windows\CurrentVersion\Run","AfterglowPorchlight",0x00020000,"""%SystemDrive%\Program Files\Afterglow\Porchlight\AGPORCH.EXE"" /startup"

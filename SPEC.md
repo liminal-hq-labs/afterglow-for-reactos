@@ -93,6 +93,16 @@ The saver for it is `AGLOGON.SCR`, "Afterglow Logon": a separate Liminal HQ prog
 - `README-AFTERGLOW.txt` names the program, its licence, its source repository and the pinned commit, and the written offer covers it (SHELL-24).
 - Display Properties > Screensaver sizes its preview window to the monitor as drawn: `GetPreviewScreenRect` in `dll/cpl/desk/screensaver.c` scales the monitor bitmap's screen rectangle (`MONITOR_*`) by the preview control's size over the bitmap's size, so any saver's `/p` fills the little monitor's screen at any dialog font and at any size of the bitmap (SHELL-117).
 
+### Welcome tour
+
+Afterglow's welcome tour is Porchlight, `AGPORCH.EXE`, window title "Welcome to Afterglow": a short paged tour of what changed and where the settings are, written and built in [liminal-hq-labs/afterglow-porchlight](https://github.com/liminal-hq-labs/afterglow-porchlight) and committed here as a built file, pinned by source commit in `assets/afterglow/apps.toml` (SHELL-118, see [docs/apps.md](docs/apps.md)). `Apache-2.0 OR MIT`, with no ReactOS code in it.
+
+- **Where.** On an installed system the program is in `\Program Files\Afterglow\Porchlight` and its thirteen pictures in `images` under it; the live disc has the same folders under its root (SHELL-120). Setup copies files to a directory that starts with `\` from the root of the installation partition. The ten palette previews are the files Setup's Appearance page shows, copied under the tour's names (SHELL-119).
+- **Start menu.** "Welcome to Afterglow" is in the Programs folder, from `afterglow_shortcuts.inf`, which Setup reads when it is on the disc. It always opens the tour. The live disc's Start menu has the same entry as a prebuilt link.
+- **First logon.** The default user's `Run` key has `AfterglowPorchlight` (`"%SystemDrive%\Program Files\Afterglow\Porchlight\AGPORCH.EXE" /startup`), so each new user sees the tour at the first logon, and at every logon until they untick "Show this at startup", which deletes the value for them (SHELL-121). With `/startup` the program shows nothing on the live disc (`MiniNT`), in safe mode, or when `HKLM\Software\Liminal HQ\Afterglow Porchlight` `Autostart` is `0`.
+- **Switch.** `AFTERGLOW_PORCHLIGHT` = `autostart` (default), `menu` (no `Run` value) or `off` (nothing on the disc) (SHELL-122).
+- A remix's `pages*.toml`, `settings.toml` and pictures go in the program's folder; the program reads them there before its own.
+
 ### Licences on the disc
 
 The boot CD carries the licence and credit texts and an Afterglow readme (REL-10 to REL-13). `LICENSES\` at the disc root holds ReactOS's `COPYING`, `COPYING.LIB`, `COPYING3`, `COPYING3.LIB`, `COPYING.ARM` and `CREDITS`, the third-party list as `THIRD-PARTY.txt`, and Liminal HQ's `LICENSE-APACHE` and `LICENSE-MIT`. `README-AFTERGLOW.txt` and `AFTERGLOW-CHANGES.txt`, a plain-language list of what Afterglow changes (REL-29), sit at the disc root next to ReactOS's `readme.txt` and carries the line "Afterglow additions (C) 2026 Liminal HQ" after a credit to the ReactOS Team (REL-25). The same files are installed in the Windows folder. The live disc's desktop has an "Afterglow Read Me" shortcut. The readme states that the build is unofficial, where to report bugs and where the corresponding source is, with a written offer.
@@ -240,6 +250,8 @@ Decisions in `docs/decisions.md` are numbered by area prefix (`ART`, `BOOT`, `SE
 | Boot menu timeout | 10 s | The installed menu: `TimeOut` in the `freeldr.ini` Setup writes (BOOT-11). |
 | Afterglow commit | `09de123aefacfbc386892c415df2dec4f56a5929` | The afterglow-themes commit the art is rendered from, set in `assets/afterglow/art.toml`. |
 | Afterglow savers commit | `c4d8a1fe0b6c0a82b0a80e385cab996c0e248fe0` | The afterglow-savers commit the six `AG*.SCR` savers are built from, set in `assets/afterglow/savers.toml` (SHELL-21). An unmerged pull request's head until the owner merges it. |
+| Welcome tour | `AFTERGLOW_PORCHLIGHT=autostart` | Build switch: `autostart`, `menu` or `off` (SHELL-122). Pinned Porchlight commit `75bb0765497700413e46c20589881c8ae9e91c74` in `assets/afterglow/apps.toml` (SHELL-118). |
+| Welcome tour at logon | On for each user, until they untick the box | The `Run` value `AfterglowPorchlight` in the default user's hive (SHELL-121). `HKLM\Software\Liminal HQ\Afterglow Porchlight` `Autostart` = `0` stops it for the machine. |
 | Logon screen saver | `AGLOGON.SCR`, after 600 s idle | Set in `.DEFAULT` by `LogonScreenSaver` in `syssetup.inf` when Setup installs the system (SHELL-25). A user's own profile and the live disc have none. |
 | Screen saver, password on resume | Off | `ScreenSaverIsSecure` is `0` in `hivedef.inf` (SHELL-62). |
 | Desktop version text | Off | `DisplayVersion` is `0` in `hivesft.inf` (SHELL-10). Safe mode still shows it. |

@@ -349,9 +349,13 @@ AddSectionToCopyQueueCab(
                pSetupData->SourceRootDir.Buffer,
                TargetDir, TargetFileName);
 
-        Status = CombinePaths(FileDstPath, ARRAYSIZE(FileDstPath), 2,
-                              pSetupData->DestinationPath.Buffer,
-                              TargetDir);
+        /* Afterglow for ReactOS (Liminal HQ, 2026-12-05): a directory that starts with '\\' is a path from the root of the
+         * installation partition, as it is for the directory the file goes in (SHELL-120) */
+        Status = BuildFullDirectoryPath(pSetupData->DestinationRootPath.Buffer,
+                                        pSetupData->InstallPath.Buffer,
+                                        TargetDir,
+                                        FileDstPath,
+                                        ARRAYSIZE(FileDstPath));
         UNREFERENCED_PARAMETER(Status);
         DPRINT("  --> FileDstPath = '%S'\n", FileDstPath);
 

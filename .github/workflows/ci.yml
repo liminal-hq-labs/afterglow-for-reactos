@@ -272,6 +272,24 @@ jobs:
       - name: Check the committed files against the manifest
         run: python3 -I scripts/check-savers.py --check
 
+  # The Porchlight program and pictures committed in the tree are the ones assets/afterglow/apps.toml pins, and the folders it is installed
+  # in are numbered alike in reactos.dff.in and CMakeMacros.cmake. Standard library only.
+  apps:
+    name: Apps
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+
+      - name: Unit tests
+        run: python3 -I -m unittest discover -s scripts/tests -p 'test_check_apps.py' -v
+
+      - name: Check the committed files against the manifest
+        run: python3 -I scripts/check-apps.py --check
+
   # The UI font files are what the pinned Selawik release gives under scripts/build-ui-font.py (SHELL-80): the committed files
   # equal their pins, and a rebuild from the downloaded, hash-checked release is the same bytes. They also give dialogs Tahoma's
   # base units, so a dialog keeps its stock proportions (SHELL-89).
@@ -565,6 +583,7 @@ jobs:
       - ids
       - art
       - savers
+      - apps
       - fonts
       - ci-scripts
       - build-i386

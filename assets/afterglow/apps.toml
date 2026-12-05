@@ -1,0 +1,58 @@
+# The Afterglow welcome tour this tree ships from another Liminal HQ repository: its pinned source commit, the built program and its pictures.
+#
+# (c) Copyright 2026 Liminal HQ, Scott Morris
+# SPDX-License-Identifier: Apache-2.0 OR MIT
+#
+# AGPORCH.EXE is built from liminal-hq-labs/afterglow-porchlight with `platforms/win32/build.sh --out OUT_DIR` (Rust 1.98.0,
+# i586) and committed here, so the ReactOS build needs no Rust toolchain (SHELL-21, SHELL-118). `python3
+# scripts/check-apps.py --check` requires each committed file to match `sha256` and `bytes` below, to be named by the
+# CMakeLists.txt beside it, and (for the program) to carry its `title`. It does not rebuild: the source is pinned by `commit`
+# and `tar_sha256`, and a rebuild from that tar is how a new pin is made (docs/apps.md).
+#
+# The pin is a commit on that repository's `main`. The program and the pointer pictures are the files at that commit. The ten
+# palette previews are not listed: the tour reads them from `images\` beside the program, and the disc takes them from
+# `dll/win32/syssetup/resources/thm*.bmp`, the files `scripts/sync-art.py` renders for Setup, so one render serves both and a
+# new pin of the themes repository changes the tour's pictures with it (SHELL-119).
+
+[source]
+repo = "liminal-hq-labs/afterglow-porchlight"
+commit = "75bb0765497700413e46c20589881c8ae9e91c74"
+# SHA-256 of the *uncompressed* tar GitHub serves for the commit (GitHub may recompress the .tar.gz).
+tar_sha256 = "01db593bd413f65f0040a1cc183d3e1ef13b2a5c93ed8e660a9cd19463b06327"
+script = "platforms/win32/build.sh"  # run in the extracted tar as `build.sh --out OUT_DIR`
+toolchain = "1.98.0"                 # rust-toolchain.toml of the pinned commit, with rust-src and llvm-tools
+
+[[file]]
+name = "AGPORCH.EXE"
+to = "base/applications/afterglow/porchlight/AGPORCH.EXE"
+title = "Welcome to Afterglow"  # the tour's own window title, in its embedded pages
+sha256 = "7f559095e8d85b01f63e86e9bb096569295627fe5789c731985275a1878313ad"
+bytes = 159232
+licence = "Apache-2.0 OR MIT"         # the program's own licence
+module_licence = "Apache-2.0 OR MIT"  # the module is these files, with no ReactOS code in it
+
+# The pointer-set pictures the tour's pointer page shows, drawn by the repository's `art/gen_pointer_previews.py` from this
+# tree's own arrow cursors (`ocr_normal.cur`, `afterglow-outline-arrow.cur`, `afterglow-large-arrow.cur`).
+[[file]]
+name = "afterglow-pointer-default.bmp"
+to = "base/applications/afterglow/porchlight/afterglow-pointer-default.bmp"
+sha256 = "f90932ddb72e3d1deb5882820165c483448ed99564c763989c947ad90792cc9d"
+bytes = 88074
+licence = "Apache-2.0 OR MIT"
+module_licence = "Apache-2.0 OR MIT"
+
+[[file]]
+name = "afterglow-pointer-large.bmp"
+to = "base/applications/afterglow/porchlight/afterglow-pointer-large.bmp"
+sha256 = "ba0f1ab636e162734751191bcb99caebd6235a7b1399c0521bad08b63070b6fa"
+bytes = 88074
+licence = "Apache-2.0 OR MIT"
+module_licence = "Apache-2.0 OR MIT"
+
+[[file]]
+name = "afterglow-pointer-outline.bmp"
+to = "base/applications/afterglow/porchlight/afterglow-pointer-outline.bmp"
+sha256 = "033cbbcaea7d24b62e16803132e0e3624f4b85f769315fcfbddf1c5b42708b42"
+bytes = 88074
+licence = "Apache-2.0 OR MIT"
+module_licence = "Apache-2.0 OR MIT"

@@ -86,6 +86,16 @@ parts of the Rust runtime in them (core, alloc and compiler_builtins) are the
 Rust project's, under the same two licences. They contain no ReactOS code.
 The written offer in section 5 covers them.
 
+One more program is Liminal HQ's own and is not under the GNU General Public
+License: Afterglow Porchlight, the welcome tour ("Welcome to Afterglow"), AGPORCH.EXE
+in the Program Files\Afterglow\Porchlight folder. It is licensed under either the Apache
+License, version 2.0 or the MIT licence, at your option. Its source is at
+https://github.com/liminal-hq-labs/afterglow-porchlight, built from commit
+75bb0765497700413e46c20589881c8ae9e91c74, and it is written in Rust. The parts
+of the Rust runtime in it (core, alloc and compiler_builtins) are the Rust
+project's, under the same two licences. It contains no ReactOS code, and the
+written offer in section 5 covers it.
+
 Three files on this disc come from outside the ReactOS tree and are not
 changed: Wine Gecko 2.40 (the web page engine), WineVDM (which runs 16-bit
 programs) and the Droid Sans Fallback font. Each keeps its own licence: Wine
@@ -114,7 +124,7 @@ GNU Lesser General Public License. Ask in the repository's issue tracker
 for at least three years from the date you received the disc, and any
 charge will be no more than the cost of physically providing the copy.
 
-The offer also covers the source of the Afterglow screen savers, Wine Gecko and WineVDM, which
+The offer also covers the source of the Afterglow screen savers, the welcome tour, Wine Gecko and WineVDM, which
 are at the addresses in section 4.
 
 To build it yourself, follow the INSTALL file and the building section of
