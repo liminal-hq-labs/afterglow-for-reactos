@@ -81,7 +81,7 @@ AGINK.SCR, AGLOGON.SCR (the logon screen saver), AGMAZE.SCR and AGTWILIT.SCR in 
 licensed under either the Apache License,
 version 2.0 or the MIT licence, at your option. Their source is at
 https://github.com/liminal-hq-labs/afterglow-savers, built from commit
-c4d8a1fe0b6c0a82b0a80e385cab996c0e248fe0, and they are written in Rust. The
+e71ce48b8cc6aad651b2bc684bbcb809bf8a19af, and they are written in Rust. The
 parts of the Rust runtime in them (core, alloc and compiler_builtins) are the
 Rust project's, under the same two licences. They contain no ReactOS code.
 The written offer in section 5 covers them.
