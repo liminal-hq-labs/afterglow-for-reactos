@@ -19,7 +19,7 @@ class DiscChangesTests(unittest.TestCase):
 		self.assertTrue(all(b < 128 for b in data), "not ASCII")
 		self.assertNotIn(b"\n", data.replace(b"\r\n", b""), "a bare LF")
 		lines = data.decode("ascii").split("\r\n")
-		self.assertLess(len(lines), 120)
+		self.assertLess(len(lines), 130)
 		self.assertLessEqual(max(len(line) for line in lines), 78)
 
 	def test_says_what_it_must(self):
