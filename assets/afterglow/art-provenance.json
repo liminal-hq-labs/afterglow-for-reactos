@@ -1041,6 +1041,14 @@
       "module_licence": "LGPL-2.1-or-later"
     },
     {
+      "path": "base/shell/explorer/res/ico/100.ico",
+      "from": "desktop/icons/ico/explorer.ico",
+      "sha256": "56134036ff16329b6467e935868053cd0f1f1730d5e7ed1b708d9aabb06bdbff",
+      "upstream_sha256": "b9ea8dba2971a2da50e87eb2a07e63e8e624be01915c8a30337816cc5896b127",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "LGPL-2.1-or-later"
+    },
+    {
       "path": "base/shell/explorer/res/ico/101.ico",
       "from": "desktop/icons/ico/explorer.ico",
       "sha256": "56134036ff16329b6467e935868053cd0f1f1730d5e7ed1b708d9aabb06bdbff",
@@ -1189,6 +1197,14 @@
       "from": "desktop/icons/ico/addremove.ico",
       "sha256": "1ec67ce52b7889b8494dc8742d9e6dcfc25390df5bef7355ea7a8d642146f56d",
       "upstream_sha256": "ab7d27d78dd901390996d584fb956317e9b86a162227ba470942e16ed67c99de",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
+      "path": "dll/cpl/console/res/terminal.ico",
+      "from": "desktop/icons/ico/console.ico",
+      "sha256": "bb8c087abfd99808707b626a60b19a1b70e2093ec9e2f425a8f80e569e0067a7",
+      "upstream_sha256": "22911402ffb0f788f98edcc367a06a3b0144fbf12ed26435c1dbf9e372898b2b",
       "licence": "Apache-2.0 OR MIT",
       "module_licence": "GPL-2.0-or-later"
     },

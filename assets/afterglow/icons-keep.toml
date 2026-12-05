@@ -221,11 +221,6 @@ reason = "sweep"
 wave = "art"
 
 [[keep]]
-file = "base/shell/explorer/res/ico/100.ico"
-reason = "sweep"
-wave = "art"
-
-[[keep]]
 file = "base/shell/explorer/res/ico/102.ico"
 reason = "sweep"
 wave = "art"
@@ -322,11 +317,6 @@ wave = "art"
 
 [[keep]]
 file = "dll/cpl/appwiz/resources/1504.ico"
-reason = "sweep"
-wave = "art"
-
-[[keep]]
-file = "dll/cpl/console/res/terminal.ico"
 reason = "sweep"
 wave = "art"
 

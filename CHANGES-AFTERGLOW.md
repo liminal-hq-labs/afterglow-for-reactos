@@ -215,3 +215,4 @@ Add a row in the same commit as any change to a ReactOS file.
 | `boot/bootdata/hivedef.inf` | The 3D Text saver's `DisplayString` is removed with the saver (SHELL-100) | 2026-12-05 |
 | `dll/cpl/desk/screensaver.c` | The screensaver preview window is sized by `GetPreviewScreenRect`, which scales the monitor bitmap's screen rectangle by the preview control's size over the bitmap's size, instead of using fixed pixels (SHELL-117) | 2026-12-05 |
 | `modules/rosapps/applications/devutils/gdihv/system.ico`, `fraginator/icon1.ico`, `sysutils/fontsub/fontsub.ico`, `sysutils/screenshot/snap.ico` | Afterglow icons for four rosapps programs (ART-49) | 2026-12-05 |
+| `dll/cpl/console/res/terminal.ico`, `base/shell/explorer/res/ico/100.ico` | Afterglow icons for the Console applet and Explorer (ART-50) | 2026-12-05 |
