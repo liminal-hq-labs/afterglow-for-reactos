@@ -109,6 +109,9 @@ static const WCHAR* KEY_KDBPREF = L"Control Panel\\Accessibility\\Keyboard Prefe
 static const WCHAR* KEY_SCRREAD = L"Control Panel\\Accessibility\\Blind Access";
 static const WCHAR* VAL_ON = L"On";
 
+/* Modified 2026-12-04 for Afterglow for ReactOS (Liminal HQ): the system colours are loaded with the per-user settings (SHELL-97) */
+static const WCHAR* KEY_COLORS = L"Control Panel\\Colors";
+
 static const WCHAR* KEY_MOUSEKEYS = L"Control Panel\\Accessibility\\MouseKeys";
 static const WCHAR* VAL_MOUSEKEYS_FLAGS = L"Flags";
 static const WCHAR* VAL_MOUSEKEYS_MAX = L"MaximumSpeed";
@@ -225,6 +228,55 @@ SpiFixupValues(VOID)
     gspv.tmCaptionFont.tmHeight = 11;
     gspv.tmCaptionFont.tmExternalLeading = 2;
 
+}
+
+/* Modified 2026-12-04 for Afterglow for ReactOS (Liminal HQ): load the user's colours, so the first paint is not the built-in table (SHELL-97) */
+static
+VOID
+SpiLoadSysColors(VOID)
+{
+    /* The registry names of the system colours, in COLOR_* order, as userinit reads them */
+    static const PCWSTR apwszColorNames[NUM_SYSCOLORS] =
+    {
+        L"Scrollbar", L"Background", L"ActiveTitle", L"InactiveTitle", L"Menu", L"Window",
+        L"WindowFrame", L"MenuText", L"WindowText", L"TitleText", L"ActiveBorder",
+        L"InactiveBorder", L"AppWorkSpace", L"Hilight", L"HilightText", L"ButtonFace",
+        L"ButtonShadow", L"GrayText", L"ButtonText", L"InactiveTitleText", L"ButtonHilight",
+        L"ButtonDkShadow", L"ButtonLight", L"InfoText", L"InfoWindow", L"ButtonAlternateFace",
+        L"HotTrackingColor", L"GradientActiveTitle", L"GradientInactiveTitle", L"MenuHilight",
+        L"MenuBar"
+    };
+    WCHAR awcBuffer[16];
+    PWCHAR pwc;
+    BYTE ajRgb[3];
+    COLORREF crColor;
+    INT i, j;
+
+    if (!gpsi)
+        return;
+
+    for (i = 0; i < NUM_SYSCOLORS; i++)
+    {
+        /* A value that is missing, not a string or empty keeps the colour as it is */
+        RtlZeroMemory(awcBuffer, sizeof(awcBuffer));
+        if (!RegReadUserSetting(KEY_COLORS,
+                                apwszColorNames[i],
+                                REG_SZ,
+                                awcBuffer,
+                                sizeof(awcBuffer) - sizeof(WCHAR)) ||
+            awcBuffer[0] == UNICODE_NULL)
+        {
+            continue;
+        }
+
+        /* Red, green and blue, as three decimal numbers */
+        pwc = awcBuffer;
+        for (j = 0; j < 3; j++)
+            ajRgb[j] = (BYTE)wcstoul(pwc, &pwc, 10);
+
+        crColor = RGB(ajRgb[0], ajRgb[1], ajRgb[2]);
+        IntSetSysColors(1, &i, &crColor);
+    }
 }
 
 static
@@ -374,6 +426,9 @@ SpiUpdatePerUserSystemParameters(VOID)
 
     gdwLanguageToggleKey = UserGetLanguageToggle(L"Language Hotkey", 1);
     gdwLayoutToggleKey = UserGetLanguageToggle(L"Layout Hotkey", 2);
+
+    /* Modified 2026-12-04 for Afterglow for ReactOS (Liminal HQ): load the system colours too (SHELL-97) */
+    SpiLoadSysColors();
 }
 
 BOOL
