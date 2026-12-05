@@ -3,9 +3,9 @@
   "note": "Generated; do not edit. Each file below is Afterglow art rendered from the masters at this commit and committed over the ReactOS file at path.",
   "source": {
     "repo": "liminal-hq/afterglow-themes",
-    "commit": "ebcb58e15788c73857f0d12c652c981b9f6cab7c",
-    "tar_sha256": "b93ae81bfc81ff31d00409ae543ff83ae22285f0b1880f01b3687a9557a5a766",
-    "url": "https://codeload.github.com/liminal-hq/afterglow-themes/tar.gz/ebcb58e15788c73857f0d12c652c981b9f6cab7c"
+    "commit": "b69e6c8fe2c756de775c9f7742caa13910a43f50",
+    "tar_sha256": "20ff64bd1de474e465a6489b5322f71cdd3bde667be9a468c5263fb24d332853",
+    "url": "https://codeload.github.com/liminal-hq/afterglow-themes/tar.gz/b69e6c8fe2c756de775c9f7742caa13910a43f50"
   },
   "files": [
     {
@@ -7099,7 +7099,7 @@
     {
       "path": "media/themes/Afterglow/afterglow.msstyles",
       "from": "desktop/style/afterglow.msstyles",
-      "sha256": "b260b43b6828a7935546b3a69a61e8b6f33102bb9702573052cd601195413362",
+      "sha256": "96cdad2ed914a094751c4fd1bc4251d4f2b72ef93d402266c550d2dfb01e7a04",
       "new": true,
       "licence": "Apache-2.0 OR MIT",
       "module_licence": "Apache-2.0 OR MIT"
