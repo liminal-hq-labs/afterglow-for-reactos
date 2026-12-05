@@ -294,16 +294,20 @@ class Qmp:
 # The run
 # ---------------------------------------------------------------------------------------------------------------------
 
-def take_lock(path):
-	"""Takes the shared QEMU lock without waiting. The returned file must stay open for as long as the lock is wanted."""
+def take_lock(path, slots=1):
+	"""Takes one of the shared QEMU lock slots without waiting. Slot 1 is `path`, slot 2 is `path` plus `.2`, and so on. The returned
+	file must stay open for as long as the lock is wanted."""
 	path.parent.mkdir(parents=True, exist_ok=True)
-	handle = open(path, "a")
-	try:
-		fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
-	except BlockingIOError:
-		handle.close()
-		raise ShotsError(f"another QEMU run holds {path}; wait for it to finish (only one QEMU runs at a time)")
-	return handle
+	for number in range(1, max(slots, 1) + 1):
+		slot = path if number == 1 else path.with_name(f"{path.name}.{number}")
+		handle = open(slot, "a")
+		try:
+			fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
+		except BlockingIOError:
+			handle.close()
+			continue
+		return handle
+	raise ShotsError(f"another QEMU run holds {path}; wait for it to finish (at most {max(slots, 1)} QEMU runs at a time)")
 
 
 def kvm_usable():
@@ -388,7 +392,7 @@ def capture(args):
 		raise ShotsError(f"{args.qemu} not found")
 	args.out.mkdir(parents=True, exist_ok=True)
 
-	lock = take_lock(args.lock)
+	lock = take_lock(args.lock, args.slots)
 	# A unix socket path is limited to about 100 bytes, so the private directory goes under the user's runtime dir
 	# (short, per-user, tmpfs) rather than a deep TMPDIR.
 	scratch = Path(tempfile.mkdtemp(prefix="qemu-shots-", dir=os.environ.get("XDG_RUNTIME_DIR") or None))
@@ -502,6 +506,8 @@ def build_parser():
 	p.add_argument("--memory", type=int, default=1024, help="guest memory in MiB (default 1024)")
 	p.add_argument("--vmem-mb", type=int, default=6144, help="address-space cap for QEMU in MiB, like ulimit -v; 0 for none")
 	p.add_argument("--lock", type=Path, default=DEFAULT_LOCK, help=f"shared lock file (default {DEFAULT_LOCK})")
+	p.add_argument("--slots", type=int, default=int(os.environ.get("AFTERGLOW_QEMU_SLOTS", "2")),
+		help="how many QEMU runs may hold the lock at once: the lock file, then the same name plus .2 and so on (default 2, or $AFTERGLOW_QEMU_SLOTS)")
 	p.add_argument("--qemu", default="qemu-system-i386", help="the QEMU binary (default qemu-system-i386)")
 	p.add_argument("--compare", metavar="REF", help="compare mode: the reference image")
 	p.add_argument("--frame", help="compare mode: the image to check against the reference")

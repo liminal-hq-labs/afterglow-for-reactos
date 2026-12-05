@@ -32,7 +32,7 @@ python3 scripts/qemu-shots.py --iso /tmp/iso/bootcd.iso --out frames \
 - `--until` is how long to run (default: the last time given, plus a second). `--timeout` caps wall time and fails past it (default 300 s), `--vmem-mb` caps QEMU's address space (default 6144), `--disk PATH` attaches a raw disk (first IDE disk).
 - `--boot disk` boots the `--disk` image instead of the CD (`--iso` is then optional and stays attached, so the disc can still be read). The default is `--boot cd`. A multi-stage run (text-mode Setup, then the second stage and the wizard from the installed disk) is one run per stage, because the guest restarts and the tool ends when it does.
 - `--pointer abs` was tried once on the live disc (the USB tablet is added, a click at the Next button of a window): the guest did not move its pointer and the click did nothing, so the default `rel` is the mode that works on ReactOS 0.4.16. Keep `abs` for guests with a USB HID driver.
-- The run takes the shared lock `~/.cache/reactos-liminal/qemu.lock` without waiting, and says so if another QEMU run holds it. It stops only its own QEMU, on errors and Ctrl-C too.
+- The run takes one of two lock slots (`~/.cache/reactos-liminal/qemu.lock`, then `qemu.lock.2`) without waiting, and says so if both are held (CI-30; `--slots 1` or `AFTERGLOW_QEMU_SLOTS=1` goes back to one at a time). It stops only its own QEMU, on errors and Ctrl-C too.
 - `frames/` gets PNGs and `manifest.json` (times, sizes, SHA-256 of each frame and of its pixels, whether KVM was used). Exit codes: 0 done, 1 timeout or a crashed QEMU, 2 bad arguments or lock held.
 
 On the stock fork ISO with KVM, the menu appears about 2 s in, the splash at 5 s, and the LiveCD welcome page at about 17 s.

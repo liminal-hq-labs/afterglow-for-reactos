@@ -171,6 +171,18 @@ class LockTests(unittest.TestCase):
 			first.close()
 			shots.take_lock(path).close()
 
+	def test_two_slots_allow_two_holders_and_refuse_a_third(self):
+		with tempfile.TemporaryDirectory() as tmp:
+			path = Path(tmp) / "qemu.lock"
+			first = shots.take_lock(path, 2)
+			second = shots.take_lock(path, 2)
+			with self.assertRaises(shots.ShotsError) as ctx:
+				shots.take_lock(path, 2)
+			self.assertIn("at most 2", str(ctx.exception))
+			first.close()
+			shots.take_lock(path, 2).close()
+			second.close()
+
 
 class RunTests(unittest.TestCase):
 	def setUp(self):
@@ -294,7 +306,7 @@ class RunTests(unittest.TestCase):
 	def test_held_lock_refuses(self):
 		held = shots.take_lock(self.lock)
 		self.addCleanup(held.close)
-		code, err = self.run_tool("--at", "1")
+		code, err = self.run_tool("--at", "1", "--slots", "1")
 		self.assertEqual(code, 2)
 		self.assertIn("another QEMU run", err)
 
