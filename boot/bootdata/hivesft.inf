@@ -307,12 +307,6 @@ HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion\ShellCompatibility\Applications\
 HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion\Control Panel\Cpls",,0x00000012
 HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion\Control Panel\Cpls","Console",0x00020000,"%SystemRoot%\system32\console.dll"
 
-; Modified 2026-12-04 for Afterglow for ReactOS (Liminal HQ) (SHELL-86): the Quick Launch band (rshell.dll) is registered as a desk band, so the taskbar's Toolbars menu lists it
-HKLM,"SOFTWARE\Classes\CLSID\{260CB95D-4544-44F6-A079-575BAA60B72F}",,0x00000000,"Quick Launch"
-HKLM,"SOFTWARE\Classes\CLSID\{260CB95D-4544-44F6-A079-575BAA60B72F}\InprocServer32",,0x00020000,"%SystemRoot%\rshell.dll"
-HKLM,"SOFTWARE\Classes\CLSID\{260CB95D-4544-44F6-A079-575BAA60B72F}\InprocServer32","ThreadingModel",0x00000000,"Both"
-HKLM,"SOFTWARE\Classes\CLSID\{260CB95D-4544-44F6-A079-575BAA60B72F}\Implemented Categories\{00021492-0000-0000-C000-000000000046}",,0x00000012
-
 ; Cursors Schemes
 ; Modified 2026-12-04 for Afterglow for ReactOS (Liminal HQ) (SHELL-74): the empty, built-in scheme is named "Afterglow Default"
 HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion\Control Panel\Cursors\Schemes","Afterglow Default",0x00020000,""",,,,,,,,,,,,,"""

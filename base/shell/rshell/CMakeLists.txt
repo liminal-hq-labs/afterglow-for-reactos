@@ -50,6 +50,3 @@ add_custom_command(TARGET rshell POST_BUILD
      "$<TARGET_FILE:rshell>"
      "$<TARGET_FILE_DIR:filebrowser>/$<TARGET_FILE_NAME:rshell>"
   COMMENT "Copying to output directory")
-
-# Afterglow for ReactOS: changed by Liminal HQ, 2026-12-04, so that the Quick Launch band is on the disc (SHELL-86)
-add_cd_file(TARGET rshell DESTINATION reactos FOR all)
