@@ -210,6 +210,10 @@ The taskbar's Show Desktop button asks for icon 110 in `imageres.dll` and falls 
 
 The "Internet Browser" icon (`shell32.dll` 512 and 239, shown on the installed desktop) is Afterglow's browser icon, the same art as `iexplore.exe`'s (SHELL-57).
 
+### Quick Launch
+
+The taskbar has a Quick Launch band to the left of the task buttons, on by default (SHELL-86, SHELL-87). It is `browseui`'s own `CISFBand` over `%APPDATA%\Microsoft\Internet Explorer\Quick Launch`, the band the taskbar's Toolbars menu adds; `rshell.dll` is not shipped. The explorer reads `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced\ShowQuickLaunch` (a missing value is off, `hivedef.inf` writes 1 for a new profile) and adds the band from a short timer after the tray's first layout, so that the task band already has its width. "Show Quick Launch" in Taskbar Properties writes the same value and adds or removes the band when Apply or OK is pressed, and the Toolbars menu toggles the same band. The folder holds Explorer and Command Prompt on the live disc and also the Applications Manager and the Internet Browser on an installed system; Show Desktop is the tray's end button, not a Quick Launch item (SHELL-44). A band layout is not saved between sessions (`CBandSite` cannot save one), so a band added or removed from the Toolbars menu lasts until the next sign-in.
+
 ### Text-mode palette
 
 Text-mode Setup and the full-screen console use Afterglow's 16 colours (SETUP-13): the navy `#121741` background, cream `#fff3de` text and bars, gold `#e89930` progress and bright gold `#ffaa40` highlight, with the rest from Afterglow's Ember console colours. They are the `DefaultPalette[]` table in `drivers/setup/blue/blue.c`, and the attribute registers send each index to its own DAC entry, so all 16 colours are the table's (SETUP-14). The same driver serves the live and installed systems' full-screen console, so those are tinted too; the bugcheck screen is bootvid's and is not. `scripts/tests/test_textmode_palette.py` reads both tables and checks the shown six-bit colours for 4.5:1 text contrast and 3:1 bar contrast (SETUP-15).

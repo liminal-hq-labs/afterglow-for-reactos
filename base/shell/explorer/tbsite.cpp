@@ -43,6 +43,7 @@ class CTrayBandSite :
     CComPtr<IDeskBand> m_TaskBand;
     CComPtr<IWinEventHandler> m_WindowEventHandler;
     CComPtr<IContextMenu> m_ContextMenu;
+    CComPtr<IUnknown> m_QuickLaunch;
 
     HWND m_Rebar;
 
@@ -488,6 +489,77 @@ public:
         return FALSE;
     }
 
+    /* Afterglow for ReactOS: changed by Liminal HQ, 2026-12-05, so that the Quick Launch band is added from the setting (SHELL-87) */
+    virtual HRESULT ShowQuickLaunch(IN BOOL bShow)
+    {
+        /* Look for the band, which the Toolbars menu may have removed */
+        DWORD dwBandID;
+        BOOL bFound = FALSE;
+
+        if (m_QuickLaunch != NULL)
+        {
+            for (UINT uBand = 0; SUCCEEDED(m_BandSite->EnumBands(uBand, &dwBandID)); uBand++)
+            {
+                CComPtr<IUnknown> pBand;
+                if (SUCCEEDED(m_BandSite->GetBandObject(dwBandID, IID_PPV_ARG(IUnknown, &pBand))) &&
+                    IsSameObject(pBand, m_QuickLaunch) == S_OK)
+                {
+                    bFound = TRUE;
+                    break;
+                }
+            }
+            if (!bFound)
+                m_QuickLaunch = NULL;
+        }
+
+        if (!bShow)
+        {
+            if (bFound)
+                m_BandSite->RemoveBand(dwBandID);
+            m_QuickLaunch = NULL;
+            return S_OK;
+        }
+
+        if (bFound)
+            return S_OK;
+
+        WCHAR szPath[MAX_PATH];
+        HRESULT hRet = SHGetFolderPathAndSubDirW(NULL, CSIDL_APPDATA | CSIDL_FLAG_CREATE, NULL, SHGFP_TYPE_CURRENT,
+                                                 L"Microsoft\\Internet Explorer\\Quick Launch", szPath);
+        if (FAILED_UNEXPECTEDLY(hRet))
+            return hRet;
+
+        CComHeapPtr<ITEMIDLIST> pidl;
+        pidl.Attach(ILCreateFromPathW(szPath));
+        if (!pidl)
+            return E_FAIL;
+
+        CComPtr<IShellFolderBand> pISFB;
+        hRet = CoCreateInstance(CLSID_ISFBand, NULL, CLSCTX_INPROC_SERVER, IID_PPV_ARG(IShellFolderBand, &pISFB));
+        if (FAILED_UNEXPECTEDLY(hRet))
+            return hRet;
+
+        hRet = pISFB->InitializeSFB(NULL, pidl);
+        if (FAILED_UNEXPECTEDLY(hRet))
+            return hRet;
+
+        BANDINFOSFB bisfb = {ISFB_MASK_STATE, ISFB_STATE_QLINKSMODE, ISFB_STATE_QLINKSMODE};
+        pISFB->SetBandInfoSFB(&bisfb);
+
+        CComPtr<IDeskBand> pDeskBand;
+        hRet = pISFB->QueryInterface(IID_PPV_ARG(IDeskBand, &pDeskBand));
+        if (FAILED_UNEXPECTEDLY(hRet))
+            return hRet;
+
+        /* Through this site's AddBand, like the Toolbars menu, so the band is delay-initialised and themed */
+        hRet = AddBand(pDeskBand);
+        if (FAILED_UNEXPECTEDLY(hRet))
+            return hRet;
+
+        m_QuickLaunch = pDeskBand;
+        return S_OK;
+    }
+
     virtual HRESULT Update()
     {
         return IUnknown_Exec(m_Inner,
@@ -745,4 +817,10 @@ HRESULT CTrayBandSite_CreateInstance(IN ITrayWindow *tray, IN IDeskBand* pTaskBa
     *pBandSite = tb;
 
     return S_OK;
+}
+
+/* Afterglow for ReactOS: changed by Liminal HQ, 2026-12-05 (SHELL-87) */
+HRESULT CTrayBandSite_ShowQuickLaunch(IN ITrayBandSite* pBandSite, IN BOOL bShow)
+{
+    return static_cast<CTrayBandSite*>(pBandSite)->ShowQuickLaunch(bShow);
 }

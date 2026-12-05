@@ -225,6 +225,7 @@ struct TaskbarSettings
     BOOL bSmallIcons;
     TrayIconsMode eCompactTrayIcons;
     BOOL bShowDesktopButton;
+    BOOL bShowQuickLaunch;
     TW_STRUCKRECTS2 sr;
 
     BOOL Load();
@@ -330,6 +331,7 @@ DECLARE_INTERFACE_(ITrayBandSite, IUnknown)
 #endif
 
 HRESULT CTrayBandSite_CreateInstance(IN ITrayWindow *tray, IN IDeskBand* pTaskBand, OUT ITrayBandSite** pBandSite);
+HRESULT CTrayBandSite_ShowQuickLaunch(IN ITrayBandSite* pBandSite, IN BOOL bShow);
 
 /*
  * startctxmnu.cpp
