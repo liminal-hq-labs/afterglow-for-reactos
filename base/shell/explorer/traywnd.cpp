@@ -16,6 +16,7 @@ HRESULT TrayWindowCtxMenuCreator(ITrayWindow * TrayWnd, IN HWND hWndOwner, ICont
 
 #define TIMER_ID_AUTOHIDE 1
 #define TIMER_ID_MOUSETRACK 2
+#define TIMER_ID_QUICKLAUNCH 3 /* Afterglow for ReactOS (SHELL-87) */
 #define MOUSETRACK_INTERVAL 100
 #define AUTOHIDE_DELAY_HIDE 2000
 #define AUTOHIDE_DELAY_SHOW 50
@@ -2366,6 +2367,10 @@ ChangePos:
         /* Set the initial lock state in the band site */
         m_TrayBandSite->Lock(g_TaskbarSettings.bLock);
 
+        /* Afterglow for ReactOS: Quick Launch is added after the first layout (SHELL-87) */
+        if (g_TaskbarSettings.bShowQuickLaunch)
+            SetTimer(TIMER_ID_QUICKLAUNCH, 250, NULL);
+
         static const UINT winkeys[] =
         {
             MAKELONG(IDHK_RUN,            MAKEWORD('R', MOD_WIN)),
@@ -3163,6 +3168,13 @@ HandleTrayContextMenu:
             case TIMER_ID_AUTOHIDE:
                 ProcessAutoHide();
                 break;
+            case TIMER_ID_QUICKLAUNCH:
+                /* Afterglow for ReactOS: the rebar gives a band that is added before the first layout all of the
+                   free width, because the task band has no width yet, so the Quick Launch band is added once it has one (SHELL-87) */
+                KillTimer(TIMER_ID_QUICKLAUNCH);
+                if (m_TrayBandSite != NULL)
+                    CTrayBandSite_ShowQuickLaunch(m_TrayBandSite, g_TaskbarSettings.bShowQuickLaunch);
+                break;
             default:
                 WARN("Invalid timer ID: %u\n", (UINT)wParam);
                 bHandled = FALSE;
@@ -3337,6 +3349,10 @@ HandleTrayContextMenu:
 
         /* Toggle lock state */
         Lock(newSettings->bLock);
+
+        /* Afterglow for ReactOS: show or hide the Quick Launch band (SHELL-87) */
+        if (m_TrayBandSite != NULL)
+            CTrayBandSite_ShowQuickLaunch(m_TrayBandSite, newSettings->bShowQuickLaunch);
 
         /* Toggle OnTop state */
         UpdateAlwaysOnTop(newSettings->sr.AlwaysOnTop);
