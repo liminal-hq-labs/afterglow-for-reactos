@@ -17,9 +17,21 @@ zip_sha256 = "3f62c51e05e3b5a1e6241cf92a371f0be2ea1183aa87b30718bbd40832a8d423"
 
 [recipe]
 # The outlines are scaled 12/11 by setting unitsPerEm to round(UPM * 11 / 12): the glyphs, the metrics and the kerning all grow by
-# 2048 / 1877 = 1.0911 (12/11 to 0.01%), so dialogs laid out in "8 pt" dialog units look like Segoe UI at 9 pt.
+# 2048 / 1877 = 1.0911 (12/11 to 0.01%), so the letters look like Segoe UI at 9 pt.
 scale_numerator = 12
 scale_denominator = 11
+# Then everything horizontal is condensed by condense_numerator / condense_denominator, and the line height is set, so that a dialog laid
+# out in "8 pt" dialog units keeps its stock proportions (SHELL-89). GDI's dialog unit is (width of "a-zA-Z" / 26 + 1) / 2 wide and one text
+# line (usWinAscent + usWinDescent at the font's pixel size) high; Tahoma 8 pt gives 6 x 13, and without these two lines Afterglow UI
+# gave 7 x 16, which made every dialog 17% wider and 23% taller than its bitmaps and layout expect. 9/10 makes the letters as wide as
+# Tahoma's (the average width of "a-zA-Z" at 8 pt is 5.9 px against Tahoma's 6.0). To try another width, change these two numbers,
+# rebuild, and run `scripts/check-dialog-units.py`: 47/50 (0.94) is the widest that still gives 6, and at 0.86 no label clips that
+# did not clip in Tahoma (at 0.90, 3 English labels do; at 0.94, 19). The ascent and descent are in pixels at metrics_px (the 8 pt size, -11 in a LOGFONT).
+condense_numerator = 9
+condense_denominator = 10
+ascent_px = 10
+descent_px = 3
+metrics_px = 11
 # head.created and head.modified, fixed so that two builds are the same file: 2026-12-04T00:00:00Z in seconds since 1904-01-01.
 timestamp = 3879187200
 family = "Afterglow UI"
@@ -30,21 +42,21 @@ style = "Regular"
 member = "selawk.ttf"
 member_sha256 = "e9d98518d8ac2817782a9a382430463a2e0793ea68350b695bb727d9a830ee1c"
 file = "media/fonts/aglui.ttf"
-sha256 = "286ee43864ec09f80bdd42bdcbd3b137a93fadabf165b9fba69d8b4b6ad0fa5b"
-bytes = 36916
+sha256 = "9d74286870df115d678ae051ff3333bb91192b45e0b447badc10a2966eb30099"
+bytes = 36304
 
 [[font]]
 style = "Semibold"
 member = "selawksb.ttf"
 member_sha256 = "0a9e9d0549a10f24bef9b3a29e06fe6e0b5c21e7a784c503b048a307841a7783"
 file = "media/fonts/agluisb.ttf"
-sha256 = "413cff91675337ea70f26c3000acee02aedc5ab51b424434ba39e57d10fb6ed8"
-bytes = 36936
+sha256 = "1a7bfab2db028c83b63c7236c32c93eb1e08941bd692e4a987c47b743bb6fe61"
+bytes = 36168
 
 [[font]]
 style = "Bold"
 member = "selawkb.ttf"
 member_sha256 = "f0db5e174a90e0956ad7d2844bdca1d5e6da92ec65b2c04e57ba9b180668c904"
 file = "media/fonts/agluib.ttf"
-sha256 = "c4fcb98f9dec2c202ea09c2a54ee30e210df30aa17e136401fcde0d7dfaea952"
-bytes = 36800
+sha256 = "0c3f811266eb4b5c4449ccb9ede909bd9c660ba27a3515446b078cb1573c7ef8"
+bytes = 36160
