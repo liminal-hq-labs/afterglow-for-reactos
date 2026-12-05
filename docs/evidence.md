@@ -54,7 +54,28 @@ python3 scripts/qemu-install.py --iso /tmp/iso/bootcd.iso --disk ~/.cache/afterg
 
 Three runs of the capture tool: text-mode Setup from the CD (it picks "Setup (Text Mode)" and takes the defaults, about 80 s, and ends when the guest restarts), the graphical wizard from the new disk with Alt+N (about two minutes, ends at the finish page's restart) and the first desktop (frames at 60 and 90 s). Frames go to `install-frames/01-text`, `02-wizard` and `03-desktop`. The key times are the ones the first full install used (generous: each page was up within a few seconds), so it may need a slower host's `--time-scale 1.5`; `--cap SECONDS` stops before a stage that would start past the cap, and extra arguments (`--qemu`, `--lock`, `--memory`) go to `qemu-shots.py`.
 
-The ISO's SHA-256 is kept in `DISK.install.json` with the stages done. Run it again with the same disc and the same disk and finished stages are skipped (resume after a failed stage); a different disc, or a disk with no record, is refused, because an install from an older disc proves nothing about this one. `--fresh` deletes the disk and starts again. Not covered: the Appearance page's theme strip (it needs `--mouse` on the wizard stage) and the Optional Components dialog's answer, which Alt+N only dismisses.
+The ISO's SHA-256 is kept in `DISK.install.json` with the stages done. Run it again with the same disc and the same disk and finished stages are skipped (resume after a failed stage); a different disc, or a disk with no record, is refused, because an install from an older disc proves nothing about this one. `--fresh` deletes the disk and starts again. Not covered: the Optional Components dialog's answer, which Alt+N only dismisses. The Appearance page is covered by [the next section](#the-appearance-page).
+
+## The Appearance page
+
+The gallery is reachable by keyboard, so the wizard stage reaches it with keys alone. Run only the text stage of `qemu-install.py` (`--cap 1` stops before the wizard), keep a copy of the disk for each run, then drive the wizard from the disk with `qemu-shots.py`:
+
+```sh
+python3 scripts/qemu-install.py --iso bootcd.iso --disk base.img --out install --cap 1     # stage 1 only: it ends with "the 1 s cap is spent", which is expected
+cp --sparse=always base.img run.img
+NAV=45:alt+n,50:alt+n,55:alt+n,60:alt+n,65:alt+n,70:alt+n,76:alt+n                          # seven Alt+N reach Appearance, six stop on Date and Time
+python3 scripts/qemu-shots.py --disk run.img --boot disk --out frames \
+	--keys "$NAV,86:alt+p,90:right,94:down,98:left,102:home,106:left,110:alt+l,114:alt+p,118:end,122:right,126:up,130:alt+d" \
+	--at 82,85,88,92,96,100,104,108,112,116,120,124,128,132,136 --until 138
+python3 scripts/qemu-shots.py --disk run2.img --boot disk --out frames-mouse --keys "$NAV,100:tab,104:shift+tab" \
+	--mouse "88:click@629,323;94:click@710,410" --at 82,86,92,98,102,106 --until 108
+```
+
+- **The disk is the installed system.** The wizard runs `syssetup.dll` from the disk the text stage wrote, so a new disc needs a new `base.img` (`--fresh`); a disk from an older disc shows the older page.
+- **Keys.** `alt+p` focuses the grid (it is also the first tab stop, so it already has focus on arrival), the arrow keys move (Left and Right by one, Up and Down by a row), `home` and `end` go to Dusk and Classic and nothing wraps, `alt+l` and `alt+d` pick the mode and move focus to that radio button, so send `alt+p` again before more arrow keys. The page takes about 80 s to arrive, and the timing moves with host load: look at the first frame before reading the others.
+- **Mouse.** At 1024 x 768 the thumbnails' centres are x 549, 629 and 710, y 323 (first row) and 410 (second row).
+- **Proof that the grid moved.** `python3 scripts/frame-tools.py diff before.png after.png --region 510,285,240,200` after a Right key shows a box round the two thumbnails and names that changed.
+- **Applying.** The choice is applied once, on Next: a run that picks Ember Light and presses Alt+N to the end of the wizard, then the desktop stage, shows the first desktop in Ember Light.
 
 ## Look at frames
 
