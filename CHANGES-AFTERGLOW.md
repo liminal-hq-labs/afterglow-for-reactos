@@ -202,3 +202,4 @@ Add a row in the same commit as any change to a ReactOS file.
 | `boot/bootdata/hivesft.inf` | `FontLink` for Afterglow UI: Tahoma, then the CJK fonts (SHELL-81) | 2026-12-04 |
 | `media/fonts/CMakeLists.txt`, `boot/bootdata/CMakeLists.txt` | Afterglow UI's three files go in `Fonts`, and its licence text on the disc (SHELL-80) | 2026-12-04 |
 | `media/fonts/aglui.ttf`, `agluisb.ttf`, `agluib.ttf` | Afterglow UI is condensed to 9/10 with a 13 px line at 8 pt, so dialogs have Tahoma's 6 x 13 unit (SHELL-89, SHELL-90) | 2026-12-05 |
+| `scripts/qemu-shots.py` | A second lock slot, so two QEMU runs can go at once (CI-30) | 2026-12-05 |

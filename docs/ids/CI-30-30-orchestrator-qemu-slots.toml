@@ -1,0 +1,11 @@
+# Decision-id block CI-30. Change the status here (reserved, in use, retired); do not edit by hand otherwise.
+#
+# (c) Copyright 2026 Liminal HQ, Scott Morris
+# SPDX-License-Identifier: Apache-2.0 OR MIT
+
+prefix = "CI"
+first = 30
+last = 30
+owner = "orchestrator-qemu-slots"
+status = "in use"
+source = "docs/decisions.md"
