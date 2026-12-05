@@ -245,3 +245,8 @@ Add a row in the same commit as any change to a ReactOS file.
 | `dll/win32/syssetup/resource.h` | `IDC_THEMEGALLERY`, `IDC_THEMEMODELABEL` and `IDC_THEMENAME` (SETUP-50) | 2026-12-05 |
 | `dll/win32/syssetup/lang/*.rc` (34 files) | `IDD_THEMEPAGE` holds the label, the gallery, the large picture with its name, and "Mode:" with the two radio buttons (SETUP-50, SETUP-55) | 2026-12-05 |
 | `.github/workflows/ci.yml` | The build job checks `syssetup.dll` is at most 3 MiB (SETUP-56) | 2026-12-05 |
+| `ntoskrnl/inbv/resources/logo_xmas.bmp` | Replaced with Afterglow's 414 x 366 Christmas boot logo (the sun in a Santa hat), rendered from the pinned afterglow-themes commit in its own palette (BOOT-24) | 2026-12-05 |
+| `ntoskrnl/inbv/resources/hibernate.bmp` | Replaced with Afterglow's 278 x 15 hibernate strip, which the kernel carries and never draws (BOOT-27) | 2026-12-05 |
+| `ntoskrnl/include/resource.h` | `AFTERGLOW_XMAS_LOGO` switches the Christmas logo on (BOOT-25) | 2026-12-05 |
+| `ntoskrnl/inbv/bootanim.rc` | `IDB_LOGO_XMAS` is carried while `AFTERGLOW_XMAS_LOGO` is defined (BOOT-25) | 2026-12-05 |
+| `ntoskrnl/inbv/bootanim.c` | `IsXmasTime()`, `SELECT_LOGO_ID` and the `IsXmas` locals are compiled when `AFTERGLOW_XMAS_LOGO` is defined, not only under `REACTOS_FANCY_BOOT`, so the boot and shutdown screens show the Christmas logo from 20 to 31 December (BOOT-25) | 2026-12-05 |

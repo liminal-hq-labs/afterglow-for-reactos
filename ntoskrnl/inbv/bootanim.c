@@ -9,7 +9,7 @@
  *              Copyright 2019-2020 Yaroslav Kibysh
  */
 
-/* Modified 2026-12-04 for Afterglow for ReactOS (Liminal HQ): the boot screen draws Afterglow's own copyright bitmap at the bottom right, beside ReactOS's. */
+/* Modified 2026-12-05 for Afterglow for ReactOS (Liminal HQ): the boot screen draws Afterglow's own copyright bitmap at the bottom right, beside ReactOS's, and, when AFTERGLOW_XMAS_LOGO is defined, the Christmas logo from 20 to 31 December. */
 
 /* INCLUDES ******************************************************************/
 
@@ -475,7 +475,7 @@ DisplayFilter(
     }
 }
 
-#ifdef REACTOS_FANCY_BOOT
+#if defined(REACTOS_FANCY_BOOT) || defined(AFTERGLOW_XMAS_LOGO)
 
 /* Returns TRUE if this is Christmas time, or FALSE if not */
 static BOOLEAN
@@ -501,7 +501,7 @@ IsXmasTime(VOID)
 
 #define SELECT_LOGO_ID(LogoIdDefault, Cond, LogoIdAlt) (LogoIdDefault)
 
-#endif // REACTOS_FANCY_BOOT
+#endif // REACTOS_FANCY_BOOT || AFTERGLOW_XMAS_LOGO
 
 CODE_SEG("INIT")
 VOID
@@ -595,7 +595,7 @@ DisplayBootBitmap(
     }
     else
     {
-#ifdef REACTOS_FANCY_BOOT
+#if defined(REACTOS_FANCY_BOOT) || defined(AFTERGLOW_XMAS_LOGO)
         /* Decide whether this is a good time to change our logo ;^) */
         BOOLEAN IsXmas = IsXmasTime();
 #endif
@@ -943,7 +943,7 @@ NTAPI
 DisplayShutdownBitmap(VOID)
 {
     PUCHAR Logo1, Logo2;
-#ifdef REACTOS_FANCY_BOOT
+#if defined(REACTOS_FANCY_BOOT) || defined(AFTERGLOW_XMAS_LOGO)
     /* Decide whether this is a good time to change our logo ;^) */
     BOOLEAN IsXmas = IsXmasTime();
 #endif

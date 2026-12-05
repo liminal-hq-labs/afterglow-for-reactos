@@ -14,7 +14,7 @@
  * as well as the "Boot Editor for WinXP" program for more details.
  */
 
-/* Modified 2026-12-04 for Afterglow for ReactOS (Liminal HQ): IDB_AFTERGLOW_COPYRIGHT is a new resource for Afterglow's own copyright bitmap, and IDB_MAX_RESOURCES counts it. */
+/* Modified 2026-12-05 for Afterglow for ReactOS (Liminal HQ): IDB_AFTERGLOW_COPYRIGHT is a new resource for Afterglow's own copyright bitmap, and IDB_MAX_RESOURCES counts it; AFTERGLOW_XMAS_LOGO switches the Christmas logo on. */
 
 #pragma once
 
@@ -58,3 +58,10 @@
 #define IDB_AFTERGLOW_COPYRIGHT 23
 
 #define IDB_MAX_RESOURCES   IDB_AFTERGLOW_COPYRIGHT
+
+/*
+ * Afterglow's Christmas logo (IDB_LOGO_XMAS) takes the boot and shutdown
+ * screens' logo from 20 to 31 December, by the date of the system clock.
+ * Delete this line to build the kernel without the bitmap and the date check.
+ */
+#define AFTERGLOW_XMAS_LOGO
