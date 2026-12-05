@@ -1,4 +1,4 @@
-/* Modified 2026-12-04 for Afterglow for ReactOS (Liminal HQ): the Appearance page's Afterglow preview bitmap (IDB_AFTERGLOW) and the ten palette previews (SETUP-31). */
+/* Modified 2026-12-04 for Afterglow for ReactOS (Liminal HQ): the ten palette previews (SETUP-31) and the thumbnails of the gallery's grid (SETUP-51). */
 
 #include <windef.h>
 #include <winuser.h>
@@ -26,7 +26,6 @@ IDB_LUNAR BITMAP "resources/thmlunar.bmp"
 IDB_MIZU BITMAP "resources/thmmizu.bmp"
 IDB_REACTOS BITMAP "resources/reactos.bmp"
 IDB_LINE BITMAP "resources/line.bmp"
-IDB_AFTERGLOW BITMAP "resources/thmafterglow.bmp"
 IDB_DUSK BITMAP "resources/thmdusk.bmp"
 IDB_DUSKLIGHT BITMAP "resources/thmdusklight.bmp"
 IDB_EMBER BITMAP "resources/thmember.bmp"
@@ -37,6 +36,17 @@ IDB_GRAPHITE BITMAP "resources/thmgraphite.bmp"
 IDB_GRAPHITELIGHT BITMAP "resources/thmgraphitelight.bmp"
 IDB_INDIGO BITMAP "resources/thmindigo.bmp"
 IDB_INDIGOLIGHT BITMAP "resources/thmindigolight.bmp"
+IDB_CLASSICTN BITMAP "resources/tnclassic.bmp"
+IDB_DUSKTN BITMAP "resources/tndusk.bmp"
+IDB_DUSKLIGHTTN BITMAP "resources/tndusklight.bmp"
+IDB_EMBERTN BITMAP "resources/tnember.bmp"
+IDB_EMBERLIGHTTN BITMAP "resources/tnemberlight.bmp"
+IDB_AURORATN BITMAP "resources/tnaurora.bmp"
+IDB_AURORALIGHTTN BITMAP "resources/tnauroralight.bmp"
+IDB_GRAPHITETN BITMAP "resources/tngraphite.bmp"
+IDB_GRAPHITELIGHTTN BITMAP "resources/tngraphitelight.bmp"
+IDB_INDIGOTN BITMAP "resources/tnindigo.bmp"
+IDB_INDIGOLIGHTTN BITMAP "resources/tnindigolight.bmp"
 
 IDI_ICON1 ICON "resources/1.ico"
 IDI_ICON2 ICON "resources/2.ico"

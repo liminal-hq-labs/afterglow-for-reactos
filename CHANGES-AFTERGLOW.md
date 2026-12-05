@@ -239,3 +239,5 @@ Add a row in the same commit as any change to a ReactOS file.
 | `dll/win32/syssetup/install.c` | `InstallStartMenuItems` also reads an optional `afterglow_shortcuts.inf`, as it does `rosapps_shortcuts.inf` (SHELL-120) | 2026-12-05 |
 | `base/setup/lib/install.c` | `AddSectionToCopyQueueCab` builds a file's destination with `BuildFullDirectoryPath`, as the directories are, so a directory that starts with `\` is a path from the root of the installation partition for the files too (SHELL-120) | 2026-12-05 |
 | `boot/bootdata/CMakeLists.txt` | A prebuilt live-disc Start menu link, "Welcome to Afterglow", unless `AFTERGLOW_PORCHLIGHT` is `off` (SHELL-120, SHELL-122) | 2026-12-05 |
+| `dll/win32/syssetup/syssetup.rc`, `dll/win32/syssetup/resource.h` | The Appearance previews are 220 x 199 and each has a 72 x 65 thumbnail, `IDB_CLASSICTN` and `IDB_DUSKTN` to `IDB_INDIGOLIGHTTN`, 119 to 129; `IDB_AFTERGLOW` is gone (SETUP-51) | 2026-12-05 |
+| `dll/win32/syssetup/resources/thmclassic.bmp` | Classic's preview is drawn in the Afterglow template with the classic colours (SETUP-52) | 2026-12-05 |
