@@ -18,9 +18,9 @@ The [ReactOS](https://reactos.org/) source tree at the `0.4.16-release` tag, wit
 
 Real frames from the disc in QEMU at 1024 × 768, cropped, never mocked up. Several were taken on local builds of changes that have since merged; each caption says which. None shows an installed system on real hardware.
 
-![The Appearance page of Afterglow's Setup: a list of palettes (Dusk, Ember, Aurora, Graphite, Indigo, Classic) with Dusk selected, a Dark and Light choice with Dark chosen, and a preview of the Dusk dark desktop](docs/images/afterglow-setup-appearance-page.png)
+![The Appearance page of Afterglow's Setup: a list of palettes (Dusk, Ember, Aurora, Graphite, Indigo, Classic) with Dusk selected, a Dark and Light choice with Dark chosen, and a preview of the Dusk dark desktop with a classic window body](docs/images/afterglow-setup-appearance-page.png)
 
-*The Appearance page of graphical Setup on a default install, with nothing pressed. Local build of the theme-picker change (#81) before it merged. It does not show Setup applying the choice; later frames in the project's notes cover Ember Light and Classic.*
+*The Appearance page of graphical Setup on a default install, with nothing pressed: Dusk dark, whose preview shows dark chrome around the classic window body. Taken on the CI build of the preview art pin move (#98). It does not show Setup applying the choice.*
 
 ![Display Properties on the Afterglow desktop: the Background tab listing the Afterglow wallpapers with Dusk selected, over the dusk wallpaper, with the Start button and taskbar at the bottom](docs/images/afterglow-display-properties-afterglow-ui.png)
 
