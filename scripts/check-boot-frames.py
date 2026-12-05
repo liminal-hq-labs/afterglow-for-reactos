@@ -12,8 +12,9 @@
 The expectations are in `assets/afterglow/boot-frames.toml` (`--expect FILE` for another): stages (the boot menu, the kernel logo,
 the LiveCD welcome page, the live desktop), each a frame size and region checks (the share of pixels near a colour, a count, a mean
 colour, the left and right edge of lit pixels), so a pixel of tolerance never makes a test flaky and nothing is a whole-frame hash.
-A stage passes when any captured frame of its size passes all its checks, so boot timing does not matter. No frame after the logo
-may be more than 1% stock ReactOS blue. `run` refuses to boot without KVM: a TCG boot takes about ten minutes and flakes, and a check
+A stage passes when any captured frame of its size passes all its checks, so boot timing does not matter. No graphical frame, from the
+first desktop paint on, may be more than 1% stock ReactOS blue, and the first 1024 x 768 frame with anything painted must be Dusk
+(CI-29): the checks that catch the colour flash at the switch to the desktop size, which the 0.2 s cadence of `run` samples. `run` refuses to boot without KVM: a TCG boot takes about ten minutes and flakes, and a check
 that did not run must not look like one that passed. `report.json` lists every stage, its best frame and each check's number.
 
 `update` is how the expectations are refreshed after a change that moves them on purpose: it measures the frames, prints each old
@@ -120,14 +121,12 @@ def run_stage(stage, frames):
 	return False, best[1], best[2]
 
 
-def stock_blue(spec, frames, start=None):
-	"""The graphical frames from `start` (a frame name) on with too much stock blue: [(name, fraction)]. The desktop shows ReactOS's own
-	blue for a moment while it starts, before the LiveCD page (the cold colours of CI-28); no frame of that first moment is looked at."""
+def stock_blue(spec, frames):
+	"""The graphical frames (at least 800 wide) with too much stock blue: [(name, fraction)]. Every such frame counts, from the first
+	desktop paint on: win32k starts from the colours in the registry, so there is no start-up moment to excuse (CI-29)."""
 	rule = spec["stock_blue"]
 	bad = []
-	names = [name for name, _ in frames]
-	first = names.index(start) if start in names else 0
-	for name, image in frames[first:]:
+	for name, image in frames:
 		if image.width < 800:
 			continue
 		data = flat(image)
@@ -137,16 +136,36 @@ def stock_blue(spec, frames, start=None):
 	return bad
 
 
+def first_paint(spec, frames):
+	"""The first frame of the desktop size with anything painted must be mostly Dusk (CI-29): {frame, fraction, painted, ok, text}.
+	Black pixels are the framebuffer before win32k has painted them, so they are left out of the share. A frame that is all black is not
+	yet a paint and is skipped; no painted frame at all is a failure."""
+	rule = spec["first_paint"]
+	for name, image in frames:
+		if list(image.size) != rule["size"]:
+			continue
+		data = flat(image)
+		painted = [p for p in data if not near(p, (0, 0, 0), rule["black_tolerance"])]
+		if len(painted) / len(data) < rule["min_painted"]:
+			continue
+		share = sum(1 for p in painted if near(p, rule["colour"], rule["tolerance"])) / len(painted)
+		return {"frame": name, "fraction": round(share, 4), "painted": round(len(painted) / len(data), 4), "ok": share >= rule["min"],
+			"text": f"{share:.2%} of the painted pixels are the Dusk colour, wanted at least {rule['min']:.0%}"}
+	return {"frame": None, "fraction": 0.0, "painted": 0.0, "ok": False,
+		"text": f"no {rule['size'][0]}x{rule['size'][1]} frame with painted pixels was captured"}
+
+
 def evaluate(spec, frames):
-	report = {"stages": [], "stock_blue": [], "passed": True}
+	report = {"stages": [], "stock_blue": [], "first_paint": None, "passed": True}
 	for stage in spec["stage"]:
 		passed, name, results = run_stage(stage, frames)
 		report["stages"].append({"id": stage["id"], "what": stage["what"], "passed": passed, "frame": name,
 			"checks": [{"what": what, "ok": ok, "text": text} for what, ok, text in results]})
 		report["passed"] &= passed
-	start = next((stage["frame"] for stage in report["stages"] if stage["id"] == spec["stock_blue"].get("from_stage")), None)
-	report["stock_blue"] = [{"frame": name, "fraction": round(share, 4)} for name, share in stock_blue(spec, frames, start)]
+	report["stock_blue"] = [{"frame": name, "fraction": round(share, 4)} for name, share in stock_blue(spec, frames)]
 	report["passed"] &= not report["stock_blue"]
+	report["first_paint"] = first_paint(spec, frames)
+	report["passed"] &= report["first_paint"]["ok"]
 	return report
 
 
@@ -158,6 +177,8 @@ def print_report(report):
 				print(f"       {'ok  ' if check['ok'] else 'FAIL'} {check['what']}: {check['text']}")
 	for item in report["stock_blue"]:
 		print(f"FAIL stock ReactOS blue in {item['frame']}: {item['fraction']:.2%} of the frame")
+	paint = report["first_paint"]
+	print(f"{'ok  ' if paint['ok'] else 'FAIL'} first desktop paint ({paint['frame']}): {paint['text']}")
 	print("boot frames: pass" if report["passed"] else "boot frames: FAIL")
 
 
@@ -190,7 +211,8 @@ def cmd_run(args):
 	spec = load_spec(args.expect)
 	run = spec["run"]
 	argv = ["--iso", str(args.iso), "--out", str(args.out), "--keys", run["keys"], "--at", run["at"], "--until", str(run["until"]),
-		"--change", str(run["change"]), "--poll", str(run["poll"]), "--min-gap", str(run["min_gap"]), "--timeout", str(args.timeout),
+		"--change", str(run["change"]), "--poll", str(run["poll"]), "--min-gap", str(run["min_gap"]),
+		"--max-frames", str(run["max_frames"]), "--timeout", str(args.timeout),
 		*args.passthrough]
 	code = shots.main(argv)
 	manifest = Path(args.out) / "manifest.json"

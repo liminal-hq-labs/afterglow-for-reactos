@@ -40,12 +40,20 @@ until = 1
 change = 3000
 poll = 0.2
 min_gap = 0
+max_frames = 150
 
 [stock_blue]
-from_stage = "desk"
 colour = [58, 110, 165]
 tolerance = 6
 max_fraction = 0.01
+
+[first_paint]
+size = [1024, 768]
+colour = [9, 14, 42]
+tolerance = 6
+min = 0.85
+black_tolerance = 4
+min_painted = 0.01
 
 [[stage]]
 id = "menu"
@@ -102,6 +110,17 @@ max = 0.01
 """
 
 
+DUSK = (9, 14, 42)
+STOCK = (58, 110, 165)
+
+
+def half(painted, size=(1024, 768)):
+	"""A desktop-size frame painted from the top down: the top half in `painted`, the rest still black."""
+	image = Image.new("RGB", size, (0, 0, 0))
+	ImageDraw.Draw(image).rectangle((0, 0, size[0] - 1, size[1] // 2 - 1), fill=painted)
+	return image
+
+
 def menu_frame(bar_to=60):
 	image = Image.new("RGB", (100, 50), (0, 0, 0))
 	draw = ImageDraw.Draw(image)
@@ -153,20 +172,48 @@ class CheckTests(unittest.TestCase):
 		small = Image.new("RGB", (640, 480), (58, 110, 165))
 		self.assertEqual(self.evaluate(small)["stock_blue"], [])
 
-	def test_the_cold_start_before_the_welcome_page_is_not_looked_at(self):
-		desktop = Image.new("RGB", (1024, 768), (58, 110, 165))
-		quiet = Image.new("RGB", (1024, 768), (5, 5, 8))
-		spec = dict(self.spec, stock_blue=dict(self.spec["stock_blue"], from_stage="menu"))
-		frames = [("cold", desktop), ("menu", menu_frame()), ("calm", quiet), ("late", desktop)]
-		report = self.tool.evaluate(spec, frames)
-		self.assertEqual([item["frame"] for item in report["stock_blue"]], ["late"], "only frames from the stage's own frame on")
-		self.assertEqual(self.tool.stock_blue(spec, frames, None)[0][0], "cold", "with no start frame every large frame counts")
-		self.assertEqual(self.tool.stock_blue(spec, frames, "calm")[0][0], "late")
+	def test_stock_blue_before_the_welcome_page_now_fails(self):
+		"""The inverse of CI-28's rule: the first paint is looked at like every other frame."""
+		cold = half(STOCK)
+		frames = [("menu", menu_frame()), ("cold", cold), ("calm", Image.new("RGB", (1024, 768), DUSK))]
+		report = self.tool.evaluate(self.spec, frames)
+		self.assertFalse(report["passed"])
+		self.assertEqual([item["frame"] for item in report["stock_blue"]], ["cold"])
+		self.assertNotIn("from_stage", self.spec["stock_blue"])
+
+	def test_a_half_stock_blue_first_frame_fails_the_first_paint_rule(self):
+		report = self.evaluate(half(STOCK), Image.new("RGB", (1024, 768), DUSK))
+		paint = report["first_paint"]
+		self.assertFalse(paint["ok"])
+		self.assertEqual((paint["frame"], paint["fraction"]), ("f0", 0.0))
+		self.assertFalse(report["passed"])
+
+	def test_a_half_dusk_first_frame_passes_the_first_paint_rule(self):
+		paint = self.evaluate(half(DUSK))["first_paint"]
+		self.assertTrue(paint["ok"], paint["text"])
+		self.assertEqual(paint["fraction"], 1.0)
+		self.assertEqual(paint["painted"], 0.5)
+
+	def test_the_first_paint_rule_skips_black_frames_and_other_sizes(self):
+		black = Image.new("RGB", (1024, 768), (0, 0, 0))
+		logo = Image.new("RGB", (640, 480), STOCK)
+		report = self.evaluate(logo, black, half(DUSK), Image.new("RGB", (1024, 768), STOCK))
+		self.assertEqual(report["first_paint"]["frame"], "f2", "the first frame of the size with anything painted decides")
+		self.assertTrue(report["first_paint"]["ok"])
+		self.assertEqual([item["frame"] for item in report["stock_blue"]], ["f3"], "stock blue later still fails the run")
+		none = self.evaluate(logo, black)["first_paint"]
+		self.assertFalse(none["ok"])
+		self.assertIn("no 1024x768 frame with painted pixels", none["text"])
+
+	def test_a_frame_caught_late_with_the_please_wait_box_still_passes(self):
+		image = Image.new("RGB", (1024, 768), DUSK)
+		ImageDraw.Draw(image).rectangle((300, 300, 700, 460), fill=(212, 208, 200))  # about 8% of the frame
+		self.assertTrue(self.evaluate(image)["first_paint"]["ok"])
 
 	def test_a_dialog_grey_desktop_fails_the_absence_check(self):
 		grey = Image.new("RGB", (1024, 768), (212, 208, 200))
 		self.assertFalse(self.stage(self.evaluate(grey), "desk")["passed"])
-		self.assertTrue(self.stage(self.evaluate(Image.new("RGB", (1024, 768), (5, 5, 8))), "desk")["passed"])
+		self.assertTrue(self.stage(self.evaluate(Image.new("RGB", (1024, 768), DUSK)), "desk")["passed"])
 
 	def test_flat_works_with_the_older_pillow_api(self):
 		class Older:  # Pillow 10, as Ubuntu 24.04 ships it, has getdata and no get_flattened_data
@@ -215,15 +262,15 @@ class UpdateAndRunTests(unittest.TestCase):
 		return code, out.getvalue(), err.getvalue()
 
 	def test_check_writes_a_report_and_exits_by_the_result(self):
-		folder = self.frames_dir(menu_frame(), Image.new("RGB", (1024, 768), (5, 5, 8)))
+		folder = self.frames_dir(menu_frame(), Image.new("RGB", (1024, 768), DUSK))
 		code, out, _ = self.run_tool("check", "--frames", str(folder))
 		self.assertEqual(code, 0, out)
 		self.assertTrue(json.loads((folder / "report.json").read_text())["passed"])
-		folder = self.frames_dir(menu_frame(80), Image.new("RGB", (1024, 768), (5, 5, 8)))
+		folder = self.frames_dir(menu_frame(80), Image.new("RGB", (1024, 768), DUSK))
 		self.assertEqual(self.run_tool("check", "--frames", str(folder))[0], 1)
 
 	def test_update_shows_the_changes_and_writes_them_only_on_request(self):
-		folder = self.frames_dir(menu_frame(80), Image.new("RGB", (1024, 768), (5, 5, 8)))
+		folder = self.frames_dir(menu_frame(80), Image.new("RGB", (1024, 768), DUSK))
 		before = self.expect.read_text()
 		code, out, _ = self.run_tool("update", "--frames", str(folder))
 		self.assertEqual(code, 0)
@@ -239,6 +286,12 @@ class UpdateAndRunTests(unittest.TestCase):
 	def test_the_shipped_expectations_are_well_formed(self):
 		spec = tomllib.loads((ROOT / "assets" / "afterglow" / "boot-frames.toml").read_text())
 		self.assertEqual([stage["id"] for stage in spec["stage"]], ["menu", "logo", "welcome", "desktop"])
+		self.assertNotIn("from_stage", spec["stock_blue"], "CI-29: stock blue is checked from the first paint")
+		self.assertEqual(spec["first_paint"]["colour"], [9, 14, 42], "Dusk, the machine's colours")
+		self.assertEqual(spec["first_paint"]["size"], [1024, 768])
+		self.assertLessEqual(spec["run"]["poll"], 0.2)
+		self.assertLessEqual(spec["run"]["min_gap"], 0.2)
+		self.assertGreaterEqual(spec["run"]["max_frames"], 150)
 		for stage in spec["stage"]:
 			for check in stage["check"]:
 				self.assertIn(check["type"], ("fraction", "count", "mean", "extent"))

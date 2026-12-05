@@ -16,7 +16,8 @@
 static const COLORREF SysColors[] =
 {
     RGB(212, 208, 200), /* COLOR_SCROLLBAR  */
-    RGB(58, 110, 165),  /* COLOR_BACKGROUND  */
+    /* Modified 2026-12-04 for Afterglow for ReactOS (Liminal HQ): Dusk, for a hive with no Background value (SHELL-98) */
+    RGB(9, 14, 42),     /* COLOR_BACKGROUND  */
     RGB(10, 36, 106),   /* COLOR_ACTIVECAPTION  */
     RGB(128, 128, 128), /* COLOR_INACTIVECAPTION  */
     RGB(212, 208, 200), /* COLOR_MENU  */

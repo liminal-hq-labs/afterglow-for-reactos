@@ -224,7 +224,7 @@ Decisions in `docs/decisions.md` are numbered by area prefix (`ART`, `BOOT`, `SE
 | ISO publisher and preparer | `Liminal HQ Labs (unofficial ReactOS remaster)` | Says who built the disc and that it is not ReactOS's own (REL-2). |
 | Text-mode palette | Afterglow | The 16 colours in `DefaultPalette[]` of `drivers/setup/blue/blue.c`. |
 | Setup art | Afterglow (Dusk) | The Setup and live first-page bitmaps are Afterglow's renders, not ReactOS's. |
-| Desktop and console colours | Dusk | Background `9 14 42`, selection `66 57 108`, and the console colour table, written to `HKCU` by `hivedef.inf` (SHELL-28). |
+| Desktop and console colours | Dusk | Background `9 14 42`, selection `66 57 108`, and the console colour table, written to `HKCU` by `hivedef.inf` (SHELL-28). win32k reads `Control Panel\Colors` whenever it loads the per-user settings (SHELL-97), so the first desktop paint and the "Please wait" box wear them, with no stock blue before the shell. |
 | Computer name | `AFTERGLOW-` + 5 characters | The name Setup suggests, from `GenerateComputerName` in `syssetup/wizard.c` (SHELL-29). |
 | Bug report link | `https://github.com/liminal-hq-labs/afterglow-for-reactos/issues` | System Properties > Advanced; `BugLink` in `sysdm/advanced.c` (SHELL-30). |
 | Pointer shadow | On | `UserPreferencesMask` is `10,20,00,80` in `hivedef.inf` (`UPM_CURSORSHADOW`, `0x2000`); offset 3 px, blur 2, opacity 45% are constants at the top of `mouse.c` (SHELL-50, SHELL-51). |

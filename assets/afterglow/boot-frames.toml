@@ -1,4 +1,4 @@
-# What the boot-frame check expects to see (CI-26). Regions are [x, y, width, height] in frame pixels; colours are [r, g, b].
+# What the boot-frame check expects to see (CI-26, CI-29). Regions are [x, y, width, height] in frame pixels; colours are [r, g, b].
 # `python3 scripts/check-boot-frames.py update --frames DIR` measures a run's frames and prints the new numbers beside the
 # old; add `--write` to save them, then read the diff and look at the frames before committing: a human decides what the
 # disc is meant to look like, the script only measures.
@@ -12,16 +12,28 @@ keys = "30:ret,40:ret"
 at = "2,3.5,20,32,48,62"
 until = 66
 change = 3000
-poll = 0.5
-min_gap = 1
+poll = 0.2
+min_gap = 0.2
+max_frames = 150
 
-# No frame from the LiveCD welcome page on may have this much stock ReactOS blue (the desktop and logo blue of the unmodified disc).
-# The desktop shows that blue for a moment while it starts, before the welcome page appears; the frames of that moment are not looked at.
+# No graphical frame (at least 800 wide) may have this much stock ReactOS blue (the desktop and logo blue of the unmodified disc),
+# from the first desktop paint on: win32k reads the colours from the registry, so the desktop never shows that blue (CI-29, SHELL-97).
+# The run takes a frame every 0.2 s, so the second or so around the switch to the desktop size is sampled several times.
 [stock_blue]
-from_stage = "welcome"
 colour = [58, 110, 165]
 tolerance = 6
 max_fraction = 0.01
+
+# The first frame of this size with painted pixels (at least `min_painted` of the frame not black) is the first desktop paint. Of its
+# painted pixels, at least `min` must be the Dusk background (a frame caught late, already holding the "Please wait" box, is about
+# 88% Dusk). Black, within `black_tolerance`, is the framebuffer before win32k has painted it.
+[first_paint]
+size = [1024, 768]
+colour = [9, 14, 42]
+tolerance = 6
+min = 0.85
+black_tolerance = 4
+min_painted = 0.01
 
 # A stage passes when any captured frame of its size passes all its checks (so boot timing does not matter). Check types:
 #   fraction  the share of region pixels within `tolerance` (per channel) of `colour` is between `min` and `max`
