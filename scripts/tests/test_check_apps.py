@@ -29,12 +29,13 @@ def sha(data):
 
 
 def manifest(data=BUILT, to=TO, size=None, digest=None, title=f'title = "{TITLE}"\n'):
-	return f"""[source]
+	return f"""[source.porchlight]
 repo = "liminal-hq-labs/afterglow-porchlight"
 commit = "{COMMIT}"
 tar_sha256 = "{'c' * 64}"
 
 [[file]]
+source = "porchlight"
 name = "AGPORCH.EXE"
 to = "{to}"
 {title}sha256 = "{digest or sha(data)}"
@@ -43,6 +44,7 @@ licence = "Apache-2.0 OR MIT"
 module_licence = "Apache-2.0 OR MIT"
 
 [[file]]
+source = "porchlight"
 name = "afterglow-pointer-default.bmp"
 to = "{TO_PICTURE}"
 sha256 = "{sha(PICTURE)}"
@@ -134,11 +136,43 @@ class CheckApps(unittest.TestCase):
 			("no licence", manifest().replace('licence = "Apache-2.0 OR MIT"\n', "", 1)),
 			("zero bytes", manifest(size=0)),
 			("an empty title", manifest(title='title = ""\n')),
+			("a file with no source", manifest().replace('source = "porchlight"\n', "", 1)),
+			("a file from an unlisted source", manifest().replace('source = "porchlight"\n', 'source = "other"\n', 1)),
+			("the old single source table", manifest().replace("[source.porchlight]", "[source]")),
 			("not toml", "[[[ nope"),
 		):
 			with self.subTest(label):
 				(self.root / "assets/afterglow/apps.toml").write_text(text, encoding="utf-8")
 				self.assertEqual(self.run_tool("--check")[0], 2)
+
+	def test_a_second_source_is_checked_too(self):
+		other = "base/applications/afterglow/afterfetch"
+		(self.root / other).mkdir(parents=True)
+		self.write(f"{other}/afterfetch.exe", b"MZ fetch afterfetch: system information")
+		self.write(f"{other}/CMakeLists.txt", b"add_cd_file(FILE afterfetch.exe)\n")
+		extra = f"""
+[source.afterfetch]
+repo = "liminal-hq-labs/afterfetch"
+commit = "{'d' * 40}"
+tar_sha256 = "{'e' * 64}"
+
+[[file]]
+source = "afterfetch"
+name = "afterfetch.exe"
+to = "{other}/afterfetch.exe"
+title = "afterfetch: system information"
+sha256 = "{sha(b'MZ fetch afterfetch: system information')}"
+bytes = {len(b'MZ fetch afterfetch: system information')}
+licence = "Apache-2.0 OR MIT"
+module_licence = "Apache-2.0 OR MIT"
+"""
+		path = self.root / "assets/afterglow/apps.toml"
+		path.write_text(path.read_text(encoding="utf-8") + extra, encoding="utf-8")
+		code, output = self.run_tool("--check")
+		self.assertEqual(code, 0, output)
+		self.assertIn("check ok (3 file(s)", output)
+		self.write(f"{other}/afterfetch.exe", b"MZ fetch afterfetch: system informatioX")
+		self.assertEqual(self.run_tool("--check")[0], 1)
 
 	def test_a_missing_manifest_exits_2(self):
 		(self.root / "assets/afterglow/apps.toml").unlink()
@@ -158,6 +192,15 @@ class ThisRepository(unittest.TestCase):
 	def test_the_committed_manifest_and_files_agree(self):
 		done = subprocess.run([sys.executable, "-I", str(TOOL), "--root", str(REAL_ROOT), "--check"], capture_output=True, text=True, check=False)
 		self.assertEqual(done.returncode, 0, done.stdout + done.stderr)
+
+	def test_the_afterfetch_shims_pass_their_arguments_on(self):
+		folder = REAL_ROOT / "base/applications/afterglow/afterfetch"
+		cmake = (folder / "CMakeLists.txt").read_text(encoding="utf-8")
+		self.assertIn("afterfetch.exe", cmake)
+		self.assertIn("neofetch fastfetch screenfetch winfetch", cmake)
+		for name in ("neofetch", "fastfetch", "screenfetch", "winfetch"):
+			lines = [line.strip() for line in (folder / f"{name}.cmd").read_text(encoding="utf-8").splitlines() if not line.strip().lower().startswith("@rem")]
+			self.assertEqual(lines, ["@afterfetch.exe %*"], name)
 
 	def test_the_installed_folders_are_in_step(self):
 		dff = (REAL_ROOT / "boot/bootdata/packages/reactos.dff.in").read_text(encoding="utf-8", errors="replace")

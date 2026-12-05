@@ -76,6 +76,10 @@ What behaves differently
 What is included
 ----------------
 
+ * A system information command: type afterfetch (or neofetch, fastfetch,
+   screenfetch or winfetch) in Command Prompt for a short summary of the
+   computer beside a small Afterglow sun, and afterfetch --help for the
+   options. It is not in the Start menu.
  * The extra ReactOS programs (the rosapps set, such as Fraginator,
    SnapShot and FontSub) are built into this disc, as on the official
    disc, with ReactOS's names and credits. The eight screen savers that

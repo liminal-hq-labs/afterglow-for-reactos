@@ -1,5 +1,9 @@
 # Afterglow for ReactOS: the Liminal HQ programs that are not ReactOS's own and are not screen savers.
 #
+# Afterfetch, the system information program, is built in liminal-hq-labs/afterfetch and committed as a built file (SHELL-126).
+# AFTERGLOW_AFTERFETCH is `on` (the default) or `off`: off leaves it, and the neofetch, fastfetch, screenfetch and winfetch
+# names that run it, off the disc.
+#
 # The welcome tour, Porchlight, is built in liminal-hq-labs/afterglow-porchlight and committed as a built file (SHELL-118).
 # AFTERGLOW_PORCHLIGHT chooses how much of it a disc has:
 #   autostart  the program, its pictures, the Start menu entry and the Run value that opens it at each logon until it is
@@ -16,4 +20,14 @@ endif()
 
 if(NOT AFTERGLOW_PORCHLIGHT STREQUAL "off")
     add_subdirectory(porchlight)
+endif()
+
+set(AFTERGLOW_AFTERFETCH "on" CACHE STRING "Afterfetch, the system information program and its shims: on or off")
+set_property(CACHE AFTERGLOW_AFTERFETCH PROPERTY STRINGS on off)
+if(NOT AFTERGLOW_AFTERFETCH MATCHES "^(on|off)$")
+    message(FATAL_ERROR "AFTERGLOW_AFTERFETCH must be on or off, not '${AFTERGLOW_AFTERFETCH}'")
+endif()
+
+if(AFTERGLOW_AFTERFETCH STREQUAL "on")
+    add_subdirectory(afterfetch)
 endif()

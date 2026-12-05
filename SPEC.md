@@ -105,6 +105,14 @@ Afterglow's welcome tour is Porchlight, `AGPORCH.EXE`, window title "Welcome to 
 - **Switch.** `AFTERGLOW_PORCHLIGHT` = `autostart` (default), `menu` (no `Run` value) or `off` (nothing on the disc) (SHELL-122).
 - A remix's `pages*.toml`, `settings.toml` and pictures go in the program's folder; the program reads them there before its own.
 
+### Afterfetch
+
+Afterfetch, `afterfetch.exe`, prints a short system summary beside an Afterglow sun, in the style of neofetch. It is written and built in [liminal-hq-labs/afterfetch](https://github.com/liminal-hq-labs/afterfetch) and committed here as a built file, pinned by source commit in `assets/afterglow/apps.toml` (SHELL-126, see [docs/apps.md](docs/apps.md)). `Apache-2.0 OR MIT`, with no ReactOS code in it.
+
+- **Where.** `afterfetch.exe` and the four shims are in the `system32` folder on an installed system and on the live disc, so every command prompt finds them (SHELL-127). There is no Start menu entry: it is a command-line program.
+- **Names.** `neofetch`, `fastfetch`, `screenfetch` and `winfetch` are one-line batch files, `@afterfetch.exe %*`, that run the program with the arguments given, so `neofetch --plain` works and an option the program does not know prints its own message and exits 2 (SHELL-128).
+- **Switch.** `AFTERGLOW_AFTERFETCH` = `on` (default) or `off` (nothing on the disc) (SHELL-129).
+
 ### Licences on the disc
 
 The boot CD carries the licence and credit texts and an Afterglow readme (REL-10 to REL-13). `LICENSES\` at the disc root holds ReactOS's `COPYING`, `COPYING.LIB`, `COPYING3`, `COPYING3.LIB`, `COPYING.ARM` and `CREDITS`, the third-party list as `THIRD-PARTY.txt`, and Liminal HQ's `LICENSE-APACHE` and `LICENSE-MIT`. `README-AFTERGLOW.txt` and `AFTERGLOW-CHANGES.txt`, a plain-language list of what Afterglow changes (REL-29), sit at the disc root next to ReactOS's `readme.txt` and carries the line "Afterglow additions (C) 2026 Liminal HQ" after a credit to the ReactOS Team (REL-25). The same files are installed in the Windows folder. The live disc's desktop has an "Afterglow Read Me" shortcut. The readme states that the build is unofficial, where to report bugs and where the corresponding source is, with a written offer.
@@ -265,6 +273,7 @@ Decisions in `docs/decisions.md` are numbered by area prefix (`ART`, `BOOT`, `SE
 | Afterglow commit | `09de123aefacfbc386892c415df2dec4f56a5929` | The afterglow-themes commit the art is rendered from, set in `assets/afterglow/art.toml`. |
 | Afterglow savers commit | `e71ce48b8cc6aad651b2bc684bbcb809bf8a19af` | The afterglow-savers commit the six `AG*.SCR` savers are built from, set in `assets/afterglow/savers.toml` (SHELL-21). It is the saver repository's `main` (SHELL-124). |
 | Welcome tour | `AFTERGLOW_PORCHLIGHT=autostart` | Build switch: `autostart`, `menu` or `off` (SHELL-122). Pinned Porchlight commit `75bb0765497700413e46c20589881c8ae9e91c74` in `assets/afterglow/apps.toml` (SHELL-118). |
+| Afterfetch | `AFTERGLOW_AFTERFETCH=on` | Build switch: `on` or `off` (SHELL-129). `afterfetch.exe` and the `neofetch`, `fastfetch`, `screenfetch` and `winfetch` shims in `system32`; pinned Afterfetch commit `5cca3570b46f7c91340bed282f72652df7b17cf2` in `assets/afterglow/apps.toml` (SHELL-126 to SHELL-128). |
 | Welcome tour at logon | On for each user, until they untick the box | The `Run` value `AfterglowPorchlight` in the default user's hive (SHELL-121). `HKLM\Software\Liminal HQ\Afterglow Porchlight` `Autostart` = `0` stops it for the machine. |
 | Logon screen saver | `AGLOGON.SCR`, after 600 s idle | Set in `.DEFAULT` by `LogonScreenSaver` in `syssetup.inf` when Setup installs the system (SHELL-25). A user's own profile and the live disc have none. |
 | Screen saver, password on resume | Off | `ScreenSaverIsSecure` is `0` in `hivedef.inf` (SHELL-62). |

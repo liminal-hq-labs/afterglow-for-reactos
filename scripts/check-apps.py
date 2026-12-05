@@ -4,8 +4,9 @@
 # (c) Copyright 2026 Liminal HQ, Scott Morris
 # SPDX-License-Identifier: Apache-2.0 OR MIT
 #
-# assets/afterglow/apps.toml pins a commit of liminal-hq-labs/afterglow-porchlight and lists each file taken from it
-# (`name`, `to`, `sha256`, `bytes`, two licences, and for a program a `title`). This tool requires every listed file to
+# assets/afterglow/apps.toml pins a commit of each repository the programs come from, a `[source.NAME]` table apiece (today
+# liminal-hq-labs/afterglow-porchlight and liminal-hq-labs/afterfetch), and lists each file taken from one of them
+# (`source`, `name`, `to`, `sha256`, `bytes`, two licences, and for a program a `title`). This tool requires every listed file to
 # exist where `to` says, to have exactly that size and SHA-256, to be named by the CMakeLists.txt beside it, and, when the
 # entry has a `title`, to carry those words, so the file the ISO build installs is the file the manifest describes. It
 # does not build anything: the program's own repository builds the file, and `--measure FILE` prints the `sha256` and
@@ -59,13 +60,18 @@ def load_manifest(root):
 			data = tomllib.load(handle)
 	except (OSError, tomllib.TOMLDecodeError) as error:
 		raise ToolError(2, f"{MANIFEST}: cannot read: {error}")
-	source = data.get("source", {})
-	if not REPO.match(str(source.get("repo", ""))):
-		raise ToolError(2, f"{MANIFEST}: source.repo must look like owner/name")
-	if not HEX40.match(str(source.get("commit", ""))):
-		raise ToolError(2, f"{MANIFEST}: source.commit must be 40 lower-case hex characters")
-	if not HEX64.match(str(source.get("tar_sha256", ""))):
-		raise ToolError(2, f"{MANIFEST}: source.tar_sha256 must be 64 lower-case hex characters")
+	sources = data.get("source", {})
+	if not isinstance(sources, dict) or not sources:
+		raise ToolError(2, f"{MANIFEST}: no [source.NAME] table")
+	for key, source in sources.items():
+		if not isinstance(source, dict) or not NAME.match(key):
+			raise ToolError(2, f"{MANIFEST}: [source.{key}] must be a table with a plain name")
+		if not REPO.match(str(source.get("repo", ""))):
+			raise ToolError(2, f"{MANIFEST}: source.{key}.repo must look like owner/name")
+		if not HEX40.match(str(source.get("commit", ""))):
+			raise ToolError(2, f"{MANIFEST}: source.{key}.commit must be 40 lower-case hex characters")
+		if not HEX64.match(str(source.get("tar_sha256", ""))):
+			raise ToolError(2, f"{MANIFEST}: source.{key}.tar_sha256 must be 64 lower-case hex characters")
 	files = data.get("file", [])
 	if not files:
 		raise ToolError(2, f"{MANIFEST}: no [[file]] entry")
@@ -75,6 +81,8 @@ def load_manifest(root):
 		target = entry.get("to")
 		if not isinstance(name, str) or not NAME.match(name):
 			raise ToolError(2, f"{MANIFEST}: name = {name!r} must be a plain file name")
+		if entry.get("source") not in sources:
+			raise ToolError(2, f"{MANIFEST}: {name}: source = {entry.get('source')!r} is not one of {', '.join(sources)}")
 		if not safe_relative(target) or not target.startswith(MODULE_ROOTS) or target.startswith(FORBIDDEN_TARGETS):
 			raise ToolError(2, f"{MANIFEST}: {name}: to = {target!r} must be a relative path inside a ReactOS module folder, without `..`")
 		if target.rsplit("/", 1)[-1] != name:
@@ -92,7 +100,7 @@ def load_manifest(root):
 		for key in ("licence", "module_licence"):
 			if not str(entry.get(key, "")).strip():
 				raise ToolError(2, f"{MANIFEST}: {name}: {key} is required")
-	return {"source": source, "files": files}
+	return {"sources": sources, "files": files}
 
 
 def check(root, manifest):
@@ -118,7 +126,8 @@ def check(root, manifest):
 	if problems:
 		print(f"check-apps: rebuild the file from the pinned commit, or update {MANIFEST} to match it (docs/apps.md)")
 		return 1
-	print(f"check-apps: check ok ({len(manifest['files'])} file(s), source {manifest['source']['repo']}@{manifest['source']['commit'][:12]})")
+	pins = ", ".join(f"{source['repo']}@{source['commit'][:12]}" for source in manifest["sources"].values())
+	print(f"check-apps: check ok ({len(manifest['files'])} file(s), source {pins})")
 	return 0
 
 
