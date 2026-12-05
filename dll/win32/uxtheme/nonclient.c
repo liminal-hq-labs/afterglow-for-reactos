@@ -4,6 +4,9 @@
  * FILE:            dll/win32/uxtheme/nonclient.c
  * PURPOSE:         uxtheme non client area management
  * PROGRAMMER:      Giannis Adamopoulos
+ *
+ * Afterglow for ReactOS: changed by Liminal HQ, 2026-12-04, so that the frame of a
+ * WS_BORDER window has all four sides (see CHANGES-AFTERGLOW.md)
  */
 
 #include "uxthemep.h"
@@ -507,15 +510,16 @@ DrawClassicFrame(PDRAW_CONTEXT context, RECT* prcCurrent)
             (context->wi.dwStyle & (WS_DLGFRAME | WS_THICKFRAME)) ? COLOR_3DFACE :
             COLOR_WINDOWFRAME));
 
-        /* Draw frame */
+        /* Draw frame. The bottom and right sides are positive rectangles: a PatBlt with a negative size is not
+         * drawn here, which left a bordered popup (a tooltip) with only its top and left edges. */
         PatBlt(context->hDC, prcCurrent->left, prcCurrent->top,
                prcCurrent->right - prcCurrent->left, Height, PATCOPY);
         PatBlt(context->hDC, prcCurrent->left, prcCurrent->top,
                Width, prcCurrent->bottom - prcCurrent->top, PATCOPY);
-        PatBlt(context->hDC, prcCurrent->left, prcCurrent->bottom - 1,
-               prcCurrent->right - prcCurrent->left, -Height, PATCOPY);
-        PatBlt(context->hDC, prcCurrent->right - 1, prcCurrent->top,
-              -Width, prcCurrent->bottom - prcCurrent->top, PATCOPY);
+        PatBlt(context->hDC, prcCurrent->left, prcCurrent->bottom - Height,
+               prcCurrent->right - prcCurrent->left, Height, PATCOPY);
+        PatBlt(context->hDC, prcCurrent->right - Width, prcCurrent->top,
+               Width, prcCurrent->bottom - prcCurrent->top, PATCOPY);
 
         InflateRect(prcCurrent, -Width, -Height);
     }
