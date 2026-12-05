@@ -399,6 +399,10 @@ jobs:
       - name: Check the boot logo in the kernel
         run: python3 -I src/scripts/check-boot-screen.py --root src --kernel build/ntoskrnl/ntoskrnl.exe
 
+      # The Appearance page's previews are resources of syssetup.dll: 3 MiB is the budget (SETUP-56).
+      - name: Check the size of syssetup.dll
+        run: python3 -I src/scripts/check-size.py build/dll/win32/syssetup/syssetup.dll --max 3145728
+
       - name: Generate the boot CD
         run: bash src/scripts/ci-build.sh bootcd
 

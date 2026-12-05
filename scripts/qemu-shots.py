@@ -324,6 +324,8 @@ def qemu_command(args, qmp_path):
 		cmd += ["-device", "qemu-xhci", "-device", "usb-tablet"]
 	if args.disk:
 		cmd += ["-drive", f"file={args.disk},format=raw,if=ide,index=0"]
+	if args.rtc:
+		cmd += ["-rtc", f"base={args.rtc}"]
 	return cmd
 
 
@@ -504,6 +506,7 @@ def build_parser():
 	p.add_argument("--until", type=float, help="seconds to keep running (default: last --at or key time, plus 1)")
 	p.add_argument("--timeout", type=float, default=300, help="wall-clock cap in seconds; exceeding it fails (default 300)")
 	p.add_argument("--memory", type=int, default=1024, help="guest memory in MiB (default 1024)")
+	p.add_argument("--rtc", metavar="DATETIME", help="the guest clock at power on, e.g. 2026-12-24T12:00:00 (QEMU's -rtc base=; default the host's clock)")
 	p.add_argument("--vmem-mb", type=int, default=6144, help="address-space cap for QEMU in MiB, like ulimit -v; 0 for none")
 	p.add_argument("--lock", type=Path, default=DEFAULT_LOCK, help=f"shared lock file (default {DEFAULT_LOCK})")
 	p.add_argument("--slots", type=int, default=int(os.environ.get("AFTERGLOW_QEMU_SLOTS", "2")),

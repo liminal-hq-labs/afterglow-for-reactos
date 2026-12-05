@@ -23,7 +23,7 @@ cbs = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(cbs)
 
 INBV_FILES = ("bootanim.c", "logo.h")
-BITMAPS = ("logo", "progress", "copyright", "afterglow_copyright", "line", "shutdown")
+BITMAPS = ("logo", "logo_xmas", "progress", "copyright", "afterglow_copyright", "line", "shutdown")
 
 
 def copy_tree(destination):
@@ -34,6 +34,8 @@ def copy_tree(destination):
 		shutil.copy(REPO / cbs.INBV / name, inbv / name)
 	for name in BITMAPS:
 		shutil.copy(REPO / cbs.RESOURCES / f"{name}.bmp", inbv / "resources" / f"{name}.bmp")
+	(destination / "ntoskrnl" / "include").mkdir(parents=True)
+	shutil.copy(REPO / "ntoskrnl" / "include" / "resource.h", destination / "ntoskrnl" / "include" / "resource.h")
 
 
 def run(*args):
@@ -195,6 +197,36 @@ class LayoutTests(unittest.TestCase):
 		self.assertEqual(code, 1)
 		self.assertIn("afterglow_copyright.bmp: bpp 8", err)
 
+	def test_the_christmas_logo_is_checked(self):
+		code, out, err = run("--root", str(REPO))
+		self.assertEqual(code, 0, err)
+		self.assertIn("logo_xmas.bmp: the logo's size (414 x 366)", out)
+		self.assertIn("progress frame lies on index 0 of logo_xmas.bmp", out)
+		self.assertIn("the Christmas window is 20 to 31 December", out)
+
+	def test_a_christmas_logo_of_another_size_fails(self):
+		path = self.root / cbs.RESOURCES / "logo_xmas.bmp"
+		shutil.copy(REPO / cbs.RESOURCES / "copyright.bmp", path)
+		code, _out, err = run("--root", str(self.root))
+		self.assertEqual(code, 1)
+		self.assertIn("logo_xmas.bmp:", err)
+
+	def test_a_christmas_logo_with_another_backdrop_fails(self):
+		path = self.root / cbs.RESOURCES / "logo_xmas.bmp"
+		data = bytearray(path.read_bytes())
+		data[54] ^= 0x40  # palette entry 0, the backdrop the copyright bitmaps and the progress box use
+		path.write_bytes(bytes(data))
+		code, _out, err = run("--root", str(self.root))
+		self.assertEqual(code, 1)
+		self.assertIn("differs from the logo's at index 0 or 15", err)
+
+	def test_a_moved_christmas_window_fails(self):
+		path = self.root / cbs.INBV / "bootanim.c"
+		path.write_text(path.read_text().replace("(20 <= Time.Day)", "(25 <= Time.Day)"))
+		code, _out, err = run("--root", str(self.root))
+		self.assertEqual(code, 1)
+		self.assertIn("the Christmas window is 20 to 31 December", err)
+
 	def test_wrong_logo_format_fails(self):
 		path = self.root / cbs.RESOURCES / "logo.bmp"
 		shutil.copy(REPO / cbs.RESOURCES / "copyright.bmp", path)
@@ -212,9 +244,10 @@ class KernelTests(unittest.TestCase):
 		self.logo = (self.root / cbs.RESOURCES / "logo.bmp").read_bytes()[14:]
 		self.reactos_copyright = (self.root / cbs.RESOURCES / "copyright.bmp").read_bytes()[14:]
 		self.ours = (self.root / cbs.RESOURCES / "afterglow_copyright.bmp").read_bytes()[14:]
+		self.xmas = (self.root / cbs.RESOURCES / "logo_xmas.bmp").read_bytes()[14:]
 
 	def resources(self, **changes):
-		resources = {5: self.logo, 13: self.logo, 22: self.reactos_copyright, 23: self.ours}
+		resources = {5: self.logo, 13: self.logo, 19: self.xmas, 22: self.reactos_copyright, 23: self.ours}
 		resources.update({int(key[1:]): value for key, value in changes.items()})
 		return resources
 
@@ -229,6 +262,28 @@ class KernelTests(unittest.TestCase):
 		self.assertIn("RT_BITMAP 13 (IDB_SERVER_LOGO) equals logo.bmp", out)
 		self.assertIn("RT_BITMAP 22 (IDB_COPYRIGHT, ReactOS's own) equals copyright.bmp", out)
 		self.assertIn("RT_BITMAP 23 (IDB_AFTERGLOW_COPYRIGHT) equals afterglow_copyright.bmp", out)
+
+	def test_the_christmas_logo_must_be_in_the_kernel_while_the_switch_is_defined(self):
+		code, out, err = run("--root", str(self.root), "--kernel", self.kernel(self.resources()))
+		self.assertEqual(code, 0, err)
+		self.assertIn("RT_BITMAP 19 (IDB_LOGO_XMAS) equals logo_xmas.bmp", out)
+		resources = self.resources()
+		del resources[19]
+		code, _out, err = run("--root", str(self.root), "--kernel", self.kernel(resources))
+		self.assertEqual(code, 1)
+		self.assertIn("RT_BITMAP 19 (IDB_LOGO_XMAS)", err)
+		code, _out, err = run("--root", str(self.root), "--kernel", self.kernel(self.resources(r19=self.xmas[:-1] + b"\xff")))
+		self.assertEqual(code, 1)
+		self.assertIn("logo_xmas.bmp", err)
+
+	def test_without_the_switch_the_christmas_logo_is_not_required(self):
+		header = self.root / "ntoskrnl" / "include" / "resource.h"
+		header.write_text(re.sub(r"^#define AFTERGLOW_XMAS_LOGO\s*$", "", header.read_text(), flags=re.M))
+		resources = self.resources()
+		del resources[19]
+		code, out, err = run("--root", str(self.root), "--kernel", self.kernel(resources))
+		self.assertEqual(code, 0, err)
+		self.assertNotIn("IDB_LOGO_XMAS", out)
 
 	def test_stale_resource_fails(self):
 		code, _out, err = run("--root", str(self.root), "--kernel", self.kernel(self.resources(r13=self.logo[:-1] + b"\xff")))

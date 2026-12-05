@@ -761,11 +761,6 @@ reason = "sweep"
 package = "D"  # text-mode boot art
 
 [[keep]]
-file = "ntoskrnl/inbv/resources/hibernate.bmp"
-reason = "sweep"
-package = "D"  # the hibernate bar (completeness plan section 7)
-
-[[keep]]
 file = "ntoskrnl/inbv/resources/hserver.bmp"
 reason = "unused"  # server boot header and footer are never drawn on a workstation
 

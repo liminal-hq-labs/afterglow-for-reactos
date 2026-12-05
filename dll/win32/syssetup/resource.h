@@ -120,6 +120,9 @@
 #define IDC_THEMEPREVIEW      1095
 #define IDC_THEMELABEL        1096
 #define IDC_THEMEMODEGROUP    1097
+#define IDC_THEMEGALLERY      1098
+#define IDC_THEMEMODELABEL    1099
+#define IDC_THEMENAME         1100
 
 #define IDD_GPL      2100
 #define IDC_GPL_TEXT 2101

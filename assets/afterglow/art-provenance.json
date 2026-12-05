@@ -7449,10 +7449,26 @@
       "module_licence": "GPL-2.0-or-later"
     },
     {
+      "path": "ntoskrnl/inbv/resources/hibernate.bmp",
+      "from": "desktop/boot/afterglow-hibernate-rle4.bmp",
+      "sha256": "d1056ba3f28161bca0cf8fd3e4b7572e6bcc1123b2eb231bb89d48c888a82fce",
+      "upstream_sha256": "3c48ef5531e59af89073bc9b680e1e0b3bcba7c9853b944831a41922955a63e6",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
       "path": "ntoskrnl/inbv/resources/logo.bmp",
       "from": "desktop/boot/afterglow-logo-rle4.bmp",
       "sha256": "1180132b2d01cf984f5d18f8672fa3dcf34aa3c64dae8e1773b0f61c1254c43a",
       "upstream_sha256": "693d9aa06d1ffe53d587e83c2d4cff7b0c07548f7a63057f9bd949d7763cac06",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
+      "path": "ntoskrnl/inbv/resources/logo_xmas.bmp",
+      "from": "desktop/boot/afterglow-logo-xmas-rle4.bmp",
+      "sha256": "65e53380192d22fb84742b14473d1e9384b42822fc9748bed9ee1df0973340a7",
+      "upstream_sha256": "637e503cc7a8e047d77a53bfd0f954549c7e5067af3e7483d9064c79ddeaba32",
       "licence": "Apache-2.0 OR MIT",
       "module_licence": "GPL-2.0-or-later"
     },
