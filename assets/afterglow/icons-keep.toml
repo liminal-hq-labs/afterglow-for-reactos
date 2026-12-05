@@ -511,59 +511,9 @@ reason = "sweep"
 wave = "art"
 
 [[keep]]
-file = "dll/win32/bthci/resources/bluetooth.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
 file = "dll/win32/comctl32/idi_dragarrow.ico"
 reason = "sweep"
 wave = "art"
-
-[[keep]]
-file = "dll/win32/comctl32/idi_tt_error_sm.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/win32/comctl32/idi_tt_info_sm.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/win32/comctl32/idi_tt_warn_sm.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/win32/comdlg32/res/icons/cdrom.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/win32/comdlg32/res/icons/floppy.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/win32/comdlg32/res/icons/folder.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/win32/comdlg32/res/icons/folder2.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/win32/comdlg32/res/icons/hdisk.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/win32/comdlg32/res/icons/network.ico"
-reason = "sweep"
-wave = "B"
 
 [[keep]]
 file = "dll/win32/comdlg32/res/icons/pd32_collate.ico"
@@ -571,39 +521,9 @@ reason = "sweep"
 wave = "art"
 
 [[keep]]
-file = "dll/win32/comdlg32/res/icons/pd32_landscape.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
 file = "dll/win32/comdlg32/res/icons/pd32_nocollate.ico"
 reason = "sweep"
 wave = "art"
-
-[[keep]]
-file = "dll/win32/comdlg32/res/icons/pd32_portrait.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/win32/devmgr/resources/computer.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/win32/hhctrl.ocx/res/hh.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/win32/ieframe/resources/pages.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/win32/iernonce/res/setup.ico"
-reason = "sweep"
-wave = "B"
 
 [[keep]]
 file = "dll/win32/modemui/res/5100.ico"
@@ -630,64 +550,14 @@ file = "dll/win32/modemui/res/703.ico"
 reason = "empty"
 
 [[keep]]
-file = "dll/win32/msgina/resources/109.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
 file = "dll/win32/msgina/resources/110.ico"
 reason = "sweep"
 wave = "art"
 
 [[keep]]
-file = "dll/win32/msgina/resources/115.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
 file = "dll/win32/msgina/resources/13.ico"
 reason = "sweep"
 wave = "art"
-
-[[keep]]
-file = "dll/win32/msgina/resources/21.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/win32/msgina/resources/22.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/win32/msxml3/res/128.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/win32/msxml3/res/129.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/win32/netcfgx/res/internet.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/win32/netcfgx/res/network.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/win32/netid/res/101.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/win32/netid/res/102.ico"
-reason = "sweep"
-wave = "B"
 
 [[keep]]
 file = "dll/win32/rasdlg/res/icons/134.ico"
@@ -795,56 +665,6 @@ reason = "sweep"
 wave = "art"
 
 [[keep]]
-file = "dll/win32/setupapi/res/1.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/win32/setupapi/res/10.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/win32/setupapi/res/105.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/win32/setupapi/res/11.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/win32/setupapi/res/159.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/win32/setupapi/res/161.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/win32/setupapi/res/18.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/win32/setupapi/res/19.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/win32/setupapi/res/2.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/win32/setupapi/res/20.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
 file = "dll/win32/setupapi/res/21.ico"
 reason = "empty"
 
@@ -853,127 +673,12 @@ file = "dll/win32/setupapi/res/22.ico"
 reason = "empty"
 
 [[keep]]
-file = "dll/win32/setupapi/res/23.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/win32/setupapi/res/24.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
 file = "dll/win32/setupapi/res/25.ico"
 reason = "empty"
 
 [[keep]]
-file = "dll/win32/setupapi/res/26.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/win32/setupapi/res/27.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/win32/setupapi/res/28.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/win32/setupapi/res/3.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/win32/setupapi/res/4.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/win32/setupapi/res/40.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
 file = "dll/win32/setupapi/res/41.ico"
 reason = "empty"
-
-[[keep]]
-file = "dll/win32/setupapi/res/42.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/win32/setupapi/res/43.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/win32/setupapi/res/5.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/win32/setupapi/res/50.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/win32/setupapi/res/500.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/win32/setupapi/res/501.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/win32/setupapi/res/502.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/win32/setupapi/res/51.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/win32/setupapi/res/52.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/win32/setupapi/res/53.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/win32/setupapi/res/54.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/win32/setupapi/res/6.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/win32/setupapi/res/7.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/win32/setupapi/res/8.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/win32/setupapi/res/9.ico"
-reason = "sweep"
-wave = "B"
 
 [[keep]]
 file = "dll/win32/shell32/res/icons/1002.ico"
@@ -1775,21 +1480,6 @@ reason = "sweep"
 wave = "art"
 
 [[keep]]
-file = "dll/win32/shimgvw/res/bmp.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/win32/shimgvw/res/main.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/win32/shimgvw/res/png.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
 file = "dll/win32/syssetup/resources/1.ico"
 reason = "sweep"
 wave = "art"
@@ -1848,21 +1538,6 @@ wave = "art"
 file = "dll/win32/tapiui/res/504.ico"
 reason = "sweep"
 wave = "art"
-
-[[keep]]
-file = "dll/win32/themeui/themeui.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/win32/url/res/102.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/win32/userenv/res/userenv.ico"
-reason = "sweep"
-wave = "B"
 
 [[keep]]
 file = "drivers/wdm/audio/drivers/CMIDriver/cmicontrol/window.ico"
@@ -1971,11 +1646,6 @@ wave = "art"
 file = "subsystems/mvdm/ntvdm/res/ntvdm_pc_at_flat.ico"
 reason = "sweep"
 wave = "art"
-
-[[keep]]
-file = "subsystems/mvdm/ntvdm/res/ntvdm_pc_at_grey.ico"
-reason = "sweep"
-wave = "B"
 
 [[keep]]
 file = "subsystems/mvdm/ntvdm/res/ntvdm_pc_xt_3d.ico"
@@ -2172,7 +1842,3 @@ file = "win32ss/user/user32/resources/oic_reactos.ico"
 reason = "sweep"
 wave = "art"
 
-[[keep]]
-file = "win32ss/user/winsrv/consrv/frontends/gui/res/terminal.ico"
-reason = "sweep"
-wave = "B"
