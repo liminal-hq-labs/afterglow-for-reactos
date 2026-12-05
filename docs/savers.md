@@ -14,7 +14,7 @@ The Afterglow screen savers (`AGCOLLCT.SCR`, `AGCRACK.SCR`, `AGINK.SCR`, `AGLOGO
 
 ## Updating the pin
 
-The pin starts as the head of an open pull request in the saver repository, which is not merged by this repository. After the owner merges it, move the pin to the merge commit (SHELL-27):
+The pin is a merged commit of the saver repository's `main` (SHELL-124). To move it to a newer commit (SHELL-27):
 
 1. Get the full commit id: `gh api repos/liminal-hq-labs/afterglow-savers/commits/main --jq .sha`.
 2. Get its tar hash the way the art sync does: download `https://codeload.github.com/liminal-hq-labs/afterglow-savers/tar.gz/COMMIT`, gunzip it, and take the SHA-256 of the uncompressed tar. `curl -sL URL | gunzip | sha256sum` does it. (`scripts/sync-art.py --pin` reads the art manifest's repository, so it is not used here.)
