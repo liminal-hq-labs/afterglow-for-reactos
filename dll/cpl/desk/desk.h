@@ -80,7 +80,7 @@ ULONG __cdecl DbgPrint(PCCH Format,...);
 #define MONITOR_WIDTH       (MONITOR_RIGHT-MONITOR_LEFT)
 #define MONITOR_HEIGHT      (MONITOR_BOTTOM-MONITOR_TOP)
 
-#define MONITOR_ALPHA       0xFF00FF
+#define MONITOR_ALPHA       0xFF00FE
 
 #define MAX_DESK_PAGES        32
 #define NUM_SPECTRUM_BITMAPS  3

@@ -64,51 +64,6 @@ reason = "sweep"
 package = "E"  # program toolbar
 
 [[keep]]
-file = "base/applications/mscutils/servman/res/create.bmp"
-reason = "sweep"
-package = "B"  # art ready at the pin
-
-[[keep]]
-file = "base/applications/mscutils/servman/res/delete.bmp"
-reason = "sweep"
-package = "B"  # art ready at the pin
-
-[[keep]]
-file = "base/applications/mscutils/servman/res/export.bmp"
-reason = "sweep"
-package = "B"  # art ready at the pin
-
-[[keep]]
-file = "base/applications/mscutils/servman/res/pause.bmp"
-reason = "sweep"
-package = "B"  # art ready at the pin
-
-[[keep]]
-file = "base/applications/mscutils/servman/res/properties.bmp"
-reason = "sweep"
-package = "B"  # art ready at the pin
-
-[[keep]]
-file = "base/applications/mscutils/servman/res/refresh.bmp"
-reason = "sweep"
-package = "B"  # art ready at the pin
-
-[[keep]]
-file = "base/applications/mscutils/servman/res/restart.bmp"
-reason = "sweep"
-package = "B"  # art ready at the pin
-
-[[keep]]
-file = "base/applications/mscutils/servman/res/start.bmp"
-reason = "sweep"
-package = "B"  # art ready at the pin
-
-[[keep]]
-file = "base/applications/mscutils/servman/res/stop.bmp"
-reason = "sweep"
-package = "B"  # art ready at the pin
-
-[[keep]]
 file = "base/applications/mspaint/img/fontstoolbar.bmp"
 reason = "sweep"
 package = "E"  # program toolbar
@@ -183,11 +138,6 @@ reason = "sweep"
 package = "E"  # program toolbar
 
 [[keep]]
-file = "base/applications/taskmgr/res/trayicon.bmp"
-reason = "sweep"
-package = "B"  # art ready at the pin
-
-[[keep]]
 file = "base/applications/taskmgr/res/traymask.bmp"
 reason = "legacy"  # the mask for the tray meter; stays with its image
 
@@ -232,21 +182,6 @@ file = "base/system/logonui/res/126.bmp"
 reason = "unused"  # logonui is built but msgina draws the logon
 
 [[keep]]
-file = "dll/cpl/appwiz/resources/shortcut.bmp"
-reason = "sweep"
-package = "B"  # art ready at the pin
-
-[[keep]]
-file = "dll/cpl/appwiz/resources/watermark.bmp"
-reason = "sweep"
-package = "B"  # art ready at the pin
-
-[[keep]]
-file = "dll/cpl/desk/resources/monitor.bmp"
-reason = "sweep"
-package = "B"  # art ready at the pin
-
-[[keep]]
 file = "dll/cpl/desk/resources/spectrum_16.bmp"
 reason = "legacy"  # a neutral colour-depth ramp; no style needed
 
@@ -259,38 +194,13 @@ file = "dll/cpl/desk/resources/spectrum_8.bmp"
 reason = "legacy"  # a neutral colour-depth ramp; no style needed
 
 [[keep]]
-file = "dll/cpl/hdwwiz/resources/header.bmp"
-reason = "sweep"
-package = "B"  # art ready at the pin
-
-[[keep]]
-file = "dll/cpl/hdwwiz/resources/watermark.bmp"
-reason = "sweep"
-package = "B"  # art ready at the pin
-
-[[keep]]
 file = "dll/cpl/timedate/resources/world.bmp"
 reason = "owner-kept"  # the owner keeps the stock world map
-
-[[keep]]
-file = "dll/shellext/zipfldr/res/header.bmp"
-reason = "sweep"
-package = "B"  # art ready at the pin
-
-[[keep]]
-file = "dll/shellext/zipfldr/res/watermark.bmp"
-reason = "sweep"
-package = "B"  # art ready at the pin
 
 [[keep]]
 file = "dll/shellext/zipfldr/res/zipfldr.bmp"
 reason = "sweep"
 package = "G"  # small and legacy art
-
-[[keep]]
-file = "dll/win32/aclui/res/usrgrp.bmp"
-reason = "sweep"
-package = "B"  # art ready at the pin
 
 [[keep]]
 file = "dll/win32/browseui/res/214.bmp"
@@ -311,16 +221,6 @@ package = "C"  # Explorer toolbar strip
 file = "dll/win32/browseui/res/217.bmp"
 reason = "sweep"
 package = "C"  # Explorer toolbar strip
-
-[[keep]]
-file = "dll/win32/browseui/res/230.bmp"
-reason = "sweep"
-package = "B"  # art ready at the pin
-
-[[keep]]
-file = "dll/win32/browseui/res/231.bmp"
-reason = "sweep"
-package = "B"  # art ready at the pin
 
 [[keep]]
 file = "dll/win32/browseui/res/240.bmp"
@@ -660,36 +560,6 @@ reason = "sweep"
 package = "F"  # games
 
 [[keep]]
-file = "dll/win32/comctl32/idb_hist_large.bmp"
-reason = "sweep"
-package = "B"  # art ready at the pin
-
-[[keep]]
-file = "dll/win32/comctl32/idb_hist_small.bmp"
-reason = "sweep"
-package = "B"  # art ready at the pin
-
-[[keep]]
-file = "dll/win32/comctl32/idb_std_large.bmp"
-reason = "sweep"
-package = "B"  # art ready at the pin
-
-[[keep]]
-file = "dll/win32/comctl32/idb_std_small.bmp"
-reason = "sweep"
-package = "B"  # art ready at the pin
-
-[[keep]]
-file = "dll/win32/comctl32/idb_view_large.bmp"
-reason = "sweep"
-package = "B"  # art ready at the pin
-
-[[keep]]
-file = "dll/win32/comctl32/idb_view_small.bmp"
-reason = "sweep"
-package = "B"  # art ready at the pin
-
-[[keep]]
 file = "dll/win32/comctl32/idt_check.bmp"
 reason = "unused"  # no code reference
 
@@ -697,36 +567,6 @@ reason = "unused"  # no code reference
 file = "dll/win32/comdlg32/res/bitmaps/fontpics.bmp"
 reason = "sweep"
 package = "G"  # small and legacy art
-
-[[keep]]
-file = "dll/win32/credui/res/banner.bmp"
-reason = "sweep"
-package = "B"  # art ready at the pin
-
-[[keep]]
-file = "dll/win32/cryptui/res/cert.bmp"
-reason = "sweep"
-package = "B"  # art ready at the pin
-
-[[keep]]
-file = "dll/win32/cryptui/res/certerror.bmp"
-reason = "sweep"
-package = "B"  # art ready at the pin
-
-[[keep]]
-file = "dll/win32/cryptui/res/certheader.bmp"
-reason = "sweep"
-package = "B"  # art ready at the pin
-
-[[keep]]
-file = "dll/win32/cryptui/res/certwarning.bmp"
-reason = "sweep"
-package = "B"  # art ready at the pin
-
-[[keep]]
-file = "dll/win32/cryptui/res/certwatermark.bmp"
-reason = "sweep"
-package = "B"  # art ready at the pin
 
 [[keep]]
 file = "dll/win32/cryptui/res/checks.bmp"
@@ -737,31 +577,6 @@ package = "G"  # small and legacy art
 file = "dll/win32/cryptui/res/smallicons.bmp"
 reason = "sweep"
 package = "G"  # small and legacy art
-
-[[keep]]
-file = "dll/win32/devmgr/resources/root.bmp"
-reason = "sweep"
-package = "B"  # art ready at the pin
-
-[[keep]]
-file = "dll/win32/devmgr/resources/toolbar.bmp"
-reason = "sweep"
-package = "B"  # art ready at the pin
-
-[[keep]]
-file = "dll/win32/hhctrl.ocx/res/hhtoolbar.bmp"
-reason = "sweep"
-package = "B"  # art ready at the pin
-
-[[keep]]
-file = "dll/win32/hhctrl.ocx/res/hhtreeview.bmp"
-reason = "sweep"
-package = "B"  # art ready at the pin
-
-[[keep]]
-file = "dll/win32/ieframe/resources/ietoolbar.bmp"
-reason = "sweep"
-package = "B"  # art ready at the pin
 
 [[keep]]
 file = "dll/win32/msi/instabsent.bmp"
@@ -777,16 +592,6 @@ package = "G"  # small and legacy art
 file = "dll/win32/msi/instlocal.bmp"
 reason = "sweep"
 package = "G"  # small and legacy art
-
-[[keep]]
-file = "dll/win32/newdev/resources/header.bmp"
-reason = "sweep"
-package = "B"  # art ready at the pin
-
-[[keep]]
-file = "dll/win32/newdev/resources/watermark.bmp"
-reason = "sweep"
-package = "B"  # art ready at the pin
 
 [[keep]]
 file = "dll/win32/rasdlg/res/bitmaps/100.bmp"
@@ -873,86 +678,6 @@ reason = "unused"  # no code reference
 [[keep]]
 file = "dll/win32/shell32/res/bitmaps/228.bmp"
 reason = "unused"  # no code reference
-
-[[keep]]
-file = "dll/win32/shimgvw/res/best_fit.bmp"
-reason = "sweep"
-package = "B"  # art ready at the pin
-
-[[keep]]
-file = "dll/win32/shimgvw/res/delete.bmp"
-reason = "sweep"
-package = "B"  # art ready at the pin
-
-[[keep]]
-file = "dll/win32/shimgvw/res/help_toc.bmp"
-reason = "sweep"
-package = "B"  # art ready at the pin
-
-[[keep]]
-file = "dll/win32/shimgvw/res/modify.bmp"
-reason = "sweep"
-package = "B"  # art ready at the pin
-
-[[keep]]
-file = "dll/win32/shimgvw/res/next.bmp"
-reason = "sweep"
-package = "B"  # art ready at the pin
-
-[[keep]]
-file = "dll/win32/shimgvw/res/prev.bmp"
-reason = "sweep"
-package = "B"  # art ready at the pin
-
-[[keep]]
-file = "dll/win32/shimgvw/res/print.bmp"
-reason = "sweep"
-package = "B"  # art ready at the pin
-
-[[keep]]
-file = "dll/win32/shimgvw/res/real_size.bmp"
-reason = "sweep"
-package = "B"  # art ready at the pin
-
-[[keep]]
-file = "dll/win32/shimgvw/res/rot1.bmp"
-reason = "sweep"
-package = "B"  # art ready at the pin
-
-[[keep]]
-file = "dll/win32/shimgvw/res/rot1save.bmp"
-reason = "sweep"
-package = "B"  # art ready at the pin
-
-[[keep]]
-file = "dll/win32/shimgvw/res/rot2.bmp"
-reason = "sweep"
-package = "B"  # art ready at the pin
-
-[[keep]]
-file = "dll/win32/shimgvw/res/rot2save.bmp"
-reason = "sweep"
-package = "B"  # art ready at the pin
-
-[[keep]]
-file = "dll/win32/shimgvw/res/save.bmp"
-reason = "sweep"
-package = "B"  # art ready at the pin
-
-[[keep]]
-file = "dll/win32/shimgvw/res/slide_show.bmp"
-reason = "sweep"
-package = "B"  # art ready at the pin
-
-[[keep]]
-file = "dll/win32/shimgvw/res/zoomm.bmp"
-reason = "sweep"
-package = "B"  # art ready at the pin
-
-[[keep]]
-file = "dll/win32/shimgvw/res/zoomp.bmp"
-reason = "sweep"
-package = "B"  # art ready at the pin
 
 [[keep]]
 file = "dll/win32/syssetup/resources/thmclassic.bmp"
