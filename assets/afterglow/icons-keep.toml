@@ -841,11 +841,6 @@ reason = "sweep"
 wave = "art"
 
 [[keep]]
-file = "dll/cpl/access/resources/applet.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
 file = "dll/cpl/appwiz/resources/1501.ico"
 reason = "sweep"
 wave = "art"
@@ -866,188 +861,13 @@ reason = "sweep"
 wave = "art"
 
 [[keep]]
-file = "dll/cpl/appwiz/resources/1505.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/cpl/appwiz/resources/applet.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
 file = "dll/cpl/console/res/terminal.ico"
 reason = "sweep"
 wave = "art"
 
 [[keep]]
-file = "dll/cpl/desk/resources/applet.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/cpl/hdwwiz/resources/applet.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/cpl/hdwwiz/resources/search.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/cpl/hdwwiz/resources/warning.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/cpl/hotplug/resources/1.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/cpl/inetcpl/resources/certificates.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/cpl/inetcpl/resources/history.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/cpl/inetcpl/resources/home.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/cpl/inetcpl/resources/inetcpl.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/cpl/inetcpl/resources/restricted.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/cpl/inetcpl/resources/trusted.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/cpl/input/resources/dot.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/cpl/input/resources/keyboard-shortcuts.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/cpl/input/resources/keyboard.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/cpl/intl/resources/applet.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/cpl/joy/resources/applet.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
 file = "dll/cpl/liccpa/resources/cpl_icon1.ico"
 reason = "not-built"
-
-[[keep]]
-file = "dll/cpl/main/resources/admintools_folder.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/cpl/main/resources/folder_closed.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/cpl/main/resources/folder_open.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/cpl/main/resources/keyboard.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/cpl/main/resources/lock_key.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/cpl/main/resources/mouse.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/cpl/main/resources/mouse_button.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/cpl/main/resources/mouse_hide.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/cpl/main/resources/mouse_left.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/cpl/main/resources/mouse_pointer.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/cpl/main/resources/mouse_right.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/cpl/main/resources/mouse_speed.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/cpl/main/resources/mouse_trails.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/cpl/main/resources/mouse_wheel.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/cpl/main/resources/repeat_delay.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/cpl/main/resources/repeat_rate.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/cpl/mmsys/resources/3004.ico"
-reason = "sweep"
-wave = "B"
 
 [[keep]]
 file = "dll/cpl/mmsys/resources/4353.ico"
@@ -1105,16 +925,6 @@ wave = "art"
 [[keep]]
 file = "dll/cpl/mmsys/resources/4365.ico"
 reason = "empty"
-
-[[keep]]
-file = "dll/cpl/mmsys/resources/4366.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/cpl/mmsys/resources/4367.ico"
-reason = "sweep"
-wave = "B"
 
 [[keep]]
 file = "dll/cpl/mmsys/resources/4368.ico"
@@ -1206,24 +1016,9 @@ file = "dll/cpl/mmsys/resources/4388.ico"
 reason = "empty"
 
 [[keep]]
-file = "dll/cpl/mmsys/resources/4390.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/cpl/mmsys/resources/4393.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
 file = "dll/cpl/mmsys/resources/4394.ico"
 reason = "sweep"
 wave = "art"
-
-[[keep]]
-file = "dll/cpl/mmsys/resources/play.ico"
-reason = "sweep"
-wave = "B"
 
 [[keep]]
 file = "dll/cpl/mmsys/resources/speaker.ico"
@@ -1231,169 +1026,9 @@ reason = "sweep"
 wave = "art"
 
 [[keep]]
-file = "dll/cpl/mmsys/resources/stop.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/cpl/openglcfg/resources/openglcfg.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/cpl/powercfg/resources/ac.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/cpl/powercfg/resources/acdc.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/cpl/powercfg/resources/batterychargingcritical.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/cpl/powercfg/resources/batterycharginghalf.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/cpl/powercfg/resources/batterycharginghigh.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/cpl/powercfg/resources/batterycharginglow.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/cpl/powercfg/resources/batterycritical.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/cpl/powercfg/resources/batteryfull.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/cpl/powercfg/resources/batteryhalf.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/cpl/powercfg/resources/batteryhigh.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/cpl/powercfg/resources/batterylow.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/cpl/powercfg/resources/batteryunknown.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/cpl/powercfg/resources/dc.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/cpl/powercfg/resources/hibernate.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/cpl/powercfg/resources/nobattery.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
 file = "dll/cpl/powercfg/resources/screen.ico"
 reason = "sweep"
 wave = "art"
-
-[[keep]]
-file = "dll/cpl/sysdm/resources/addhw.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/cpl/sysdm/resources/applet.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/cpl/sysdm/resources/dev.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/cpl/sysdm/resources/devmgr.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/cpl/sysdm/resources/down.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/cpl/sysdm/resources/hwprofile.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/cpl/sysdm/resources/license.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/cpl/sysdm/resources/up.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/cpl/telephon/resources/applet.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/cpl/timedate/resources/applet.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/cpl/usrmgr/resources/applet.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/cpl/usrmgr/resources/group.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/cpl/usrmgr/resources/locked.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/cpl/usrmgr/resources/user.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/cpl/wined3dcfg/resources/wined3dcfg.ico"
-reason = "sweep"
-wave = "B"
 
 [[keep]]
 file = "dll/shellext/cabview/res/folder.ico"
