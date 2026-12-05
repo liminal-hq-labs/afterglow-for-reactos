@@ -208,11 +208,6 @@ reason = "sweep"
 package = "G"  # small and legacy art
 
 [[keep]]
-file = "dll/win32/aclui/res/usrgrp.bmp"
-reason = "sweep"
-package = "B"  # art ready at the pin
-
-[[keep]]
 file = "dll/win32/browseui/res/214.bmp"
 reason = "sweep"
 package = "C"  # Explorer toolbar strip
@@ -627,16 +622,6 @@ package = "G"  # small and legacy art
 file = "dll/win32/cryptui/res/smallicons.bmp"
 reason = "sweep"
 package = "G"  # small and legacy art
-
-[[keep]]
-file = "dll/win32/devmgr/resources/root.bmp"
-reason = "sweep"
-package = "B"  # art ready at the pin
-
-[[keep]]
-file = "dll/win32/devmgr/resources/toolbar.bmp"
-reason = "sweep"
-package = "B"  # art ready at the pin
 
 [[keep]]
 file = "dll/win32/hhctrl.ocx/res/hhtoolbar.bmp"

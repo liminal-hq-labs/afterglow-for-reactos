@@ -2865,6 +2865,14 @@
       "module_licence": "GPL-2.0-or-later"
     },
     {
+      "path": "dll/win32/aclui/res/usrgrp.bmp",
+      "from": "desktop/icons/bmp/aclui-principals.bmp",
+      "sha256": "8fc81de813739bdf3f4a3dd94a0896683e1ddc29d240d81886bfc95a5ab5fff0",
+      "upstream_sha256": "935658f3d278819aada8e922aa609b57b28b83430f49944d798f5ff5996341ec",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "LGPL-2.1-or-later"
+    },
+    {
       "path": "dll/win32/batt/resources/battery.ico",
       "from": "desktop/icons/ico/battery5.ico",
       "sha256": "0dd311298677c3cfaa7ff24c10270a03ebc67b388a65b648cf9737e31d7bd4c4",
@@ -3533,6 +3541,22 @@
       "from": "desktop/icons/ico/devmgmt.ico",
       "sha256": "4897419acb0a16ffea57deb63eb57015c4d7e9e9ea2fc17ac629b4ddde5fd308",
       "upstream_sha256": "75c16b2dc0f14f2e933a6b359fe645aabdd723bff9e0034b149c58a73d7a95a3",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
+      "path": "dll/win32/devmgr/resources/root.bmp",
+      "from": "desktop/icons/bmp/devmgr-root.bmp",
+      "sha256": "1e8a46833c68c1a136544439b02afb011d15ebf869d89f0fedfe37a12bf221af",
+      "upstream_sha256": "c501004d9b8801ef0e3b5ef6fed0640d7a86062904113d9379ef40bd941c28ab",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
+      "path": "dll/win32/devmgr/resources/toolbar.bmp",
+      "from": "desktop/icons/bmp/devmgr-toolbar.bmp",
+      "sha256": "bae5dfffdc9ece633c772ad5bf6b02b1219ce13ee0147a037a2dbec351820ca5",
+      "upstream_sha256": "fa810b47278052b1c5b9d39705d9737ecc9656ef9147d1a61e294897b3f98083",
       "licence": "Apache-2.0 OR MIT",
       "module_licence": "GPL-2.0-or-later"
     },

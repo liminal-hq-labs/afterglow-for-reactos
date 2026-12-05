@@ -7382,6 +7382,14 @@ licence = "Apache-2.0 OR MIT"
 module_licence = "GPL-2.0-or-later"
 
 [[file]]
+from = "desktop/icons/bmp/aclui-principals.bmp"
+to = "dll/win32/aclui/res/usrgrp.bmp"  # aclui.dll 1001
+upstream_sha256 = "935658f3d278819aada8e922aa609b57b28b83430f49944d798f5ff5996341ec"
+upstream_bytes = 2358
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
 from = "desktop/icons/bmp/credui-banner.bmp"
 to = "dll/win32/credui/res/banner.bmp"  # credui.dll 200
 upstream_sha256 = "e46becf5f15cb39b44f0b0174b208a04e90bf72b8df4516e0e9bb75b237c7c0d"
@@ -7428,6 +7436,22 @@ upstream_sha256 = "50731e670439504ddb410e2dcc2c52b882dc154ac68d9a7e0627e261ab8f1
 upstream_bytes = 52870
 licence = "Apache-2.0 OR MIT"
 module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/icons/bmp/devmgr-root.bmp"
+to = "dll/win32/devmgr/resources/root.bmp"  # devmgr.dll 21
+upstream_sha256 = "c501004d9b8801ef0e3b5ef6fed0640d7a86062904113d9379ef40bd941c28ab"
+upstream_bytes = 822
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/icons/bmp/devmgr-toolbar.bmp"
+to = "dll/win32/devmgr/resources/toolbar.bmp"  # devmgr.dll 22
+upstream_sha256 = "fa810b47278052b1c5b9d39705d9737ecc9656ef9147d1a61e294897b3f98083"
+upstream_bytes = 6198
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
 
 [[file]]
 from = "desktop/icons/bmp/wizhead-newdev.bmp"
