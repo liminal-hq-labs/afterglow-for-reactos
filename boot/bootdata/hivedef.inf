@@ -1,7 +1,7 @@
 [Version]
 Signature = "$Windows NT$"
 
-; Modified 2026-12-04 for Afterglow for ReactOS (Liminal HQ): 3D Text screen saver text, and Dusk desktop, selection and console colours, and the caption sizes and title colours of the Afterglow style, the pointer shadow and font smoothing on by default (SHELL-12, SHELL-28, SHELL-43, SHELL-51, SHELL-53, SHELL-62, SETUP-29).
+; Modified 2026-12-04 for Afterglow for ReactOS (Liminal HQ): Dusk desktop, selection and console colours, and the caption sizes and title colours of the Afterglow style, the pointer shadow and font smoothing on by default (SHELL-28, SHELL-43, SHELL-51, SHELL-53, SHELL-62, SETUP-29).
 
 [AddReg]
 
@@ -203,9 +203,6 @@ HKCU,"Control Panel\International\Geo",,0x00000012
 ; Modified 2026-12-04 for Afterglow for ReactOS (Liminal HQ) (SHELL-74): the default pointer scheme is "Afterglow Default"
 HKCU,"Control Panel\Cursors",,,"Afterglow Default"
 HKCU,"Control Panel\Cursors","Scheme Source",0x00010001,0x00000002
-
-; 3D Text screen saver default text (SHELL-12)
-HKCU,"Software\Microsoft\ScreenSavers\Text3D","DisplayString",2,"Afterglow"
 
 ; CMD Settings
 HKCU,"SOFTWARE\Microsoft\Command Processor","CompletionChar",0x00010001,0x09
