@@ -2126,21 +2126,6 @@ reason = "sweep"
 wave = "B"
 
 [[keep]]
-file = "dll/win32/shell32/res/icons/1.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/win32/shell32/res/icons/10.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/win32/shell32/res/icons/1001.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
 file = "dll/win32/shell32/res/icons/1002.ico"
 reason = "sweep"
 wave = "art"
@@ -2196,21 +2181,6 @@ reason = "sweep"
 wave = "art"
 
 [[keep]]
-file = "dll/win32/shell32/res/icons/12.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/win32/shell32/res/icons/13.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/win32/shell32/res/icons/133.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
 file = "dll/win32/shell32/res/icons/134.ico"
 reason = "sweep"
 wave = "art"
@@ -2219,16 +2189,6 @@ wave = "art"
 file = "dll/win32/shell32/res/icons/135.ico"
 reason = "sweep"
 wave = "art"
-
-[[keep]]
-file = "dll/win32/shell32/res/icons/137.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/win32/shell32/res/icons/138.ico"
-reason = "sweep"
-wave = "B"
 
 [[keep]]
 file = "dll/win32/shell32/res/icons/139.ico"
@@ -2249,11 +2209,6 @@ wave = "art"
 file = "dll/win32/shell32/res/icons/141.ico"
 reason = "sweep"
 wave = "art"
-
-[[keep]]
-file = "dll/win32/shell32/res/icons/142.ico"
-reason = "sweep"
-wave = "B"
 
 [[keep]]
 file = "dll/win32/shell32/res/icons/143.ico"
@@ -2286,59 +2241,14 @@ reason = "sweep"
 wave = "art"
 
 [[keep]]
-file = "dll/win32/shell32/res/icons/15.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/win32/shell32/res/icons/151.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/win32/shell32/res/icons/152.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/win32/shell32/res/icons/153.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/win32/shell32/res/icons/154.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/win32/shell32/res/icons/155.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/win32/shell32/res/icons/156.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
 file = "dll/win32/shell32/res/icons/157.ico"
 reason = "sweep"
 wave = "art"
 
 [[keep]]
-file = "dll/win32/shell32/res/icons/16.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
 file = "dll/win32/shell32/res/icons/160.ico"
 reason = "sweep"
 wave = "art"
-
-[[keep]]
-file = "dll/win32/shell32/res/icons/161.ico"
-reason = "sweep"
-wave = "B"
 
 [[keep]]
 file = "dll/win32/shell32/res/icons/165.ico"
@@ -2391,11 +2301,6 @@ reason = "sweep"
 wave = "art"
 
 [[keep]]
-file = "dll/win32/shell32/res/icons/17.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
 file = "dll/win32/shell32/res/icons/170.ico"
 reason = "sweep"
 wave = "art"
@@ -2404,11 +2309,6 @@ wave = "art"
 file = "dll/win32/shell32/res/icons/171.ico"
 reason = "sweep"
 wave = "art"
-
-[[keep]]
-file = "dll/win32/shell32/res/icons/172.ico"
-reason = "sweep"
-wave = "B"
 
 [[keep]]
 file = "dll/win32/shell32/res/icons/173.ico"
@@ -2446,49 +2346,9 @@ reason = "sweep"
 wave = "art"
 
 [[keep]]
-file = "dll/win32/shell32/res/icons/18.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
 file = "dll/win32/shell32/res/icons/180.ico"
 reason = "sweep"
 wave = "art"
-
-[[keep]]
-file = "dll/win32/shell32/res/icons/181.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/win32/shell32/res/icons/182.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/win32/shell32/res/icons/183.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/win32/shell32/res/icons/184.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/win32/shell32/res/icons/185.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/win32/shell32/res/icons/186.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/win32/shell32/res/icons/187.ico"
-reason = "sweep"
-wave = "B"
 
 [[keep]]
 file = "dll/win32/shell32/res/icons/19.ico"
@@ -2541,31 +2401,6 @@ reason = "sweep"
 wave = "art"
 
 [[keep]]
-file = "dll/win32/shell32/res/icons/20.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/win32/shell32/res/icons/200.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/win32/shell32/res/icons/21.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/win32/shell32/res/icons/210.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/win32/shell32/res/icons/22.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
 file = "dll/win32/shell32/res/icons/220.ico"
 reason = "sweep"
 wave = "art"
@@ -2584,16 +2419,6 @@ wave = "art"
 file = "dll/win32/shell32/res/icons/223.ico"
 reason = "sweep"
 wave = "art"
-
-[[keep]]
-file = "dll/win32/shell32/res/icons/224.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/win32/shell32/res/icons/225.ico"
-reason = "sweep"
-wave = "B"
 
 [[keep]]
 file = "dll/win32/shell32/res/icons/226.ico"
@@ -2616,11 +2441,6 @@ reason = "sweep"
 wave = "art"
 
 [[keep]]
-file = "dll/win32/shell32/res/icons/23.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
 file = "dll/win32/shell32/res/icons/231.ico"
 reason = "sweep"
 wave = "art"
@@ -2639,31 +2459,6 @@ wave = "art"
 file = "dll/win32/shell32/res/icons/234.ico"
 reason = "sweep"
 wave = "art"
-
-[[keep]]
-file = "dll/win32/shell32/res/icons/235.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/win32/shell32/res/icons/236.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/win32/shell32/res/icons/237.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/win32/shell32/res/icons/238.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/win32/shell32/res/icons/24.ico"
-reason = "sweep"
-wave = "B"
 
 [[keep]]
 file = "dll/win32/shell32/res/icons/240.ico"
@@ -2716,11 +2511,6 @@ reason = "sweep"
 wave = "art"
 
 [[keep]]
-file = "dll/win32/shell32/res/icons/25.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
 file = "dll/win32/shell32/res/icons/250.ico"
 reason = "sweep"
 wave = "art"
@@ -2749,16 +2539,6 @@ wave = "art"
 file = "dll/win32/shell32/res/icons/255.ico"
 reason = "sweep"
 wave = "art"
-
-[[keep]]
-file = "dll/win32/shell32/res/icons/256.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/win32/shell32/res/icons/257.ico"
-reason = "sweep"
-wave = "B"
 
 [[keep]]
 file = "dll/win32/shell32/res/icons/258.ico"
@@ -2966,16 +2746,6 @@ reason = "sweep"
 wave = "art"
 
 [[keep]]
-file = "dll/win32/shell32/res/icons/3.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/win32/shell32/res/icons/30.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
 file = "dll/win32/shell32/res/icons/300.ico"
 reason = "sweep"
 wave = "art"
@@ -3076,11 +2846,6 @@ reason = "sweep"
 wave = "art"
 
 [[keep]]
-file = "dll/win32/shell32/res/icons/32.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
 file = "dll/win32/shell32/res/icons/320.ico"
 reason = "sweep"
 wave = "art"
@@ -3089,56 +2854,6 @@ wave = "art"
 file = "dll/win32/shell32/res/icons/321.ico"
 reason = "sweep"
 wave = "art"
-
-[[keep]]
-file = "dll/win32/shell32/res/icons/322.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/win32/shell32/res/icons/323.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/win32/shell32/res/icons/324.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/win32/shell32/res/icons/325.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/win32/shell32/res/icons/326.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/win32/shell32/res/icons/327.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/win32/shell32/res/icons/328.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/win32/shell32/res/icons/329.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/win32/shell32/res/icons/33.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/win32/shell32/res/icons/330.ico"
-reason = "sweep"
-wave = "B"
 
 [[keep]]
 file = "dll/win32/shell32/res/icons/331.ico"
@@ -3161,39 +2876,9 @@ reason = "sweep"
 wave = "art"
 
 [[keep]]
-file = "dll/win32/shell32/res/icons/35.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
 file = "dll/win32/shell32/res/icons/36.ico"
 reason = "sweep"
 wave = "art"
-
-[[keep]]
-file = "dll/win32/shell32/res/icons/37.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/win32/shell32/res/icons/38.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/win32/shell32/res/icons/39.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/win32/shell32/res/icons/4.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/win32/shell32/res/icons/40.ico"
-reason = "sweep"
-wave = "B"
 
 [[keep]]
 file = "dll/win32/shell32/res/icons/41.ico"
@@ -3204,21 +2889,6 @@ wave = "art"
 file = "dll/win32/shell32/res/icons/42.ico"
 reason = "sweep"
 wave = "art"
-
-[[keep]]
-file = "dll/win32/shell32/res/icons/43.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/win32/shell32/res/icons/44.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/win32/shell32/res/icons/45.ico"
-reason = "sweep"
-wave = "B"
 
 [[keep]]
 file = "dll/win32/shell32/res/icons/46.ico"
@@ -3241,18 +2911,8 @@ reason = "sweep"
 wave = "art"
 
 [[keep]]
-file = "dll/win32/shell32/res/icons/5.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
 file = "dll/win32/shell32/res/icons/50.ico"
 reason = "empty"
-
-[[keep]]
-file = "dll/win32/shell32/res/icons/54.ico"
-reason = "sweep"
-wave = "B"
 
 [[keep]]
 file = "dll/win32/shell32/res/icons/6.ico"
@@ -3260,24 +2920,9 @@ reason = "sweep"
 wave = "art"
 
 [[keep]]
-file = "dll/win32/shell32/res/icons/7.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/win32/shell32/res/icons/8.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
 file = "dll/win32/shell32/res/icons/8240.ico"
 reason = "sweep"
 wave = "art"
-
-[[keep]]
-file = "dll/win32/shell32/res/icons/9.ico"
-reason = "sweep"
-wave = "B"
 
 [[keep]]
 file = "dll/win32/shimgvw/res/bmp.ico"
@@ -3376,8 +3021,7 @@ wave = "art"
 
 [[keep]]
 file = "modules/rosapps/applications/devutils/gdihv/system.ico"
-reason = "sweep"
-wave = "B"
+reason = "not-built"  # ENABLE_ROSAPPS is OFF; the row lands with the package that turns rosapps on
 
 [[keep]]
 file = "modules/rosapps/applications/devutils/vgafontedit/res/doc.ico"
@@ -3391,8 +3035,7 @@ wave = "art"
 
 [[keep]]
 file = "modules/rosapps/applications/fraginator/icon1.ico"
-reason = "sweep"
-wave = "B"
+reason = "not-built"  # ENABLE_ROSAPPS is OFF; the row lands with the package that turns rosapps on
 
 [[keep]]
 file = "modules/rosapps/applications/screensavers/blankscr/res/icon_blankscr.ico"
@@ -3428,13 +3071,11 @@ reason = "not-built"
 
 [[keep]]
 file = "modules/rosapps/applications/sysutils/fontsub/fontsub.ico"
-reason = "sweep"
-wave = "B"
+reason = "not-built"  # ENABLE_ROSAPPS is OFF; the row lands with the package that turns rosapps on
 
 [[keep]]
 file = "modules/rosapps/applications/sysutils/screenshot/snap.ico"
-reason = "sweep"
-wave = "B"
+reason = "not-built"  # ENABLE_ROSAPPS is OFF; the row lands with the package that turns rosapps on
 
 [[keep]]
 file = "modules/rosapps/lib/vfdlib/res/config.ico"
