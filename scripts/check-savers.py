@@ -6,8 +6,10 @@
 #
 # assets/afterglow/savers.toml pins a commit of liminal-hq-labs/afterglow-savers and lists each file built from it
 # (`name`, `to`, `sha256`, `bytes`, two licences). This tool requires every listed file to exist where `to` says, to
-# have exactly that size and SHA-256, and to be named by the CMakeLists.txt beside it, so the file the ISO build installs
-# is the file the manifest describes. It does not build anything: the saver repository's own build makes the file, and
+# have exactly that size and SHA-256, to be named by the CMakeLists.txt beside it, and to carry its `title` (the
+# description string Display Properties lists the saver under), so the file the ISO build installs is the file the
+# manifest describes. The module list in base/applications/screensavers/CMakeLists.txt must add the manifest's savers and
+# nothing else, so no ReactOS saver is built beside them (SHELL-28). It does not build anything: the saver repository's own build makes the file, and
 # `--measure FILE` prints the `sha256` and `bytes` lines for a new one. It needs Python 3.11 or later and the standard
 # library. Exit codes: 0 ok, 1 a difference, 2 a usage or manifest failure.
 
@@ -27,6 +29,8 @@ HEX40 = re.compile(r"^[0-9a-f]{40}$")
 HEX64 = re.compile(r"^[0-9a-f]{64}$")
 REPO = re.compile(r"^[\w.-]+/[\w.-]+$")
 NAME = re.compile(r"^[A-Za-z0-9_.-]+$")
+# The module list for the savers: every saver this disc builds is a line in it.
+SAVER_LIST = "base/applications/screensavers/CMakeLists.txt"
 
 
 class ToolError(Exception):
@@ -85,6 +89,8 @@ def load_manifest(root):
 		size = entry.get("bytes")
 		if isinstance(size, bool) or not isinstance(size, int) or size <= 0:
 			raise ToolError(2, f"{MANIFEST}: {name}: bytes must be a positive integer")
+		if not str(entry.get("title", "")).strip():
+			raise ToolError(2, f"{MANIFEST}: {name}: title is required (the name Display Properties lists)")
 		for key in ("licence", "module_licence"):
 			if not str(entry.get(key, "")).strip():
 				raise ToolError(2, f"{MANIFEST}: {name}: {key} is required")
@@ -107,6 +113,9 @@ def check(root, manifest):
 		cmake = target.parent / "CMakeLists.txt"
 		if not cmake.is_file() or entry["name"] not in cmake.read_text(encoding="utf-8", errors="replace"):
 			problems.append(f"{cmake.relative_to(root).as_posix()} does not name {entry['name']}, so the build would not install it")
+		if entry["title"].encode("utf-16-le") not in target.read_bytes():
+			problems.append(f"{entry['to']} does not carry the title {entry['title']!r}, so Display Properties would list it under another name")
+	problems.extend(check_module_list(root, manifest))
 	for problem in problems:
 		print(f"check-savers: {problem}")
 	if problems:
@@ -114,6 +123,20 @@ def check(root, manifest):
 		return 1
 	print(f"check-savers: check ok ({len(manifest['files'])} file(s), source {manifest['source']['repo']}@{manifest['source']['commit'][:12]})")
 	return 0
+
+
+def check_module_list(root, manifest):
+	"""The savers' module list adds each manifest module and no other, so no stock saver is built."""
+	listing = root / SAVER_LIST
+	if not listing.is_file():
+		return []
+	prefix = SAVER_LIST.rsplit("/", 1)[0] + "/"
+	wanted = {entry["to"][len(prefix):].split("/")[0] for entry in manifest["files"] if entry["to"].startswith(prefix)}
+	text = "\n".join(line.split("#", 1)[0] for line in listing.read_text(encoding="utf-8", errors="replace").splitlines())
+	listed = set(re.findall(r"add_subdirectory\(\s*([^\s)]+)\s*\)", text))
+	problems = [f"{SAVER_LIST} does not add {folder}" for folder in sorted(wanted - listed)]
+	problems += [f"{SAVER_LIST} adds {folder}, which {MANIFEST} does not list, so a saver that is not Afterglow's would be built" for folder in sorted(listed - wanted)]
+	return problems
 
 
 def measure(path):
