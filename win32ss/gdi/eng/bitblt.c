@@ -916,6 +916,116 @@ AlphaBltMask(SURFOBJ* psoDest,
     }
 }
 
+
+/* Modified 2026-12-05 for Afterglow for ReactOS (Liminal HQ): LCD text (SHELL-107, SHELL-108).
+ *
+ * A 24 bpp glyph mask holds, for each pixel, the coverage of its left, middle and right subpixel in its three bytes. On an RGB
+ * panel they are the red, green and blue samples; on a BGR panel red and blue trade places (FontSmoothingOrientation). Each
+ * colour channel is blended with its own coverage. Where the text is lighter than the ground, the coverage goes through the
+ * contrast table (FontSmoothingGamma), which thickens light-on-dark text; dark text is left alone. */
+
+/* The table for one contrast value: coverage c becomes c + c * (255 - c) / 255 * k, where k is the contrast above 1000 over
+ * 1000, so 1000 is the identity and 1400 adds 0.4 of a "screen" curve. It is rebuilt when the setting changes. */
+static BYTE g_ContrastTable[256];
+static UINT g_ContrastTableValue = 0;
+
+static const BYTE *
+IntGetContrastTable(VOID)
+{
+    UINT Contrast = gspv.uiFontSmoothingContrast;
+    UINT c, k;
+
+    if (Contrast != g_ContrastTableValue)
+    {
+        k = min(max(Contrast, 1000), 2200) - 1000;
+        for (c = 0; c < 256; c++)
+            g_ContrastTable[c] = (BYTE)min(255, c + (c * (255 - c) * k) / (255 * 1000));
+        g_ContrastTableValue = Contrast;
+    }
+    return g_ContrastTable;
+}
+
+/* Blends one channel of the text colour over the ground with the coverage of that channel, rounding to nearest. */
+#define LCD_BLEND(Cov, Text, Ground) \
+    ((Ground) + ((((int)(Cov) * ((int)(Text) - (int)(Ground))) + (((Text) >= (Ground)) ? 127 : -127)) / 255))
+
+static BOOLEAN APIENTRY
+LcdBltMask(SURFOBJ* psoDest,
+           SURFOBJ* psoMask,
+           XLATEOBJ* pxloRGB2Dest,
+           XLATEOBJ* pxloBrush,
+           RECTL* prclDest,
+           POINTL* pptlMask,
+           BRUSHOBJ* pbo)
+{
+    LONG i, j, dx, dy;
+    int r, g, b, cr, cg, cb;
+    ULONG Background, BrushColor, NewColor;
+    BYTE *tMask, *lMask;
+    const BYTE *pContrast;
+    BOOL bBgr, bLightText;
+    int TextLuma, GroundLuma, br, bg, bb;
+
+    dx = prclDest->right  - prclDest->left;
+    dy = prclDest->bottom - prclDest->top;
+
+    if (psoMask == NULL)
+        return FALSE;
+
+    BrushColor = XLATEOBJ_iXlate(pxloBrush, pbo ? pbo->iSolidColor : 0);
+    r = (int)GetRValue(BrushColor);
+    g = (int)GetGValue(BrushColor);
+    b = (int)GetBValue(BrushColor);
+    TextLuma = (r * 54 + g * 183 + b * 19) >> 8;
+
+    bBgr = (gspv.uiFontSmoothingOrientation == FE_FONTSMOOTHINGORIENTATIONBGR);
+    pContrast = IntGetContrastTable();
+
+    tMask = (PBYTE)psoMask->pvScan0 + (pptlMask->y * psoMask->lDelta) + pptlMask->x * 3;
+    for (j = 0; j < dy; j++)
+    {
+        lMask = tMask;
+        for (i = 0; i < dx; i++, lMask += 3)
+        {
+            if (!(lMask[0] | lMask[1] | lMask[2]))
+                continue;
+
+            if (lMask[0] == 0xff && lMask[1] == 0xff && lMask[2] == 0xff)
+            {
+                DibFunctionsForBitmapFormat[psoDest->iBitmapFormat].DIB_PutPixel(
+                    psoDest, prclDest->left + i, prclDest->top + j, pbo ? pbo->iSolidColor : 0);
+                continue;
+            }
+
+            Background = DIB_GetSource(psoDest, prclDest->left + i, prclDest->top + j, pxloBrush);
+            br = (int)GetRValue(Background);
+            bg = (int)GetGValue(Background);
+            bb = (int)GetBValue(Background);
+
+            cr = bBgr ? lMask[2] : lMask[0];
+            cg = lMask[1];
+            cb = bBgr ? lMask[0] : lMask[2];
+
+            GroundLuma = (br * 54 + bg * 183 + bb * 19) >> 8;
+            bLightText = (TextLuma > GroundLuma);
+            if (bLightText)
+            {
+                cr = pContrast[cr];
+                cg = pContrast[cg];
+                cb = pContrast[cb];
+            }
+
+            NewColor = RGB(LCD_BLEND(cr, r, br), LCD_BLEND(cg, g, bg), LCD_BLEND(cb, b, bb));
+
+            Background = XLATEOBJ_iXlate(pxloRGB2Dest, NewColor);
+            DibFunctionsForBitmapFormat[psoDest->iBitmapFormat].DIB_PutPixel(
+                psoDest, prclDest->left + i, prclDest->top + j, Background);
+        }
+        tMask += psoMask->lDelta;
+    }
+    return TRUE;
+}
+
 static
 BOOL APIENTRY
 EngMaskBitBlt(SURFOBJ *psoDest,
@@ -1035,7 +1145,10 @@ EngMaskBitBlt(SURFOBJ *psoDest,
     switch (clippingType)
     {
         case DC_TRIVIAL:
-            if (psoMask->iBitmapFormat == BMF_8BPP)
+            if (psoMask->iBitmapFormat == BMF_24BPP)
+                Ret = LcdBltMask(psoOutput, psoInput, DestColorTranslation, SourceColorTranslation,
+                                 &OutputRect, &InputPoint, pbo);
+            else if (psoMask->iBitmapFormat == BMF_8BPP)
                 Ret = AlphaBltMask(psoOutput, NULL , psoInput, DestColorTranslation, SourceColorTranslation,
                                    &OutputRect, NULL, &InputPoint, pbo, &AdjustedBrushOrigin);
             else
@@ -1053,7 +1166,12 @@ EngMaskBitBlt(SURFOBJ *psoDest,
             {
                 Pt.x = InputPoint.x + CombinedRect.left - OutputRect.left;
                 Pt.y = InputPoint.y + CombinedRect.top - OutputRect.top;
-                if (psoMask->iBitmapFormat == BMF_8BPP)
+                if (psoMask->iBitmapFormat == BMF_24BPP)
+                {
+                    Ret = LcdBltMask(psoOutput, psoInput, DestColorTranslation, SourceColorTranslation,
+                                     &CombinedRect, &Pt, pbo);
+                }
+                else if (psoMask->iBitmapFormat == BMF_8BPP)
                 {
                     Ret = AlphaBltMask(psoOutput, NULL, psoInput, DestColorTranslation, SourceColorTranslation,
                                        &CombinedRect, NULL, &Pt, pbo, &AdjustedBrushOrigin);
@@ -1097,7 +1215,14 @@ EngMaskBitBlt(SURFOBJ *psoDest,
                     {
                         Pt.x = InputPoint.x + CombinedRect.left - OutputRect.left;
                         Pt.y = InputPoint.y + CombinedRect.top - OutputRect.top;
-                        if (psoMask->iBitmapFormat == BMF_8BPP)
+                        if (psoMask->iBitmapFormat == BMF_24BPP)
+                        {
+                            Ret = LcdBltMask(psoOutput, psoInput,
+                                             DestColorTranslation,
+                                             SourceColorTranslation,
+                                             &CombinedRect, &Pt, pbo) && Ret;
+                        }
+                        else if (psoMask->iBitmapFormat == BMF_8BPP)
                         {
                             Ret = AlphaBltMask(psoOutput, NULL, psoInput,
                                                DestColorTranslation,
@@ -1165,7 +1290,7 @@ IntEngMaskBlt(
                             ROP4_MASKPAINT);
     }
 
-    ASSERT(psoMask->iBitmapFormat == BMF_8BPP);
+    ASSERT(psoMask->iBitmapFormat == BMF_8BPP || psoMask->iBitmapFormat == BMF_24BPP);
 
     if (pptlMask)
     {

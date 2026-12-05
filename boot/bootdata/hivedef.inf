@@ -71,8 +71,10 @@ HKCU,"Control Panel\Desktop","Pattern",2,"(None)"
 HKCU,"Control Panel\Desktop","Wallpaper",0x00000002,"%SystemRoot%\Web\Wallpaper\Dusk.bmp"
 HKCU,"Control Panel\Desktop","TileWallpaper",2,"0"
 HKCU,"Control Panel\Desktop","WallpaperStyle",2,"10"
-; Modified 2026-12-04 for Afterglow for ReactOS (Liminal HQ) (SHELL-53): font smoothing is on, Standard type; the setting is honoured and ClearType is drawn as Standard (SHELL-52).
+; Modified 2026-12-04 for Afterglow for ReactOS (Liminal HQ) (SHELL-53): font smoothing is on, Standard (greyscale) type.
+; Modified 2026-12-05 for Afterglow for ReactOS (Liminal HQ) (SHELL-106 to SHELL-109): FontSmoothingType 2 is ClearType, drawn with subpixel (LCD) glyphs; FontSmoothingOrientation is 1 for an RGB panel and 0 for BGR; FontSmoothingGamma is the contrast of light text on a dark ground, 1000 (none) to 2200, Windows' default 1400.
 HKCU,"Control Panel\Desktop","FontSmoothing",2,"2"
+HKCU,"Control Panel\Desktop","FontSmoothingGamma",0x00010003,0x00000578
 HKCU,"Control Panel\Desktop","FontSmoothingOrientation",0x00010003,0x00000001
 HKCU,"Control Panel\Desktop","FontSmoothingType",0x00010003,0x00000001
 HKCU,"Control Panel\Desktop","ForegroundFlashCount",0x00010003,0x00000003

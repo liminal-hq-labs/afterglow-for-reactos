@@ -127,7 +127,10 @@ FT_BEGIN_HEADER
    * rendering technology that produces excellent output.
    */
 #ifdef __REACTOS__
-#define FT_CONFIG_OPTION_SUBPIXEL_RENDERING
+/* Modified 2026-12-05 for Afterglow for ReactOS (Liminal HQ): left off so that FreeType's own LCD
+ * technology, Harmony, renders LCD glyphs (SHELL-105). It needs no filter and is not the patented
+ * FIR design this option switches on. */
+/* #define FT_CONFIG_OPTION_SUBPIXEL_RENDERING */
 #else
 /* #define FT_CONFIG_OPTION_SUBPIXEL_RENDERING */
 #endif
