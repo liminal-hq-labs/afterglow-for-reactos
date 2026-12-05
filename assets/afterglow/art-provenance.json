@@ -3401,6 +3401,46 @@
       "module_licence": "LGPL-2.1-or-later"
     },
     {
+      "path": "dll/win32/cryptui/res/cert.bmp",
+      "from": "desktop/icons/bmp/cert.bmp",
+      "sha256": "ba787552e8721c00902177cced137769f7b44cade0ac8adb2bd68b0695717d45",
+      "upstream_sha256": "6d3d59e9caf8484cbeac881bffa68a5f231efee87c91b3613cfedc431be80ba5",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "LGPL-2.1-or-later"
+    },
+    {
+      "path": "dll/win32/cryptui/res/certerror.bmp",
+      "from": "desktop/icons/bmp/cert-error.bmp",
+      "sha256": "8805140ad39848f8d429454c16d3dcbca7b7b1681a5f9dfea9a9b36c2c7fa35c",
+      "upstream_sha256": "0ebb5c14974723321c128057960ea65a49b4b2d7ce4b956efc64c3e823ffe6f2",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "LGPL-2.1-or-later"
+    },
+    {
+      "path": "dll/win32/cryptui/res/certheader.bmp",
+      "from": "desktop/icons/bmp/wizhead-cert.bmp",
+      "sha256": "b51dc671f3c224fc3643eab8bbe55f10e0b5d12d5c170980f8224dde47438731",
+      "upstream_sha256": "6b31e3507e65dd7ca57940f04ef4f7a3c1ad595c13aa23b7ae7ee79e557de540",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "LGPL-2.1-or-later"
+    },
+    {
+      "path": "dll/win32/cryptui/res/certwarning.bmp",
+      "from": "desktop/icons/bmp/cert-warning.bmp",
+      "sha256": "394e76d7bfea7a5dc49ced342d9e84dce8db3766e294a2d51dc10d07bf5257a8",
+      "upstream_sha256": "0406e61b8d012d472384aa7d9ecc1cbc9edb312dd2e75e7050ad9d2c4569ada9",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "LGPL-2.1-or-later"
+    },
+    {
+      "path": "dll/win32/cryptui/res/certwatermark.bmp",
+      "from": "desktop/icons/bmp/wiz-cert.bmp",
+      "sha256": "33b1b2f00ecb88f22914c07d41cfc92bf1b0d15195be67a461701fc04d1af5f2",
+      "upstream_sha256": "50731e670439504ddb410e2dcc2c52b882dc154ac68d9a7e0627e261ab8f1fd7",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "LGPL-2.1-or-later"
+    },
+    {
       "path": "dll/win32/devmgr/resources/computer.ico",
       "from": "desktop/icons/ico/devmgmt.ico",
       "sha256": "4897419acb0a16ffea57deb63eb57015c4d7e9e9ea2fc17ac629b4ddde5fd308",

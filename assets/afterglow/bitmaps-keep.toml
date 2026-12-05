@@ -674,31 +674,6 @@ reason = "sweep"
 package = "B"  # art ready at the pin
 
 [[keep]]
-file = "dll/win32/cryptui/res/cert.bmp"
-reason = "sweep"
-package = "B"  # art ready at the pin
-
-[[keep]]
-file = "dll/win32/cryptui/res/certerror.bmp"
-reason = "sweep"
-package = "B"  # art ready at the pin
-
-[[keep]]
-file = "dll/win32/cryptui/res/certheader.bmp"
-reason = "sweep"
-package = "B"  # art ready at the pin
-
-[[keep]]
-file = "dll/win32/cryptui/res/certwarning.bmp"
-reason = "sweep"
-package = "B"  # art ready at the pin
-
-[[keep]]
-file = "dll/win32/cryptui/res/certwatermark.bmp"
-reason = "sweep"
-package = "B"  # art ready at the pin
-
-[[keep]]
 file = "dll/win32/cryptui/res/checks.bmp"
 reason = "sweep"
 package = "G"  # small and legacy art
