@@ -1,0 +1,11 @@
+# Decision-id block SHELL-86 to SHELL-88. Change the status here (reserved, in use, retired); do not edit by hand otherwise.
+#
+# (c) Copyright 2026 Liminal HQ, Scott Morris
+# SPDX-License-Identifier: Apache-2.0 OR MIT
+
+prefix = "SHELL"
+first = 86
+last = 88
+owner = "quick-launch"
+status = "in use"
+source = "docs/decisions.md"

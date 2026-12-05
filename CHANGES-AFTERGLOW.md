@@ -250,3 +250,5 @@ Add a row in the same commit as any change to a ReactOS file.
 | `ntoskrnl/include/resource.h` | `AFTERGLOW_XMAS_LOGO` switches the Christmas logo on (BOOT-25) | 2026-12-05 |
 | `ntoskrnl/inbv/bootanim.rc` | `IDB_LOGO_XMAS` is carried while `AFTERGLOW_XMAS_LOGO` is defined (BOOT-25) | 2026-12-05 |
 | `ntoskrnl/inbv/bootanim.c` | `IsXmasTime()`, `SELECT_LOGO_ID` and the `IsXmas` locals are compiled when `AFTERGLOW_XMAS_LOGO` is defined, not only under `REACTOS_FANCY_BOOT`, so the boot and shutdown screens show the Christmas logo from 20 to 31 December (BOOT-25) | 2026-12-05 |
+| `base/shell/rshell/CMakeLists.txt` | `add_cd_file(TARGET rshell DESTINATION reactos FOR all)` puts the Quick Launch band on the disc, and a dated notice is added (SHELL-86) | 2026-12-04 |
+| `boot/bootdata/hivesft.inf` | The Quick Launch band's CLSID, in-process server and desk band category are registered (SHELL-86) | 2026-12-04 |
