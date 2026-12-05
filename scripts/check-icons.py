@@ -115,8 +115,8 @@ def check_budget(root, manifest_rows, files):
 	modules = {}
 	total_old = total_new = 0
 	for row in manifest_rows:
-		if "upstream_bytes" not in row:
-			continue
+		if "upstream_bytes" not in row or not row["to"].lower().endswith(".ico"):
+			continue  # a generated bitmap row is checked by scripts/check-bitmaps.py
 		target = root / row["to"]
 		if not target.is_file():
 			problems.append(f"{row['to']} is missing")
