@@ -3,6 +3,7 @@ Signature = $Windows NT$
 ClassGUID = {00000000-0000-0000-0000-000000000000}
 
 ; Modified 2026-12-04 for Afterglow for ReactOS (Liminal HQ): the desktop Read Me opens README-AFTERGLOW.txt (SHELL-31).
+; Modified 2026-12-05 for Afterglow for ReactOS (Liminal HQ) (SHELL-87): the Internet Browser is also a Quick Launch shortcut on an installed system.
 
 [ShortcutFolders]
 DesktopShortcuts=0,
@@ -68,6 +69,7 @@ QuickLaunchShortcuts=26, Microsoft\Internet Explorer\Quick Launch
 [QuickLaunchShortcuts]
 %SystemRoot%\explorer.exe, %EXPLORER_TITLE%, %EXPLORER_DESC%, 1, %HOMEDRIVE%%HOMEPATH%
 %SystemRoot%\system32\cmd.exe, %CMD_TITLE%, %CMD_DESC%, 0, %HOMEDRIVE%%HOMEPATH%
+%16422%\Internet Explorer\iexplore.exe, %IEXPLORE_TITLE%, %IEXPLORE_DESC%, 0
 %SystemRoot%\system32\rapps.exe, %RAPPS_TITLE_SHORT%, %RAPPS_DESC%, 0
 
 ;-------------------------------- STRINGS -------------------------------
