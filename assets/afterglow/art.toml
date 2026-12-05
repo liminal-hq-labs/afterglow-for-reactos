@@ -7445,4 +7445,132 @@ upstream_bytes = 66678
 licence = "Apache-2.0 OR MIT"
 module_licence = "LGPL-2.1-or-later"
 
+[[file]]
+from = "desktop/icons/bmp/shimgvw-fit.bmp"
+to = "dll/win32/shimgvw/res/best_fit.bmp"  # shimgvw.dll 52
+upstream_sha256 = "62381cd4eba2b8b5908fac2b7db65b1f6a8c0d1a09b5fa2bd4d9db0af7ae7ac4"
+upstream_bytes = 822
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/icons/bmp/shimgvw-delete.bmp"
+to = "dll/win32/shimgvw/res/delete.bmp"  # shimgvw.dll 61
+upstream_sha256 = "039edcf052c64bd23613fff0d5c1efc294e334b0f110124e7eff558494aa4274"
+upstream_bytes = 822
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/icons/bmp/shimgvw-help.bmp"
+to = "dll/win32/shimgvw/res/help_toc.bmp"  # shimgvw.dll 65
+upstream_sha256 = "b60a92a570feb4cf052a1ee41ce73a7cc0bba784e09a305c6e0a668dec7af93d"
+upstream_bytes = 822
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/icons/bmp/shimgvw-modify.bmp"
+to = "dll/win32/shimgvw/res/modify.bmp"  # shimgvw.dll 64
+upstream_sha256 = "648bc1d6886ea10b5abf7326c4fd49ca6a40525db3c8d4983ba4539f7b59a831"
+upstream_bytes = 822
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/icons/bmp/shimgvw-next.bmp"
+to = "dll/win32/shimgvw/res/next.bmp"  # shimgvw.dll 51
+upstream_sha256 = "82ba1f568ba297087148fc9a62eace969add8da5ddccaf6de8c4288213e555ea"
+upstream_bytes = 822
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/icons/bmp/shimgvw-prev.bmp"
+to = "dll/win32/shimgvw/res/prev.bmp"  # shimgvw.dll 50
+upstream_sha256 = "ec93d010a333a7aad3afd6bd7ee29dd3c5d6566ed09d795c75c20e84c8cda725"
+upstream_bytes = 822
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/icons/bmp/shimgvw-print.bmp"
+to = "dll/win32/shimgvw/res/print.bmp"  # shimgvw.dll 62
+upstream_sha256 = "d6d63f7fb639ffd2e91921ba4fa53a6ab35d1c4a8579f67370507f9b48428a28"
+upstream_bytes = 822
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/icons/bmp/shimgvw-realsize.bmp"
+to = "dll/win32/shimgvw/res/real_size.bmp"  # shimgvw.dll 53
+upstream_sha256 = "5b72ceaaeb6c2bd7c7dbfa6e9e50cc3bff8af16ce0a8e477af8fb4c1e1c60503"
+upstream_bytes = 822
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/icons/bmp/shimgvw-rotcw.bmp"
+to = "dll/win32/shimgvw/res/rot1.bmp"  # shimgvw.dll 57
+upstream_sha256 = "e9a6aa2f6305f21a9309418ae0b440aabe682239b2ba93e6a7d3c0a626bb5295"
+upstream_bytes = 822
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/icons/bmp/shimgvw-rotcwsave.bmp"
+to = "dll/win32/shimgvw/res/rot1save.bmp"  # shimgvw.dll 59
+upstream_sha256 = "22a7e8e2b57f1b2f80ed405504b506c37498cf0c5356972bae3b1d8fe9a03e53"
+upstream_bytes = 822
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/icons/bmp/shimgvw-rotccw.bmp"
+to = "dll/win32/shimgvw/res/rot2.bmp"  # shimgvw.dll 58
+upstream_sha256 = "438c431d713e50d1265a8b9cbcf7d02cf0165f981ef4a872d1308e90bbd79069"
+upstream_bytes = 822
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/icons/bmp/shimgvw-rotccwsave.bmp"
+to = "dll/win32/shimgvw/res/rot2save.bmp"  # shimgvw.dll 60
+upstream_sha256 = "cf2a5228d2f98de875569ed77695c543d06c41cd33c6e56cceadc15125f8d705"
+upstream_bytes = 822
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/icons/bmp/shimgvw-saveas.bmp"
+to = "dll/win32/shimgvw/res/save.bmp"  # shimgvw.dll 63
+upstream_sha256 = "82e95b841eea0b5e547920e312f346ac47b0fd0a576d2617b82d8e561fb11b98"
+upstream_bytes = 822
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/icons/bmp/shimgvw-slideshow.bmp"
+to = "dll/win32/shimgvw/res/slide_show.bmp"  # shimgvw.dll 54
+upstream_sha256 = "dd7e0909be28cfe0ccd085b8407d389f5da5367f33055202347ad33a54c851ee"
+upstream_bytes = 822
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/icons/bmp/shimgvw-zoomout.bmp"
+to = "dll/win32/shimgvw/res/zoomm.bmp"  # shimgvw.dll 56
+upstream_sha256 = "978de5ce700a7f7b3c5f4d2709d04fc6dc6452b2f2a75bb42d72415f565dd997"
+upstream_bytes = 822
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/icons/bmp/shimgvw-zoomin.bmp"
+to = "dll/win32/shimgvw/res/zoomp.bmp"  # shimgvw.dll 55
+upstream_sha256 = "8d843399143e8a9ea975b8ec2f08c33ffa8294f4546fd44a0ff1ab8d8291fe26"
+upstream_bytes = 822
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
 # END generated bitmap rows
