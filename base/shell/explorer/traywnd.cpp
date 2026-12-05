@@ -3351,8 +3351,9 @@ HandleTrayContextMenu:
         Lock(newSettings->bLock);
 
         /* Afterglow for ReactOS: show or hide the Quick Launch band (SHELL-87) */
+        g_TaskbarSettings.bShowQuickLaunch = newSettings->bShowQuickLaunch;
         if (m_TrayBandSite != NULL)
-            CTrayBandSite_ShowQuickLaunch(m_TrayBandSite, newSettings->bShowQuickLaunch);
+            CTrayBandSite_ShowQuickLaunch(m_TrayBandSite, g_TaskbarSettings.bShowQuickLaunch);
 
         /* Toggle OnTop state */
         UpdateAlwaysOnTop(newSettings->sr.AlwaysOnTop);
