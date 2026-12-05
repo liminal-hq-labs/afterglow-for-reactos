@@ -153,6 +153,14 @@ add_livecd_shortcut("Afterglow Read Me"
     "shell:windows\\README-AFTERGLOW.txt"
     ICON "${envvar_systemroot}\\system32\\shell32.dll" ICON_INDEX -152
     DESTINATION "${dir_allusers_desktop}")
+# Afterglow for ReactOS (Liminal HQ, 2026-12-05): the welcome tour's entry on the live disc, whose Start menu is these prebuilt links. The link
+# goes through the Windows folder because mkshelllink knows no Program Files folder. AFTERGLOW_PORCHLIGHT is set later in the configure, so
+# it is read as cached (SHELL-120, SHELL-122).
+if(NOT "${AFTERGLOW_PORCHLIGHT}" STREQUAL "off")
+    add_livecd_shortcut("Welcome to Afterglow"
+        "shell:windows\\..\\Program Files\\Afterglow\\Porchlight\\AGPORCH.EXE"
+        DESTINATION "${dir_startmenu_programs}")
+endif()
 add_livecd_shortcut("ReactOS Explorer"
     "shell:windows\\explorer.exe" ICON_INDEX 1
     WORKDIR "${envvar_homedrive}${envvar_homepath}"
