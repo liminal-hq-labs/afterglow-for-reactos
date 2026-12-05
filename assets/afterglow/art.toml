@@ -1666,6 +1666,54 @@ module_licence = "GPL-2.0-or-later"
 # BEGIN generated icon rows
 
 [[file]]
+from = "desktop/icons/ico/kbdlayout.ico"
+to = "base/applications/kbswitch/res/kbswitch.ico"  # kbswitch.exe 150
+upstream_sha256 = "ed937cb4b86f76ab451977f056cc02cd02d4c932df5fac8e9eeee686e51317b0"
+upstream_bytes = 22486
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/icons/ico/sound.ico"
+to = "base/applications/sndvol32/resources/sndvol32.ico"  # sndvol32.exe 301
+upstream_sha256 = "e199048b4d2befcb83b8e10aeca9540245f129c059c3f26b9f985da273a16a7c"
+upstream_bytes = 25214
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/icons/ico/volume.ico"
+to = "base/applications/sndvol32/resources/speaker_left.ico"  # sndvol32.exe 302
+upstream_sha256 = "969f5cb3568878d9926be16ceda53f9184da9702008e49b104f93ccdd92bb289"
+upstream_bytes = 2862
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/icons/ico/volume.ico"
+to = "base/applications/sndvol32/resources/speaker_right.ico"  # sndvol32.exe 303
+upstream_sha256 = "cf247365dce2607ae9556703c0804ec20709da01d793a76d9e53bf80ac772b42"
+upstream_bytes = 2862
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/icons/ico/kbdlayout.ico"
+to = "base/ctf/ctfmon/res/ctfmon.ico"  # ctfmon.exe 100
+upstream_sha256 = "ed937cb4b86f76ab451977f056cc02cd02d4c932df5fac8e9eeee686e51317b0"
+upstream_bytes = 22486
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/icons/ico/kbdlayout.ico"
+to = "base/ctf/msutb/res/earth.ico"  # msutb.dll 100
+upstream_sha256 = "85762f6442a2cc9e191b92928d87f1c48ef37f1212091ee7965e9baff18509fb"
+upstream_bytes = 5430
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
 from = "desktop/icons/ico/access.ico"
 to = "dll/cpl/access/resources/applet.ico"  # access.cpl 110
 upstream_sha256 = "1b3188c84b14a3b0633607d16c2a21e3803d8d1ea94e2b825269597cd99bcd6f"
@@ -2246,6 +2294,406 @@ from = "desktop/icons/ico/wined3dcfg.ico"
 to = "dll/cpl/wined3dcfg/resources/wined3dcfg.ico"  # wined3dcfg.cpl 1
 upstream_sha256 = "7efdd551ac4a878f85d15fa2205eb6ba174500185ee56701cfb9cb0a68cb9930"
 upstream_bytes = 22486
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/icons/ico/archive.ico"
+to = "dll/shellext/cabview/res/folder.ico"  # cabview.dll 1
+upstream_sha256 = "bd92060290c83f29b70b35aac33a659fbad0aa910f7ca681206b49e99a27448c"
+upstream_bytes = 26070
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/icons/ico/certificate.ico"
+to = "dll/shellext/cryptext/res/cerfile.ico"  # cryptext.dll 1
+upstream_sha256 = "5927843a09aaa0bf890ceb68fde2bd2518ecffb7a1973d4cf538308cceaed74f"
+upstream_bytes = 9662
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/icons/ico/devdisplay.ico"
+to = "dll/shellext/deskadp/resources/adapter.ico"  # deskadp.dll 209
+upstream_sha256 = "9f70d003ad1ffa166ddd36b59985f387576fa6913bc554eec5dcb385fe445b97"
+upstream_bytes = 6518
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/icons/ico/monitor.ico"
+to = "dll/shellext/deskmon/resources/monitor.ico"  # deskmon.dll 208
+upstream_sha256 = "3901bdf9e866fbd439781759f4597787b0025edc3d133acef10665898f09ecf8"
+upstream_bytes = 6518
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/icons/ico/disconnect.ico"
+to = "dll/shellext/netplwiz/res/4400.ico"  # netplwiz.dll 4400
+upstream_sha256 = "dad1022f542410a02f1839522e47e7958bc19916ccf5ed411addf464ce451af5"
+upstream_bytes = 22486
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/icons/ico/lan.ico"
+to = "dll/shellext/netshell/res/netidle.ico"  # netshell.dll 105
+upstream_sha256 = "3f334941ccd498ab0422a6a1229b76d06826d129253fae0c1f8bc41a7f9f3d24"
+upstream_bytes = 5430
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/icons/ico/lanoff.ico"
+to = "dll/shellext/netshell/res/netoff.ico"  # netshell.dll 106
+upstream_sha256 = "0cfd0cc4d1332d1037f3f14a027990aec8d3bdf30943dbff4d896209bf6a140f"
+upstream_bytes = 5430
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/icons/ico/lanrec.ico"
+to = "dll/shellext/netshell/res/netrec.ico"  # netshell.dll 107
+upstream_sha256 = "55e09182f0daa3007a3d223af7918e778c9ebb53c677e565f6b75ba9c29b171a"
+upstream_bytes = 5430
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/icons/ico/netconn.ico"
+to = "dll/shellext/netshell/res/netshell.ico"  # netshell.dll 100
+upstream_sha256 = "efcfab8f3302c3f5424fe0bd8777d481a5615ab386e5dc1b57d5e61f951d5b28"
+upstream_bytes = 29926
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/icons/ico/lantrans.ico"
+to = "dll/shellext/netshell/res/nettrans.ico"  # netshell.dll 108
+upstream_sha256 = "4a1f4b5c6082f2e3fb9d267737b55ace74b217024c5acffa99b7a049a306ccbc"
+upstream_bytes = 5430
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/icons/ico/lanboth.ico"
+to = "dll/shellext/netshell/res/nettrrec.ico"  # netshell.dll 109
+upstream_sha256 = "71b7ed42632eeaa27b4c826ec587b85479789fdb48cc85523fbf903e5bde60ee"
+upstream_bytes = 5430
+licence = "Apache-2.0 OR MIT"
+module_licence = "LGPL-2.1-or-later"
+
+[[file]]
+from = "desktop/icons/ico/ntnamespace.ico"
+to = "dll/shellext/ntobjshex/resources/1.ico"  # ntobjshex.dll 1
+upstream_sha256 = "51d9f0411b4df2c1569e8dd00cd809d07636f8c5dd052a247adf6fa22a5adf7e"
+upstream_bytes = 22486
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/icons/ico/folder.ico"
+to = "dll/shellext/ntobjshex/resources/2.ico"  # ntobjshex.dll 2
+upstream_sha256 = "68ebdecd2afee3c1f3590bd2caca97c2ef9aaef4a9f09df5b2569ef13d9b0650"
+upstream_bytes = 22486
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/icons/ico/folderopen.ico"
+to = "dll/shellext/ntobjshex/resources/3.ico"  # ntobjshex.dll 3
+upstream_sha256 = "68ebdecd2afee3c1f3590bd2caca97c2ef9aaef4a9f09df5b2569ef13d9b0650"
+upstream_bytes = 22486
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/icons/ico/ntobject.ico"
+to = "dll/shellext/ntobjshex/resources/4.ico"  # ntobjshex.dll 4
+upstream_sha256 = "d6ccc8a1eee1f3586b260ae2dfd00ebed822f916d1b286c2de8659a3a31816a6"
+upstream_bytes = 22486
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/icons/ico/ntdevice.ico"
+to = "dll/shellext/ntobjshex/resources/5.ico"  # ntobjshex.dll 5
+upstream_sha256 = "f4cf107ceecc18eaf3ae5b5473c0d7ddf1f1a2aa81e20f77ff4c13fed1919a6f"
+upstream_bytes = 26694
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/icons/ico/ntport.ico"
+to = "dll/shellext/ntobjshex/resources/6.ico"  # ntobjshex.dll 6
+upstream_sha256 = "531cab1946b577d8508fcaeb972b6c5c07e5569d5b4b3f8de8c339358c8407c7"
+upstream_bytes = 9062
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/icons/ico/regkey.ico"
+to = "dll/shellext/ntobjshex/resources/7.ico"  # ntobjshex.dll 7
+upstream_sha256 = "5cfd48bbb88e1449c2c872879ae1e9c0c7c80c6a9ea577889e6f54fb9ba032a7"
+upstream_bytes = 22486
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/icons/ico/regbinary.ico"
+to = "dll/shellext/ntobjshex/resources/8.ico"  # ntobjshex.dll 8
+upstream_sha256 = "c10bb62db11f38339fac18b1babc4c2c70ea19eb7e8e8322f42f243b6aa8e1eb"
+upstream_bytes = 22486
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/icons/ico/battery5.ico"
+to = "dll/shellext/stobject/resources/1.ico"  # stobject.dll 200
+upstream_sha256 = "e4ef72ccf0f7451df8925372313f440c5eb60f43268c23effc8de455d664de14"
+upstream_bytes = 22486
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/icons/ico/hotplug.ico"
+to = "dll/shellext/stobject/resources/2.ico"  # stobject.dll 210
+upstream_sha256 = "6d2dadea503f8612d29551fd4c47e3710143abc0bf7bd55584a43fa8ab7519ea"
+upstream_bytes = 22486
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/icons/ico/volume.ico"
+to = "dll/shellext/stobject/resources/3.ico"  # stobject.dll 230
+upstream_sha256 = "249d0fe7b761667c0633e9c4cd4be82e4b1255f34ab86b9cc0bec6d9faebbbf3"
+upstream_bytes = 22486
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/icons/ico/volumemute.ico"
+to = "dll/shellext/stobject/resources/4.ico"  # stobject.dll 231
+upstream_sha256 = "bed973a51555563da67bf83e9cf8994a1bc38ee263fac5f4fcb68ba25a42b4d5"
+upstream_bytes = 22486
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/icons/ico/battery0.ico"
+to = "dll/shellext/stobject/resources/battery/0.ico"  # stobject.dll 400
+upstream_sha256 = "30c4e256df543383c115fa7e543cbac2213d74239397e52c95f3a274c5ac8594"
+upstream_bytes = 9062
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/icons/ico/battery1.ico"
+to = "dll/shellext/stobject/resources/battery/1.ico"  # stobject.dll 401
+upstream_sha256 = "a6e67d49d36b8145313b1a119801f5e19afe3f260b0ae363ec952757a54d3cfe"
+upstream_bytes = 9062
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/icons/ico/battery2.ico"
+to = "dll/shellext/stobject/resources/battery/2.ico"  # stobject.dll 402
+upstream_sha256 = "301ba10e20356f37c1c415644925bca14f1a2beb30ea8df4ef35825c8e404b57"
+upstream_bytes = 9062
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/icons/ico/battery3.ico"
+to = "dll/shellext/stobject/resources/battery/3.ico"  # stobject.dll 403
+upstream_sha256 = "6beae0f46480a91a14eaf35f2f501b4e4abacda161edd4b948fdfbd79f37e11c"
+upstream_bytes = 9062
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/icons/ico/battery4.ico"
+to = "dll/shellext/stobject/resources/battery/4.ico"  # stobject.dll 404
+upstream_sha256 = "73e086590218315165b3277c4ac9d2a77553847fc837fa453c3968b14c3585bb"
+upstream_bytes = 9062
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/icons/ico/battery5.ico"
+to = "dll/shellext/stobject/resources/battery/5.ico"  # stobject.dll 405
+upstream_sha256 = "77b048aac0354b7ebe3e84f722953184580cf859e0d23b4cad05ab9f6c1f162c"
+upstream_bytes = 9062
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/icons/ico/acpower.ico"
+to = "dll/shellext/stobject/resources/battery/ac.ico"  # stobject.dll 413
+upstream_sha256 = "cb8c1974cbe2ab0b36ec3b99df80ea2986c123d95b5aab0a39f2b2e2c0eb56b4"
+upstream_bytes = 9062
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/icons/ico/charging0.ico"
+to = "dll/shellext/stobject/resources/battery/charging0.ico"  # stobject.dll 406
+upstream_sha256 = "ec2cf569de1bc5f26994273f14d752ecda0a63ac0636141244fd0c66319cf486"
+upstream_bytes = 2550
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/icons/ico/charging1.ico"
+to = "dll/shellext/stobject/resources/battery/charging1.ico"  # stobject.dll 407
+upstream_sha256 = "f120faa081ad241edeff37015f30477419787e5996cd95f9a971fbd95ac064bf"
+upstream_bytes = 2550
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/icons/ico/charging2.ico"
+to = "dll/shellext/stobject/resources/battery/charging2.ico"  # stobject.dll 408
+upstream_sha256 = "5cea87f033f8d11cd6f2c3df62ccb1b825adb5e4d61b0f5a2b3d93baadca8424"
+upstream_bytes = 2550
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/icons/ico/charging3.ico"
+to = "dll/shellext/stobject/resources/battery/charging3.ico"  # stobject.dll 409
+upstream_sha256 = "959648bec5273fce79e5f3e67ace27d9b8d5942b0f22eabc5a9c9f9089ffa9c6"
+upstream_bytes = 2550
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/icons/ico/charging4.ico"
+to = "dll/shellext/stobject/resources/battery/charging4.ico"  # stobject.dll 410
+upstream_sha256 = "9575e43e96d3d657076da749a85653374d924964074bf277efe8bcd14e2cea08"
+upstream_bytes = 2550
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/icons/ico/batteryerror.ico"
+to = "dll/shellext/stobject/resources/battery/error.ico"  # stobject.dll 412
+upstream_sha256 = "524c198e5536754f84a5510b9005438e3095672aae504734736ff7671ec01bab"
+upstream_bytes = 9062
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/icons/ico/hotplugerror.ico"
+to = "dll/shellext/stobject/resources/hotplug/0.ico"  # stobject.dll 420
+upstream_sha256 = "efd41ee3aea26f17c63b4531558672b588eca28af0794e6591f2e85c142fa190"
+upstream_bytes = 2550
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/icons/ico/hotplug.ico"
+to = "dll/shellext/stobject/resources/hotplug/1.ico"  # stobject.dll 421
+upstream_sha256 = "d2eff0d130a45793f5df4887da17d888dd999babaf13fc678b6299ec448ef4b4"
+upstream_bytes = 2550
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/icons/ico/mk-off.ico"
+to = "dll/shellext/stobject/resources/mouse/disabled.ico"  # stobject.dll 440
+upstream_sha256 = "e704c1137073b7fcb64711c9adad2f08862883943ef3e449caefc587adb05f10"
+upstream_bytes = 1406
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/icons/ico/mk-l.ico"
+to = "dll/shellext/stobject/resources/mouse/left_active.ico"  # stobject.dll 442
+upstream_sha256 = "96b0c1c6d62bdba80a440e24693ecc275e1f1f9f1b305afb687998f40c7f754d"
+upstream_bytes = 1406
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/icons/ico/mk-l-r-down.ico"
+to = "dll/shellext/stobject/resources/mouse/left_active_right_down.ico"  # stobject.dll 448
+upstream_sha256 = "013434853cbacd71945e58df8ed3d067b2dc8b504665cd630e6d2f47d043c1c4"
+upstream_bytes = 1406
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/icons/ico/mk-l-down.ico"
+to = "dll/shellext/stobject/resources/mouse/left_down.ico"  # stobject.dll 443
+upstream_sha256 = "fbe251f899cc4f75de99fb763942f5406ef134c0d44d9109463aeb7f341e7524"
+upstream_bytes = 1406
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/icons/ico/mk-r-l-down.ico"
+to = "dll/shellext/stobject/resources/mouse/left_down_right_active.ico"  # stobject.dll 449
+upstream_sha256 = "f67294caa3423441e02dbbb63c948e5876fe53f620269049ce0e73d140438020"
+upstream_bytes = 1406
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/icons/ico/mk-lr.ico"
+to = "dll/shellext/stobject/resources/mouse/left_right_active.ico"  # stobject.dll 446
+upstream_sha256 = "d7e70f6df66ee8cb21188dec66b5e150397664835a3e0acfa62abc7399975077"
+upstream_bytes = 1406
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/icons/ico/mk-lr-down.ico"
+to = "dll/shellext/stobject/resources/mouse/left_right_down.ico"  # stobject.dll 447
+upstream_sha256 = "eac268fc34564b0a0be717936cf2b0397f10592423e50bdfb3400ddd1d45f648"
+upstream_bytes = 1406
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/icons/ico/mk-none.ico"
+to = "dll/shellext/stobject/resources/mouse/none.ico"  # stobject.dll 441
+upstream_sha256 = "6523c670d3903ecba2c2bba3a93ec728d234c3a0fe9f72a52f6b179fd5c91798"
+upstream_bytes = 1406
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/icons/ico/mk-r.ico"
+to = "dll/shellext/stobject/resources/mouse/right_active.ico"  # stobject.dll 444
+upstream_sha256 = "4dc55af92ce8d3644238338b062a543fc6b1466f51f5da9d79f0c6ae65175900"
+upstream_bytes = 1406
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/icons/ico/mk-r-down.ico"
+to = "dll/shellext/stobject/resources/mouse/right_down.ico"  # stobject.dll 445
+upstream_sha256 = "0e11f7bbf5747191d4503bac42d75fa202acfc573618bdc7bd9dddb514b23629"
+upstream_bytes = 1406
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/icons/ico/archive.ico"
+to = "dll/shellext/zipfldr/res/zipfldr.ico"  # zipfldr.dll 1
+upstream_sha256 = "bd92060290c83f29b70b35aac33a659fbad0aa910f7ca681206b49e99a27448c"
+upstream_bytes = 26070
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/icons/ico/battery5.ico"
+to = "dll/win32/batt/resources/battery.ico"  # batt.dll 2
+upstream_sha256 = "a3a7ecb48224eb8d243603df389d346b103cb0f06467e34b217aee565405445d"
+upstream_bytes = 5430
 licence = "Apache-2.0 OR MIT"
 module_licence = "GPL-2.0-or-later"
 

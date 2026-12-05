@@ -129,11 +129,6 @@ reason = "sweep"
 wave = "art"
 
 [[keep]]
-file = "base/applications/kbswitch/res/kbswitch.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
 file = "base/applications/magnify/res/magnify.ico"
 reason = "sweep"
 wave = "B"
@@ -581,21 +576,6 @@ reason = "sweep"
 wave = "B"
 
 [[keep]]
-file = "base/applications/sndvol32/resources/sndvol32.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "base/applications/sndvol32/resources/speaker_left.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "base/applications/sndvol32/resources/speaker_right.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
 file = "base/applications/taskmgr/res/taskmgr.ico"
 reason = "sweep"
 wave = "B"
@@ -641,11 +621,6 @@ reason = "sweep"
 wave = "B"
 
 [[keep]]
-file = "base/ctf/ctfmon/res/ctfmon.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
 file = "base/ctf/msctfime/res/down.ico"
 reason = "sweep"
 wave = "art"
@@ -654,11 +629,6 @@ wave = "art"
 file = "base/ctf/msctfime/res/unicode.ico"
 reason = "sweep"
 wave = "art"
-
-[[keep]]
-file = "base/ctf/msutb/res/earth.ico"
-reason = "sweep"
-wave = "B"
 
 [[keep]]
 file = "base/setup/reactos/res/drive_disk.ico"
@@ -1031,49 +1001,9 @@ reason = "sweep"
 wave = "art"
 
 [[keep]]
-file = "dll/shellext/cabview/res/folder.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/shellext/cryptext/res/cerfile.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/shellext/deskadp/resources/adapter.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/shellext/deskmon/resources/monitor.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/shellext/netplwiz/res/4400.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
 file = "dll/shellext/netshell/res/neterror.ico"
 reason = "sweep"
 wave = "art"
-
-[[keep]]
-file = "dll/shellext/netshell/res/netidle.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/shellext/netshell/res/netoff.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/shellext/netshell/res/netrec.ico"
-reason = "sweep"
-wave = "B"
 
 [[keep]]
 file = "dll/shellext/netshell/res/netsetup.ico"
@@ -1081,219 +1011,9 @@ reason = "sweep"
 wave = "art"
 
 [[keep]]
-file = "dll/shellext/netshell/res/netshell.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/shellext/netshell/res/nettrans.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/shellext/netshell/res/nettrrec.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/shellext/ntobjshex/resources/1.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/shellext/ntobjshex/resources/2.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/shellext/ntobjshex/resources/3.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/shellext/ntobjshex/resources/4.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/shellext/ntobjshex/resources/5.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/shellext/ntobjshex/resources/6.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/shellext/ntobjshex/resources/7.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/shellext/ntobjshex/resources/8.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
 file = "dll/shellext/shellbtrfs/subvol.ico"
 reason = "sweep"
 wave = "art"
-
-[[keep]]
-file = "dll/shellext/stobject/resources/1.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/shellext/stobject/resources/2.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/shellext/stobject/resources/3.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/shellext/stobject/resources/4.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/shellext/stobject/resources/battery/0.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/shellext/stobject/resources/battery/1.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/shellext/stobject/resources/battery/2.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/shellext/stobject/resources/battery/3.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/shellext/stobject/resources/battery/4.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/shellext/stobject/resources/battery/5.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/shellext/stobject/resources/battery/ac.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/shellext/stobject/resources/battery/charging0.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/shellext/stobject/resources/battery/charging1.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/shellext/stobject/resources/battery/charging2.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/shellext/stobject/resources/battery/charging3.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/shellext/stobject/resources/battery/charging4.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/shellext/stobject/resources/battery/error.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/shellext/stobject/resources/hotplug/0.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/shellext/stobject/resources/hotplug/1.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/shellext/stobject/resources/mouse/disabled.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/shellext/stobject/resources/mouse/left_active.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/shellext/stobject/resources/mouse/left_active_right_down.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/shellext/stobject/resources/mouse/left_down.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/shellext/stobject/resources/mouse/left_down_right_active.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/shellext/stobject/resources/mouse/left_right_active.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/shellext/stobject/resources/mouse/left_right_down.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/shellext/stobject/resources/mouse/none.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/shellext/stobject/resources/mouse/right_active.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/shellext/stobject/resources/mouse/right_down.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/shellext/zipfldr/res/zipfldr.ico"
-reason = "sweep"
-wave = "B"
-
-[[keep]]
-file = "dll/win32/batt/resources/battery.ico"
-reason = "sweep"
-wave = "B"
 
 [[keep]]
 file = "dll/win32/bthci/resources/bluetooth.ico"
