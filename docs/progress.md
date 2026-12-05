@@ -2,6 +2,41 @@
 
 A phase log, newest first. Each entry says what is done and what is next, so a fresh agent can resume from this file.
 
+## 2026-12-05 — merge batch: the polish pass
+
+### Done
+
+Merged on `afterglow/0.4.16` since the first batch (pull request numbers):
+
+- **Type and dialog units:** Afterglow UI, a renamed and scaled Selawik, is the dialog and window font (#86), light hinting is applied at every glyph load path and read at logon (#83), and it measures like Tahoma 8 pt so the dialog unit is 6 × 13 and banners fill their dialogs again (#91). Real subpixel text is selectable and off by default: `FontSmoothingType` 2 draws FreeType's Harmony LCD glyphs and blends them per channel, with an RGB or BGR order and a gamma (#100; #47 made the smoothing setting count at all). List boxes no longer clip the last glyph of an item (#101), and the Applications Manager's download text is readable again (#99).
+- **Cold-boot colours:** the system colours load in win32k so the first paint is Dusk rather than stock blue (#96), and the stock-blue rule starts at the LiveCD page (#84).
+- **Shell and pointers:** animated `.ani` pointers animate (#64), Apply in Mouse Properties switches the pointers live (#49), the Outline and Large schemes (#71), info tips in the folder view (#79), a bordered popup draws all four sides of its frame (#85), 30 px title bars (#53), and Quick Launch is on the taskbar by default with its box in Taskbar Properties working (#90).
+- **Icons:** the generated icon rows and the coverage gate (#92), 368 icon files landed (#93), the Console applet and Explorer icons the generated rows had skipped (#106), the four rosapps program icons (#105), and the remaining 324 icons with the approved sheets, 696 rows in all (#109). Icon bytes fall about 5 per cent.
+- **Bitmaps and animations:** the bitmap row generator and its coverage gate (#104), 55 dialog, wizard and toolbar bitmaps including the nine `BI_BITFIELDS` strips (#107), and the remaining bitmaps and AVIs: Explorer, Paint, WordPad, Media Player and Sound Recorder toolbars, card backs, the Minesweeper board, the Remote Desktop header, the boot and text-mode bitmaps and the copy and delete animations (#113). The sweep is closed: `check-bitmaps.py --strict` passes, and four owner-kept files stay stock.
+- **Appearance page:** the Afterglow palettes with a Dark or Light choice (#75), the previews drawn with cream window bodies (#98, #103) and then at the gallery's two sizes (#108), and the page itself as a large picture beside a 3 × 2 grid of thumbnails with arrow-key and mouse selection (#111).
+- **Welcome tour:** Porchlight is installed under `\Program Files\Afterglow\Porchlight`, has a Start menu entry, and opens at each new user's first logon through a `Run` value in the default user's hive; it stays closed on the live disc and in safe mode (#112).
+- **Screen savers:** all seven Afterglow savers are on the disc and ReactOS's `3dtext` and `logon` are off it; the Quill saver is left out by the owner's decision (#97). The saver preview scales to the monitor as drawn (#102).
+- **Boot screen:** the sun wears a Santa hat from 20 to 31 December by the machine's clock, every year, and is plain otherwise (#110).
+- **Disc and tooling:** the QEMU tool allows two runs at once (#95), takes `--rtc` and an install helper (#67), the CI boots the built disc and checks its frames (#76), Wine Gecko, WineVDM and the Droid font ship on the disc (#63), rosapps is on with its screensavers out (#56), the disc document (#58), the disc icon for autorun and Welcome (#60), the cards (#55), the browser icon (#51), the debug boot entries (#44), the Appearance scroll fix (#45) and the decision-id blocks, one file each (#61).
+- **Evidence:** QEMU frames of the desktop, Setup, Start menu and pointers (#94).
+
+### Seen on screen (QEMU frames in the diary, folders 31 to 46)
+
+Subpixel text in the guest, the cold-boot sequence from logo to desktop, the icon sweep in the desktop, Control Panel, Start menu and Details view, dialog units before and after, the owner's VirtualBox run, cream-body previews, all seven savers in Display Properties, text clipping before and after, the logon saver v2 at two resolutions, the bitmap sweep's toolbars and wizards, the gallery by keyboard and mouse, Porchlight over four logons and from the Start menu, the Christmas logo at both edges of the window, and the remaining toolbars, card backs, board and animations.
+
+### Not verified
+
+VirtualBox and real hardware beyond the owner's single run, sound, the Display Properties monitor (held back and since replaced, not yet seen on the newest disc), the saver at a logon screen on the installed system with the v2 logon saver, subpixel text on a physical panel, Spider, the Media Player pause button and the pressed and enabled faces of the Sound Recorder buttons.
+
+### Open and next
+
+- **Savers repository:** `main` is `e71ce48` (the logon saver v2 is merged); the fork's pin is still at the older commit and a pull request to move it, with a guest-proof build, is in progress.
+- **Themes repository:** `main` is `b69e6c8`, all art approved and merged.
+- **Server header:** a text-mode header for the server editions (`hserver`, `fserver`) is being drawn and its builder is running.
+- **Screenshots to take again:** the README's screenshots, and the `afterfetch` screenshot with a neutral hostname.
+- **Porchlight in CI:** the Wine job for Porchlight may become gating later.
+- **Owner questions:** the community files for the organisation, and whether the welcome tour is named `AFTERGLOW_WELCOME` or `AFTERGLOW_PORCHLIGHT`.
+
 ## 2026-12-04 — merge batch: from the foundation to a default Afterglow look
 
 ### Done
