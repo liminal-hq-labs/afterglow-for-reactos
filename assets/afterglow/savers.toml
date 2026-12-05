@@ -9,16 +9,15 @@
 # `title` Display Properties lists it under. It does not rebuild: the source is pinned by `commit` and `tar_sha256`, and
 # a rebuild from that tar is how a new pin is made (docs/savers.md).
 #
-# The pin is the head of an open pull request in the saver repository (feat/logon-scr), not a merged commit: five
-# of the savers on its main plus AGLOGON.SCR, which main does not have yet. Quill's saver (AGQUILL.SCR) is left out on purpose. After the owner merges that stack, move `commit`
-# and `tar_sha256` to the merge commit and check that every `sha256` has not changed (the build is byte-identical in
-# any folder), as SHELL-27 says.
+# The pin is the saver repository's merged `main` (SHELL-124): all six savers and the logon saver's sun mark and halos. Quill's
+# saver (AGQUILL.SCR), which the same build writes, is left out on purpose. To move the pin, rebuild from the new commit's tar and
+# set `sha256` and `bytes` from `--measure` (docs/savers.md; the build is byte-identical in any folder).
 
 [source]
 repo = "liminal-hq-labs/afterglow-savers"
-commit = "c4d8a1fe0b6c0a82b0a80e385cab996c0e248fe0"
+commit = "e71ce48b8cc6aad651b2bc684bbcb809bf8a19af"
 # SHA-256 of the *uncompressed* tar GitHub serves for the commit (GitHub may recompress the .tar.gz).
-tar_sha256 = "c33eae55bbcc0d44becf10314e9ac4408d9cc160fe858b0bf1b588dce1f431b1"
+tar_sha256 = "b6c8e4d62f415c08bb4ea869a6ffea33671edd7f786c9fbc23e62de2409f9907"
 script = "scripts/build-scr.sh"  # run in the extracted tar with the output folder as its one argument
 toolchain = "1.98.0"             # rust-toolchain.toml of the pinned commit, with rust-src and llvm-tools
 
@@ -26,8 +25,8 @@ toolchain = "1.98.0"             # rust-toolchain.toml of the pinned commit, wit
 name = "AGCOLLCT.SCR"
 to = "base/applications/screensavers/agcollct/AGCOLLCT.SCR"
 title = "Afterglow Collection"  # the description string Display Properties lists
-sha256 = "7f561dba35b8cf324d3e7b6916cae7399df4d9ad9be330c34ec5dfdf910fe23d"
-bytes = 404992
+sha256 = "9c0ca7e87d2a91ebd84888c57a22191a0119c6e6503785122a69549c564fca5b"
+bytes = 407552
 licence = "Apache-2.0 OR MIT"         # the program's own licence
 module_licence = "Apache-2.0 OR MIT"  # the module is this one file, with no ReactOS code in it
 
@@ -35,8 +34,8 @@ module_licence = "Apache-2.0 OR MIT"  # the module is this one file, with no Rea
 name = "AGCRACK.SCR"
 to = "base/applications/screensavers/agcrack/AGCRACK.SCR"
 title = "Afterglow Cracktro"  # the description string Display Properties lists
-sha256 = "b7d8a047852139fc096a3c809b793df8efeac097b2240c2818c382bd41da9814"
-bytes = 166912
+sha256 = "627194f399deef2b615941021b9ff887f534ef5047bdd6053521e0844c5ac80b"
+bytes = 168448
 licence = "Apache-2.0 OR MIT"         # the program's own licence
 module_licence = "Apache-2.0 OR MIT"  # the module is this one file, with no ReactOS code in it
 
@@ -44,8 +43,8 @@ module_licence = "Apache-2.0 OR MIT"  # the module is this one file, with no Rea
 name = "AGINK.SCR"
 to = "base/applications/screensavers/agink/AGINK.SCR"
 title = "Afterglow Ink"  # the description string Display Properties lists
-sha256 = "64a4b8bd941d4a0cdb5b4840a76675d6213c72d5beca70fdad1391ead79bbd7b"
-bytes = 139776
+sha256 = "42453244be9fe9d4721516582911de625c5a714f4b6e63612e51ff12c64696b5"
+bytes = 141824
 licence = "Apache-2.0 OR MIT"         # the program's own licence
 module_licence = "Apache-2.0 OR MIT"  # the module is this one file, with no ReactOS code in it
 
@@ -53,8 +52,8 @@ module_licence = "Apache-2.0 OR MIT"  # the module is this one file, with no Rea
 name = "AGLOGON.SCR"
 to = "base/applications/screensavers/aglogon/AGLOGON.SCR"
 title = "Afterglow Logon"  # the description string Display Properties lists
-sha256 = "8629a4365e1c980b7a14f12177543d02076e415b2520ae9c9b43777be70f7ef0"
-bytes = 95232
+sha256 = "7a6f0b76b8f1ccf6151db92e257ba8c6a3d91483dcb88743613021059abb9f9e"
+bytes = 100352
 licence = "Apache-2.0 OR MIT"         # the program's own licence
 module_licence = "Apache-2.0 OR MIT"  # the module is this one file, with no ReactOS code in it
 
@@ -62,8 +61,8 @@ module_licence = "Apache-2.0 OR MIT"  # the module is this one file, with no Rea
 name = "AGMAZE.SCR"
 to = "base/applications/screensavers/agmaze/AGMAZE.SCR"
 title = "Afterglow Maze"  # the description string Display Properties lists
-sha256 = "1307d830f806ce2c260e948fa6587d92cacbdb8572bb06ebaeb2decedcfbb6b6"
-bytes = 168448
+sha256 = "9a56baf0eea59704b7430e4b65a2459dba4c9e0eb81c29043d5236322e720182"
+bytes = 170496
 licence = "Apache-2.0 OR MIT"         # the program's own licence
 module_licence = "Apache-2.0 OR MIT"  # the module is this one file, with no ReactOS code in it
 
@@ -71,7 +70,7 @@ module_licence = "Apache-2.0 OR MIT"  # the module is this one file, with no Rea
 name = "AGTWILIT.SCR"
 to = "base/applications/screensavers/agtwilit/AGTWILIT.SCR"
 title = "Afterglow Twilight"  # the description string Display Properties lists
-sha256 = "af89920f18a4903b2317a9036dc2903804c7d44a09ccbb5b1c6f04654c0b6c49"
-bytes = 164352
+sha256 = "e3687e29c1bbd025d1038ab210a0cde35580f7fe1a565bea837cd93fb11b4b74"
+bytes = 165888
 licence = "Apache-2.0 OR MIT"         # the program's own licence
 module_licence = "Apache-2.0 OR MIT"  # the module is this one file, with no ReactOS code in it
