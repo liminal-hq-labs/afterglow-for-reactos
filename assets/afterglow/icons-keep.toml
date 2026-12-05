@@ -1,0 +1,3687 @@
+# Icon files with no Afterglow row, and why (ART-29). `scripts/check-icons.py` requires every icon file of a built module to have a row in art.toml or a
+# line here, and fails on a line for a file that has a row. A file shared by two slots with different art names the one that wins in a [[shared]] entry
+# (ART-33). `reason` is one of: empty (the file draws nothing today), not-built (the module is not in the build), not-installed (built but never put
+# on the disc), removed (the program is dropped), owner-kept (the owner keeps the stock icon), or sweep (the icon is still to land; `wave` says which
+# package lands it, and the last package makes `sweep` an error).
+#
+# (c) Copyright 2026 Liminal HQ, Scott Morris
+# SPDX-License-Identifier: Apache-2.0 OR MIT
+
+
+[[shared]]
+file = "base/applications/mscutils/servman/res/system.ico"
+art = "servman"  # the window icon people see; slot 53 (the service) takes it too
+
+[[shared]]
+file = "base/applications/rapps/res/select.ico"
+art = "check"  # slot 21, check all; slot 22 (selected) takes it too
+
+[[shared]]
+file = "dll/cpl/inetcpl/resources/inetcpl.ico"
+art = "inetsettings"  # the applet icon; slot 1313 (Internet) takes it too
+
+[[shared]]
+file = "dll/cpl/powercfg/resources/batterycharginghigh.ico"
+art = "charging4"  # slot 113; slot 114 takes it too
+
+[[keep]]
+file = "base/applications/calc/res/calc.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "base/applications/charmap/res/charmap.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "base/applications/charmap_new/res/charmap.ico"
+reason = "not-built"
+
+[[keep]]
+file = "base/applications/cleanmgr/cleanmgr/resources/cleanmgr.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "base/applications/clipbrd/res/clipbrd.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "base/applications/clipbrd/res/clpfile.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "base/applications/control/resources/config.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "base/applications/dxdiag/res/dxdiag.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "base/applications/fontview/ttf.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "base/applications/games/solitaire/solitaire.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "base/applications/games/spider/spider.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "base/applications/games/winmine/rc/winemine.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "base/applications/hh/hh.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "base/applications/iexplore/iexplore.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "base/applications/kbswitch/indicdll/res/10.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "base/applications/kbswitch/indicdll/res/11.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "base/applications/kbswitch/indicdll/res/12.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "base/applications/kbswitch/indicdll/res/13.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "base/applications/kbswitch/indicdll/res/14.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "base/applications/kbswitch/indicdll/res/15.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "base/applications/kbswitch/indicdll/res/16.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "base/applications/kbswitch/res/kbswitch.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "base/applications/magnify/res/magnify.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "base/applications/mmc/resources/mmc.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "base/applications/mplay32/resources/mplay32.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "base/applications/msconfig/res/msconfig.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "base/applications/msconfig_new/res/msconfig.ico"
+reason = "not-built"
+
+[[keep]]
+file = "base/applications/mscutils/certmgr/resources/certmgr.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "base/applications/mscutils/devmgmt/devmgmt.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "base/applications/mscutils/eventvwr/res/copy.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "base/applications/mscutils/eventvwr/res/error.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "base/applications/mscutils/eventvwr/res/eventlog.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "base/applications/mscutils/eventvwr/res/eventvwr.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "base/applications/mscutils/eventvwr/res/folder.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "base/applications/mscutils/eventvwr/res/folderopen.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "base/applications/mscutils/eventvwr/res/info.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "base/applications/mscutils/eventvwr/res/key.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "base/applications/mscutils/eventvwr/res/lock.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "base/applications/mscutils/eventvwr/res/next_event.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "base/applications/mscutils/eventvwr/res/prev_event.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "base/applications/mscutils/eventvwr/res/warning.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "base/applications/mscutils/servman/res/driver.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "base/applications/mscutils/servman/res/nodepends.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "base/applications/mscutils/servman/res/system.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "base/applications/mshta/mshta.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "base/applications/mspaint/img/horzskew.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "base/applications/mspaint/img/horzstretch.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "base/applications/mspaint/img/nontransparent.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "base/applications/mspaint/img/paint.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "base/applications/mspaint/img/transparent.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "base/applications/mspaint/img/vertskew.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "base/applications/mspaint/img/vertstretch.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "base/applications/mstsc/res/colors.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "base/applications/mstsc/res/connection.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "base/applications/mstsc/res/logon.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "base/applications/mstsc/res/mstsc.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "base/applications/mstsc/res/remote.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "base/applications/network/telnet/telnet.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "base/applications/notepad/res/notepad.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "base/applications/osk/res/back.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "base/applications/osk/res/bottom.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "base/applications/osk/res/caps_lock.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "base/applications/osk/res/home.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "base/applications/osk/res/left.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "base/applications/osk/res/menu.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "base/applications/osk/res/osk.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "base/applications/osk/res/pg_down.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "base/applications/osk/res/pg_up.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "base/applications/osk/res/reactos.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "base/applications/osk/res/return.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "base/applications/osk/res/right.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "base/applications/osk/res/shift.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "base/applications/osk/res/tab.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "base/applications/osk/res/top.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "base/applications/rapps/res/apps.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "base/applications/rapps/res/appupd.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "base/applications/rapps/res/brokenimg.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "base/applications/rapps/res/cat.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "base/applications/rapps/res/cats/audio.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "base/applications/rapps/res/cats/devel.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "base/applications/rapps/res/cats/drivers.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "base/applications/rapps/res/cats/edu.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "base/applications/rapps/res/cats/engineer.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "base/applications/rapps/res/cats/finance.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "base/applications/rapps/res/cats/games.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "base/applications/rapps/res/cats/graphics.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "base/applications/rapps/res/cats/internet.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "base/applications/rapps/res/cats/libs.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "base/applications/rapps/res/cats/office.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "base/applications/rapps/res/cats/other.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "base/applications/rapps/res/cats/science.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "base/applications/rapps/res/cats/themes.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "base/applications/rapps/res/cats/tools.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "base/applications/rapps/res/cats/video.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "base/applications/rapps/res/exit.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "base/applications/rapps/res/install.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "base/applications/rapps/res/main.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "base/applications/rapps/res/modify.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "base/applications/rapps/res/refresh.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "base/applications/rapps/res/select.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "base/applications/rapps/res/settings.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "base/applications/rapps/res/uninstall.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "base/applications/rapps/res/updatedb.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "base/applications/regedit/res/arrow.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "base/applications/regedit/res/bin.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "base/applications/regedit/res/regedit.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "base/applications/regedit/res/regfile.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "base/applications/regedit/res/string.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "base/applications/regedt32/res/regedt32.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "base/applications/screensavers/3dtext/res/icon_3dtext.ico"
+reason = "removed"
+
+[[keep]]
+file = "base/applications/screensavers/logon/res/icon_logon.ico"
+reason = "removed"
+
+[[keep]]
+file = "base/applications/sndrec32/resources/record-app.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "base/applications/sndvol32/resources/sndvol32.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "base/applications/sndvol32/resources/speaker_left.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "base/applications/sndvol32/resources/speaker_right.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "base/applications/taskmgr/res/taskmgr.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "base/applications/taskmgr/res/window.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "base/applications/taskmgr/res/windowsm.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "base/applications/utilman/res/utilman.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "base/applications/winhlp32/res/winhelp.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "base/applications/wordpad/res/document.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "base/applications/wordpad/res/wordpad.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "base/applications/write/write.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "base/applications/wusa/res/setup.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "base/ctf/ctfmon/res/ctfmon.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "base/ctf/msctfime/res/down.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "base/ctf/msctfime/res/unicode.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "base/ctf/msutb/res/earth.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "base/setup/reactos/res/drive_disk.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "base/setup/reactos/res/partition.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "base/setup/reactos/res/roslogo.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "base/setup/reactos/res/setup.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "base/setup/reactos/res/winlogo.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "base/shell/cmd/res/terminal.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "base/shell/explorer/res/ico/100.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "base/shell/explorer/res/ico/101.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "base/shell/explorer/res/ico/102.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "base/shell/explorer/res/ico/103.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "base/shell/explorer/res/ico/104.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "base/shell/explorer/res/ico/107.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "base/shell/explorer/res/ico/108.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "base/shell/explorer/res/ico/109.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "base/shell/explorer/res/ico/110.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "base/shell/explorer/res/ico/111.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "base/shell/explorer/res/ico/205.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "base/shell/explorer/res/ico/250.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "base/shell/explorer/res/ico/251.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "base/shell/explorer/res/ico/252.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "base/shell/explorer/res/ico/253.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "base/shell/explorer/res/ico/254.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "base/shell/explorer/res/ico/256.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "base/shell/explorer/res/ico/257.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "base/shell/progman/res/group.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "base/shell/progman/res/group_common.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "base/shell/progman/res/group_personal.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "base/shell/progman/res/progman.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "base/shell/progman/res/roslogo.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "base/shell/progman/res/terminal.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "base/system/conime/res/conime.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "base/system/msiexec/msiexec.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "base/system/rundll32/res/main.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "base/system/runonce/res/icon.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "base/system/winlogon/res/winlogon.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "boot/freeldr/fdebug/fdebug.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/cpl/access/resources/applet.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/cpl/appwiz/resources/1501.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/cpl/appwiz/resources/1502.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/cpl/appwiz/resources/1503.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/cpl/appwiz/resources/1504.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/cpl/appwiz/resources/1505.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/cpl/appwiz/resources/applet.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/cpl/console/res/terminal.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/cpl/desk/resources/applet.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/cpl/hdwwiz/resources/applet.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/cpl/hdwwiz/resources/search.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/cpl/hdwwiz/resources/warning.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/cpl/hotplug/resources/1.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/cpl/inetcpl/resources/certificates.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/cpl/inetcpl/resources/history.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/cpl/inetcpl/resources/home.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/cpl/inetcpl/resources/inetcpl.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/cpl/inetcpl/resources/restricted.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/cpl/inetcpl/resources/trusted.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/cpl/input/resources/dot.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/cpl/input/resources/keyboard-shortcuts.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/cpl/input/resources/keyboard.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/cpl/intl/resources/applet.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/cpl/joy/resources/applet.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/cpl/liccpa/resources/cpl_icon1.ico"
+reason = "not-built"
+
+[[keep]]
+file = "dll/cpl/main/resources/admintools_folder.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/cpl/main/resources/folder_closed.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/cpl/main/resources/folder_open.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/cpl/main/resources/keyboard.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/cpl/main/resources/lock_key.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/cpl/main/resources/mouse.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/cpl/main/resources/mouse_button.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/cpl/main/resources/mouse_hide.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/cpl/main/resources/mouse_left.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/cpl/main/resources/mouse_pointer.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/cpl/main/resources/mouse_right.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/cpl/main/resources/mouse_speed.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/cpl/main/resources/mouse_trails.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/cpl/main/resources/mouse_wheel.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/cpl/main/resources/repeat_delay.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/cpl/main/resources/repeat_rate.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/cpl/mmsys/resources/3004.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/cpl/mmsys/resources/4353.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/cpl/mmsys/resources/4354.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/cpl/mmsys/resources/4355.ico"
+reason = "empty"
+
+[[keep]]
+file = "dll/cpl/mmsys/resources/4356.ico"
+reason = "empty"
+
+[[keep]]
+file = "dll/cpl/mmsys/resources/4357.ico"
+reason = "empty"
+
+[[keep]]
+file = "dll/cpl/mmsys/resources/4358.ico"
+reason = "empty"
+
+[[keep]]
+file = "dll/cpl/mmsys/resources/4359.ico"
+reason = "empty"
+
+[[keep]]
+file = "dll/cpl/mmsys/resources/4360.ico"
+reason = "empty"
+
+[[keep]]
+file = "dll/cpl/mmsys/resources/4361.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/cpl/mmsys/resources/4362.ico"
+reason = "empty"
+
+[[keep]]
+file = "dll/cpl/mmsys/resources/4363.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/cpl/mmsys/resources/4364.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/cpl/mmsys/resources/4365.ico"
+reason = "empty"
+
+[[keep]]
+file = "dll/cpl/mmsys/resources/4366.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/cpl/mmsys/resources/4367.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/cpl/mmsys/resources/4368.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/cpl/mmsys/resources/4369.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/cpl/mmsys/resources/4370.ico"
+reason = "empty"
+
+[[keep]]
+file = "dll/cpl/mmsys/resources/4371.ico"
+reason = "empty"
+
+[[keep]]
+file = "dll/cpl/mmsys/resources/4372.ico"
+reason = "empty"
+
+[[keep]]
+file = "dll/cpl/mmsys/resources/4373.ico"
+reason = "empty"
+
+[[keep]]
+file = "dll/cpl/mmsys/resources/4374.ico"
+reason = "empty"
+
+[[keep]]
+file = "dll/cpl/mmsys/resources/4375.ico"
+reason = "empty"
+
+[[keep]]
+file = "dll/cpl/mmsys/resources/4376.ico"
+reason = "empty"
+
+[[keep]]
+file = "dll/cpl/mmsys/resources/4377.ico"
+reason = "empty"
+
+[[keep]]
+file = "dll/cpl/mmsys/resources/4378.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/cpl/mmsys/resources/4379.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/cpl/mmsys/resources/4380.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/cpl/mmsys/resources/4381.ico"
+reason = "empty"
+
+[[keep]]
+file = "dll/cpl/mmsys/resources/4382.ico"
+reason = "empty"
+
+[[keep]]
+file = "dll/cpl/mmsys/resources/4383.ico"
+reason = "empty"
+
+[[keep]]
+file = "dll/cpl/mmsys/resources/4384.ico"
+reason = "empty"
+
+[[keep]]
+file = "dll/cpl/mmsys/resources/4385.ico"
+reason = "empty"
+
+[[keep]]
+file = "dll/cpl/mmsys/resources/4386.ico"
+reason = "empty"
+
+[[keep]]
+file = "dll/cpl/mmsys/resources/4387.ico"
+reason = "empty"
+
+[[keep]]
+file = "dll/cpl/mmsys/resources/4388.ico"
+reason = "empty"
+
+[[keep]]
+file = "dll/cpl/mmsys/resources/4390.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/cpl/mmsys/resources/4393.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/cpl/mmsys/resources/4394.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/cpl/mmsys/resources/play.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/cpl/mmsys/resources/speaker.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/cpl/mmsys/resources/stop.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/cpl/openglcfg/resources/openglcfg.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/cpl/powercfg/resources/ac.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/cpl/powercfg/resources/acdc.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/cpl/powercfg/resources/batterychargingcritical.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/cpl/powercfg/resources/batterycharginghalf.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/cpl/powercfg/resources/batterycharginghigh.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/cpl/powercfg/resources/batterycharginglow.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/cpl/powercfg/resources/batterycritical.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/cpl/powercfg/resources/batteryfull.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/cpl/powercfg/resources/batteryhalf.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/cpl/powercfg/resources/batteryhigh.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/cpl/powercfg/resources/batterylow.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/cpl/powercfg/resources/batteryunknown.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/cpl/powercfg/resources/dc.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/cpl/powercfg/resources/hibernate.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/cpl/powercfg/resources/nobattery.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/cpl/powercfg/resources/screen.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/cpl/sysdm/resources/addhw.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/cpl/sysdm/resources/applet.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/cpl/sysdm/resources/dev.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/cpl/sysdm/resources/devmgr.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/cpl/sysdm/resources/down.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/cpl/sysdm/resources/hwprofile.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/cpl/sysdm/resources/license.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/cpl/sysdm/resources/up.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/cpl/telephon/resources/applet.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/cpl/timedate/resources/applet.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/cpl/usrmgr/resources/applet.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/cpl/usrmgr/resources/group.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/cpl/usrmgr/resources/locked.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/cpl/usrmgr/resources/user.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/cpl/wined3dcfg/resources/wined3dcfg.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/shellext/cabview/res/folder.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/shellext/cryptext/res/cerfile.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/shellext/deskadp/resources/adapter.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/shellext/deskmon/resources/monitor.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/shellext/netplwiz/res/4400.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/shellext/netshell/res/neterror.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/shellext/netshell/res/netidle.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/shellext/netshell/res/netoff.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/shellext/netshell/res/netrec.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/shellext/netshell/res/netsetup.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/shellext/netshell/res/netshell.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/shellext/netshell/res/nettrans.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/shellext/netshell/res/nettrrec.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/shellext/ntobjshex/resources/1.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/shellext/ntobjshex/resources/2.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/shellext/ntobjshex/resources/3.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/shellext/ntobjshex/resources/4.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/shellext/ntobjshex/resources/5.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/shellext/ntobjshex/resources/6.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/shellext/ntobjshex/resources/7.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/shellext/ntobjshex/resources/8.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/shellext/shellbtrfs/subvol.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/shellext/stobject/resources/1.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/shellext/stobject/resources/2.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/shellext/stobject/resources/3.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/shellext/stobject/resources/4.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/shellext/stobject/resources/battery/0.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/shellext/stobject/resources/battery/1.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/shellext/stobject/resources/battery/2.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/shellext/stobject/resources/battery/3.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/shellext/stobject/resources/battery/4.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/shellext/stobject/resources/battery/5.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/shellext/stobject/resources/battery/ac.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/shellext/stobject/resources/battery/charging0.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/shellext/stobject/resources/battery/charging1.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/shellext/stobject/resources/battery/charging2.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/shellext/stobject/resources/battery/charging3.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/shellext/stobject/resources/battery/charging4.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/shellext/stobject/resources/battery/error.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/shellext/stobject/resources/hotplug/0.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/shellext/stobject/resources/hotplug/1.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/shellext/stobject/resources/mouse/disabled.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/shellext/stobject/resources/mouse/left_active.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/shellext/stobject/resources/mouse/left_active_right_down.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/shellext/stobject/resources/mouse/left_down.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/shellext/stobject/resources/mouse/left_down_right_active.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/shellext/stobject/resources/mouse/left_right_active.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/shellext/stobject/resources/mouse/left_right_down.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/shellext/stobject/resources/mouse/none.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/shellext/stobject/resources/mouse/right_active.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/shellext/stobject/resources/mouse/right_down.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/shellext/zipfldr/res/zipfldr.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/win32/batt/resources/battery.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/win32/bthci/resources/bluetooth.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/win32/comctl32/idi_dragarrow.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/comctl32/idi_tt_error_sm.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/win32/comctl32/idi_tt_info_sm.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/win32/comctl32/idi_tt_warn_sm.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/win32/comdlg32/res/icons/cdrom.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/win32/comdlg32/res/icons/floppy.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/win32/comdlg32/res/icons/folder.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/win32/comdlg32/res/icons/folder2.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/win32/comdlg32/res/icons/hdisk.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/win32/comdlg32/res/icons/network.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/win32/comdlg32/res/icons/pd32_collate.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/comdlg32/res/icons/pd32_landscape.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/win32/comdlg32/res/icons/pd32_nocollate.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/comdlg32/res/icons/pd32_portrait.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/win32/devmgr/resources/computer.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/win32/hhctrl.ocx/res/hh.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/win32/ieframe/resources/pages.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/win32/iernonce/res/setup.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/win32/modemui/res/5100.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/modemui/res/700.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/modemui/res/701.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/modemui/res/702.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/modemui/res/703.ico"
+reason = "empty"
+
+[[keep]]
+file = "dll/win32/msgina/resources/109.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/win32/msgina/resources/110.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/msgina/resources/115.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/win32/msgina/resources/13.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/msgina/resources/21.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/win32/msgina/resources/22.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/win32/msxml3/res/128.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/win32/msxml3/res/129.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/win32/netcfgx/res/internet.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/win32/netcfgx/res/network.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/win32/netid/res/101.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/win32/netid/res/102.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/win32/rasdlg/res/icons/134.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/rasdlg/res/icons/135.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/rasdlg/res/icons/144.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/rasdlg/res/icons/145.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/rasdlg/res/icons/15102.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/rasdlg/res/icons/50.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/rasdlg/res/icons/51.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/rasdlg/res/icons/52.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/rasdlg/res/icons/53.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/rasdlg/res/icons/54.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/rasdlg/res/icons/55.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/rasdlg/res/icons/56.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/rasdlg/res/icons/562.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/rasdlg/res/icons/563.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/rasdlg/res/icons/57.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/rasdlg/res/icons/58.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/rasdlg/res/icons/59.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/rasdlg/res/icons/60.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/rasdlg/res/icons/61.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/rasdlg/res/icons/62.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/rasdlg/res/icons/63.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/setupapi/res/1.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/win32/setupapi/res/10.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/win32/setupapi/res/105.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/win32/setupapi/res/11.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/win32/setupapi/res/159.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/win32/setupapi/res/161.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/win32/setupapi/res/18.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/win32/setupapi/res/19.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/win32/setupapi/res/2.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/win32/setupapi/res/20.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/win32/setupapi/res/21.ico"
+reason = "empty"
+
+[[keep]]
+file = "dll/win32/setupapi/res/22.ico"
+reason = "empty"
+
+[[keep]]
+file = "dll/win32/setupapi/res/23.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/win32/setupapi/res/24.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/win32/setupapi/res/25.ico"
+reason = "empty"
+
+[[keep]]
+file = "dll/win32/setupapi/res/26.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/win32/setupapi/res/27.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/win32/setupapi/res/28.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/win32/setupapi/res/3.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/win32/setupapi/res/4.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/win32/setupapi/res/40.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/win32/setupapi/res/41.ico"
+reason = "empty"
+
+[[keep]]
+file = "dll/win32/setupapi/res/42.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/win32/setupapi/res/43.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/win32/setupapi/res/5.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/win32/setupapi/res/50.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/win32/setupapi/res/500.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/win32/setupapi/res/501.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/win32/setupapi/res/502.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/win32/setupapi/res/51.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/win32/setupapi/res/52.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/win32/setupapi/res/53.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/win32/setupapi/res/54.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/win32/setupapi/res/6.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/win32/setupapi/res/7.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/win32/setupapi/res/8.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/win32/setupapi/res/9.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/1.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/10.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/1001.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/1002.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/1003.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/1004.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/1005.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/1006.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/1007.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/1008.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/1009.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/1010.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/1011.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/11.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/12.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/13.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/133.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/134.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/135.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/137.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/138.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/139.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/14.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/140.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/141.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/142.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/143.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/144.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/145.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/146.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/147.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/148.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/15.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/151.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/152.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/153.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/154.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/155.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/156.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/157.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/16.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/160.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/161.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/165.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/166.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/167.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/16710.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/16715.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/16717.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/16718.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/16721.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/168.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/169.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/17.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/170.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/171.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/172.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/173.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/174.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/175.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/176.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/177.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/178.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/179.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/18.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/180.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/181.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/182.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/183.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/184.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/185.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/186.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/187.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/19.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/191.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/192.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/193.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/194.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/196.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/197.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/198.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/199.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/2.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/20.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/200.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/21.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/210.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/22.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/220.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/221.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/222.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/223.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/224.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/225.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/226.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/227.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/228.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/229.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/23.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/231.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/232.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/233.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/234.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/235.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/236.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/237.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/238.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/24.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/240.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/241.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/242.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/243.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/244.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/245.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/246.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/247.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/248.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/249.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/25.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/250.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/251.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/252.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/253.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/254.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/255.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/256.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/257.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/258.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/259.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/26.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/260.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/261.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/262.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/263.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/264.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/265.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/266.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/267.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/268.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/269.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/27.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/270.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/271.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/272.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/273.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/274.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/275.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/276.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/277.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/278.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/279.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/28.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/281.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/282.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/283.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/284.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/289.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/29.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/290.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/291.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/292.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/293.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/294.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/295.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/296.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/297.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/298.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/299.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/3.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/30.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/300.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/301.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/302.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/303.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/304.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/305.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/307.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/308.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/309.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/31.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/310.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/311.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/312.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/313.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/314.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/315.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/316.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/317.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/318.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/319.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/32.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/320.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/321.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/322.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/323.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/324.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/325.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/326.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/327.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/328.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/329.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/33.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/330.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/331.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/337.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/338.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/34.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/35.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/36.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/37.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/38.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/39.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/4.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/40.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/41.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/42.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/43.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/44.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/45.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/46.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/47.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/48.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/49.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/5.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/50.ico"
+reason = "empty"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/54.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/6.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/7.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/8.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/8240.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/shell32/res/icons/9.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/win32/shimgvw/res/bmp.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/win32/shimgvw/res/main.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/win32/shimgvw/res/png.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/win32/syssetup/resources/1.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/syssetup/resources/2.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/syssetup/resources/3.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/syssetup/resources/4.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/syssetup/resources/5.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/syssetup/resources/arrow-16x16.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/syssetup/resources/check-16x16.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/syssetup/resources/cross-16x16.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/tapiui/res/201.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/tapiui/res/202.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/tapiui/res/203.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/tapiui/res/504.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "dll/win32/themeui/themeui.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/win32/url/res/102.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "dll/win32/userenv/res/userenv.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "drivers/wdm/audio/drivers/CMIDriver/cmicontrol/window.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "modules/rosapps/applications/devutils/gdihv/system.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "modules/rosapps/applications/devutils/vgafontedit/res/doc.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "modules/rosapps/applications/devutils/vgafontedit/res/main.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "modules/rosapps/applications/fraginator/icon1.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "modules/rosapps/applications/screensavers/blankscr/res/icon_blankscr.ico"
+reason = "not-built"
+
+[[keep]]
+file = "modules/rosapps/applications/screensavers/butterflies/res/icon_butterflies.ico"
+reason = "not-built"
+
+[[keep]]
+file = "modules/rosapps/applications/screensavers/circles/res/icon_circles.ico"
+reason = "not-built"
+
+[[keep]]
+file = "modules/rosapps/applications/screensavers/cylfrac/res/icon_cylfrac.ico"
+reason = "not-built"
+
+[[keep]]
+file = "modules/rosapps/applications/screensavers/matrix/icon1.ico"
+reason = "not-built"
+
+[[keep]]
+file = "modules/rosapps/applications/screensavers/mazescr/res/icon_mazescr.ico"
+reason = "not-built"
+
+[[keep]]
+file = "modules/rosapps/applications/screensavers/ssstars/res/icon_stars.ico"
+reason = "not-built"
+
+[[keep]]
+file = "modules/rosapps/applications/screensavers/starfield/res/icon_starfield.ico"
+reason = "not-built"
+
+[[keep]]
+file = "modules/rosapps/applications/sysutils/fontsub/fontsub.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "modules/rosapps/applications/sysutils/screenshot/snap.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "modules/rosapps/lib/vfdlib/res/config.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "modules/rosapps/lib/vfdlib/res/image.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "modules/rosapps/lib/vfdlib/res/vfd.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "modules/rosapps/templates/mdi/res/mdi.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "modules/rosapps/templates/mdi/res/small.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "modules/rosapps/templates/old_wordpad/res/wordpad.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "subsystems/mvdm/ntvdm/res/ntvdm_pc_at_3d.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "subsystems/mvdm/ntvdm/res/ntvdm_pc_at_brown.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "subsystems/mvdm/ntvdm/res/ntvdm_pc_at_flat.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "subsystems/mvdm/ntvdm/res/ntvdm_pc_at_grey.ico"
+reason = "sweep"
+wave = "B"
+
+[[keep]]
+file = "subsystems/mvdm/ntvdm/res/ntvdm_pc_xt_3d.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "subsystems/mvdm/ntvdm/res/ntvdm_pc_xt_brown.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "subsystems/mvdm/ntvdm/res/ntvdm_pc_xt_flat.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "subsystems/mvdm/ntvdm/res/ntvdm_pc_xt_grey.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "subsystems/mvdm/ntvdm/res/pc_at.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "subsystems/mvdm/ntvdm/res/pc_xt.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "subsystems/mvdm/ntvdm/res/ros_dos.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "subsystems/mvdm/ntvdm/res/vdm_dos.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "subsystems/mvdm/pifmgr/res/00.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "subsystems/mvdm/pifmgr/res/01.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "subsystems/mvdm/pifmgr/res/02.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "subsystems/mvdm/pifmgr/res/03.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "subsystems/mvdm/pifmgr/res/04.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "subsystems/mvdm/pifmgr/res/05.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "subsystems/mvdm/pifmgr/res/06.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "subsystems/mvdm/pifmgr/res/09.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "subsystems/mvdm/pifmgr/res/11.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "subsystems/mvdm/pifmgr/res/12.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "subsystems/mvdm/pifmgr/res/13.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "subsystems/mvdm/pifmgr/res/14.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "subsystems/mvdm/pifmgr/res/15.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "subsystems/mvdm/pifmgr/res/17.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "subsystems/mvdm/pifmgr/res/18.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "subsystems/mvdm/pifmgr/res/19.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "subsystems/mvdm/pifmgr/res/20.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "subsystems/mvdm/pifmgr/res/22.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "subsystems/mvdm/pifmgr/res/23.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "subsystems/mvdm/pifmgr/res/34.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "subsystems/mvdm/pifmgr/res_alt/08.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "subsystems/mvdm/pifmgr/res_alt/16.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "subsystems/mvdm/pifmgr/res_alt/24.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "subsystems/mvdm/pifmgr/res_alt/25.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "subsystems/mvdm/pifmgr/res_alt/26.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "subsystems/mvdm/pifmgr/res_alt/29.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "subsystems/mvdm/pifmgr/res_alt/32.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "subsystems/mvdm/pifmgr/res_alt/33.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "subsystems/mvdm/pifmgr/res_alt/36.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "subsystems/mvdm/pifmgr/res_alt/37.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "win32ss/user/user32/resources/oic_reactos.ico"
+reason = "sweep"
+wave = "art"
+
+[[keep]]
+file = "win32ss/user/winsrv/consrv/frontends/gui/res/terminal.ico"
+reason = "sweep"
+wave = "B"
