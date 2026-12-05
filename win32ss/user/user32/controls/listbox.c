@@ -602,15 +602,21 @@ static void LISTBOX_PaintItem( LB_DESCR *descr, HDC hdc, const RECT *rect,
         else if (!(descr->style & LBS_USETABSTOPS))
 #ifdef __REACTOS__
         {
-            RECT rc = *rect;
+            UINT fuOptions = ETO_OPAQUE | ETO_CLIPPED;
             if (!item->selected)
             {
+                /* Modified 2026-12-05 for Afterglow for ReactOS (Liminal HQ): fill the text's width as before,
+                 * but clip the text to the item, because a glyph's ink can pass the sum of the advances (SHELL-112) */
+                RECT rc = *rect;
                 SIZE sz;
                 GetTextExtentPoint32(hdc, item->str, strlenW(item->str), &sz);
                 rc.right = min(sz.cx, rc.right);
+                ExtTextOutW( hdc, rect->left + 1, rect->top,
+                             ETO_OPAQUE | ETO_CLIPPED, &rc, NULL, 0, NULL);
+                fuOptions = ETO_CLIPPED;
             }
             ExtTextOutW( hdc, rect->left + 1, rect->top,
-                         ETO_OPAQUE | ETO_CLIPPED, &rc, item->str,
+                         fuOptions, rect, item->str,
                          strlenW(item->str), NULL);
         }
 #else
