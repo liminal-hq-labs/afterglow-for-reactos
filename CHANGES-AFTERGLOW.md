@@ -217,3 +217,4 @@ Add a row in the same commit as any change to a ReactOS file.
 | `modules/rosapps/applications/devutils/gdihv/system.ico`, `fraginator/icon1.ico`, `sysutils/fontsub/fontsub.ico`, `sysutils/screenshot/snap.ico` | Afterglow icons for four rosapps programs (ART-49) | 2026-12-05 |
 | `dll/cpl/console/res/terminal.ico`, `base/shell/explorer/res/ico/100.ico` | Afterglow icons for the Console applet and Explorer (ART-50) | 2026-12-05 |
 | `win32ss/user/user32/controls/listbox.c` | An unselected list box item's text is clipped to the item, not to its text width, so a glyph whose ink passes its advance keeps its last pixels (SHELL-112) | 2026-12-05 |
+| `dll/win32/comctl32/listbox.c` | The same list box item clip as the user32 list box, for windows that use comctl32 version 6 (SHELL-112) | 2026-12-05 |
