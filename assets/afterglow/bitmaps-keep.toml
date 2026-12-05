@@ -182,11 +182,6 @@ file = "base/system/logonui/res/126.bmp"
 reason = "unused"  # logonui is built but msgina draws the logon
 
 [[keep]]
-file = "dll/cpl/desk/resources/monitor.bmp"
-reason = "sweep"
-package = "B"  # held (ART-47): the art keys its background with (254, 0, 255), not the (255, 0, 255) that `MONITOR_ALPHA` names
-
-[[keep]]
 file = "dll/cpl/desk/resources/spectrum_16.bmp"
 reason = "legacy"  # a neutral colour-depth ramp; no style needed
 

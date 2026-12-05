@@ -7350,6 +7350,14 @@ licence = "Apache-2.0 OR MIT"
 module_licence = "GPL-2.0-or-later"
 
 [[file]]
+from = "desktop/icons/bmp/desk-monitor.bmp"
+to = "dll/cpl/desk/resources/monitor.bmp"  # desk.cpl 1001
+upstream_sha256 = "b03a43ba0d53085b94be8f8fec53300290934a2eb5e64a7f01a979be8057c1f3"
+upstream_bytes = 20278
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
 from = "desktop/icons/bmp/wizhead-addhw.bmp"
 to = "dll/cpl/hdwwiz/resources/header.bmp"  # hdwwiz.cpl 51
 upstream_sha256 = "03c781a46b7e9bfd5abb047c693102e81a227017c229cf29e07f1a3b43295a6e"

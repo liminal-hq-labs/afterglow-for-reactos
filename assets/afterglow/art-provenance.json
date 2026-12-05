@@ -1745,6 +1745,14 @@
       "module_licence": "GPL-2.0-or-later"
     },
     {
+      "path": "dll/cpl/desk/resources/monitor.bmp",
+      "from": "desktop/icons/bmp/desk-monitor.bmp",
+      "sha256": "1215b1a72b232a8adcde06fd92cdda66b873ee2ed0a74759268f3ca396d92ed8",
+      "upstream_sha256": "b03a43ba0d53085b94be8f8fec53300290934a2eb5e64a7f01a979be8057c1f3",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
       "path": "dll/cpl/hdwwiz/resources/applet.ico",
       "from": "desktop/icons/ico/addhw.ico",
       "sha256": "b7b47833607e20389e18801df6c67b10fb5aabaf56ef9251f328866671cd73d8",

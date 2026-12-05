@@ -31,7 +31,7 @@ What looks different
  * The Add Hardware, Create Shortcut and Extract wizards, the Services
    and image viewer toolbars, Device Manager, Help, WordPad's and the
    Open dialog's toolbars and the Explorer Go button use Afterglow's
-   pictures. Display Properties' monitor is still ReactOS's.
+   pictures. Display Properties' monitor is Afterglow's.
  * The desktop has the Afterglow dusk wallpaper, and the desktop,
    selection and command prompt colours match it.
  * The screen savers are Afterglow's own: Collection, Cracktro, Ink, Logon,
