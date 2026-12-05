@@ -510,11 +510,11 @@ reason = "identity-kept"  # ReactOS's own copyright notice stays (REL-20)
 
 [[keep]]
 file = "ntoskrnl/inbv/resources/fserver.bmp"
-reason = "unused"  # server boot header and footer are never drawn on a workstation
+reason = "legacy"  # the text-mode screen of the Live and Setup entries draws it (they run as a server product), with the ReactOS wordmark; the art repository has no Afterglow server header
 
 [[keep]]
 file = "ntoskrnl/inbv/resources/hserver.bmp"
-reason = "unused"  # server boot header and footer are never drawn on a workstation
+reason = "legacy"  # the text-mode screen of the Live and Setup entries draws it (they run as a server product), with the ReactOS wordmark; the art repository has no Afterglow server header
 
 [[keep]]
 file = "win32ss/user/imm32/res/1033_Bitmap_100.bmp"
