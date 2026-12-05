@@ -34,7 +34,7 @@ Add a row in the same commit as any change to a ReactOS file.
 | `base/setup/lib/bootsup.c` | The default boot entry's friendly name is `ReactOS (Afterglow)`, and the default entry and timeout rules are replaced: 10 s in a non-debug build, unattended or not (BOOT-10, BOOT-11); the debug entries are named `ReactOS (Afterglow) (…)` (BOOT-22) | 2026-12-04 |
 | `base/setup/lib/utils/bldrsup.c` | The `[Display]` section Setup writes gets the `ReactOS (Afterglow)` `TitleText` and `TimeText` and the `SelectedColor` and `SelectedTextColor` keys (BOOT-12) | 2026-12-04 |
 | `boot/bootdata/bootcd.ini` | The disc's boot menu gets the Afterglow colours, countdown and title, and the three main entries are named `ReactOS (Afterglow)`, and so are the debug entries (BOOT-13, BOOT-22) | 2026-12-04 |
-| `base/applications/screensavers/CMakeLists.txt` | `add_subdirectory(aglogon)` adds the Afterglow logon screen saver, a prebuilt `AGLOGON.SCR` that is installed in `reactos/system32` (SHELL-21, SHELL-23) | 2026-12-04 |
+| `base/applications/screensavers/CMakeLists.txt` | `add_subdirectory(aglogon)` adds the Afterglow logon screen saver, a prebuilt `AGLOGON.SCR` that is installed in `reactos/system32` (SHELL-21, SHELL-23). Five more Afterglow savers have a folder each, and `3dtext` and `logon` are no longer added, so ReactOS's own savers are not built or installed (SHELL-100, SHELL-101) | 2026-12-05 |
 | `media/inf/syssetup.inf` | A new `LogonScreenSaver` section, outside `RegistrationPhase2`, selects `AGLOGON.SCR` as the logon screen's saver in `.DEFAULT` (SHELL-25) | 2026-12-04 |
 | `dll/win32/syssetup/wizard.c` | `RegisterDlls` installs the `LogonScreenSaver` section after `RegistrationPhase2`, so only the installed system's Setup selects the saver and the live disc does not (SHELL-25) | 2026-12-04 |
 | `boot/bootdata/CMakeLists.txt` | The licence texts go on the disc in `LICENSES` and in the Windows folder, with `README-AFTERGLOW.txt`, and the live disc's desktop shortcut is "Afterglow Read Me" (REL-10, REL-11, REL-13) | 2026-12-04 |
@@ -212,3 +212,4 @@ Add a row in the same commit as any change to a ReactOS file.
 | `win32ss/gdi/eng/bitblt.c` | `LcdBltMask`, the per-channel blend with orientation and contrast, and its dispatch in `EngMaskBitBlt` (SHELL-107, SHELL-108) | 2026-12-05 |
 | `boot/bootdata/hivedef.inf` | `FontSmoothingGamma` 1400 and a note on the smoothing values (SHELL-109) | 2026-12-05 |
 | `dll/cpl/desk/lang/en-US.rc`, `dll/cpl/desk/lang/en-GB.rc` | `IDS_CLEARTYPEEFFECT` reads "ClearType" (SHELL-111) | 2026-12-05 |
+| `boot/bootdata/hivedef.inf` | The 3D Text saver's `DisplayString` is removed with the saver (SHELL-100) | 2026-12-05 |
