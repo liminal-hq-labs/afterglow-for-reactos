@@ -4609,6 +4609,38 @@
       "module_licence": "Apache-2.0 OR MIT"
     },
     {
+      "path": "modules/rosapps/applications/devutils/gdihv/system.ico",
+      "from": "desktop/icons/ico/program.ico",
+      "sha256": "5b9cc8dac6c08cd44c478f359b86b0348977ac137b36de3094cb2d1eda07661c",
+      "upstream_sha256": "0d2cf4ae941d870b08801a2d7c28384883682d076618d8fcac9915dd818cb640",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
+      "path": "modules/rosapps/applications/fraginator/icon1.ico",
+      "from": "desktop/icons/ico/hdd.ico",
+      "sha256": "6ae989fcf5a572ec907b20dd6cc8eb517236c4e68ba5071751ca529fcf7e5de5",
+      "upstream_sha256": "08df99ed878c6556109fed489f398eb299d459e45d9008bd43250974a3baaa88",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0"
+    },
+    {
+      "path": "modules/rosapps/applications/sysutils/fontsub/fontsub.ico",
+      "from": "desktop/icons/ico/fontsub.ico",
+      "sha256": "b5deb5dfba221031722c3d586aff1f5dee56609750469b610a387608d67e9b1f",
+      "upstream_sha256": "8726ffd707c82f110d304fe76e42458bae78d43ed0754c3432ac48118fc430cd",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "CC0-1.0"
+    },
+    {
+      "path": "modules/rosapps/applications/sysutils/screenshot/snap.ico",
+      "from": "desktop/icons/ico/snapshot.ico",
+      "sha256": "5a2af8425bb612cdee19add310639d5e850d2a0c1d563d98c3fbcc19785b71ee",
+      "upstream_sha256": "7fbcfacf33a35962773842859d4425c4b408c5a43f8349d14acd55df1a743900",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
       "path": "ntoskrnl/inbv/resources/afterglow_copyright.bmp",
       "from": "desktop/boot/afterglow-copyright-rle4.bmp",
       "sha256": "4578b27445edf3e3114aa2b012dd5feec80cfe3dc69d236c0cf1a189105e3969",
