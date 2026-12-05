@@ -2761,6 +2761,22 @@
       "module_licence": "GPL-2.0-or-later"
     },
     {
+      "path": "dll/shellext/zipfldr/res/header.bmp",
+      "from": "desktop/icons/bmp/wizhead-zip.bmp",
+      "sha256": "8d4d2d30e2842ad02ff898ba9edf3ffd8131ef49adfc2edd94dde45422f3aa0a",
+      "upstream_sha256": "992a0c9e3371def0073c2bfc684d7b00c24add032944eca8bb94d096f5484b7b",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
+      "path": "dll/shellext/zipfldr/res/watermark.bmp",
+      "from": "desktop/icons/bmp/wiz-zip.bmp",
+      "sha256": "939c7cbee9c2ff7a5d7457df3eee7565314c04895fed49aa8fc68ab18c639c55",
+      "upstream_sha256": "9337fa3bc7c36de7e27025a51f6fee817aa0a93de94d437c8bfa46d1c74854d0",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
       "path": "dll/shellext/zipfldr/res/zipfldr.ico",
       "from": "desktop/icons/ico/archive.ico",
       "sha256": "24dc13bceee0912192db77878012847697df73af8a5bcff18c9d4718c9db9c90",

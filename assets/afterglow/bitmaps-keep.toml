@@ -253,16 +253,6 @@ file = "dll/cpl/timedate/resources/world.bmp"
 reason = "owner-kept"  # the owner keeps the stock world map
 
 [[keep]]
-file = "dll/shellext/zipfldr/res/header.bmp"
-reason = "sweep"
-package = "B"  # art ready at the pin
-
-[[keep]]
-file = "dll/shellext/zipfldr/res/watermark.bmp"
-reason = "sweep"
-package = "B"  # art ready at the pin
-
-[[keep]]
 file = "dll/shellext/zipfldr/res/zipfldr.bmp"
 reason = "sweep"
 package = "G"  # small and legacy art

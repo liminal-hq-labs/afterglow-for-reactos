@@ -7286,6 +7286,22 @@ licence = "Apache-2.0 OR MIT"
 module_licence = "LGPL-2.1-or-later"
 
 [[file]]
+from = "desktop/icons/bmp/wizhead-zip.bmp"
+to = "dll/shellext/zipfldr/res/header.bmp"  # zipfldr.dll 200
+upstream_sha256 = "992a0c9e3371def0073c2bfc684d7b00c24add032944eca8bb94d096f5484b7b"
+upstream_bytes = 7306
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/icons/bmp/wiz-zip.bmp"
+to = "dll/shellext/zipfldr/res/watermark.bmp"  # zipfldr.dll 201
+upstream_sha256 = "9337fa3bc7c36de7e27025a51f6fee817aa0a93de94d437c8bfa46d1c74854d0"
+upstream_bytes = 309030
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
 from = "desktop/icons/bmp/wizhead-newdev.bmp"
 to = "dll/win32/newdev/resources/header.bmp"  # newdev.dll 101
 upstream_sha256 = "03c781a46b7e9bfd5abb047c693102e81a227017c229cf29e07f1a3b43295a6e"
