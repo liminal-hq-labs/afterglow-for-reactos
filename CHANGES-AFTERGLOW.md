@@ -210,3 +210,5 @@ Add a row in the same commit as any change to a ReactOS file.
 | `sdk/lib/3rdparty/freetype/include/freetype/config/ftoption.h` | `FT_CONFIG_OPTION_SUBPIXEL_RENDERING` is left off, so LCD glyphs use FreeType's Harmony (SHELL-105) | 2026-12-05 |
 | `win32ss/gdi/ntgdi/freetype.c` | `IntGetGlyphRenderMode`, the LCD glyph mask in `IntExtTextOutW` and the widening of embedded bitmaps in `IntGetBitmapGlyphWithCache` for ClearType text (SHELL-106, SHELL-107, SHELL-110) | 2026-12-05 |
 | `win32ss/gdi/eng/bitblt.c` | `LcdBltMask`, the per-channel blend with orientation and contrast, and its dispatch in `EngMaskBitBlt` (SHELL-107, SHELL-108) | 2026-12-05 |
+| `boot/bootdata/hivedef.inf` | `FontSmoothingGamma` 1400 and a note on the smoothing values (SHELL-109) | 2026-12-05 |
+| `dll/cpl/desk/lang/en-US.rc`, `dll/cpl/desk/lang/en-GB.rc` | `IDS_CLEARTYPEEFFECT` reads "ClearType" (SHELL-111) | 2026-12-05 |
