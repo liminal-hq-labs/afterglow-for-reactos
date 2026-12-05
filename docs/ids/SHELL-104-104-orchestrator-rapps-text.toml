@@ -1,0 +1,11 @@
+# Decision-id block SHELL-104. Change the status here (reserved, in use, retired); do not edit by hand otherwise.
+#
+# (c) Copyright 2026 Liminal HQ, Scott Morris
+# SPDX-License-Identifier: Apache-2.0 OR MIT
+
+prefix = "SHELL"
+first = 104
+last = 104
+owner = "orchestrator-rapps-text"
+status = "in use"
+source = "docs/decisions.md"
