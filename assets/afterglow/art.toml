@@ -11,9 +11,9 @@
 
 [source]
 repo = "liminal-hq/afterglow-themes"
-commit = "de733151f289178266d9a629960a4183fd345ab9"
+commit = "b69e6c8fe2c756de775c9f7742caa13910a43f50"
 # SHA-256 of the *uncompressed* tar GitHub serves for the commit (GitHub may recompress the .tar.gz).
-tar_sha256 = "be2fbfabbf1795d09e6e81c3d891284b600eb6dff3899d09d4db97dfbb897a6d"
+tar_sha256 = "20ff64bd1de474e465a6489b5322f71cdd3bde667be9a468c5263fb24d332853"
 
 [[file]]
 from = "desktop/boot/afterglow-logo-rle4.bmp"    # <art folder>/<render output>; the folder holds render.py and SHA256SUMS
@@ -483,13 +483,6 @@ to = "media/themes/Afterglow/afterglow.msstyles"  # the built style, a resource-
 new = true
 licence = "Apache-2.0 OR MIT"
 module_licence = "Apache-2.0 OR MIT"  # no ReactOS module: media/themes/Afterglow is Liminal HQ's own, and the other styles' resources are not in it
-
-[[file]]
-from = "desktop/appearance/afterglow-preview.bmp"
-to = "dll/win32/syssetup/resources/thmafterglow.bmp"  # syssetup.dll IDB_AFTERGLOW, the Appearance page's preview (180 x 163, 24-bit)
-new = true
-licence = "Apache-2.0 OR MIT"
-module_licence = "GPL-2.0-or-later"
 
 [[file]]
 from = "desktop/wallpapers/Dusk.bmp"
@@ -1593,71 +1586,155 @@ licence = "Apache-2.0 OR MIT"
 module_licence = "Apache-2.0 OR MIT"  # no ReactOS module: media/themes/Afterglow is Liminal HQ's own
 
 [[file]]
-from = "desktop/appearance/afterglow-preview-dusk.bmp"
-to = "dll/win32/syssetup/resources/thmdusk.bmp"  # syssetup.dll preview of Dusk on the Appearance page (180 x 163, 24-bit)
+from = "desktop/appearance/afterglow-gallery-dusk.bmp"
+to = "dll/win32/syssetup/resources/thmdusk.bmp"  # syssetup.dll large preview of Dusk on the Appearance page (220 x 199, 24-bit)
 new = true
 licence = "Apache-2.0 OR MIT"
 module_licence = "GPL-2.0-or-later"
 
 [[file]]
-from = "desktop/appearance/afterglow-preview-dusk-light.bmp"
-to = "dll/win32/syssetup/resources/thmdusklight.bmp"  # syssetup.dll preview of Dusk Light on the Appearance page (180 x 163, 24-bit)
+from = "desktop/appearance/afterglow-thumb-dusk.bmp"
+to = "dll/win32/syssetup/resources/tndusk.bmp"  # syssetup.dll thumbnail of Dusk in the Appearance page's grid (72 x 65, 24-bit)
 new = true
 licence = "Apache-2.0 OR MIT"
 module_licence = "GPL-2.0-or-later"
 
 [[file]]
-from = "desktop/appearance/afterglow-preview-ember.bmp"
-to = "dll/win32/syssetup/resources/thmember.bmp"  # syssetup.dll preview of Ember on the Appearance page (180 x 163, 24-bit)
+from = "desktop/appearance/afterglow-gallery-dusk-light.bmp"
+to = "dll/win32/syssetup/resources/thmdusklight.bmp"  # syssetup.dll large preview of Dusk Light on the Appearance page (220 x 199, 24-bit)
 new = true
 licence = "Apache-2.0 OR MIT"
 module_licence = "GPL-2.0-or-later"
 
 [[file]]
-from = "desktop/appearance/afterglow-preview-ember-light.bmp"
-to = "dll/win32/syssetup/resources/thmemberlight.bmp"  # syssetup.dll preview of Ember Light on the Appearance page (180 x 163, 24-bit)
+from = "desktop/appearance/afterglow-thumb-dusk-light.bmp"
+to = "dll/win32/syssetup/resources/tndusklight.bmp"  # syssetup.dll thumbnail of Dusk Light in the Appearance page's grid (72 x 65, 24-bit)
 new = true
 licence = "Apache-2.0 OR MIT"
 module_licence = "GPL-2.0-or-later"
 
 [[file]]
-from = "desktop/appearance/afterglow-preview-aurora.bmp"
-to = "dll/win32/syssetup/resources/thmaurora.bmp"  # syssetup.dll preview of Aurora on the Appearance page (180 x 163, 24-bit)
+from = "desktop/appearance/afterglow-gallery-ember.bmp"
+to = "dll/win32/syssetup/resources/thmember.bmp"  # syssetup.dll large preview of Ember on the Appearance page (220 x 199, 24-bit)
 new = true
 licence = "Apache-2.0 OR MIT"
 module_licence = "GPL-2.0-or-later"
 
 [[file]]
-from = "desktop/appearance/afterglow-preview-aurora-light.bmp"
-to = "dll/win32/syssetup/resources/thmauroralight.bmp"  # syssetup.dll preview of Aurora Light on the Appearance page (180 x 163, 24-bit)
+from = "desktop/appearance/afterglow-thumb-ember.bmp"
+to = "dll/win32/syssetup/resources/tnember.bmp"  # syssetup.dll thumbnail of Ember in the Appearance page's grid (72 x 65, 24-bit)
 new = true
 licence = "Apache-2.0 OR MIT"
 module_licence = "GPL-2.0-or-later"
 
 [[file]]
-from = "desktop/appearance/afterglow-preview-graphite.bmp"
-to = "dll/win32/syssetup/resources/thmgraphite.bmp"  # syssetup.dll preview of Graphite on the Appearance page (180 x 163, 24-bit)
+from = "desktop/appearance/afterglow-gallery-ember-light.bmp"
+to = "dll/win32/syssetup/resources/thmemberlight.bmp"  # syssetup.dll large preview of Ember Light on the Appearance page (220 x 199, 24-bit)
 new = true
 licence = "Apache-2.0 OR MIT"
 module_licence = "GPL-2.0-or-later"
 
 [[file]]
-from = "desktop/appearance/afterglow-preview-graphite-light.bmp"
-to = "dll/win32/syssetup/resources/thmgraphitelight.bmp"  # syssetup.dll preview of Graphite Light on the Appearance page (180 x 163, 24-bit)
+from = "desktop/appearance/afterglow-thumb-ember-light.bmp"
+to = "dll/win32/syssetup/resources/tnemberlight.bmp"  # syssetup.dll thumbnail of Ember Light in the Appearance page's grid (72 x 65, 24-bit)
 new = true
 licence = "Apache-2.0 OR MIT"
 module_licence = "GPL-2.0-or-later"
 
 [[file]]
-from = "desktop/appearance/afterglow-preview-indigo.bmp"
-to = "dll/win32/syssetup/resources/thmindigo.bmp"  # syssetup.dll preview of Indigo on the Appearance page (180 x 163, 24-bit)
+from = "desktop/appearance/afterglow-gallery-aurora.bmp"
+to = "dll/win32/syssetup/resources/thmaurora.bmp"  # syssetup.dll large preview of Aurora on the Appearance page (220 x 199, 24-bit)
 new = true
 licence = "Apache-2.0 OR MIT"
 module_licence = "GPL-2.0-or-later"
 
 [[file]]
-from = "desktop/appearance/afterglow-preview-indigo-light.bmp"
-to = "dll/win32/syssetup/resources/thmindigolight.bmp"  # syssetup.dll preview of Indigo Light on the Appearance page (180 x 163, 24-bit)
+from = "desktop/appearance/afterglow-thumb-aurora.bmp"
+to = "dll/win32/syssetup/resources/tnaurora.bmp"  # syssetup.dll thumbnail of Aurora in the Appearance page's grid (72 x 65, 24-bit)
+new = true
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/appearance/afterglow-gallery-aurora-light.bmp"
+to = "dll/win32/syssetup/resources/thmauroralight.bmp"  # syssetup.dll large preview of Aurora Light on the Appearance page (220 x 199, 24-bit)
+new = true
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/appearance/afterglow-thumb-aurora-light.bmp"
+to = "dll/win32/syssetup/resources/tnauroralight.bmp"  # syssetup.dll thumbnail of Aurora Light in the Appearance page's grid (72 x 65, 24-bit)
+new = true
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/appearance/afterglow-gallery-graphite.bmp"
+to = "dll/win32/syssetup/resources/thmgraphite.bmp"  # syssetup.dll large preview of Graphite on the Appearance page (220 x 199, 24-bit)
+new = true
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/appearance/afterglow-thumb-graphite.bmp"
+to = "dll/win32/syssetup/resources/tngraphite.bmp"  # syssetup.dll thumbnail of Graphite in the Appearance page's grid (72 x 65, 24-bit)
+new = true
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/appearance/afterglow-gallery-graphite-light.bmp"
+to = "dll/win32/syssetup/resources/thmgraphitelight.bmp"  # syssetup.dll large preview of Graphite Light on the Appearance page (220 x 199, 24-bit)
+new = true
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/appearance/afterglow-thumb-graphite-light.bmp"
+to = "dll/win32/syssetup/resources/tngraphitelight.bmp"  # syssetup.dll thumbnail of Graphite Light in the Appearance page's grid (72 x 65, 24-bit)
+new = true
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/appearance/afterglow-gallery-indigo.bmp"
+to = "dll/win32/syssetup/resources/thmindigo.bmp"  # syssetup.dll large preview of Indigo on the Appearance page (220 x 199, 24-bit)
+new = true
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/appearance/afterglow-thumb-indigo.bmp"
+to = "dll/win32/syssetup/resources/tnindigo.bmp"  # syssetup.dll thumbnail of Indigo in the Appearance page's grid (72 x 65, 24-bit)
+new = true
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/appearance/afterglow-gallery-indigo-light.bmp"
+to = "dll/win32/syssetup/resources/thmindigolight.bmp"  # syssetup.dll large preview of Indigo Light on the Appearance page (220 x 199, 24-bit)
+new = true
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/appearance/afterglow-thumb-indigo-light.bmp"
+to = "dll/win32/syssetup/resources/tnindigolight.bmp"  # syssetup.dll thumbnail of Indigo Light in the Appearance page's grid (72 x 65, 24-bit)
+new = true
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/appearance/afterglow-gallery-classic.bmp"
+to = "dll/win32/syssetup/resources/thmclassic.bmp"  # syssetup.dll large preview of Classic on the Appearance page (220 x 199, 24-bit), drawn in the Afterglow template with the classic scheme's colours
+upstream_sha256 = "d8fe931ef899c7c4760ed3eb5ed15afb3fa3a02de517ff17ea82d6af2c526fd7"  # that file at 0.4.16-release
+licence = "Apache-2.0 OR MIT"
+module_licence = "GPL-2.0-or-later"
+
+[[file]]
+from = "desktop/appearance/afterglow-thumb-classic.bmp"
+to = "dll/win32/syssetup/resources/tnclassic.bmp"  # syssetup.dll thumbnail of Classic in the Appearance page's grid (72 x 65, 24-bit)
 new = true
 licence = "Apache-2.0 OR MIT"
 module_licence = "GPL-2.0-or-later"

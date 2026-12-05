@@ -16,7 +16,7 @@
  * 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
  */
 
-/* Modified 2026-12-04 for Afterglow for ReactOS (Liminal HQ): IDB_AFTERGLOW and IDS_AFTERGLOW for the Appearance page, and the ten palette previews IDB_DUSK to IDB_INDIGOLIGHT (SETUP-31), and the Appearance page controls and palette names (SETUP-35, SETUP-38). */
+/* Modified 2026-12-04 for Afterglow for ReactOS (Liminal HQ): IDS_AFTERGLOW for the Appearance page, the ten palette previews IDB_DUSK to IDB_INDIGOLIGHT (SETUP-31) and their thumbnails IDB_CLASSICTN to IDB_INDIGOLIGHTTN (SETUP-51), and the Appearance page controls and palette names (SETUP-35, SETUP-38). */
 
 #pragma once
 
@@ -28,7 +28,6 @@
 #define IDB_MIZU      105
 #define IDB_REACTOS   106
 #define IDB_LINE      107
-#define IDB_AFTERGLOW 108
 #define IDB_DUSK 109
 #define IDB_DUSKLIGHT 110
 #define IDB_EMBER 111
@@ -39,6 +38,17 @@
 #define IDB_GRAPHITELIGHT 116
 #define IDB_INDIGO 117
 #define IDB_INDIGOLIGHT 118
+#define IDB_CLASSICTN 119
+#define IDB_DUSKTN 120
+#define IDB_DUSKLIGHTTN 121
+#define IDB_EMBERTN 122
+#define IDB_EMBERLIGHTTN 123
+#define IDB_AURORATN 124
+#define IDB_AURORALIGHTTN 125
+#define IDB_GRAPHITETN 126
+#define IDB_GRAPHITELIGHTTN 127
+#define IDB_INDIGOTN 128
+#define IDB_INDIGOLIGHTTN 129
 
 #define IDI_ICON1 10
 #define IDI_ICON2 11

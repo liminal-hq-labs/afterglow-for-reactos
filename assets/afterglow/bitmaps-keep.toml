@@ -680,11 +680,6 @@ file = "dll/win32/shell32/res/bitmaps/228.bmp"
 reason = "unused"  # no code reference
 
 [[keep]]
-file = "dll/win32/syssetup/resources/thmclassic.bmp"
-reason = "sweep"
-package = "D"  # the Classic preview (or the gallery layout)
-
-[[keep]]
 file = "dll/win32/syssetup/resources/thmlautus.bmp"
 reason = "unused"  # unused since SETUP-35
 

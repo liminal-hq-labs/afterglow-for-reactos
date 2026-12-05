@@ -80,21 +80,38 @@ class ThemeFileTests(unittest.TestCase):
 			self.assertEqual(read_theme(path)["VisualStyles"]["Size"], "Normal")
 
 
+def bitmap_header(path):
+	"""(width, height, planes, bits) of a BMP file."""
+	data = path.read_bytes()
+	return (int.from_bytes(data[18:22], "little"), abs(int.from_bytes(data[22:26], "little", signed=True)), int.from_bytes(data[26:28], "little"), int.from_bytes(data[28:30], "little"))
+
+
 class PreviewTests(unittest.TestCase):
-	def test_every_preview_is_a_resource_and_a_180_by_163_24_bit_bitmap(self):
-		rc = (ROOT / "dll" / "win32" / "syssetup" / "syssetup.rc").read_text(encoding="utf-8")
-		header = (ROOT / "dll" / "win32" / "syssetup" / "resource.h").read_text(encoding="utf-8")
+	"""The gallery's pictures: a 220 x 199 one and a 72 x 65 thumbnail for each palette and mode, and the same two for Classic."""
+
+	SYSSETUP = ROOT / "dll" / "win32" / "syssetup"
+
+	def stems(self):
+		return [f"{p}{suffix}" for p in PALETTES for suffix in ("", "light")] + ["classic"]
+
+	def test_every_picture_is_a_resource_and_a_24_bit_bitmap_of_its_size(self):
+		rc = (self.SYSSETUP / "syssetup.rc").read_text(encoding="utf-8")
+		header = (self.SYSSETUP / "resource.h").read_text(encoding="utf-8")
 		ids = []
-		for palette in PALETTES:
-			for suffix in ("", "light"):
-				stem = f"thm{palette}{suffix}"
-				match = re.search(rf'^(IDB_\w+) BITMAP "resources/{stem}\.bmp"$', rc, re.M)
-				self.assertIsNotNone(match, stem)
+		for stem in self.stems():
+			for prefix, size in (("thm", (220, 199)), ("tn", (72, 65))):
+				name = f"{prefix}{stem}"
+				match = re.search(rf'^(IDB_\w+) BITMAP "resources/{name}\.bmp"$', rc, re.M)
+				self.assertIsNotNone(match, name)
 				ids.append(int(re.search(rf"#define {match.group(1)}\s+(\d+)", header).group(1)))
-				data = (ROOT / "dll" / "win32" / "syssetup" / "resources" / f"{stem}.bmp").read_bytes()
-				width, height, planes, bits = int.from_bytes(data[18:22], "little"), int.from_bytes(data[22:26], "little", signed=True), int.from_bytes(data[26:28], "little"), int.from_bytes(data[28:30], "little")
-				self.assertEqual((width, abs(height), planes, bits), (180, 163, 1, 24), stem)
-		self.assertEqual(len(set(ids)), 10)
+				width, height, planes, bits = bitmap_header(self.SYSSETUP / "resources" / f"{name}.bmp")
+				self.assertEqual((width, height, planes, bits), (*size, 1, 24), name)
+		self.assertEqual(len(set(ids)), 22)
+
+	def test_the_pictures_the_table_names_fit_the_budget(self):
+		"""SETUP-56: the large and small pictures together stay under 1.7 MB."""
+		total = sum((self.SYSSETUP / "resources" / f"{prefix}{stem}.bmp").stat().st_size for stem in self.stems() for prefix in ("thm", "tn"))
+		self.assertLessEqual(total, 1_700_000)
 
 
 class PickerTests(unittest.TestCase):

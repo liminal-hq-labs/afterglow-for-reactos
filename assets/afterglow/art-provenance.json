@@ -3,9 +3,9 @@
   "note": "Generated; do not edit. Each file below is Afterglow art rendered from the masters at this commit and committed over the ReactOS file at path.",
   "source": {
     "repo": "liminal-hq/afterglow-themes",
-    "commit": "de733151f289178266d9a629960a4183fd345ab9",
-    "tar_sha256": "be2fbfabbf1795d09e6e81c3d891284b600eb6dff3899d09d4db97dfbb897a6d",
-    "url": "https://codeload.github.com/liminal-hq/afterglow-themes/tar.gz/de733151f289178266d9a629960a4183fd345ab9"
+    "commit": "b69e6c8fe2c756de775c9f7742caa13910a43f50",
+    "tar_sha256": "20ff64bd1de474e465a6489b5322f71cdd3bde667be9a468c5263fb24d332853",
+    "url": "https://codeload.github.com/liminal-hq/afterglow-themes/tar.gz/b69e6c8fe2c756de775c9f7742caa13910a43f50"
   },
   "files": [
     {
@@ -6497,89 +6497,177 @@
       "module_licence": "GPL-2.0-or-later"
     },
     {
-      "path": "dll/win32/syssetup/resources/thmafterglow.bmp",
-      "from": "desktop/appearance/afterglow-preview.bmp",
-      "sha256": "8f22df7641f5f22106241f06be3fe3b06568c3c958585fb94436fec69a9dc51b",
-      "new": true,
-      "licence": "Apache-2.0 OR MIT",
-      "module_licence": "GPL-2.0-or-later"
-    },
-    {
       "path": "dll/win32/syssetup/resources/thmaurora.bmp",
-      "from": "desktop/appearance/afterglow-preview-aurora.bmp",
-      "sha256": "bbcf969219486ccef74cdf8d7612e588f582fda33f7c0d1122ede8f5966ef420",
+      "from": "desktop/appearance/afterglow-gallery-aurora.bmp",
+      "sha256": "1aeac510f44e396a6a8946a7cf7843e7f059d9de35682dc61883805d00a761a4",
       "new": true,
       "licence": "Apache-2.0 OR MIT",
       "module_licence": "GPL-2.0-or-later"
     },
     {
       "path": "dll/win32/syssetup/resources/thmauroralight.bmp",
-      "from": "desktop/appearance/afterglow-preview-aurora-light.bmp",
-      "sha256": "9a7d22d17f8a0a8422252008f986863074465da7984d4391ed8f2270a9a6fff9",
+      "from": "desktop/appearance/afterglow-gallery-aurora-light.bmp",
+      "sha256": "8877090856e3ab76fcf0d4c6fc10177c812d181ecace059e1f970a2e14d92212",
       "new": true,
       "licence": "Apache-2.0 OR MIT",
       "module_licence": "GPL-2.0-or-later"
     },
     {
+      "path": "dll/win32/syssetup/resources/thmclassic.bmp",
+      "from": "desktop/appearance/afterglow-gallery-classic.bmp",
+      "sha256": "0ff891452bb34e37fe998809e9d3e38e830c15077037c4ac08f7587496b82822",
+      "upstream_sha256": "d8fe931ef899c7c4760ed3eb5ed15afb3fa3a02de517ff17ea82d6af2c526fd7",
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
       "path": "dll/win32/syssetup/resources/thmdusk.bmp",
-      "from": "desktop/appearance/afterglow-preview-dusk.bmp",
-      "sha256": "ef98bd7adc8af7a0ad5bf23791ec342737a38807827289f0c1ea251ee1e2bf9b",
+      "from": "desktop/appearance/afterglow-gallery-dusk.bmp",
+      "sha256": "4ba86063c8c2245ad39356d31b88f1b653d7f34bcc376918c5fb2b66da658de5",
       "new": true,
       "licence": "Apache-2.0 OR MIT",
       "module_licence": "GPL-2.0-or-later"
     },
     {
       "path": "dll/win32/syssetup/resources/thmdusklight.bmp",
-      "from": "desktop/appearance/afterglow-preview-dusk-light.bmp",
-      "sha256": "b5e7dde1953cd267036aa4b0c5c45117aa9eb6f4ea6d2909436feff26c0c3bb4",
+      "from": "desktop/appearance/afterglow-gallery-dusk-light.bmp",
+      "sha256": "58a28ce2fa8d2e6d0a051caf3de46cc76592333163dfe7a1e2133cec7051527d",
       "new": true,
       "licence": "Apache-2.0 OR MIT",
       "module_licence": "GPL-2.0-or-later"
     },
     {
       "path": "dll/win32/syssetup/resources/thmember.bmp",
-      "from": "desktop/appearance/afterglow-preview-ember.bmp",
-      "sha256": "f6ecde15350a70e8a2aa75ad8fabee907333afb34f0dca9597e78b7badc40a20",
+      "from": "desktop/appearance/afterglow-gallery-ember.bmp",
+      "sha256": "a8a0676da7167e7fb612a58e50555af7ab1064b22a27f57ca94808e7f4ac9a71",
       "new": true,
       "licence": "Apache-2.0 OR MIT",
       "module_licence": "GPL-2.0-or-later"
     },
     {
       "path": "dll/win32/syssetup/resources/thmemberlight.bmp",
-      "from": "desktop/appearance/afterglow-preview-ember-light.bmp",
-      "sha256": "51764c729c1c0ba2d91b9fe0fd1220a098834c61e79f6bfc2680e231bc7b7849",
+      "from": "desktop/appearance/afterglow-gallery-ember-light.bmp",
+      "sha256": "cf023cfcf076ea487ea44b00223579fc107a564b44059d9ce49f13a274f9d6fd",
       "new": true,
       "licence": "Apache-2.0 OR MIT",
       "module_licence": "GPL-2.0-or-later"
     },
     {
       "path": "dll/win32/syssetup/resources/thmgraphite.bmp",
-      "from": "desktop/appearance/afterglow-preview-graphite.bmp",
-      "sha256": "21d65ace3db42fdd1e6c17a730fc58227808f4cf8b4d55fbeeed3d99c5e41ab7",
+      "from": "desktop/appearance/afterglow-gallery-graphite.bmp",
+      "sha256": "43f76a767c5d79a14083809bfc322aae8400cf0ec88e9391169413dbda6816b2",
       "new": true,
       "licence": "Apache-2.0 OR MIT",
       "module_licence": "GPL-2.0-or-later"
     },
     {
       "path": "dll/win32/syssetup/resources/thmgraphitelight.bmp",
-      "from": "desktop/appearance/afterglow-preview-graphite-light.bmp",
-      "sha256": "b99cc6ed8813bb7b7cb801af6e480f0a492419b402ff7004040faf45883f7d0b",
+      "from": "desktop/appearance/afterglow-gallery-graphite-light.bmp",
+      "sha256": "c4a9437f43fb82b19d16e16fac7ca41f5e1b1bec4ac4d5ca062ff3127c014d01",
       "new": true,
       "licence": "Apache-2.0 OR MIT",
       "module_licence": "GPL-2.0-or-later"
     },
     {
       "path": "dll/win32/syssetup/resources/thmindigo.bmp",
-      "from": "desktop/appearance/afterglow-preview-indigo.bmp",
-      "sha256": "dfb164cf07c6860a54b63d9c7161e8c563195c5d0b0ada1b42b00d1df903b8c2",
+      "from": "desktop/appearance/afterglow-gallery-indigo.bmp",
+      "sha256": "44b6622d2281110aeb9cb125bd42cc46abde76caea99ed6c59bab40aa8c4f3f4",
       "new": true,
       "licence": "Apache-2.0 OR MIT",
       "module_licence": "GPL-2.0-or-later"
     },
     {
       "path": "dll/win32/syssetup/resources/thmindigolight.bmp",
-      "from": "desktop/appearance/afterglow-preview-indigo-light.bmp",
-      "sha256": "1553b1b25c61cd6fadd354fc40cf97043c4f5741142207240021d71f9531a42c",
+      "from": "desktop/appearance/afterglow-gallery-indigo-light.bmp",
+      "sha256": "6043997a398494c1ccfbdf6f216f3a85400ebfa44a51d418de13716dd3878b10",
+      "new": true,
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
+      "path": "dll/win32/syssetup/resources/tnaurora.bmp",
+      "from": "desktop/appearance/afterglow-thumb-aurora.bmp",
+      "sha256": "b75d0f35911330aefa109168bb6160a2165e1caa40e864555665129ba7100190",
+      "new": true,
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
+      "path": "dll/win32/syssetup/resources/tnauroralight.bmp",
+      "from": "desktop/appearance/afterglow-thumb-aurora-light.bmp",
+      "sha256": "bea91168193b47fd129d341281437dc64506a89546230e8827680c86a832553c",
+      "new": true,
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
+      "path": "dll/win32/syssetup/resources/tnclassic.bmp",
+      "from": "desktop/appearance/afterglow-thumb-classic.bmp",
+      "sha256": "2532e219c63689aaadef17644f3beb308831f2f547e2a46f1f17927421911718",
+      "new": true,
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
+      "path": "dll/win32/syssetup/resources/tndusk.bmp",
+      "from": "desktop/appearance/afterglow-thumb-dusk.bmp",
+      "sha256": "a1581144c6c064d21ed8402d267cb567a7db32eab5551a6267c44bf7b58213d1",
+      "new": true,
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
+      "path": "dll/win32/syssetup/resources/tndusklight.bmp",
+      "from": "desktop/appearance/afterglow-thumb-dusk-light.bmp",
+      "sha256": "98111c727981bb71919a3c4b49a28eef040ac1eca5e44817ec6701368b8c7314",
+      "new": true,
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
+      "path": "dll/win32/syssetup/resources/tnember.bmp",
+      "from": "desktop/appearance/afterglow-thumb-ember.bmp",
+      "sha256": "8372ed4d6a95bb1a39cc9770a2122086c94b920e929d50b4df7bd9d914e3ae09",
+      "new": true,
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
+      "path": "dll/win32/syssetup/resources/tnemberlight.bmp",
+      "from": "desktop/appearance/afterglow-thumb-ember-light.bmp",
+      "sha256": "47cc0a2c269c7ce246a0c0663c88dd995809be23a9c2bfc2c9d0d6c36d856e79",
+      "new": true,
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
+      "path": "dll/win32/syssetup/resources/tngraphite.bmp",
+      "from": "desktop/appearance/afterglow-thumb-graphite.bmp",
+      "sha256": "b1f60943726d0575e92eb6efa00f913fd19d242d9c5177af5e3254809eee66e0",
+      "new": true,
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
+      "path": "dll/win32/syssetup/resources/tngraphitelight.bmp",
+      "from": "desktop/appearance/afterglow-thumb-graphite-light.bmp",
+      "sha256": "2c0eaec7d90d2a6798afae7b1e76c671bbca054f51324b743c57b86b75241ba9",
+      "new": true,
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
+      "path": "dll/win32/syssetup/resources/tnindigo.bmp",
+      "from": "desktop/appearance/afterglow-thumb-indigo.bmp",
+      "sha256": "a9111763caddd4df4491ddf5fb385a38ea07a8dc922f2a3968d70ab90180035c",
+      "new": true,
+      "licence": "Apache-2.0 OR MIT",
+      "module_licence": "GPL-2.0-or-later"
+    },
+    {
+      "path": "dll/win32/syssetup/resources/tnindigolight.bmp",
+      "from": "desktop/appearance/afterglow-thumb-indigo-light.bmp",
+      "sha256": "5dc6bf917d3cd0e9d2d5f581381055811b9e7613b705995f06ef29b624d14930",
       "new": true,
       "licence": "Apache-2.0 OR MIT",
       "module_licence": "GPL-2.0-or-later"
@@ -7011,7 +7099,7 @@
     {
       "path": "media/themes/Afterglow/afterglow.msstyles",
       "from": "desktop/style/afterglow.msstyles",
-      "sha256": "b260b43b6828a7935546b3a69a61e8b6f33102bb9702573052cd601195413362",
+      "sha256": "96cdad2ed914a094751c4fd1bc4251d4f2b72ef93d402266c550d2dfb01e7a04",
       "new": true,
       "licence": "Apache-2.0 OR MIT",
       "module_licence": "Apache-2.0 OR MIT"

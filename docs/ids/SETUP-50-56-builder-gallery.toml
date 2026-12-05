@@ -1,0 +1,11 @@
+# Decision-id block SETUP-50 to SETUP-56. Change the status here (reserved, in use, retired); do not edit by hand otherwise.
+#
+# (c) Copyright 2026 Liminal HQ, Scott Morris
+# SPDX-License-Identifier: Apache-2.0 OR MIT
+
+prefix = "SETUP"
+first = 50
+last = 56
+owner = "builder-gallery"
+status = "reserved"
+source = "docs/decisions.md"
