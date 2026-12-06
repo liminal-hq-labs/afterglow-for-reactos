@@ -6,6 +6,9 @@
  *
  * Afterglow for ReactOS: changed by Liminal HQ, 2026-12-04, so that the view
  * answers LVN_GETINFOTIP with an info tip (see CHANGES-AFTERGLOW.md)
+ * Afterglow for ReactOS: changed by Liminal HQ, 2026-12-06, so that the view
+ * honours FWF_NOICONS and the desktop has no menu under NoDesktop (see
+ * CHANGES-AFTERGLOW.md)
  *
  * This is the view visualizing the data provided by the shellfolder.
  * No direct access to data from pidls should be done from here.
@@ -922,6 +925,9 @@ BOOL CDefView::CreateList()
 
     if (m_FolderSettings.fFlags & FWF_NOCLIENTEDGE)
         dwExStyle &= ~WS_EX_CLIENTEDGE;
+
+    if (m_FolderSettings.fFlags & FWF_NOICONS)
+        dwStyle &= ~WS_VISIBLE;
 
     RECT rcListView = {0,0,0,0};
     m_ListView.Create(m_hWnd, rcListView, L"FolderView", dwStyle, dwExStyle, ID_LISTVIEW);
@@ -2259,6 +2265,9 @@ LRESULT CDefView::OnContextMenu(UINT uMsg, WPARAM wParam, LPARAM lParam, BOOL &b
     HRESULT hResult;
 
     TRACE("(%p)\n", this);
+
+    if (IsDesktop() && SHRestricted(REST_NODESKTOP))
+        return 0;
 
     if (m_hContextMenu != NULL)
     {

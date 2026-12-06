@@ -4,6 +4,9 @@
  * Copyright 2008 Thomas Bluemel
  * Copyright 2020 Katayama Hirofumi MZ
  *
+ * Afterglow for ReactOS: changed by Liminal HQ, 2026-12-06, so that HideIcons
+ * and the NoDesktop policy hide the desktop icons (see CHANGES-AFTERGLOW.md).
+ *
  * This library is free software; you can redistribute it and/or
  * modify it under the terms of the GNU Lesser General Public
  * License as published by the Free Software Foundation; either
@@ -32,6 +35,12 @@ WINE_DEFAULT_DEBUG_CHANNEL(desktop);
 
 static const WCHAR szProgmanClassName[]  = L"Progman";
 static const WCHAR szProgmanWindowName[] = L"Program Manager";
+
+/* HideIcons ("Show Desktop Icons" off) and the NoDesktop policy both hide the desktop icons */
+static BOOL DesktopHidesIcons()
+{
+    return SHELL_GetSetting(SSF_HIDEICONS, fHideIcons) || SHRestricted(REST_NODESKTOP);
+}
 
 static BOOL IsDesktopBrowserForwardShellViewCmd(WORD Cmd)
 {
@@ -243,7 +252,7 @@ HRESULT CDesktopBrowser::Initialize(IShellDesktopTray *ShellDesk)
     if (FAILED_UNEXPECTEDLY(hRet))
         return hRet;
 
-    BOOL fHideIcons = SHELL_GetSetting(SSF_HIDEICONS, fHideIcons);
+    BOOL fHideIcons = DesktopHidesIcons();
     FOLDERSETTINGS fs;
     RECT rcShellView = {0,0,0,0};
     fs.ViewMode = FVM_ICON;
@@ -262,7 +271,8 @@ HRESULT CDesktopBrowser::Initialize(IShellDesktopTray *ShellDesk)
 #if 1
     /* A Windows8+ specific hack */
     ::ShowWindow(m_hWndShellView, SW_SHOW);
-    ::ShowWindow(hwndListView, SW_SHOW);
+    if (!fHideIcons)
+        ::ShowWindow(hwndListView, SW_SHOW);
 #endif
     ShowWindow(SW_SHOW);
     UpdateWindow();
@@ -454,6 +464,12 @@ LRESULT CDesktopBrowser::OnSettingChange(UINT uMsg, WPARAM wParam, LPARAM lParam
     if (uMsg == WM_SETTINGCHANGE && wParam == SPI_SETWORKAREA && m_hWndShellView != NULL)
     {
         _Resize();
+    }
+
+    if (uMsg == WM_SETTINGCHANGE && m_hWndShellView != NULL)
+    {
+        HWND hwndListView = FindWindowExW(m_hWndShellView, NULL, WC_LISTVIEW, NULL);
+        ::ShowWindow(hwndListView, DesktopHidesIcons() ? SW_HIDE : SW_SHOW);
     }
 
     return 0;
