@@ -15,9 +15,9 @@
 
 [source]
 repo = "liminal-hq-labs/afterglow-savers"
-commit = "e71ce48b8cc6aad651b2bc684bbcb809bf8a19af"
+commit = "e4cb617b3eb8868b25a90938cc92c5f7cdbab648"
 # SHA-256 of the *uncompressed* tar GitHub serves for the commit (GitHub may recompress the .tar.gz).
-tar_sha256 = "b6c8e4d62f415c08bb4ea869a6ffea33671edd7f786c9fbc23e62de2409f9907"
+tar_sha256 = "14e44082fe36774ddb77c4d07df24aaf0ea782895de4cc7e911745651858d737"
 script = "scripts/build-scr.sh"  # run in the extracted tar with the output folder as its one argument
 toolchain = "1.98.0"             # rust-toolchain.toml of the pinned commit, with rust-src and llvm-tools
 
@@ -52,8 +52,8 @@ module_licence = "Apache-2.0 OR MIT"  # the module is this one file, with no Rea
 name = "AGLOGON.SCR"
 to = "base/applications/screensavers/aglogon/AGLOGON.SCR"
 title = "Afterglow Logon"  # the description string Display Properties lists
-sha256 = "7a6f0b76b8f1ccf6151db92e257ba8c6a3d91483dcb88743613021059abb9f9e"
-bytes = 100352
+sha256 = "0db2c9b3dd232f2503f4cfc68416288abe6471c48a9376c4619f34d0c257ed4c"
+bytes = 104960
 licence = "Apache-2.0 OR MIT"         # the program's own licence
 module_licence = "Apache-2.0 OR MIT"  # the module is this one file, with no ReactOS code in it
 
