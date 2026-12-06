@@ -55,13 +55,61 @@ Ki386EnableGlobalPage(IN ULONG_PTR Context)
     return 0;
 }
 
+BOOLEAN KiI386PatWriteCombining = FALSE;
+
+CODE_SEG("INIT")
+static
+ULONG_PTR
+NTAPI
+Ki386InitializeTargetPAT(IN ULONG_PTR Context)
+{
+    ULONG64 Pat;
+    ULONG Cr0, Cr4;
+    BOOLEAN Enable;
+
+    /* Disable interrupts */
+    Enable = KeDisableInterrupts();
+
+    /* Enter no-fill cache mode and flush the caches, as the SDM asks */
+    Cr0 = __readcr0();
+    __writecr0((Cr0 | CR0_CD) & ~CR0_NW);
+    __wbinvd();
+
+    /* Disable global pages so the TLB flush below is complete */
+    Cr4 = __readcr4();
+    __writecr4(Cr4 & ~CR4_PGE);
+    __writecr3(__readcr3());
+
+    /*
+     * Keep the power-on entries, except entry 1 (PWT only), which becomes
+     * write-combining. Entries 4 to 7 mirror 0 to 3, so the PAT bit in a
+     * PTE never changes the memory type.
+     */
+    Pat = (PAT_WB << 0)  | (PAT_WC << 8)  | (PAT_UCM << 16) | (PAT_UC << 24) |
+          (PAT_WB << 32) | (PAT_WC << 40) | (PAT_UCM << 48) | (PAT_UC << 56);
+    __writemsr(MSR_PAT, Pat);
+
+    /* Flush again, then restore global pages and the caches */
+    __wbinvd();
+    __writecr3(__readcr3());
+    __writecr4(Cr4);
+    __writecr0(Cr0);
+
+    /* Restore interrupts and return */
+    KeRestoreInterrupts(Enable);
+    return 0;
+}
+
 CODE_SEG("INIT")
 VOID
 NTAPI
 KiInitializePAT(VOID)
 {
-    /* FIXME: Support this */
-    DPRINT("PAT support detected but not yet taken advantage of\n");
+    /* Program the PAT on every processor */
+    KeIpiGenericCall(Ki386InitializeTargetPAT, 0);
+
+    /* Write-combined mappings can now use PAT entry 1 */
+    KiI386PatWriteCombining = TRUE;
 }
 
 CODE_SEG("INIT")

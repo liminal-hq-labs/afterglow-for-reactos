@@ -782,6 +782,7 @@ VBEMapVideoMemory(
    {
       FrameBuffer.QuadPart =
          DeviceExtension->ModeInfo[DeviceExtension->CurrentMode].PhysBasePtr;
+      inIoSpace |= VIDEO_MEMORY_SPACE_P6CACHE;
       MapInformation->VideoRamBase = RequestedAddress->RequestedVirtualAddress;
       if (DeviceExtension->VbeInfo.Version < 0x300)
       {
