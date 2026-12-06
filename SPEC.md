@@ -15,6 +15,7 @@ Afterglow for ReactOS is an unofficial remaster of ReactOS. This repository hold
 - Not a ReactOS fork in the project sense: no new features or fixes for ReactOS itself are developed here. Generic fixes go to the ReactOS project as pull requests from a personal fork.
 - No tracking of ReactOS `master`. The line moves only to the next release tag.
 - No release for end users from this repository. The user-facing disc stays with reactos-liminal until the patches have moved.
+- Work that is decided but waiting (NT6, the next ReactOS release, the write-combined frame buffer and the rest) is listed with its reason in [docs/deferred.md](docs/deferred.md).
 
 ## Components
 
