@@ -267,3 +267,4 @@ Add a row in the same commit as any change to a ReactOS file.
 | `ntoskrnl/include/internal/i386/mm.h` | `MI_PAGE_WRITE_COMBINED` selects PAT entry 1 (PWT without PCD) once the PAT is programmed, so `MmWriteCombined` mappings are write-combining rather than UC- (SHELL-133) | 2026-12-05 |
 | `ntoskrnl/include/internal/i386/ke.h` | Declares `KiI386PatWriteCombining` (SHELL-133) | 2026-12-05 |
 | `sdk/include/ndk/i386/ketypes.h` | `MSR_PAT` and the `PAT_*` memory types, as the amd64 header has them (SHELL-133) | 2026-12-05 |
+| `win32ss/drivers/videoprt/resource.c` | `IntVideoPortMapMemory` maps kernel-mode memory with `MmWriteCombined` when the miniport passes `VIDEO_MEMORY_SPACE_P6CACHE`, else `MmNonCached` as before (SHELL-134) | 2026-12-05 |
