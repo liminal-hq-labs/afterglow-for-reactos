@@ -6,6 +6,8 @@
  * COPYRIGHT:   Copyright 2026 Carl Bialorucki <carl.bialorucki@reactos.org>
  */
 
+/* Modified 2026-12-07 for Afterglow for ReactOS (Liminal HQ): a missing add-on is skipped without asking when HKLM\SOFTWARE\Liminal HQ\Afterglow Setup OfferAddons is 0 (SETUP-57). */
+
 #include "precomp.h"
 #include <strsafe.h>
 
@@ -63,6 +65,32 @@ BOOL DoesFileExist(
             !(attr & FILE_ATTRIBUTE_DIRECTORY));
 }
 
+/* Afterglow for ReactOS (Liminal HQ, 2026-12-07, SETUP-57): TRUE when a remix has set OfferAddons to 0 */
+static BOOL
+IsAddonOfferDisabled(VOID)
+{
+    HKEY hKey;
+    DWORD dwValue, dwType, dwSize = sizeof(dwValue);
+    BOOL bDisabled = FALSE;
+
+    if (RegOpenKeyExW(HKEY_LOCAL_MACHINE,
+                      L"SOFTWARE\\Liminal HQ\\Afterglow Setup",
+                      0,
+                      KEY_QUERY_VALUE,
+                      &hKey) != ERROR_SUCCESS)
+        return FALSE;
+
+    if (RegQueryValueExW(hKey, L"OfferAddons", NULL, &dwType,
+                         (PBYTE)&dwValue, &dwSize) == ERROR_SUCCESS &&
+        dwType == REG_DWORD && dwValue == 0)
+    {
+        bDisabled = TRUE;
+    }
+
+    RegCloseKey(hKey);
+    return bDisabled;
+}
+
 HRESULT
 InstallAddon(
     _In_    PCADDON_INSTALL_DATA pInstallData,
@@ -83,7 +111,16 @@ InstallAddon(
 
     /* Attempt to install addon from local installer. */
     if (!DoesFileExist(ExpandedAddonPath))
+    {
+        /* Afterglow for ReactOS (Liminal HQ, 2026-12-07, SETUP-57): a remix that left the add-on
+         * off the disc skips it quietly instead of offering to download it. */
+        if (IsAddonOfferDisabled())
+        {
+            hr = HRESULT_FROM_WIN32(ERROR_CANCELLED);
+            goto done;
+        }
         goto rapps_install;
+    }
 
     hr = StringCchPrintfW(Command, ARRAYSIZE(Command),
                           pInstallData->CreateProcessFormatString, ExpandedAddonPath);
