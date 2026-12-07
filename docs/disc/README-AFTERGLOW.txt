@@ -21,6 +21,14 @@ applications and drivers written for Windows NT. The name "ReactOS" is used
 here only to say what this system is built from. ReactOS's own readme for
 this release is in readme.txt on this disc.
 
+For people who remix this disc: Setup's last page installs Wine Gecko and
+WineVDM from the disc, and offers to download one that the disc lacks. A
+remix that leaves one off sets the machine value
+HKLM\SOFTWARE\Liminal HQ\Afterglow Setup, OfferAddons (a DWORD), to 0, in
+the registry before the second stage of Setup runs. A missing add-on is then
+skipped without asking. Absent or non-zero, Setup asks, as ReactOS does. This
+disc does not set it.
+
 
 2. Who built it
 ---------------
