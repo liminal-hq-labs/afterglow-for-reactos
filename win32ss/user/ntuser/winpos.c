@@ -4,6 +4,8 @@
  * PURPOSE:     Windows
  * PROGRAMER:   Casper S. Hornstrup (chorns@users.sourceforge.net)
  *              Katayama Hirofumi MZ (katayama.hirofumi.mz@gmail.com)
+ * Afterglow for ReactOS: changed by Liminal HQ, 2026-12-07, so that a resized
+ * window repaints its whole new frame (see CHANGES-AFTERGLOW.md)
  */
 
 #include <win32k.h>
@@ -2080,6 +2082,23 @@ co_WinPosSetWindowPos(
          else if (VisBeforeJustClient != NULL)
          {
             RgnType = IntGdiCombineRgn(CopyRgn, VisAfter, VisBeforeJustClient, RGN_AND);
+
+            /* Keep the copy inside the new client area too: where the new frame lies over the
+             * old client area (the right and bottom sides after a restore or a shrink), copied
+             * pixels would be validated and the frame there never repainted */
+            if (RgnType != ERROR && RgnType != NULLREGION)
+            {
+               RECTL ClientRect = NewClientRect;
+               PREGION ClientRgn;
+
+               RECTL_vOffsetRect(&ClientRect, -NewWindowRect.left, -NewWindowRect.top);
+               ClientRgn = IntSysCreateRectpRgnIndirect(&ClientRect);
+               if (ClientRgn)
+               {
+                  RgnType = IntGdiCombineRgn(CopyRgn, CopyRgn, ClientRgn, RGN_AND);
+                  REGION_Delete(ClientRgn);
+               }
+            }
          }
 
          /* Now use in copying bits which are in the update region. */
