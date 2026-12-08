@@ -16,9 +16,9 @@
 
 [source.porchlight]
 repo = "liminal-hq-labs/afterglow-porchlight"
-commit = "75bb0765497700413e46c20589881c8ae9e91c74"
+commit = "8728963e621af303f0e66151b3d69bcfab5c1cc9"
 # SHA-256 of the *uncompressed* tar GitHub serves for the commit (GitHub may recompress the .tar.gz).
-tar_sha256 = "01db593bd413f65f0040a1cc183d3e1ef13b2a5c93ed8e660a9cd19463b06327"
+tar_sha256 = "8cbf52fcf1013a3de762e57e14f337a45585dfad6342aed91ea080d5e54bd1c4"
 script = "platforms/win32/build.sh"  # run in the extracted tar as `build.sh --out OUT_DIR`
 toolchain = "1.98.0"                 # rust-toolchain.toml of the pinned commit, with rust-src and llvm-tools
 
@@ -27,8 +27,8 @@ source = "porchlight"
 name = "AGPORCH.EXE"
 to = "base/applications/afterglow/porchlight/AGPORCH.EXE"
 title = "Welcome to Afterglow"  # the tour's own window title, in its embedded pages
-sha256 = "7f559095e8d85b01f63e86e9bb096569295627fe5789c731985275a1878313ad"
-bytes = 159232
+sha256 = "c312f90a4f7ff8b5deb2662081b0c82a2782ceaa2d1258418d7806e3e388d25c"
+bytes = 160256
 licence = "Apache-2.0 OR MIT"         # the program's own licence
 module_licence = "Apache-2.0 OR MIT"  # the module is these files, with no ReactOS code in it
 
