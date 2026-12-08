@@ -2,6 +2,48 @@
 
 A phase log, newest first. Each entry says what is done and what is next, so a fresh agent can resume from this file.
 
+## 2026-12-08 — merge batch: the second polish batch
+
+### Done
+
+Merged on `afterglow/0.4.16` since the polish pass (pull request numbers):
+
+- **Boot and Setup art:** the text-mode header and footer of the server editions (`hserver`, `fserver`) draw Afterglow's art, which the Live and Setup entries use (#116; ART-58, ART-59; themes #89). The flat boot progress bar is back, because the owner prefers it to the rounded caps of the pill frame (#117; ART-60).
+- **Afterfetch on the disc:** `afterfetch.exe` and the `neofetch`, `fastfetch`, `screenfetch` and `winfetch` shims are in `system32` on an installed system and on the live disc, pinned like the tour (#119; SHELL-126 to SHELL-129; afterfetch #3 added a picture of its real output to that repository's README).
+- **Screen savers:** a new user profile starts with no screen saver, because every profile had inherited the logon saver from `.DEFAULT` (#120; SHELL-130, SHELL-131), and the fork pins the faster logon saver, which copies only the pixels that changed (#121; SHELL-132; savers #12). Its guest CPU at 1024 × 768 falls from 8.9 to 1.8 per cent (sun mark) and from 63.8 to 6.4 per cent (halo ripples). Savers #10 added screenshots of the four savers and of Display Properties.
+- **Desktop and Setup switches:** the desktop hides its icons when `HideIcons` or the `NoDesktop` policy is set (#125; SHELL-135, SHELL-136), and Setup skips a missing add-on quietly when `OfferAddons` is 0, which a remix writes (#126; SETUP-57, SETUP-58).
+- **Drawing bugs the owner found in VirtualBox:** caption buttons redraw at the window's new size, so a maximized themed window no longer shows two sets and a double-click restore no longer shows none (#127; SHELL-137, SHELL-138). A restored window repaints the whole frame, so the white strip on its right and bottom sides is gone (#128; SHELL-139, SHELL-140). A window's frame is clipped to the windows in front of it across processes, so the tour's dark caption no longer draws over System Properties (#129; SHELL-141, SHELL-142).
+- **Documents:** the README screenshots retaken on the current disc (#118), the regional flag icons recorded as unused (#123; ART-61; themes #90), the deferred and parked work in one list, `docs/deferred.md` (#124), and the design-language page in the themes repository (themes #91).
+
+### Seen on screen (QEMU frames in the diary, folders 47 to 60)
+
+The server header in text mode (47), the logon saver v2 in a guest at two styles (48), the merged disc with the flat bar, the six-saver list, Quick Launch and the Appearance gallery (49), Afterfetch and its shims on a fresh install and on the live disc (50), the logon saver's guest cost before and after (50), a second user with no saver while the logon screen still runs one (51), the fast pin on the merged disc (52), the icon and language samples (53, 54), the desktop with icons hidden by each setting, live and after a restart (55), the add-ons prompt spike and the `OfferAddons` cases (56, 57), the caption buttons before and after (58), the restored frame before and after, pixel-checked (59), and the tour's frame over System Properties, before and after, on a test-only build that widens the race (60). Folders 61 and 62 do not exist.
+
+### Not verified
+
+- VirtualBox with any of the fixes (QEMU reproduced the caption and restore bugs, so no scratch VirtualBox machine was made), real hardware and SMP.
+- The cross-process frame clip (#129) has limited evidence: the race was reproduced only with a test-only build that holds the tour's frame paint for 3 s. The stock disc did not show it under QEMU in three runs, and no other window pair was run.
+- `OfferAddons`: what Yes does, a remix built by the Remix Builder engine itself (the discs were patched by hand with the same files), and a failed installer with the value 0.
+- `HideIcons` and `NoDesktop` across a log-off, and the Windows "Show Desktop Icons" menu item, which is not added.
+- The faster saver on other adapters, Intel hosts and real hardware; the server header's Setup (Screen Debug) page.
+
+### Owner decisions made
+
+- The regional flag icons stay unused: Regional Options keeps the globe (ART-31, ART-61).
+- The screen saver is off by default for new profiles; the logon screen still runs the logon saver (SHELL-130).
+- The flat boot progress bar replaces the pill frame (ART-60).
+- `OfferAddons` is a switch, yes (2026-12-07; SETUP-57).
+- No decision about Quill is recorded for this batch; the Quill saver stays out (5 December).
+
+### Open and next
+
+- **#122, frame-buffer write-combining, on hold.** The owner tried it in VirtualBox and saw no visible difference in a side-by-side. The gain under QEMU/KVM (69 ms to 0.4 ms for a 1024 × 768 copy) is unconfirmed outside the builder's setup. Next step: a Proxmox or QEMU/KVM test.
+- **#130, the warning icon's room beside its text:** open; its builder is running.
+- **Porchlight:** a builder is fixing the theme-swatch click; it is running.
+- **Remix Builder** is its own repository, `liminal-hq-labs/remix-builder`, with its own session; this fork only supplies the switches it writes (`HideIcons`, `OfferAddons`, `AFTERGLOW_*`).
+- **Upstreaming:** the `HideIcons` and `NoDesktop` fix, the caption button repaint, the restore-frame copy region and the cross-process visible region update are upstream ReactOS bugs. The owner decides; no pull request against `reactos/reactos` is opened from here.
+- **Next:** the Proxmox test for #122, a look at the "never seen in a frame" list in `docs/deferred.md`, and the owner's next pass in VirtualBox on the newest disc.
+
 ## 2026-12-05 — merge batch: the polish pass
 
 ### Done

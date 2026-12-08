@@ -7,5 +7,5 @@ prefix = "ART"
 first = 37
 last = 39
 owner = "opus-icons2"
-status = "reserved"
+status = "in use"
 source = "docs/decisions.md"
