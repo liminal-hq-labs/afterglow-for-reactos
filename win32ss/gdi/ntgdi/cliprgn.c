@@ -4,6 +4,9 @@
  * PURPOSE:          Clip region functions
  * FILE:             win32ss/gdi/ntgdi/cliprgn.c
  * PROGRAMER:        Unknown
+ * Afterglow for ReactOS: changed by Liminal HQ, 2026-12-07, so that the window
+ * manager can set the visible region of a DC another process is using (see
+ * CHANGES-AFTERGLOW.md)
  */
 
 #include <win32k.h>
@@ -62,7 +65,9 @@ GdiSelectVisRgn(
 {
     DC *dc;
 
-    if (!(dc = DC_LockDc(hdc)))
+    /* The window manager keeps the visible region of every window DC up to
+     * date, including one another process is drawing with */
+    if (!(dc = (PDC)GDIOBJ_LockObjectEx(hdc, GDIObjType_DC_TYPE, GDIOBJFLAG_IGNOREPID)))
     {
         EngSetLastError(ERROR_INVALID_HANDLE);
         return;
