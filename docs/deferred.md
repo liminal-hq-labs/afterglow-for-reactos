@@ -52,7 +52,6 @@ These are built or changed but have not been seen on screen, so none is claimed 
 
 | Item | Why it waits | What brings it back | Tracked in |
 | --- | --- | --- | --- |
-| About box: the rule line spans only the text column | Stock ReactOS layout; polish only | The owner asks | None |
 | Solitaire has no winnable-deals guarantee | A plain shuffle with Draw Three as the default. An idea only: a solver study, or a "winning deals" option | The owner picks it up | None |
 | Porchlight's icon on the near-black plate at 16 px in the Start menu | It sits on Liminal HQ's plate, not the Afterglow dusk plate, as seen in a frame at 4x (judged by eye) | The owner decides whether it should match | Diary folder 53, `25b` |
 | Porchlight Wine CI job as a required check | New, so not gating | A few green merges | `afterglow-porchlight` |
