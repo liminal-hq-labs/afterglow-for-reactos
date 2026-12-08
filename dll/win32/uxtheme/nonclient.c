@@ -6,7 +6,8 @@
  * PROGRAMMER:      Giannis Adamopoulos
  *
  * Afterglow for ReactOS: changed by Liminal HQ, 2026-12-04, so that the frame of a
- * WS_BORDER window has all four sides (see CHANGES-AFTERGLOW.md)
+ * WS_BORDER window has all four sides, and 2026-12-07, so that the caption buttons are
+ * painted where the window's current size puts them (see CHANGES-AFTERGLOW.md)
  */
 
 #include "uxthemep.h"
@@ -623,6 +624,10 @@ ThemeHandleNCPaint(HWND hWnd, HRGN hRgn)
     RECT rcCurrent;
 
     ThemeInitDrawContext(&context, hWnd, hRgn);
+
+    /* SetWindowPos paints the frame before it sends WM_WINDOWPOSCHANGED, so the
+     * button rectangles may still be the ones of the previous size */
+    ThemeCalculateCaptionButtonsPos(hWnd, context.theme);
 
     rcCurrent = context.wi.rcWindow;
     OffsetRect( &rcCurrent, -context.wi.rcWindow.left, -context.wi.rcWindow.top);
