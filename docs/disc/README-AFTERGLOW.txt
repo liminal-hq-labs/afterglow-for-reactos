@@ -99,7 +99,7 @@ License. One is Afterglow Porchlight, the welcome tour ("Welcome to Afterglow"),
 in the Program Files\Afterglow\Porchlight folder. It is licensed under either the Apache
 License, version 2.0 or the MIT licence, at your option. Its source is at
 https://github.com/liminal-hq-labs/afterglow-porchlight, built from commit
-8728963e621af303f0e66151b3d69bcfab5c1cc9, and it is written in Rust. The parts
+0ab6da2301d840755be7ce60d70b943fd74de6b1, and it is written in Rust. The parts
 of the Rust runtime in it (core, alloc and compiler_builtins) are the Rust
 project's, under the same two licences. It contains no ReactOS code, and the
 written offer in section 5 covers it.
