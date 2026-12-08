@@ -7,5 +7,5 @@ prefix = "SHELL"
 first = 100
 last = 103
 owner = "opus-all-savers"
-status = "reserved"
+status = "in use"
 source = "docs/decisions.md"

@@ -7,5 +7,5 @@ prefix = "REL"
 first = 31
 last = 31
 owner = "optional-licences"
-status = "reserved"
+status = "in use"
 source = "docs/decisions.md"

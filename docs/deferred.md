@@ -13,7 +13,7 @@ Everything decided to wait, left out on purpose or held for a test, in one list.
 
 | Item | Why it waits | What brings it back | Tracked in |
 | --- | --- | --- | --- |
-| Frame-buffer write-combining | Ready and CI is green, but on hold until the owner tests it in VirtualBox. Open risks: SMP, Intel hosts, real hardware, and other drivers that ask for write-combining. Follow-ups not done: `StretchDIBits` at 1:1 builds a frame-sized temporary (71 ms), read-modify-write ROPs such as `PATINVERT` read the screen per pixel, and window drag (about 55 ms a step) did not get faster. The other miniports (`vmx_svga`, `vga`) and amd64's write-combine macro are untouched | The owner's VirtualBox pass, then a look at the follow-ups by measurement | PR #122 |
+| Frame-buffer write-combining | On hold: VirtualBox showed no visible gain in the owner's side-by-side. The QEMU/KVM gain (69 ms to 0.4 ms for a 1024 × 768 copy) is unconfirmed outside the builder's setup. Open risks: SMP, Intel hosts, real hardware, and other drivers that ask for write-combining. Follow-ups not done: `StretchDIBits` at 1:1 builds a frame-sized temporary (71 ms), read-modify-write ROPs such as `PATINVERT` read the screen per pixel, and window drag (about 55 ms a step) did not get faster. The other miniports (`vmx_svga`, `vga`) and amd64's write-combine macro are untouched | A Proxmox (QEMU/KVM) test that shows a gain, then a look at the follow-ups by measurement | PR #122 |
 | Regional flag icons | Kept unused: a flag says one country and the default locale is en-CA | The owner changes the choice | ART-31, PR #123 |
 | VirtualBox adapter-ID spike (binding `PCI\VEN_80EE&DEV_BEEF` to `bochsmp`) | Optional. The VirtualBox Guest Additions video driver causes serious trouble with ReactOS, and the default VirtualBox VGA driver works mostly well | The owner asks for it | Fork plan, spike notes |
 | v86 graphics adapter work | Left as is: v86 is only the Try ReactOS demo in Quill | The demo becomes more than a demo | Fork plan, `survey-v86-graphics.md` |
@@ -24,8 +24,19 @@ Everything decided to wait, left out on purpose or held for a test, in one list.
 | Item | Why it waits | What brings it back | Tracked in |
 | --- | --- | --- | --- |
 | Real dark interiors | Dark is chrome only today: title bars, taskbar, desktop, selection and console. An optional "Dark interiors" switch is plan option A, about 26 to 36 hours, with two small ReactOS fixes (wizard header text colour in comctl32 `propsheet.c`, disabled-menu colour in ntuser `menu.c`) | The owner asks for it. The Appearance carousel idea rides with it | Fork plan, `plan-dark-windows.md` |
-| Remix Builder | Scaffolded and documented in a private repository. Real packages have not started, which of the discs a remix starts from is open, the `[typography]` and Porchlight switch settings are proposals, and the repository stays private until the owner says | The owner makes the repository public and picks the starting disc | `liminal-hq-labs/remix-builder` (private) |
+| Remix Builder | Its own repository, with its own session. The fork supplies the switches it writes (`HideIcons`, `OfferAddons`, `AFTERGLOW_*`). Which of the discs a remix starts from is open, and the `[typography]` and Porchlight switch settings are proposals | The owner picks the starting disc | `liminal-hq-labs/remix-builder` |
 | Afterglow games (FreeCell, Reversi) | An idea only: ReactOS does not ship them | The owner picks it up | None |
+
+## Upstreaming candidates
+
+These fixes are upstream ReactOS bugs, found here. The owner decides whether and when they go to the ReactOS project; no pull request against `reactos/reactos` is opened from this repository.
+
+| Item | Why it waits | What brings it back | Tracked in |
+| --- | --- | --- | --- |
+| `HideIcons` and `NoDesktop` hide the desktop icons (`CDefView` honours `FWF_NOICONS`; the desktop reads both settings) | Fixed here (#125, SHELL-135). Not offered upstream | The owner asks for a pull request | PR #125 |
+| Caption buttons redrawn at the window's new size (uxtheme) | Fixed here (#127, SHELL-137) | The owner asks | PR #127 |
+| Restore-frame copy region cropped to the new client area (`co_WinPosSetWindowPos`) | Fixed here (#128, SHELL-139) | The owner asks | PR #128 |
+| Cross-process visible region update for a cache DC in use (`GDIOBJ_LockObjectEx`) | Fixed here (#129, SHELL-141). The evidence is limited: the race was reproduced only with a test-only build | The owner asks, and a better reproduction if upstream wants one | PR #129 |
 
 ## Never looked at in a frame
 
@@ -41,8 +52,13 @@ These are built or changed but have not been seen on screen, so none is claimed 
 
 | Item | Why it waits | What brings it back | Tracked in |
 | --- | --- | --- | --- |
+| About box: the rule line spans only the text column | Stock ReactOS layout; polish only | The owner asks | None |
+| Solitaire has no winnable-deals guarantee | A plain shuffle with Draw Three as the default. An idea only: a solver study, or a "winning deals" option | The owner picks it up | None |
+| Porchlight's icon on the near-black plate at 16 px in the Start menu | It sits on Liminal HQ's plate, not the Afterglow dusk plate, as seen in a frame at 4x (judged by eye) | The owner decides whether it should match | Diary folder 53, `25b` |
 | Porchlight Wine CI job as a required check | New, so not gating | A few green merges | `afterglow-porchlight` |
 | `smoke-wine.sh` palette-swatch click check in the savers repository | Fails for the other six savers, on its main branch too | A fix in the savers repository | `afterglow-savers` |
+| Porchlight's theme-swatch click | A builder is fixing it | The builder's pull request | `afterglow-porchlight` |
+| The warning icon overlapping its text on Computer Name | A builder has an open pull request | It merges, with before and after frames | PR #130 |
 | Quill saver (`AGQUILL.SCR`) | Deliberately not shipped (owner, 5 December 2026) | The owner changes the choice | PR #97 |
 | New Hardware device INF | Skipped by the owner | The owner asks | None |
 | The chosen palette in `.DEFAULT` | Deliberately not set there, so a new user starts from the build default | A decision that it should be | SPEC, "Settings and defaults" |
