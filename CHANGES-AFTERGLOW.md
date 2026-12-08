@@ -272,3 +272,4 @@ Add a row in the same commit as any change to a ReactOS file.
 | `win32ss/gdi/ntgdi/gdiobj.h` | Declares `GDIOBJ_LockObjectEx` (SHELL-141) | 2026-12-07 |
 | `win32ss/gdi/ntgdi/cliprgn.c` | `GdiSelectVisRgn` locks the DC with `GDIOBJFLAG_IGNOREPID`, so the window manager can set the visible region of a DC another process is drawing with; the file's notice records it (SHELL-141) | 2026-12-07 |
 | `win32ss/user/ntuser/windc.c` | `DceResetActiveDCEs` also updates the visible region of a cache DC that another process is using, and `DceUpdateVisRgn` clips such a DC to its current visible region when its clip region is out of reach, so a window frame being painted by another process is not drawn over a window shown in front of it; the file's notice records it (SHELL-141) | 2026-12-07 |
+| `dll/win32/netid/lang/*.rc` | The Computer Name page's restart text moves right and down, and widens, so the 32 px warning icon no longer runs under it (SHELL-143) | 2026-12-08 |
