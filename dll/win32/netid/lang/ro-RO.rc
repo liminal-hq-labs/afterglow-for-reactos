@@ -27,7 +27,7 @@ BEGIN
     PUSHBUTTON  "&Modificare…", IDC_NETWORK_PROPERTY, 190, 149, 58, 15
     LTEXT "", IDC_MESSAGETEXT, 7, 179, 242, 46
     ICON IDI_WARNINGICO, IDC_RESTARTICON, 7, 194, 20, 20, SS_ICON | SS_REALSIZEIMAGE
-    LTEXT "Modificările vor avea efect după repornirea computerului.", IDC_RESTARTTEXT, 25, 195, 223, 8
+    LTEXT "Modificările vor avea efect după repornirea computerului.", IDC_RESTARTTEXT, 32, 200, 217, 8
 END
 
 IDD_PROPPAGECOMPNAMECHENGE DIALOGEX 0, 0, 232, 222
