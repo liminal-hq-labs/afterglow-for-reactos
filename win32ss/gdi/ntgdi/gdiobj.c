@@ -4,6 +4,9 @@
  * FILE:            win32ss/gdi/ntgdi/gdiobj.c
  * PURPOSE:         General GDI object manipulation routines
  * PROGRAMMERS:     Timo Kreuzer
+ * Afterglow for ReactOS: changed by Liminal HQ, 2026-12-07, to add
+ * GDIOBJ_LockObjectEx, so that the window manager can update a DC another
+ * process is using (see CHANGES-AFTERGLOW.md)
  */
 
 /*
@@ -830,9 +833,10 @@ GDIOBJ_TryLockObject(
 
 PGDIOBJ
 NTAPI
-GDIOBJ_LockObject(
+GDIOBJ_LockObjectEx(
     HGDIOBJ hobj,
-    UCHAR objt)
+    UCHAR objt,
+    FLONG fl)
 {
     PENTRY pentry;
     POBJ pobj;
@@ -850,7 +854,7 @@ GDIOBJ_LockObject(
     ASSERT_LOCK_ORDER(objt);
 
     /* Reference the handle entry */
-    pentry = ENTRY_ReferenceEntryByHandle(hobj, 0);
+    pentry = ENTRY_ReferenceEntryByHandle(hobj, fl);
     if (!pentry)
     {
         DPRINT("GDIOBJ: Requested handle 0x%p is not valid.\n", hobj);
@@ -880,6 +884,15 @@ GDIOBJ_LockObject(
 
     /* Return the object */
     return pobj;
+}
+
+PGDIOBJ
+NTAPI
+GDIOBJ_LockObject(
+    HGDIOBJ hobj,
+    UCHAR objt)
+{
+    return GDIOBJ_LockObjectEx(hobj, objt, GDIOBJFLAG_DEFAULT);
 }
 
 VOID

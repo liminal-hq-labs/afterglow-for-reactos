@@ -1,6 +1,8 @@
 /*
  *  GDI object common header definition
  *
+ * Afterglow for ReactOS: changed by Liminal HQ, 2026-12-07, to declare
+ * GDIOBJ_LockObjectEx (see CHANGES-AFTERGLOW.md)
  */
 
 #pragma once
@@ -146,6 +148,13 @@ NTAPI
 GDIOBJ_LockObject(
     HGDIOBJ hobj,
     UCHAR objt);
+
+PGDIOBJ
+NTAPI
+GDIOBJ_LockObjectEx(
+    HGDIOBJ hobj,
+    UCHAR objt,
+    FLONG fl);
 
 PGDIOBJ
 NTAPI
