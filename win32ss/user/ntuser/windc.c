@@ -4,6 +4,9 @@
  * FILE:            win32ss/user/ntuser/windc.c
  * PURPOSE:         Window DC management
  * COPYRIGHT:       Copyright 2007 ReactOS Team
+ * Afterglow for ReactOS: changed by Liminal HQ, 2026-12-07, so that a window DC
+ * in use by another process follows the windows in front of its window (see
+ * CHANGES-AFTERGLOW.md)
  */
 
 #include <win32k.h>
@@ -187,6 +190,37 @@ DceDeleteClipRgn(DCE* Dce)
    IntGdiSetHookFlags(Dce->hDC, DCHF_INVALIDATEVISRGN);
 }
 
+/* A cache DC that is in use */
+#define DCE_IN_USE(Dce) \
+   (((Dce)->DCXFlags & (DCX_CACHE | DCX_DCEBUSY)) == (DCX_CACHE | DCX_DCEBUSY))
+
+/* A cache DC in use by another process has its clip region in that process, where
+ * this thread cannot read it: limit the new visible region to the DC's current one,
+ * which already has the clip region applied */
+static BOOL FASTCALL
+DceClipToInUseVisRgn(DCE *Dce, PREGION RgnVisible)
+{
+   PDC dc;
+
+   if (RgnVisible == NULL || !DCE_IN_USE(Dce) ||
+       GreGetObjectOwner(Dce->hDC) != GDI_OBJ_HMGR_RESTRICTED)
+   {
+      return FALSE;
+   }
+
+   dc = (PDC)GDIOBJ_LockObjectEx(Dce->hDC, GDIObjType_DC_TYPE, GDIOBJFLAG_IGNOREPID);
+   if (dc == NULL)
+   {
+      return FALSE;
+   }
+
+   REGION_bOffsetRgn(RgnVisible, -dc->ptlDCOrig.x, -dc->ptlDCOrig.y);
+   IntGdiCombineRgn(RgnVisible, RgnVisible, dc->prgnVis, RGN_AND);
+   REGION_bOffsetRgn(RgnVisible, dc->ptlDCOrig.x, dc->ptlDCOrig.y);
+   DC_UnlockDc(dc);
+   return TRUE;
+}
+
 VOID
 FASTCALL
 DceUpdateVisRgn(DCE *Dce, PWND Window, ULONG Flags)
@@ -247,6 +281,10 @@ noparent:
          IntGdiCombineRgn(RgnVisible, RgnVisible, RgnClip, RGN_AND);
          REGION_UnlockRgn(RgnClip);
       }
+      else if (Dce->hrgnClip != NULL && DceClipToInUseVisRgn(Dce, RgnVisible))
+      {
+         /* Clipped to what the other process may draw on */
+      }
       else
       {
          if (RgnVisible != NULL)
@@ -259,8 +297,15 @@ noparent:
    else if ((Flags & DCX_EXCLUDERGN) && Dce->hrgnClip != NULL)
    {
        PREGION RgnClip = REGION_LockRgn(Dce->hrgnClip);
-       IntGdiCombineRgn(RgnVisible, RgnVisible, RgnClip, RGN_DIFF);
-       REGION_UnlockRgn(RgnClip);
+       if (RgnClip)
+       {
+          IntGdiCombineRgn(RgnVisible, RgnVisible, RgnClip, RGN_DIFF);
+          REGION_UnlockRgn(RgnClip);
+       }
+       else
+       {
+          DceClipToInUseVisRgn(Dce, RgnVisible);
+       }
    }
 
    Dce->DCXFlags &= ~DCX_DCEDIRTY;
@@ -850,8 +895,18 @@ DceResetActiveDCEs(PWND Window)
             }
          }
 
-         if (!GreIsHandleValid(pDCE->hDC) ||
-             (dc = DC_LockDc(pDCE->hDC)) == NULL)
+         /* A cache DC may be in use by another process: its visible region must
+          * follow this change all the same, or that process goes on drawing over
+          * the windows now in front of its window */
+         if (DCE_IN_USE(pDCE))
+         {
+            dc = (PDC)GDIOBJ_LockObjectEx(pDCE->hDC, GDIObjType_DC_TYPE, GDIOBJFLAG_IGNOREPID);
+         }
+         else
+         {
+            dc = GreIsHandleValid(pDCE->hDC) ? DC_LockDc(pDCE->hDC) : NULL;
+         }
+         if (dc == NULL)
          {
             continue;
          }
