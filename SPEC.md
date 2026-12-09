@@ -246,6 +246,17 @@ The taskbar has a Quick Launch band to the left of the task buttons, on by defau
 
 Text-mode Setup and the full-screen console use Afterglow's 16 colours (SETUP-13): the navy `#121741` background, cream `#fff3de` text and bars, gold `#e89930` progress and bright gold `#ffaa40` highlight, with the rest from Afterglow's Ember console colours. They are the `DefaultPalette[]` table in `drivers/setup/blue/blue.c`, and the attribute registers send each index to its own DAC entry, so all 16 colours are the table's (SETUP-14). The same driver serves the live and installed systems' full-screen console, so those are tinted too; the bugcheck screen is bootvid's and is not. `scripts/tests/test_textmode_palette.py` reads both tables and checks the shown six-bit colours for 4.5:1 text contrast and 3:1 bar contrast (SETUP-15).
 
+### Afterglow version
+
+The disc has its own version, apart from ReactOS's: "Afterglow for ReactOS 0.1.0 alpha 1" (REL-33). It is a pre-release, and the first tag is `v0.1.0-alpha.1`. `AFTERGLOW_VERSION_STR` in `sdk/include/reactos/afterglow.h` is the one place it is set in code, so a bump is a one-line change there (REL-33). It is shown, in English in every language (REL-34), in these places:
+
+- System Properties, General tab: a line "Afterglow 0.1.0 alpha 1" under the ReactOS version and revision, made in `dll/cpl/sysdm/general.c` and not in the dialog templates.
+- The About box (winver and the shell's About ReactOS): "Afterglow for ReactOS 0.1.0 alpha 1" as the first line of the text under the copyright line, above any compatibility line the caller passes. The ReactOS version line is unchanged.
+- `cmd`'s startup banner, and `ver` after its "Running on" line: "Afterglow for ReactOS 0.1.0 alpha 1 (unofficial, based on ReactOS 0.4.16)".
+- `docs/disc/README-AFTERGLOW.txt` and `docs/disc/AFTERGLOW-CHANGES.txt`, in their headings, changed by hand with the header (REL-35).
+
+The boot screen, its bitmap and the boot frame goldens do not carry the version, so the Boot frames check is not affected. ReactOS's own version, name and notices are not changed (REL-20).
+
 ### Copyright notices
 
 ReactOS's own copyright text is never removed or edited (REL-20). Where ReactOS shows a copyright line to a user, Afterglow's line follows it (REL-19): "Afterglow additions © 2026 Liminal HQ", or "Afterglow additions (C) 2026 Liminal HQ" in the console, which has no © in its code pages. The line is added in these places and no others (REL-21 to REL-23):

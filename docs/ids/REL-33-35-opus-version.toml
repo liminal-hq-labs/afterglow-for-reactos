@@ -1,0 +1,11 @@
+# Decision-id block REL-33 to REL-35. Change the status here (reserved, in use, retired); do not edit by hand otherwise.
+#
+# (c) Copyright 2026 Liminal HQ, Scott Morris
+# SPDX-License-Identifier: Apache-2.0 OR MIT
+
+prefix = "REL"
+first = 33
+last = 35
+owner = "opus-version"
+status = "reserved"
+source = "docs/decisions.md"
