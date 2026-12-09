@@ -211,6 +211,8 @@ A themed window's caption buttons are drawn where its current size puts them whe
 
 A window that is restored, or resized smaller, repaints its whole new frame: no strip of its old client area is left where the new right and bottom sides of the frame are (SHELL-139). `co_WinPosSetWindowPos` in `win32ss/user/ntuser/winpos.c` copies the old pixels it keeps into the new client area only. `scripts/tests/test_restore_frame.py` guards it (SHELL-140).
 
+A menu bar that gains or loses an item is repainted at once: Task Manager's "Windows" menu appears and disappears as the tab changes, and the bar shows the new items without a resize (SHELL-145). `DrawMenuBar` changes the frame without changing the window's size, and `co_WinPosSetWindowPos` copies only the client area for a frame change, so the frame is repainted. `scripts/tests/test_menu_bar_frame.py` guards it (SHELL-146).
+
 A window's frame is never painted over a window in front of it. When another process shows a window while a frame is being painted (the welcome tour's frame turning inactive as System Properties opens over it), the frame's DC follows the new window at once: `DceResetActiveDCEs` in `win32ss/user/ntuser/windc.c` updates the visible region of a cache DC in use by another process too, clipped to what that DC could already draw on, through `GDIOBJ_LockObjectEx` in `win32ss/gdi/ntgdi/gdiobj.c` (SHELL-141). `scripts/tests/test_frame_clip.py` guards it (SHELL-142).
 
 ### Appearance page
