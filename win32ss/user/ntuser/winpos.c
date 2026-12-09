@@ -4,10 +4,10 @@
  * PURPOSE:     Windows
  * PROGRAMER:   Casper S. Hornstrup (chorns@users.sourceforge.net)
  *              Katayama Hirofumi MZ (katayama.hirofumi.mz@gmail.com)
- * Afterglow for ReactOS: changed by Liminal HQ, 2026-12-07, so that a resized
+ * Afterglow for ReactOS: changed by Liminal HQ, 2026-12-07 and 2026-12-09, so that a resized
  * window repaints its whole new frame, and so does a window whose frame
- * changed without a change of size, such as a menu bar (see
- * CHANGES-AFTERGLOW.md)
+ * changed without a change of size, such as a menu bar, and so that setting
+ * a window region does not raise the window (see CHANGES-AFTERGLOW.md)
  */
 
 #include <win32k.h>
@@ -3654,7 +3654,7 @@ NtUserSetWindowRgn(
 {
    HRGN hrgnCopy = NULL;
    PWND Window;
-   INT flags = (SWP_NOCLIENTSIZE|SWP_NOCLIENTMOVE|SWP_NOACTIVATE|SWP_FRAMECHANGED|SWP_NOSIZE|SWP_NOMOVE);
+   INT flags = (SWP_NOCLIENTSIZE|SWP_NOCLIENTMOVE|SWP_NOACTIVATE|SWP_NOZORDER|SWP_FRAMECHANGED|SWP_NOSIZE|SWP_NOMOVE);
    INT Ret = 0;
 
    TRACE("Enter NtUserSetWindowRgn\n");
