@@ -4,6 +4,9 @@
  * PURPOSE:          System parameters functions
  * FILE:             win32ss/user/ntuser/sysparams.c
  * PROGRAMER:        Timo Kreuzer (timo.kreuzer@reactos.org)
+ * Afterglow for ReactOS: changed by Liminal HQ, 2026-12-09, so that the frames
+ * are recalculated once the new non-client metrics are in effect (see
+ * CHANGES-AFTERGLOW.md)
  */
 
 // TODO:
@@ -1061,9 +1064,7 @@ SpiGetSet(UINT uiAction, UINT uiParam, PVOID pvParam, FLONG fl)
                 SpiStoreFont(L"MessageFont", &gspv.ncm.lfMessageFont);
             }
 
-            if(!SpiNotifyNCMetricsChanged())
-                return 0;
-
+            /* The windows are told in UserSystemParametersInfo, once InitMetrics has made the new sizes current */
             return (UINT_PTR)KEY_METRIC;
         }
 
@@ -2228,6 +2229,10 @@ UserSystemParametersInfo(
 
         /* Update system metrics */
         InitMetrics();
+
+        /* Recalculate every window's frame with the new sizes, not the old ones */
+        if (uiAction == SPI_SETNONCLIENTMETRICS && !SpiNotifyNCMetricsChanged())
+            return FALSE;
 
         /* Send notification to toplevel windows, if requested */
         if (fWinIni & SPIF_SENDCHANGE)

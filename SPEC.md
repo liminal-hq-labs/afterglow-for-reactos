@@ -213,6 +213,8 @@ A window that is restored, or resized smaller, repaints its whole new frame: no 
 
 A menu bar that gains or loses an item is repainted at once: Task Manager's "Windows" menu appears and disappears as the tab changes, and the bar shows the new items without a resize (SHELL-145). `DrawMenuBar` changes the frame without changing the window's size, and `co_WinPosSetWindowPos` copies only the client area for a frame change, so the frame is repainted. `scripts/tests/test_menu_bar_frame.py` guards it (SHELL-146).
 
+Switching the visual style resizes every open window's frame at once: after Display Properties changes from the Classic Theme to the Afterglow style (or back), the caption, the menu bar and the client area of Notepad, Task Manager and every other window already use the new sizes, with no maximize and restore (SHELL-149). `SPI_SETNONCLIENTMETRICS` sends each top-level window a frame change from `UserSystemParametersInfo`, after `InitMetrics` has made the new sizes current. `scripts/tests/test_nc_metrics_order.py` guards the order (SHELL-150).
+
 A window's frame is never painted over a window in front of it. When another process shows a window while a frame is being painted (the welcome tour's frame turning inactive as System Properties opens over it), the frame's DC follows the new window at once: `DceResetActiveDCEs` in `win32ss/user/ntuser/windc.c` updates the visible region of a cache DC in use by another process too, clipped to what that DC could already draw on, through `GDIOBJ_LockObjectEx` in `win32ss/gdi/ntgdi/gdiobj.c` (SHELL-141). `scripts/tests/test_frame_clip.py` guards it (SHELL-142).
 
 ### Appearance page
