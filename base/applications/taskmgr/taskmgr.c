@@ -445,6 +445,20 @@ TaskManagerWndProc(HWND hDlg, UINT message, WPARAM wParam, LPARAM lParam)
         OnMove(wParam, LOWORD(lParam), HIWORD(lParam));
         break;
 
+    case WM_ACTIVATE:
+        /*
+         * Afterglow for ReactOS: changed by Liminal HQ, 2026-12-09, so that the saved always on top
+         * setting is in effect once the window is shown and active: the request made while the
+         * window is created and hidden does not take effect (SHELL-147).
+         */
+        if (LOWORD(wParam) != WA_INACTIVE &&
+            ((GetWindowLongPtrW(hDlg, GWL_EXSTYLE) & WS_EX_TOPMOST) != 0) != (TaskManagerSettings.AlwaysOnTop != FALSE))
+        {
+            SetWindowPos(hDlg, TaskManagerSettings.AlwaysOnTop ? HWND_TOPMOST : HWND_NOTOPMOST,
+                         0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE);
+        }
+        break;
+
     case WM_DESTROY:
         ShowWindow(hDlg, SW_HIDE);
         TrayIcon_RemoveIcon();
