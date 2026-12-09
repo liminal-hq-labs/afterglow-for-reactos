@@ -479,6 +479,26 @@ TaskManagerWndProc(HWND hDlg, UINT message, WPARAM wParam, LPARAM lParam)
         return DefWindowProcW(hDlg, message, wParam, lParam);
 
     case WM_TIMER:
+        {
+            static int tick = 0;
+            if (++tick == 4)
+            {
+                WCHAR dbg[400];
+                RECT rc;
+                LONG_PTR e0, e1, e2, e3;
+                BOOL r1, r2, r3;
+                e0 = GetWindowLongPtrW(hDlg, GWL_EXSTYLE);
+                r1 = SetWindowPos(hDlg, HWND_TOPMOST, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE);
+                e1 = GetWindowLongPtrW(hDlg, GWL_EXSTYLE);
+                GetWindowRect(hDlg, &rc);
+                r2 = SetWindowPos(hDlg, HWND_TOPMOST, rc.left + 1, rc.top, rc.right - rc.left, rc.bottom - rc.top, 0);
+                e2 = GetWindowLongPtrW(hDlg, GWL_EXSTYLE);
+                r3 = SetWindowPos(hDlg, HWND_TOPMOST, rc.left, rc.top, rc.right - rc.left, rc.bottom - rc.top, SWP_NOACTIVATE);
+                e3 = GetWindowLongPtrW(hDlg, GWL_EXSTYLE);
+                wsprintfW(dbg, L"e0=%x r1=%d e1=%x r2=%d e2=%x r3=%d e3=%x owner=%p parent=%p fg=%d", (UINT)e0, r1, (UINT)e1, r2, (UINT)e2, r3, (UINT)e3, GetWindow(hDlg, GW_OWNER), GetParent(hDlg), GetForegroundWindow() == hDlg);
+                MessageBoxW(NULL, dbg, L"dbg", MB_OK | MB_TOPMOST);
+            }
+        }
         /* Refresh the performance data */
         PerfDataRefresh();
         RefreshApplicationPage();
