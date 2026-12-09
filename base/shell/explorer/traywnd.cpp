@@ -4,6 +4,9 @@
  * PURPOSE:     Tray window implementation
  * COPYRIGHT:   Copyright 2006-2007 Thomas Weidenmueller <w3seek@reactos.org>
  *              Copyright 2018-2025 Katayama Hirofumi MZ <katayama.hirofumi.mz@gmail.com>
+ *
+ * Afterglow for ReactOS: changed by Liminal HQ, 2026-12-09, so that dismissing the Start menu
+ * re-activates the window that was active before it (SHELL-148, see CHANGES-AFTERGLOW.md)
  */
 
 #include "precomp.h"
@@ -326,6 +329,7 @@ class CTrayWindow :
     HFONT m_Font;
 
     HWND m_DesktopWnd;
+    HWND m_PreviousActive; /* Afterglow for ReactOS (SHELL-148) */
     HWND m_Rebar;
     HWND m_TaskSwitch;
     HWND m_TrayNotify;
@@ -372,6 +376,7 @@ public:
         m_Theme(NULL),
         m_Font(NULL),
         m_DesktopWnd(NULL),
+        m_PreviousActive(NULL),
         m_Rebar(NULL),
         m_TaskSwitch(NULL),
         m_TrayNotify(NULL),
@@ -3256,6 +3261,20 @@ HandleTrayContextMenu:
         return 0;
     }
 
+    // WM_MOUSEACTIVATE
+    LRESULT OnMouseActivate(INT code, WPARAM wParam, LPARAM lParam, BOOL& bHandled)
+    {
+        /*
+         * Afterglow for ReactOS: a click on the tray or the Start button is about to activate the tray,
+         * so the foreground window is still the one to return to (SHELL-148)
+         */
+        HWND hwndForeground = ::GetForegroundWindow();
+        if (hwndForeground && hwndForeground != m_hWnd)
+            m_PreviousActive = hwndForeground;
+        bHandled = FALSE;
+        return 0;
+    }
+
     // WM_ACTIVATE
     LRESULT OnActivate(INT code, WPARAM wParam, LPARAM lParam, BOOL& bHandled)
     {
@@ -3425,6 +3444,7 @@ HandleTrayContextMenu:
         MESSAGE_HANDLER(WM_NCCALCSIZE, OnNcCalcSize)
         MESSAGE_HANDLER(WM_INITMENUPOPUP, OnInitMenuPopup)
         MESSAGE_HANDLER(WM_ACTIVATE, OnActivate)
+        MESSAGE_HANDLER(WM_MOUSEACTIVATE, OnMouseActivate)
         MESSAGE_HANDLER(WM_SETFOCUS, OnSetFocus)
         MESSAGE_HANDLER(WM_GETMINMAXINFO, OnGetMinMaxInfo)
         MESSAGE_HANDLER(TWM_SETTINGSCHANGED, OnTaskbarSettingsChanged)
@@ -3525,6 +3545,18 @@ HandleTrayContextMenu:
     virtual HRESULT RaiseStartButton()
     {
         m_StartButton.SendMessageW(BM_SETSTATE, FALSE, 0);
+
+        /*
+         * Afterglow for ReactOS: when nothing else took the focus (Esc, or a click on the tray),
+         * the window that was active before the Start menu opened becomes active again (SHELL-148)
+         */
+        HWND hwndPrevious = m_PreviousActive;
+        m_PreviousActive = NULL;
+        if (hwndPrevious && ::GetForegroundWindow() == m_hWnd && ::IsWindow(hwndPrevious) &&
+            ::IsWindowVisible(hwndPrevious) && !::IsIconic(hwndPrevious) && ::IsWindowEnabled(hwndPrevious))
+        {
+            ::SetForegroundWindow(hwndPrevious);
+        }
         return S_OK;
     }
 
