@@ -5,7 +5,9 @@
  * PROGRAMER:   Casper S. Hornstrup (chorns@users.sourceforge.net)
  *              Katayama Hirofumi MZ (katayama.hirofumi.mz@gmail.com)
  * Afterglow for ReactOS: changed by Liminal HQ, 2026-12-07, so that a resized
- * window repaints its whole new frame (see CHANGES-AFTERGLOW.md)
+ * window repaints its whole new frame, and so does a window whose frame
+ * changed without a change of size, such as a menu bar (see
+ * CHANGES-AFTERGLOW.md)
  */
 
 #include <win32k.h>
@@ -2069,7 +2071,9 @@ co_WinPosSetWindowPos(
 
          /*
           * If this is (also) a window resize, the whole nonclient area
-          * needs to be repainted. So we limit the copy to the client area,
+          * needs to be repainted (as it does when the frame changed, for
+          * example a menu bar that gained or lost an item). So we limit the
+          * copy to the client area,
           * 'cause there is no use in copying it (would possibly cause
           * "flashing" too). However, if the copy region is already empty,
           * we don't have to crop (can't take anything away from an empty
@@ -2077,7 +2081,8 @@ co_WinPosSetWindowPos(
           */
 
          CopyRgn = IntSysCreateRectpRgn(0, 0, 0, 0);
-         if ((WinPos.flags & SWP_NOSIZE) && (WinPos.flags & SWP_NOCLIENTSIZE))
+         if ((WinPos.flags & SWP_NOSIZE) && (WinPos.flags & SWP_NOCLIENTSIZE) &&
+             !(WinPos.flags & SWP_FRAMECHANGED))
             RgnType = IntGdiCombineRgn(CopyRgn, VisAfter, VisBefore, RGN_AND);
          else if (VisBeforeJustClient != NULL)
          {
