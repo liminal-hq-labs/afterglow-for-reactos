@@ -7,5 +7,5 @@ prefix = "REL"
 first = 33
 last = 35
 owner = "opus-version"
-status = "reserved"
+status = "in use"
 source = "docs/decisions.md"
