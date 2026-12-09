@@ -276,3 +276,4 @@ Add a row in the same commit as any change to a ReactOS file.
 | `base/shell/cmd/cmd.c`, `base/shell/cmd/ver.c` | The startup banner and `ver` print the Afterglow version line (`AFTERGLOW_STR_VERSION_LONG_A`), and a dated entry is added to each History block (REL-33, REL-34, REL-24) | 2026-12-08 |
 | `dll/cpl/sysdm/general.c` | The General tab shows an "Afterglow" version line under the ReactOS version, made in `ShowAfterglowVersion`, and a dated notice is added (REL-33, REL-34, REL-24) | 2026-12-08 |
 | `dll/win32/shell32/wine/shell32_main.c` | The About box text gets the Afterglow version as its first line, and a second dated notice is added (REL-33, REL-34, REL-24) | 2026-12-08 |
+| `dll/cpl/desk/lang/*.rc` (29 files) | Display Properties > Settings: the "Less" and "More" labels come before the resolution slider in the dialog template, so the slider's focus rectangle is not painted over (SHELL-144) | 2026-12-08 |
