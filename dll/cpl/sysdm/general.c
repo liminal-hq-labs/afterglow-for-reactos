@@ -612,22 +612,42 @@ static VOID GetSystemVersion(HWND hwnd)
 /*
  * The Afterglow version line, English in every language like the About box's
  * and cmd's. It is a control made here, below the revision line, so no
- * language file carries it.
+ * language file carries it. The uptime label and value below it move down by
+ * the same room.
  */
 static VOID ShowAfterglowVersion(HWND hwnd)
 {
-    HWND hRosVersion, hAfterglow;
-    RECT rc = { 10, 153, 10 + 116, 153 + 9 };
+    HWND hRosVersion, hAfterglow, hChild;
+    RECT rcNew = { 10, 155, 10 + 116, 155 + 9 };
+    RECT rcFrom = { 120, 158, 120, 190 };   /* left edge limit and the rows moved */
+    RECT rcStep = { 0, 0, 0, 6 };
+    RECT rc;
+    INT cyStep;
 
     hRosVersion = GetDlgItem(hwnd, IDC_ROSVERSION);
     if (!hRosVersion)
         return;
 
-    MapDialogRect(hwnd, &rc);
+    MapDialogRect(hwnd, &rcNew);
+    MapDialogRect(hwnd, &rcFrom);
+    MapDialogRect(hwnd, &rcStep);
+    cyStep = rcStep.bottom;
+
+    for (hChild = GetWindow(hwnd, GW_CHILD); hChild; hChild = GetWindow(hChild, GW_HWNDNEXT))
+    {
+        GetWindowRect(hChild, &rc);
+        MapWindowPoints(HWND_DESKTOP, hwnd, (LPPOINT)&rc, 2);
+        if (rc.left < rcFrom.right && rc.top >= rcFrom.top && rc.top < rcFrom.bottom)
+        {
+            SetWindowPos(hChild, NULL, rc.left, rc.top + cyStep, 0, 0,
+                         SWP_NOSIZE | SWP_NOZORDER | SWP_NOACTIVATE);
+        }
+    }
+
     hAfterglow = CreateWindowExW(0, L"Static", TEXT(AFTERGLOW_STR_VERSION_SHORT_A),
                                  WS_CHILD | WS_VISIBLE | SS_NOPREFIX,
-                                 rc.left, rc.top, rc.right - rc.left, rc.bottom - rc.top,
-                                 hwnd, NULL, hApplet, NULL);
+                                 rcNew.left, rcNew.top, rcNew.right - rcNew.left,
+                                 rcNew.bottom - rcNew.top, hwnd, NULL, hApplet, NULL);
     if (hAfterglow)
         SendMessageW(hAfterglow, WM_SETFONT, SendMessageW(hRosVersion, WM_GETFONT, 0, 0), FALSE);
 }
