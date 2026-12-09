@@ -170,6 +170,8 @@ The Start button, the Start menu's side banner and the Taskbar and Start Menu Pr
 - `win32ss/user/user32/resources/ocr_*.cur`: the arrow, text cursor, busy, crosshair, up arrow, four resize pointers, move, unavailable, working, help and link hand (14 files). Each is one 32 x 32 32-bit frame; the busy and working pointers are the static images, not animated. The `pen`, `icon`, `size`, `cdautostart` and `dragobject` pointers and the pointer scheme names stay stock (SHELL-39).
 - `win32ss/user/user32/resources/oic_{sample,bang,ques,hand,note}.ico`: the default program icon and the warning, question, error and information icons of message boxes. Each has 16, 32 and 48 px 32-bit frames. The title-bar logo icon `oic_reactos.ico` (group 105) takes the Afterglow mark (ART-30, ART-38).
 
+Dismissing the Start menu with Esc makes the window that was active before it active again, as on Windows; a window the menu starts, or a click on another window, keeps the focus (SHELL-148). `scripts/tests/test_start_menu_reactivate.py` guards it.
+
 ### Cards
 
 Solitaire and Spider draw Afterglow's cards (ART-22, SHELL-63). `scripts/sync-art.py` renders 57 bitmaps from `desktop/cards` at the pin and commits them over the stock files in `dll/win32/cards/res/default/`, the default card style that `cards.dll` embeds:
