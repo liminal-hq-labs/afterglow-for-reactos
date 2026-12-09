@@ -7,6 +7,8 @@
  *              Copyright 2006 Ged Murphy <gedmurphy@gmail.com>
  *              Copyright 2006-2007 Colin Finck <mail@colinfinck.de>
  *
+ * Afterglow for ReactOS: changed by Liminal HQ, 2026-12-08, to show the
+ * Afterglow version under the ReactOS version (see CHANGES-AFTERGLOW.md).
  */
 
 #include "precomp.h"
@@ -14,6 +16,7 @@
 #include <winnls.h>
 #include <powrprof.h>
 #include <buildno.h>
+#include <reactos/afterglow.h>
 
 #define ANIM_STEP 2
 #define ANIM_TIME 50
@@ -606,6 +609,49 @@ static VOID GetSystemVersion(HWND hwnd)
     HeapFree(GetProcessHeap(), 0, pwszStr);
 }
 
+/*
+ * The Afterglow version line, English in every language like the About box's
+ * and cmd's. It is a control made here, below the revision line, so no
+ * language file carries it. The uptime label and value below it move down by
+ * the same room.
+ */
+static VOID ShowAfterglowVersion(HWND hwnd)
+{
+    HWND hRosVersion, hAfterglow, hChild;
+    RECT rcNew = { 10, 155, 10 + 116, 155 + 9 };
+    RECT rcFrom = { 120, 158, 120, 190 };   /* left edge limit and the rows moved */
+    RECT rcStep = { 0, 0, 0, 6 };
+    RECT rc;
+    INT cyStep;
+
+    hRosVersion = GetDlgItem(hwnd, IDC_ROSVERSION);
+    if (!hRosVersion)
+        return;
+
+    MapDialogRect(hwnd, &rcNew);
+    MapDialogRect(hwnd, &rcFrom);
+    MapDialogRect(hwnd, &rcStep);
+    cyStep = rcStep.bottom;
+
+    for (hChild = GetWindow(hwnd, GW_CHILD); hChild; hChild = GetWindow(hChild, GW_HWNDNEXT))
+    {
+        GetWindowRect(hChild, &rc);
+        MapWindowPoints(HWND_DESKTOP, hwnd, (LPPOINT)&rc, 2);
+        if (rc.left < rcFrom.right && rc.top >= rcFrom.top && rc.top < rcFrom.bottom)
+        {
+            SetWindowPos(hChild, NULL, rc.left, rc.top + cyStep, 0, 0,
+                         SWP_NOSIZE | SWP_NOZORDER | SWP_NOACTIVATE);
+        }
+    }
+
+    hAfterglow = CreateWindowExW(0, L"Static", TEXT(AFTERGLOW_STR_VERSION_SHORT_A),
+                                 WS_CHILD | WS_VISIBLE | SS_NOPREFIX,
+                                 rcNew.left, rcNew.top, rcNew.right - rcNew.left,
+                                 rcNew.bottom - rcNew.top, hwnd, NULL, hApplet, NULL);
+    if (hAfterglow)
+        SendMessageW(hAfterglow, WM_SETFONT, SendMessageW(hRosVersion, WM_GETFONT, 0, 0), FALSE);
+}
+
 /**
  * @brief
  * An equivalent of GetTickCount64, implemented using QueryPerformanceCounter.
@@ -708,6 +754,7 @@ INT_PTR CALLBACK GeneralPageProc(HWND hwndDlg, UINT uMsg, WPARAM wParam, LPARAM 
             SetWindowLongPtr(GetDlgItem(hwndDlg, IDC_ROSIMG), GWLP_WNDPROC, (LONG_PTR)RosImageProc);
             GetSystemInformation(hwndDlg);
             GetSystemVersion(hwndDlg);
+            ShowAfterglowVersion(hwndDlg);
             InitSystemUptime(hwndDlg);
             break;
         }

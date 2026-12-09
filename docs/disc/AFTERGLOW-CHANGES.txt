@@ -1,6 +1,8 @@
 AFTERGLOW FOR REACTOS: WHAT THIS DISC CHANGES
 =============================================
 
+Afterglow for ReactOS 0.1.0 alpha 1 (based on ReactOS 0.4.16)
+
 Afterglow for ReactOS is UNOFFICIAL. It is a remaster by Liminal HQ Labs,
 built from the ReactOS 0.4.16 source. It is not made, endorsed or supported
 by the ReactOS project. Do not report problems with this disc to ReactOS
@@ -36,9 +38,9 @@ What looks different
    pictures. Display Properties' monitor is Afterglow's.
  * The desktop has the Afterglow dusk wallpaper, and the desktop,
    selection and command prompt colours match it.
- * The screen savers are Afterglow's own: Collection, Cracktro, Ink, Logon,
-   Maze and Twilight. They replace ReactOS's 3D Text and
-   Logon savers, which are not on this disc. The screen saver is off until
+ * The six screen savers are Afterglow's own: Collection, Cracktro, Ink,
+   Logon, Maze and Twilight. They replace ReactOS's 3D Text and Logon
+   savers, which are not on this disc. The screen saver is off until
    you choose one in Display Properties. On an installed system the logon
    screen has Afterglow Logon after 10 minutes idle.
  * The sounds are Afterglow's own sound scheme, 16 short sounds written
@@ -55,8 +57,11 @@ What behaves differently
 
  * Pointers have a soft shadow, and Mouse Properties switches the
    pointer set at once when you pick a scheme.
- * Font smoothing is on and set to Standard. ClearType is drawn as
-   Standard smoothing.
+ * Font smoothing is on and set to Standard. ClearType (subpixel)
+   smoothing is there too, in the Effects page of Display Properties,
+   but Standard stays the default.
+ * The Afterglow version, 0.1.0 alpha 1, shows in System Properties
+   (General tab), the About box, the Command Prompt banner and ver.
  * Screen savers do not ask for a password when you come back.
  * The desktop shows no ReactOS version text.
  * The product name is "ReactOS (Afterglow)", and a new computer is

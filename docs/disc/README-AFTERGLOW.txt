@@ -1,6 +1,8 @@
 ﻿Afterglow for ReactOS™
 ======================
 
+Version 0.1.0 alpha 1 (based on ReactOS 0.4.16)
+
 UNOFFICIAL. Afterglow for ReactOS is a remaster by Liminal HQ Labs, built
 from the ReactOS source. It is not made, endorsed or supported by the
 ReactOS project. ReactOS is a trademark of the ReactOS Project. Do not report

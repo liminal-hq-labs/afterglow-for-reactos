@@ -8,6 +8,9 @@
  * Afterglow for ReactOS: changed by Liminal HQ, 2026-12-04, to add the
  * Afterglow copyright line to the Authors list (see CHANGES-AFTERGLOW.md).
  *
+ * Afterglow for ReactOS: changed by Liminal HQ, 2026-12-08, to show the
+ * Afterglow version in the About box (see CHANGES-AFTERGLOW.md).
+ *
  * This library is free software; you can redistribute it and/or
  * modify it under the terms of the GNU Lesser General Public
  * License as published by the Free Software Foundation; either
@@ -1091,6 +1094,7 @@ static INT_PTR CALLBACK AboutDlgProc( HWND hWnd, UINT msg, WPARAM wParam, LPARAM
                 WCHAR szAppTitle[512];
                 WCHAR szAppTitleTemplate[512];
                 WCHAR szAuthorsText[20];
+                WCHAR szOtherStuff[512];
 
                 // Preload the ROS bitmap
                 hLogoBmp = (HBITMAP)LoadImage(shell32_hInstance, MAKEINTRESOURCE(IDB_REACTOS), IMAGE_BITMAP, 0, 0, LR_DEFAULTCOLOR);
@@ -1118,7 +1122,11 @@ static INT_PTR CALLBACK AboutDlgProc( HWND hWnd, UINT msg, WPARAM wParam, LPARAM
 
                 SetDlgItemTextW(hWnd, IDC_ABOUT_APPNAME, info->szApp);
                 SetDlgItemTextW(hWnd, IDC_ABOUT_VERSION, info->szOSVersion);
-                SetDlgItemTextW(hWnd, IDC_ABOUT_OTHERSTUFF, info->szOtherStuff);
+                /* The Afterglow version is the first line, above the caller's text */
+                StringCchPrintfW(szOtherStuff, _countof(szOtherStuff), L"%S%s%s", AFTERGLOW_STR_VERSION_A,
+                                 (info->szOtherStuff && info->szOtherStuff[0]) ? L"\n" : L"",
+                                 info->szOtherStuff ? info->szOtherStuff : L"");
+                SetDlgItemTextW(hWnd, IDC_ABOUT_OTHERSTUFF, szOtherStuff);
 
                 // Set the registered user and organization name
                 if (RegOpenKeyExW(HKEY_LOCAL_MACHINE, L"SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion",

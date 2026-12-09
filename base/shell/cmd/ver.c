@@ -23,6 +23,10 @@
  *    04-Dec-2026 (Liminal HQ)
  *        Afterglow for ReactOS: print the Afterglow copyright line after
  *        ReactOS's own (see CHANGES-AFTERGLOW.md).
+ *
+ *    08-Dec-2026 (Liminal HQ)
+ *        Afterglow for ReactOS: print the Afterglow version line (see
+ *        CHANGES-AFTERGLOW.md).
  */
 
 #include "precomp.h"
@@ -144,6 +148,7 @@ INT cmd_ver (LPTSTR param)
     ConOutChar(_T('\n'));
     ConOutResPuts(STRING_VERSION_RUNNING_ON);
     PrintOSVersion();
+    ConOutPuts(_T("\n") _T(AFTERGLOW_STR_VERSION_LONG_A));
 
     /* Basic copyright notice */
     if (param[0] != _T('\0'))
