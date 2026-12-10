@@ -1,7 +1,7 @@
 AFTERGLOW FOR REACTOS: WHAT THIS DISC CHANGES
 =============================================
 
-Afterglow for ReactOS 0.1.0 alpha 1 (based on ReactOS 0.4.16)
+Afterglow for ReactOS 0.1.0 alpha 2 (based on ReactOS 0.4.16)
 
 Afterglow for ReactOS is UNOFFICIAL. It is a remaster by Liminal HQ Labs,
 built from the ReactOS 0.4.16 source. It is not made, endorsed or supported
@@ -60,7 +60,7 @@ What behaves differently
  * Font smoothing is on and set to Standard. ClearType (subpixel)
    smoothing is there too, in the Effects page of Display Properties,
    but Standard stays the default.
- * The Afterglow version, 0.1.0 alpha 1, shows in System Properties
+ * The Afterglow version, 0.1.0 alpha 2, shows in System Properties
    (General tab), the About box, the Command Prompt banner and ver.
  * Screen savers do not ask for a password when you come back.
  * The desktop shows no ReactOS version text.
