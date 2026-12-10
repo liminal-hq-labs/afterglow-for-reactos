@@ -36,10 +36,10 @@
  * version in their own text and are changed by hand with this file.
  */
 #define AFTERGLOW_NAME_STR          "Afterglow for ReactOS"
-#define AFTERGLOW_VERSION_STR       "0.1.0 alpha 1"
+#define AFTERGLOW_VERSION_STR       "0.1.0 alpha 2"
 #define AFTERGLOW_BASE_STR          "0.4.16"
 
-/* "Afterglow for ReactOS 0.1.0 alpha 1": the full name, ASCII and UTF-8 alike */
+/* "Afterglow for ReactOS 0.1.0 alpha 2": the full name, ASCII and UTF-8 alike */
 #define AFTERGLOW_STR_VERSION_A \
     AFTERGLOW_NAME_STR " " AFTERGLOW_VERSION_STR
 
@@ -47,7 +47,7 @@
 #define AFTERGLOW_STR_VERSION_LONG_A \
     AFTERGLOW_STR_VERSION_A " (unofficial, based on ReactOS " AFTERGLOW_BASE_STR ")"
 
-/* A short line for the System Properties General tab: "Afterglow 0.1.0 alpha 1" */
+/* A short line for the System Properties General tab: "Afterglow 0.1.0 alpha 2" */
 #define AFTERGLOW_STR_VERSION_SHORT_A \
     "Afterglow " AFTERGLOW_VERSION_STR
 

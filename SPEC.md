@@ -259,11 +259,11 @@ Text-mode Setup and the full-screen console use Afterglow's 16 colours (SETUP-13
 
 ### Afterglow version
 
-The disc has its own version, apart from ReactOS's: "Afterglow for ReactOS 0.1.0 alpha 1" (REL-33). It is a pre-release, and the first tag is `v0.1.0-alpha.1`. `AFTERGLOW_VERSION_STR` in `sdk/include/reactos/afterglow.h` is the one place it is set in code, so a bump is a one-line change there (REL-33). It is shown, in English in every language (REL-34), in these places:
+The disc has its own version, apart from ReactOS's: "Afterglow for ReactOS 0.1.0 alpha 2" (REL-33). It is a pre-release; the first tag was `v0.1.0-alpha.1`. `AFTERGLOW_VERSION_STR` in `sdk/include/reactos/afterglow.h` is the one place it is set in code, so a bump is a one-line change there (REL-33). It is shown, in English in every language (REL-34), in these places:
 
-- System Properties, General tab: a line "Afterglow 0.1.0 alpha 1" under the ReactOS version and revision, made in `dll/cpl/sysdm/general.c` and not in the dialog templates.
-- The About box (winver and the shell's About ReactOS): "Afterglow for ReactOS 0.1.0 alpha 1" as the first line of the text under the copyright line, above any compatibility line the caller passes. The ReactOS version line is unchanged.
-- `cmd`'s startup banner, and `ver` after its "Running on" line: "Afterglow for ReactOS 0.1.0 alpha 1 (unofficial, based on ReactOS 0.4.16)".
+- System Properties, General tab: a line "Afterglow 0.1.0 alpha 2" under the ReactOS version and revision, made in `dll/cpl/sysdm/general.c` and not in the dialog templates.
+- The About box (winver and the shell's About ReactOS): "Afterglow for ReactOS 0.1.0 alpha 2" as the first line of the text under the copyright line, above any compatibility line the caller passes. The ReactOS version line is unchanged.
+- `cmd`'s startup banner, and `ver` after its "Running on" line: "Afterglow for ReactOS 0.1.0 alpha 2 (unofficial, based on ReactOS 0.4.16)".
 - `docs/disc/README-AFTERGLOW.txt` and `docs/disc/AFTERGLOW-CHANGES.txt`, in their headings, changed by hand with the header (REL-35).
 
 The boot screen, its bitmap and the boot frame goldens do not carry the version, so the Boot frames check is not affected. ReactOS's own version, name and notices are not changed (REL-20).
