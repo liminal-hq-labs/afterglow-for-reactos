@@ -97,6 +97,10 @@ python3 scripts/frame-tools.py strip strip.png frames/frame-*.png --every 3 --wi
 
 `scripts/guest/saveas.c` opens `GetSaveFileNameA` with the 76-byte structure and a hook, types a name, presses Save and shows what it read back. Build it with `i686-w64-mingw32-gcc -s -mwindows scripts/guest/saveas.c -o saveas.exe -lcomdlg32` (`-s` is needed: RosBE otherwise adds a section ReactOS will not load), copy it onto an installed system (the live disc's My Documents is read-only) and run it. `W=7` and `ok=1` is right; `W=0`, `ok=0` is SHELL-153.
 
+## Check for the dead code elimination fault
+
+`scripts/check-dce.py` looks for the GCC 8.4 fault of SHELL-155. Take the compile command of the source from the build (`ninja -v`), replace `-c` with `-S`, add `-fdump-tree-dse1-uid -fdump-tree-cddce1-uid -fdump-tree-sccp-uid -fdump-tree-cddce2-uid -fdump-tree-dse3-uid -fdump-tree-cddce3-uid -dumpbase DIR/u`, and run it once per pair: `python3 scripts/check-dce.py DIR/u.*t.sccp DIR/u.*t.cddce2` (likewise `dse1` with `cddce1` and `dse3` with `cddce3`). On `message.c` at `-O2` the `sccp` pair reports three branches of `IntCallWindowProcW`; at `-O1` nothing. A report is a place to read in the dumps, not proof.
+
 ## Compare a region
 
 ```sh
