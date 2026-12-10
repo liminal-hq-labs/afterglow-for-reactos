@@ -1,4 +1,11 @@
 
+# Modified 2026-12-10 for Afterglow for ReactOS (Liminal HQ): message.c is built with -O1, as it is in ReactOS's own release
+# build. At -O2, GCC 8.4 (RosBE) miscompiles IntCallWindowProcW: a wide text read (WM_GETTEXT, LB_GETTEXT) from an ANSI window
+# procedure comes back empty, which stops ANSI programs saving in the common Save As dialog (SHELL-153)
+if(CMAKE_BUILD_TYPE STREQUAL "Release" AND CMAKE_C_COMPILER_ID STREQUAL "GNU")
+    set_source_files_properties(windows/message.c PROPERTIES COMPILE_OPTIONS "-O1")
+endif()
+
 spec2def(user32.dll user32.spec ADD_IMPORTLIB)
 
 include_directories(

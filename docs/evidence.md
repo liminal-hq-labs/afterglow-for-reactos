@@ -93,6 +93,10 @@ python3 scripts/frame-tools.py strip strip.png frames/frame-*.png --every 3 --wi
 
 `scripts/guest/textclip.c` is a small Win32 program that prints, for Tahoma and Afterglow UI at 8 pt, each glyph's advance (`GetCharWidth32`), its ABC widths and the ink columns it really covers (drawn into a DIB and scanned, relative to the pen), then the same for strings drawn with `TextOut` and with `ExtTextOut` clipped to a wide rectangle, and for the items of a `LISTBOX` (ink right edge against the text extent). Build it with `i686-w64-mingw32-gcc -mwindows scripts/guest/textclip.c -o textclip.exe -lgdi32 -luser32`, put it on a disk with `make-fat-disk.py`, start it from the Run box as `c:\textclip.exe`. A glyph whose ink right edge is at or past its advance is marked `OVER`. The optional command-line argument is the list box's face (default Afterglow UI).
 
+## Check the common Save As dialog
+
+`scripts/guest/saveas.c` opens `GetSaveFileNameA` with the 76-byte structure and a hook, types a name, presses Save and shows what it read back. Build it with `i686-w64-mingw32-gcc -s -mwindows scripts/guest/saveas.c -o saveas.exe -lcomdlg32` (`-s` is needed: RosBE otherwise adds a section ReactOS will not load), copy it onto an installed system (the live disc's My Documents is read-only) and run it. `W=7` and `ok=1` is right; `W=0`, `ok=0` is SHELL-153.
+
 ## Compare a region
 
 ```sh
