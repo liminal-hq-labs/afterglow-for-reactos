@@ -95,7 +95,7 @@ python3 scripts/frame-tools.py strip strip.png frames/frame-*.png --every 3 --wi
 
 ## Check the common Save As dialog
 
-`scripts/guest/saveas.c` opens `GetSaveFileNameA` with the 76-byte structure and a hook, types a name, presses Save and shows what it read back. Build it with `i686-w64-mingw32-gcc -mwindows scripts/guest/saveas.c -o saveas.exe -lcomdlg32`, copy it onto an installed system (the live disc's My Documents is read-only) and run it. `W=7` and `ok=1` is right; `W=0`, `ok=0` is SHELL-153.
+`scripts/guest/saveas.c` opens `GetSaveFileNameA` with the 76-byte structure and a hook, types a name, presses Save and shows what it read back. Build it with `i686-w64-mingw32-gcc -s -mwindows scripts/guest/saveas.c -o saveas.exe -lcomdlg32` (`-s` is needed: RosBE otherwise adds a section ReactOS will not load), copy it onto an installed system (the live disc's My Documents is read-only) and run it. `W=7` and `ok=1` is right; `W=0`, `ok=0` is SHELL-153.
 
 ## Compare a region
 
