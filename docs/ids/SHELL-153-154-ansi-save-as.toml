@@ -1,0 +1,11 @@
+# Decision-id block SHELL-153 to SHELL-154. Change the status here (reserved, in use, retired); do not edit by hand otherwise.
+#
+# (c) Copyright 2026 Liminal HQ, Scott Morris
+# SPDX-License-Identifier: Apache-2.0 OR MIT
+
+prefix = "SHELL"
+first = 153
+last = 154
+owner = "ansi-save-as"
+status = "in use"
+source = "docs/decisions.md"

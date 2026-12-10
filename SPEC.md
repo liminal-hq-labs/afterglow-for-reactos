@@ -43,6 +43,8 @@ Afterglow for ReactOS is an unofficial remaster of ReactOS. This repository hold
 2. Configure with `cmake -G Ninja -DCMAKE_TOOLCHAIN_FILE=toolchain-gcc.cmake -DARCH=i386 -DCMAKE_BUILD_TYPE=Release -DDLL_EXPORT_VERSION=0x502 -DENABLE_CCACHE=1`, build with `-k0`, then build the `bootcd` target.
 3. Compress the disc with `xz -9e` and upload `bootcd.iso.xz` as one artefact, and `SHA256SUMS` (for `bootcd.iso` and `bootcd.iso.xz`) with `BUILD-INFO.txt` as another, each kept seven days.
 
+The one exception to the optimisation level is `win32ss/user/user32/windows/message.c`, which a GCC Release build compiles with `-O1`, the level of ReactOS's own release build (SHELL-153). At `-O2`, GCC 8.4 miscompiles `IntCallWindowProcW`, and a wide read of text (`WM_GETTEXT`, `LB_GETTEXT`) from an ANSI window procedure comes back empty: an ANSI program that opens `GetSaveFileNameA` with a hook and the 76-byte structure cannot save, and the list boxes of the 16-bit common dialogs draw garbage. With it, both behave as on stock ReactOS. `scripts/tests/test_user32_message_optimisation.py` guards the setting (SHELL-154), and `scripts/guest/saveas.c` checks the behaviour in the guest.
+
 CI runs on pull requests to `afterglow/**`, on pushes to `afterglow/**` and by manual dispatch. There is no schedule. The checks always run; the build job runs only when the `Changes` job (`scripts/ci-changes.py`) says the change touches the build, or on a push, a dispatch or the `full-build` label. See [docs/ci.md](docs/ci.md).
 
 ### Art
